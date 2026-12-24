@@ -225,6 +225,43 @@ def validate_heading_levels(md_path):
     return errs
 
 
+FW_MARK = re.compile(r"^\{\{(fw:[A-Za-z0-9-]*|/fw)\}\}$")
+FW_NAMES = {"betaflight", "inav", "ardupilot", "px4"}
+
+
+def validate_fw_blocks(md_path):
+    """{{fw:<firmware>}} … {{/fw}} (scripts/content_pipeline.py): known firmware, no nesting, closed in the same ## section."""
+    errs = []
+    rel = md_path.relative_to(ROOT)
+    in_code, open_at = False, None
+    for n, line in enumerate(md_path.read_text(encoding="utf-8").splitlines(), 1):
+        s = line.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        if line.startswith("## ") and open_at:
+            errs.append(f"{rel}:{open_at}: firmware block is not closed before the next ## section")
+            open_at = None
+        m = FW_MARK.match(s)
+        if not m:
+            continue
+        if m.group(1) == "/fw":
+            if not open_at:
+                errs.append(f"{rel}:{n}: {{{{/fw}}}} without an opening {{{{fw:…}}}}")
+            open_at = None
+        elif m.group(1)[3:] not in FW_NAMES:
+            errs.append(f"{rel}:{n}: unknown firmware in {s} (betaflight, inav, ardupilot, px4)")
+        elif open_at:
+            errs.append(f"{rel}:{n}: firmware blocks cannot be nested (open since line {open_at})")
+        else:
+            open_at = n
+    if open_at:
+        errs.append(f"{rel}:{open_at}: firmware block is not closed")
+    return errs
+
+
 def validate_diagrams(md_path):
     errs = []
     text = md_path.read_text(encoding="utf-8")
@@ -566,9 +603,12 @@ def main():
                 continue
             status_by_file[ROOT / rel] = art.get("status")
 
+    for p in [*(ROOT / "i18n").glob("*/content/**/*.md")]:   # translations: firmware block markup only
+        errs.extend(validate_fw_blocks(p))
     for p in (ROOT / "content").rglob("*.md"):
         if p.name.upper() == "README.MD" or p.name == "article-template.md":
             continue
+        errs.extend(validate_fw_blocks(p))
         errs.extend(validate_related_in_frontmatter(p, all_ids_set))
         errs.extend(validate_widgets(p))
         errs.extend(validate_diagrams(p))

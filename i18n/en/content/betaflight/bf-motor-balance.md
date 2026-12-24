@@ -31,13 +31,15 @@ Before tuning PID it is worth checking the mechanics. In level flight, unequal m
 
 ## theory
 ### Why mechanics come before PID
-In a steady hover the angular rates on all axes are near zero, and the P and D terms do almost nothing. A constant disturbance torque is held by the I term: it accumulates a correction until the error is zero and then keeps it. That is why a mechanical imbalance always looks the same in the log: a non-zero median of `axisI[0..2]` and a constant difference between `motor[0..3]` with the sticks centered. Raising yaw I is useless here: I will reach the same correction faster, but the correction itself will remain.
+In a steady hover the angular rates on all axes are near zero, and the P and D terms do almost nothing. A constant disturbance torque is held by the I term (integral: it accumulates the error over time and removes a constant offset). Here it accumulates a correction until the error is zero and then keeps it. That is why a mechanical imbalance always looks the same in the log: a non-zero median of `axisI[0..2]` and a constant difference between `motor[0..3]` with the sticks centered. Raising yaw I is useless here: I will reach the same correction faster, but the correction itself will remain.
+
+{{lesson:bf-pid-reg-in-bf|What the P, I and D terms do and how they work together is explained there; here you only need the I term, which holds a constant correction.}}
 
 You pay for it with control headroom:
 
-- The mixer adds the correction to the throttle: `motor = motorOutputMin + motorOutputRange · (throttle + Σ pidSum/1000 · mixer coefficient)` (`flight/mixer.c`, `applyMixToMotors`, `PID_MIXER_SCALING` = 1000). A motor that already needs 8 % more in hover will be the first to hit 100 % in a punch-out. If the spread of the corrections `motorMixRange` is greater than 1, the `LEGACY` mixer compresses the corrections on all axes together (`applyMixerAdjustment`), and all axes lose part of their authority at once.
-- `iterm_windup` = 85: when `motorMixRange` exceeds 0.85, the I term starts to accumulate more slowly, and at 1.0 it stops altogether (`flight/pid.c`, `dynCi`). Part of this window is already spent on the mechanical imbalance.
-- Yaw has the least headroom. Yaw torque is produced only by the reaction torque of the props: the reaction-torque arm K_M = Q/T is 1–2 cm against a 15–25 cm arm in roll and pitch (the estimate is below). In addition, `pidsum_limit_yaw` = 400 against 500 for roll and pitch. A constant diagonal imbalance eats exactly this headroom, which is why the heading “drifts” in a sharp turn at full throttle.
+- A motor that already needs 8 % more in hover will be the first to hit 100 % in a punch-out. The mixer adds the correction to the throttle: `motor = motorOutputMin + motorOutputRange · (throttle + Σ pidSum/1000 · mixer coefficient)` (`flight/mixer.c`, `applyMixToMotors`, `PID_MIXER_SCALING` = 1000). If the spread of the corrections `motorMixRange` is greater than 1, the `LEGACY` mixer compresses the corrections on all axes together (`applyMixerAdjustment`), and all axes lose part of their authority at once.
+- Part of the window that `iterm_windup` = 85 leaves is already spent on the mechanical imbalance: when `motorMixRange` exceeds 0.85, the I term starts to accumulate more slowly, and at 1.0 it stops altogether (`flight/pid.c`, `dynCi`).
+- Yaw has the least headroom, and a constant diagonal imbalance eats exactly this headroom: that is why the heading “drifts” in a sharp turn at full throttle. Yaw torque is produced only by the reaction torque of the props: the reaction-torque arm K_M = Q/T is 1–2 cm against a 15–25 cm arm in roll and pitch (the estimate is below). In addition, `pidsum_limit_yaw` = 400 against 500 for roll and pitch.
 
 A motor that constantly needs a higher command than the others runs hotter; this is a frequent answer to the question “why is one motor hotter”. A weak motor or prop also produces vibration that the filters will not remove (`bf-filters`). Hence the order: mechanics and balance, then filters, then PID.
 
@@ -66,7 +68,13 @@ The log records the motor command after the mixer and the limits (`blackbox.c`: 
 
 Percent of travel: **p = (motor − low) / (high − low) · 100**. A value of 876 with `158,2047` gives 38.01 %. If `48,2047` is taken by mistake, the result is 41.42 %. For the imbalance indices this hardly matters, because they are relative. For the headroom to 100 % and for comparing logs with different settings it does. The easiest way to get the range line is from the log file itself: `grep -a motorOutput LOG00001.BFL` (the header there is text), or from the header view in Blackbox Explorer.
 
-`blackbox_decode` writes a CSV with a header made of the log field names: `motor[0]`…`motor[3]`, `rcCommand[3]` (throttle, 1000–2000), `gyroADC[0..2]`, `axisI[0..2]`, `eRPM[0..3]` (eRPM/100, only with DShot telemetry). The unit is added in parentheses, for example `time (us)`. The gyro is output in raw units by default (`--unit-rotation raw`). In Betaflight 4.x the raw units are °/s, the header has `gyro_scale` = 1.0, and with `blackbox_high_resolution = ON` the values are multiplied by 10.
+`blackbox_decode` writes a CSV with a header made of the log field names:
+- `motor[0]`…`motor[3]`
+- `rcCommand[3]` (throttle, 1000–2000)
+- `gyroADC[0..2]`
+- `axisI[0..2]`
+- `eRPM[0..3]` (eRPM/100, only with DShot telemetry)
+The unit is added in parentheses, for example `time (us)`. The gyro is output in raw units by default (`--unit-rotation raw`). In Betaflight 4.x the raw units are °/s, the header has `gyro_scale` = 1.0, and with `blackbox_high_resolution = ON` the values are multiplied by 10.
 
 ### The method: segment, medians, three indices
 1. **The segment.** A hover or a level straight pass of 10–20 s without throttle transitions. The script below cuts the log into 0.5 s blocks and takes the longest run of blocks in which the throttle span of `rcCommand[3]` per block is ≤ 20 units (≈ 40 /s), the gyro RMS is ≤ 20 °/s and the throttle is above 1150 (the aircraft is airborne). The run is trimmed to 20 s around its center. These are course guidelines, not firmware values.
@@ -78,7 +86,10 @@ Percent of travel: **p = (motor − low) / (high − low) · 100**. A value of 8
 
 A positive I_yaw means that the pair 1+4 works harder. With props-in its props spin clockwise (viewed from above), and their reaction turns the frame counterclockwise. If the pattern is pure yaw (I_pitch ≈ I_roll ≈ 0), the controller is canceling a disturbance torque that pulls the nose to the right; with props-out it is the other way around. If all three indices have the same magnitude, it is a weak motor of that pair, and there is no disturbance torque: the thrusts are equal, so the reactions are equal too. There is a quick cross-check against the controller: with linearization off (`thrust_linear` = 0), `motorMixRange` < 1 and airmode on (or throttle ≥ 50 %), a constant yaw pidSum S gives every motor ±S/10 % of travel. Without airmode at a throttle g < 0.5 the `LEGACY` mixer multiplies the correction by 0.5 + g (`applyMixerAdjustment`): at a 30 % hover that is ×0.8. So with airmode a median `axisI[2]` = 20 (P, D and F are near zero in hover) corresponds to a diagonal difference of 4 percentage points; at p̄ = 38 % that is I_yaw ≈ 10.5 %.
 
-**A course guideline** (not a firmware value): |I| ≤ 2 % is normal for an assembled aircraft; at 2–5 %, see whether it repeats from flight to flight; at more than 5 % consistently in several logs, look for a mechanical cause before any tuning.
+**A course guideline** (not a firmware value):
+- |I| ≤ 2 % is normal for an assembled aircraft
+- at 2–5 %, see whether it repeats from flight to flight
+- at more than 5 % consistently in several logs, look for a mechanical cause before any tuning
 
 ### Signatures of the causes
 The four medians are tied to four quantities: the collective throttle and the three indices. Every cause leaves its own pattern.
@@ -104,7 +115,13 @@ The four medians are tied to four quantities: the collective throttle and the th
 A swap test does not move any mass, so the CG does not change after it. The correct hypothesis is the one whose CG estimate stayed the same after the swap while the “weak” corner moved together with the swapped part.
 
 ### A case: a 10" with a yaw imbalance
-A 10-inch quadcopter. In level flight the yaw imbalance stayed at 6–8 % from flight to flight. Raising the yaw PID gains changed nothing. That is how it should be: a constant torque is held by the I term, and the diagonal difference remains with any PID. The medians of the level-flight segments showed two contributions at once: a pitch index (an offset CG) and a diagonal with the one-corner pattern (a weak motor). If the whole diagonal imbalance comes from one motor, then by the formula it needs about twice the index: w ≈ 2 · I_yaw, that is, 12–16 % of extra command. That is already a fault, not batch spread. By the estimate above, a 1° motor tilt on a 10" frame would give the same order (7–13 %), so the yaw index alone is not enough; the whole pattern decides. Both causes were fixed: the battery was moved and the motor replaced. After that a new log was recorded with the same flight program. It is the repeat log, not the feel, that closes the question. The medians of the real log are not given here: the lab below reproduces the same structure (the CG plus a weak motor) on synthetic data with known contributions, so that the method can be checked with a number.
+A 10-inch quadcopter. In level flight the yaw imbalance stayed at 6–8 % from flight to flight. Raising the yaw PID gains changed nothing. That is how it should be: a constant torque is held by the I term, and the diagonal difference remains with any PID.
+
+The medians of the level-flight segments showed two contributions at once: a pitch index (an offset CG) and a diagonal with the one-corner pattern (a weak motor). If the whole diagonal imbalance comes from one motor, then by the formula it needs about twice the index: w ≈ 2 · I_yaw, that is, 12–16 % of extra command. That is already a fault, not batch spread. By the estimate above, a 1° motor tilt on a 10" frame would give the same order (7–13 %), so the yaw index alone is not enough; the whole pattern decides.
+
+Both causes were fixed: the battery was moved and the motor replaced. After that a new log was recorded with the same flight program.
+
+It is the repeat log, not the feel, that closes the question. The medians of the real log are not given here: the lab below reproduces the same structure (the CG plus a weak motor) on synthetic data with known contributions, so that the method can be checked with a number.
 
 ### The order of work before tuning
 1. Motor order and direction, `yaw_motors_reversed` according to the actual props (the Motors tab, props off).
@@ -157,7 +174,15 @@ The main path needs no hardware. The script reads the CSV from `blackbox_decode`
 Before computing anything, convert the values to percent of travel. By default the header is `motorOutput:158,2047`, so 876 → (876 − 158)/1889 · 100 = 38.01 %. With dynamic idle the header is `48,2047`, and the same 876 gives 41.42 %. Work it out yourself for `motor_output_limit = 80`: the upper limit is 1647, and the value 876 gives (876 − 158)/(1647 − 158) · 100 = 48.22 %. Note for yourself: the range is taken from the header of the particular log, not from memory.
 
 ### Step 2. The script
-Save it as `motor_balance.py`. The `make_log` function writes a CSV in the `blackbox_decode` format. Takeoff 0–3 s, hover 3–19 s, maneuvers 19–22 s (throttle ±400, gyro up to 150 °/s), level flight 22–34 s, landing. Every output carries 2.5 % of noise and a slow “PID correction” of ±1.5 % at 1.3 Hz.
+**What this file is.** `motor_balance.py` is a small Python program that runs on your computer, not on the quad. It does the arithmetic of the method from the theory for you: it reads a flight log converted to CSV and shows how unevenly the four motors work and which “CG + one motor” hypotheses fit that. You don't need to understand every line to use it. Step by step it does this:
+1. It reads the CSV and takes the columns it needs: the time, the throttle `rcCommand[3]`, the gyro and the four `motor[0..3]`. If one is missing, it stops with a `no columns` message.
+2. It finds the steady segment by the rules from the theory (the item “The segment”): the longest run of calm 0.5 s blocks, trimmed to 20 s. If the run is shorter than 10 s, it prints `no steady segment >= 10 s` and stops there.
+3. Over that segment it takes the median of each motor in percent of travel and computes the three indices from the four medians.
+4. For each motor in turn it tries the “CG + one motor” hypothesis: how much more or less command that motor needs, and what CG offset then remains.
+
+**Where to put it and what to install.** Create an empty folder, for example `motor-balance`. Open a plain-text editor (VS Code, Notepad++ or gedit, not Word), paste the whole block below and save it in that folder as `motor_balance.py`. You need Python 3: `python3 --version` in a terminal shows the version (on Windows the command is `py --version`); if there is no such command, install Python from python.org. The script uses only the standard library, so there is nothing to install with `pip`; if `numpy` is already installed, it computes the medians, and the result is the same.
+
+{{lesson:tools-overview|The terminal and Python are covered there: what to install and in what order.}}
 
 ```python
 #!/usr/bin/env python3
@@ -334,7 +359,12 @@ if __name__ == "__main__":
 ```
 
 ### Step 3. A run on synthetic data
-`python3 motor_balance.py --demo`. The generator is deterministic (`random.Random(seed)`), and the output must match to the hundredths:
+**How to run it.** Open a terminal in the `motor-balance` folder (`cd motor-balance`) and type the command below (on Windows, `py` instead of `python3`). `--demo` tells the script to invent the logs itself: it writes three logs, and what is wrong in each is known in advance, so you can watch the method find it before you trust it with your own log:
+- Log A: the CG is 4 % to the rear and motor 4 is at +6 %.
+- Log B: the same aircraft after the swap test, with motors 1 and 4 swapped.
+- Log C: the aircraft after the repair, with the battery moved forward and the weak motor replaced.
+
+`python3 motor_balance.py --demo`. Every run gives the same numbers (the generator is deterministic, `random.Random(seed)`), so your output must match to the hundredths. This is what the script prints:
 
 ```text
 == A: injected CG rear 4 %, motor 4 FL +6 %
@@ -371,12 +401,38 @@ LOG_C.csv: steady 3.0-19.0 s (16 s, 1000 Hz)
   motor 4 FL (A) -> 1 RR (B): CG change 0.3 % -> confirmed
 ```
 
-The analysis. **Log A** shows the main trap: I_pitch = +1.03 %, “normal”, although a CG offset of 4 % was injected. The weak front motor 4 raised the front and masked the heavy rear. Yet roll of +3.09 % appeared, although there is no lateral CG offset. The indices are not the causes; they are only a pattern. The solver returns four exact solutions. The two “strong” ones (motors 2 and 3, w ≈ −5.5…−5.8 %) are plausible only if the diagonal 2+3 carries props of a different batch or pitch. Two “weak” ones remain, and they describe the medians equally well: “motor 4 +6.1 %, CG rearward 4.0 %” and “motor 1 +6.2 %, CG to the left 6.1 % and forward 1.9 %”. One log is not enough to choose. Note that w is the same in both (about 6 %): it depends only on the diagonal imbalance, and the CG does not affect the diagonal. **Log B** is the swap test: motors 1 and 4 are swapped, and no mass was moved. The “motor 4” hypothesis turns into “motor 1” with the same CG (+4.0 %), a change of 0.3 %, and the hypothesis is confirmed. The alternative would give a CG jump of 12.3 % with no mass moved; that is impossible, and the hypothesis is rejected. **Log C**: after the battery was moved and the motor replaced, all the indices are −0.07 %. That is the check of the repair.
+**How to read it.** Each line that starts with `==` opens one log and says what was injected into it; the last such line opens the comparison of logs A and B. Under it the lines always come in the same order:
+- `LOG_A.csv: steady 3.0-19.0 s (16 s, 1000 Hz)`: the script found a steady segment from 3.0 to 19.0 s from the start of the log, 16 s long, at a log rate of 1000 Hz.
+- `medians, % of motorOutput range`: the median of each motor over that segment in percent of travel, then the mean of the four.
+- `pitch`, `roll`, `yaw`: the three indices in percent of the mean, each labeled with the pairs it compares. The last word is the mark: `ok` up to 2 %, `watch` up to 5 %, `find the hardware cause` above that (course guidelines).
+- `pair 1+4 works harder`: printed only when the yaw index is beyond 2 % in either direction. The line names the diagonal that works harder and says which way a parasitic torque turns the nose if the pattern is pure yaw.
+- `exact fit`: one “CG + one motor” hypothesis. It says by how many percent that motor needs more (`weak`) or less (`strong`) command and what CG offset in pitch and roll then remains (plus in pitch: the CG is to the rear; plus in roll: to the left). Only hypotheses where that difference is beyond 1 % are printed.
+- `hypothesis: no single weak motor`: printed when no `weak` hypothesis is found; pitch and roll are then read as a CG offset, and yaw as tilted motors or props.
+- `CG change`: for each `weak` hypothesis of log A, the arrow shows where that motor sits after the swap, and the number says how far the CG estimate moved between logs A and B. Below 1 % the hypothesis is `confirmed`, otherwise it is `rejected`.
+
+The analysis, log by log:
+- **Log A** shows the main trap: I_pitch = +1.03 %, “normal”, although a CG offset of 4 % was injected. The weak front motor 4 raised the front and masked the heavy rear. Yet roll of +3.09 % appeared, although there is no lateral CG offset.
+- **The hypotheses for log A.** The solver returns four exact solutions. The two “strong” ones (motors 2 and 3, w ≈ −5.5…−5.8 %) are plausible only if the diagonal 2+3 carries props of a different batch or pitch. Two “weak” ones remain, and they describe the medians equally well: “motor 4 +6.1 %, CG rearward 4.0 %” and “motor 1 +6.2 %, CG to the left 6.1 % and forward 1.9 %”. One log is not enough to choose. Note that w is the same in both (about 6 %): it depends only on the diagonal imbalance, and the CG does not affect the diagonal.
+- **Log B** is the swap test: motors 1 and 4 are swapped, and no mass was moved.
+- **Log C**: after the battery was moved and the motor replaced, all the indices are −0.07 %. That is the check of the repair.
+- **The A–B comparison.** The “motor 4” hypothesis turns into “motor 1” with the same CG (+4.0 %), a change of 0.3 %, and the hypothesis is confirmed. The alternative would give a CG jump of 12.3 % with no mass moved; that is impossible, and the hypothesis is rejected.
+
+The indices are not the causes; they are only a pattern.
 
 {{lesson:bf-tuning-method|Check a motor or prop replacement as an A/B test: the same maneuver, a control flight and a comparison of the medians of two logs, not one “before” and one “after”.}}
 
+**How it works inside.** The `make_log` function writes a CSV in the `blackbox_decode` format. Takeoff 0–3 s, hover 3–19 s, maneuvers 19–22 s (throttle ±400, gyro up to 150 °/s), level flight 22–34 s, landing. Every output carries 2.5 % of noise and a slow “PID correction” of ±1.5 % at 1.3 Hz. That is why the output says `steady 3.0-19.0 s`: the hover is the longest calm stretch of the log, and that is what the script takes. The demo writes its three files to a temporary folder of the system, so nothing new appears in your folder.
+
 ### Step 4. Your own log
-Decode the log: `blackbox_decode LOG00001.BFL`. Without `--index` all the logs of the file are decoded into `LOG00001.01.csv`, `.02.csv`…, and with `--index N`, only the Nth. Check `grep -a blackbox_high_resolution LOG00001.BFL`: with a value of 1 the throttle and the gyro in the log are multiplied by 10, so run the script with `--hires`, otherwise it will not find a steady segment. Get the range: `grep -a motorOutput LOG00001.BFL`. Run: `python3 motor_balance.py LOG00001.01.csv --motor-range 158,2047`, and add `--props-out` for props-out. If the script prints `no steady segment >= 10 s`, the flight had no level segment: fly 15–20 s of hover. For a cross-check, open `axisI[2]` over the same segment in Blackbox Explorer: the median S should give a diagonal difference of about S/5 percentage points (a guideline for `thrust_linear` = 0, airmode on and no saturation; without airmode multiply by 0.5 + throttle).
+{{lesson:bf-blackbox|Recording a log, choosing the rate and keeping the needed fields on with `blackbox_disable_*` are covered there: without the `motor`, `rcCommand` and `gyroADC` fields the script has nothing to compute.}}
+
+**What to do with your own logs.** You need a log of a hover and of level flight on your own aircraft; the next section says how to record it. Copy the `.BFL` log file from the flight controller into the `motor-balance` folder. It is converted to CSV by `blackbox_decode`, a program from Betaflight's blackbox-tools. Then go down the list: each command is typed in a terminal in that folder and answers one question. The script prints the same lines as in Step 3, only without the `==` lines, and you read them the same way.
+1. Where is the CSV for the script? Decode the log: `blackbox_decode LOG00001.BFL`. Without `--index` all the logs of the file are decoded into `LOG00001.01.csv`, `.02.csv`…, and with `--index N`, only the Nth.
+2. Was the log recorded in high resolution? Check `grep -a blackbox_high_resolution LOG00001.BFL`: with a value of 1 the throttle and the gyro in the log are multiplied by 10, so run the script with `--hires`, otherwise it will not find a steady segment.
+3. What is the motor range of this log? Get the range: `grep -a motorOutput LOG00001.BFL`. Put the two numbers from that line after `--motor-range` in the next command.
+4. What are the indices of your aircraft? Run: `python3 motor_balance.py LOG00001.01.csv --motor-range 158,2047`, and add `--props-out` for props-out. If the script prints `no steady segment >= 10 s`, the flight had no level segment: fly 15–20 s of hover.
+5. Does it match what the controller is doing? For a cross-check, open `axisI[2]` over the same segment in Blackbox Explorer: the median S should give a diagonal difference of about S/5 percentage points (a guideline for `thrust_linear` = 0, airmode on and no saturation; without airmode multiply by 0.5 + throttle).
+6. What to do with the answer? An index marked `ok` needs nothing. With `watch`, see whether it repeats from flight to flight. With `find the hardware cause` in several logs, look for the mechanical cause before any tuning: the swap test is described in the next section.
 
 ### Moving to real hardware
 **The bench, props off.** Save `diff all`.
@@ -387,7 +443,13 @@ Decode the log: `blackbox_decode LOG00001.BFL`. Without `--index` all the logs o
 
 **The field; the props go on here.** Calm air or wind of no more than 3–4 m/s (a course guideline), a height of 2–3 m, an open area with nobody within 15 m (30 m for 7″+), Blackbox ≥ 1 kHz, ANGLE or ACRO as you prefer, one mode in all the flights. The program: 20 s of hover, 15 s of level straight flight, landing. Repeat on a second battery. If I_yaw or I_pitch is above 5 % in both logs, do the swap test. First swap the props of the suspect corner and its diagonal partner: motors 1 and 4 (and 2 and 3) have the same rotation, so the props are interchangeable. A flight, a log. If the imbalance did not move with the prop, swap the motors (the ESCs stay on their pads). **Right after swapping the motors, check the direction in the Motors tab without props:** the rotation is set by the ESC setting and the phase order at the pad, not by the motor itself, and the swapped motor may spin the other way. Then a flight, a log. If it moved with the motor, it is the motor; if it stayed in place even after that, it is the ESC, the arm or the mount.
 
-**Abort the flight and land if:** the aircraft drifts or spins and the stick cannot hold it; the hover throttle is above 60 % (a course guideline: a mistake in the mass or the props); you hear rattling or a new sound; after landing you cannot keep a finger on a motor for 5 s; one motor in the hover log is above 80 % of travel (the numbers are course guidelines). After a swap test the first takeoff is a short hop to 1 m: it is easy to get a prop direction wrong during the swap.
+**Abort the flight and land if:**
+- the aircraft drifts or spins and the stick cannot hold it
+- the hover throttle is above 60 % (a course guideline: a mistake in the mass or the props)
+- you hear rattling or a new sound
+- after landing you cannot keep a finger on a motor for 5 s
+- one motor in the hover log is above 80 % of travel (the numbers are course guidelines)
+After a swap test the first takeoff is a short hop to 1 m: it is easy to get a prop direction wrong during the swap.
 
 Self-check: the lab is complete when:
 - **Calculation (the main path):** 876 with `158,2047` = 38.01 %, with `48,2047` = 41.42 %, with `motor_output_limit = 80` = 48.22 % (±0.01).

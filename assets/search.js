@@ -10,6 +10,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   var status = document.getElementById("search-status");
   var out = document.getElementById("search-results");
   if (!input) return;
+  var help = document.getElementById("search-help");   // examples and sections shown while the box is empty
+  if (help) help.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-search-example]");
+    if (!b) return;
+    input.value = b.getAttribute("data-search-example");
+    if (docs) render(input.value);
+    input.focus();
+  });
 
   var docs = null;
   function norm(s) {
@@ -56,8 +64,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function render(q) {
     var words = norm(q).split(/\s+/).filter(function (w) { return w.length >= 2; });
     out.innerHTML = "";
+    if (help) help.hidden = !!words.length;
     if (!words.length) { status.textContent = T("Начни вводить запрос."); return; }
-    var hits = docs.map(function (d) { return { d: d, s: score(d, words) }; })
+    // lessons of the firmwares switched off in the settings (assets/fw-filter.js) are not offered
+    var Fw = window.UAVFw, on = Fw ? Fw.enabled() : null;
+    var hits = docs.filter(function (d) { return !on || !Fw.isOff(d.fw, on); }).map(function (d) { return { d: d, s: score(d, words) }; })
       .filter(function (h) { return h.s > 0; })
       .sort(function (a, b) { return b.s - a.s; })
       .slice(0, 30);
@@ -75,6 +86,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       out.appendChild(a);
     });
   }
+
+  document.addEventListener("uav-fw", function () { if (docs) render(input.value); });   // another firmware was chosen
 
   var timer = null;
   input.addEventListener("input", function () {

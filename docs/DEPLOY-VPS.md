@@ -1,6 +1,6 @@
 # Deploying UAV-Education to Alex's VPS
 
-Started 2026-12-03 as a stream separate from `docs/DEV-PLAN-4W.md`. The scheduled slots
+Started 2026-12-03 as a stream separate from `archive/plans-2026-12/DEV-PLAN-4W.md`. The scheduled slots
 do not touch this work; steps here run only when Alex is available (several need him).
 
 ## What is known

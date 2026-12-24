@@ -145,17 +145,21 @@
    "modules": [
     "link-protocols",
     "link-edgetx",
+    "link-elrs-start",
     "link-elrs",
     "tx-lua-widgets",
+    "tx-lua-firmware",
     "link-telemetry-radios",
     "rf-antennas",
-    "rf-link-budget"
+    "rf-link-budget",
+    "rf-link-quality"
    ],
    "labs": [
     "link-edgetx",
     "link-elrs",
     "rf-antennas",
-    "rf-link-budget"
+    "rf-link-budget",
+    "rf-link-quality"
    ],
    "gates": []
   },
@@ -510,6 +514,9 @@
    "modules": [
     "comp-intro",
     "comp-raspberry",
+    "comp-resilient-linux",
+    "comp-field-updates",
+    "comp-own-distro",
     "comp-jetson-nano",
     "ap-companion",
     "px4-companion-jetson",
@@ -606,6 +613,7 @@
     "per-camera",
     "per-geometry",
     "per-cv",
+    "per-yolo",
     "per-edge-ml",
     "per-vision-pipeline",
     "per-mapping"

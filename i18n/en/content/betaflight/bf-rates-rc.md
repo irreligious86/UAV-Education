@@ -28,11 +28,11 @@ next:
 ---
 
 ## summary
-This module follows a command from the stick to the setpoint, the desired angular rate that PID compares the gyro against. It covers channel calibration (`rxrange`), the formulas of the five rate types from `fc/rc.c`, the throttle curve, rate profiles, RC smoothing with its cutoff frequency chosen automatically from the receiver rate, and feedforward with its anti-jitter filters. The lab is a Python port of the firmware formulas. It converts rates between Actual, Betaflight and Quick while keeping the center and the maximum, and models the PT3 smoothing of a stick step on ELRS at 50…1000 Hz; a second script reproduces the 4.5.3 feedforward pipeline (jitter, duplicates, boost, the limit near the maximum rate) and teaches you to read `debug_mode = FEEDFORWARD`. Then on hardware: checking `rxrange`, reading `rc_smoothing_info` with a real link, and a blind comparison of rate profiles switched in flight.
+You move the stick a millimeter and the drone twitches, or it cannot keep up with your hand. Between the stick and the motors sit rates, RC smoothing and feedforward, and each of them changes how the stick feels. After this lesson you can choose rates and convert them from one rate type to another, tell what smoothing and feedforward do to the response, and check which packet rate the flight controller sees. The lab starts with calculations in Python, with no drone needed. Then, on your own aircraft, you set up `rxrange`, read `rc_smoothing_info` and compare three rate profiles blind in flight.
 
 ## theory
 ### The chain from the stick to PID
-The processing order (`rx/rx.c`, `fc/rc.c`, `flight/mixer.c`; the same in 4.5 and 2025.12):
+You move the stick. On its way to PID and the motors that movement passes several stations, and each of them can distort it. The main result is the setpoint: the desired angular rate that PID compares the gyro against. Here are the stations in order (`rx/rx.c`, `fc/rc.c`, `flight/mixer.c`; the order is the same in 4.5 and 2025.12):
 
 1. The receiver delivers a channel in microseconds. CRSF/ELRS: 172…1811 → **988…2012 µs** (`rx/crsf.c`).
 2. `rxrange` stretches the first four channels (after `map`) from `min…max` to 1000…2000. AUX channels are not scaled.
@@ -42,6 +42,13 @@ The processing order (`rx/rx.c`, `fc/rc.c`, `flight/mixer.c`; the same in 4.5 an
 6. Feedforward is computed from rawSetpoint on every new RC packet.
 7. RC smoothing (PT3) smooths the setpoint and feedforward at the PID loop rate. From there PID takes them.
 8. Throttle: `(rcData − min_check)·1000/(2000 − min_check)` → the `thr_mid`/`thr_hover`/`thr_expo` curve → the throttle PT3 → `throttle_limit_*` in the mixer.
+
+### What rates are
+In ACRO, the mode without self-leveling, the stick sets an angular rate: the further you push it, the faster the aircraft rotates about that axis. Release the stick and the aircraft keeps its current tilt. **Rates** are the settings that turn the stick position into the desired angular rate in degrees per second (°/s), that is, into the setpoint from the chain above.
+
+In the Actual type, which is the default, three independent numbers describe the curve from stick to °/s. **Center sensitivity** is how sharply the aircraft answers small movements around the middle of the stick. The **maximum** (max rate) is the rotation rate at full stick. **Expo** changes only the shape of the curve between the two.
+
+An example is the default profile, Actual 7/67/0: a center of 70 °/s, a maximum of 670 °/s, and 185 °/s with the stick halfway from center to stop. A center of 70 °/s means that if the curve were everywhere as flat as it is near the center, full stick would give only 70 °/s. Halfway gives far less than half of the maximum, because the curve is not a straight line: it is flat near the center and steep near the stop.
 
 {{diagram:chart-bf-rates-curves|The center and the maximum do not yet define the stick feel. Actual 20/67/54 and Betaflight 1.01/0.70/0.01 agree to within 4 °/s. The default Actual 7/67/0 (70 → 670 °/s), with the same center and maximum in Betaflight, differs by up to 151 °/s in the middle of the travel.}}
 
@@ -99,7 +106,13 @@ The starting rates by style (freestyle, racing, filming) are in `ops-pilot-train
 **Checking against a log.** Apply full stick in roll and pitch at a safe height: the gyro catches up with the setpoint without a prolonged lag, `motor[]` does not sit at 0 or 100 % for longer than a fraction of a second, the I term does not grow toward the end of the movement, and there is no bounce (the symptom is in the diagnostics). If not, lower the maximum by 20–30 %.
 
 ### Throttle: `thr_mid`, `thr_hover`, `thr_expo`, `throttle_limit_*`
-The throttle curve is a table of 12 points. In 2025.12 (`initRcProcessing()`) it is built from two quadratic Bezier curves that meet at the point (`thr_mid`, `thr_hover`): the stick position `thr_mid` gives the output `thr_hover` (both in percent, the defaults are 50 and 50). With `thr_expo = 0` the result is two straight segments: (0, 0) → (`thr_mid`, `thr_hover`) → (100, 100); with equal `thr_mid` and `thr_hover` it is a single straight line. With expo both segments bend so that the curve flattens around the hover point: at `thr_expo = 100` the tangent there is horizontal. This gives a softer throttle around hover, and the point is placed where the aircraft actually hovers. Where to start (a course guideline): `thr_expo` = 0 until the point (`thr_mid`, `thr_hover`) matches the hover from the log; then, if the altitude is hard to hold in hover, set `thr_expo` to 20–50 in steps of 10. The check: the throttle spread in hover in the log has become smaller, while full throttle in a punch-out is still 100 %. In 4.5 there is no `thr_hover` variable, the curve was computed by a different formula (`tmp = 10·i − mid`, output = `10·mid + tmp·(100 − expo + expo·tmp²/y²)/10`), and with `thr_expo = 0` **`thr_mid` had no effect at all**.
+The throttle curve makes the throttle softer around hover, so that altitude is easier to hold. For that, the hover point of the curve is placed where the aircraft actually hovers, and with expo the curve flattens around it.
+
+The throttle curve is a table of 12 points. It is built from two quadratic Bezier curves that meet at the point (`thr_mid`, `thr_hover`): the stick position `thr_mid` gives the output `thr_hover` (both in percent, the defaults are 50 and 50). With `thr_expo = 0` the result is two straight segments: (0, 0) → (`thr_mid`, `thr_hover`) → (100, 100); with equal `thr_mid` and `thr_hover` it is a single straight line. With expo both segments bend so that the curve flattens around the hover point: at `thr_expo = 100` the tangent there is horizontal. This is how 2025.12 builds the curve (`initRcProcessing()`).
+
+Where to start (a course guideline): `thr_expo` = 0 until the point (`thr_mid`, `thr_hover`) matches the hover from the log; then, if the altitude is hard to hold in hover, set `thr_expo` to 20–50 in steps of 10. The check: the throttle spread in hover in the log has become smaller, while full throttle in a punch-out is still 100 %.
+
+In 4.5 there is no `thr_hover` variable, the curve was computed by a different formula (`tmp = 10·i − mid`, output = `10·mid + tmp·(100 − expo + expo·tmp²/y²)/10`), and with `thr_expo = 0` **`thr_mid` had no effect at all**.
 
 `throttle_limit_type` (OFF/SCALE/CLIP) with `throttle_limit_percent` (25…100) works in the mixer. SCALE multiplies the throttle by the percentage. CLIP cuts the throttle off at the top. It is a limiter for a training aircraft and indoor flights, set per rate profile.
 
@@ -143,6 +156,9 @@ Reading `rc_smoothing_info` (the line format is from `cliRcSmoothing()` 2025.12.
 # Active setpoint and FF cutoff: 187Hz (auto)
 # Active throttle cutoff: 187Hz (auto)
 ```
+
+**Where this comes from.** You type `rc_smoothing_info` in the CLI tab, and the board prints these lines; the `#` in front marks an answer, not a command. The first line is the packet rate that the board measured on your link, and the last two are the cutoffs it chose for that rate. It changes nothing.
+
 `NO SIGNAL` means that the interval was not measured (no link, or USB without a receiver). A rate far below the packet rate indicates lost packets or a wrongly chosen ELRS mode. `(manual)` means that the cutoff was set by hand. The same numbers are written to the Blackbox header (`rc_smoothing_active_cutoffs_ff_sp_thr`; in 2025.12 there are two values, setpoint and throttle), and `debug_mode = RC_SMOOTHING_RATE` logs the interval and the rate estimate.
 
 ### How 4.5.3 measures the receiver rate
@@ -172,7 +188,9 @@ Conclusions. At 50 Hz the PT3 itself cuts FF with its 18 Hz cutoff, and the jitt
 {{lesson:link-elrs|Packet rate, telemetry and the D250/D500/F1000 modes: where the packet rate that Betaflight measures comes from.}}
 
 ### Feedforward: the setpoint derivative with jitter protection (2025.12)
-`calculateFeedforward()` runs on every new RC packet. In 2025.12:
+P and I react to an error: the gyro first has to fall behind the setpoint. **Feedforward (FF)** is a contribution to the motor command taken directly from stick movement, before any error appears. It speeds up the start of a move: the faster you move the stick, the stronger the push.
+
+FF is computed on every new RC packet (`calculateFeedforward()`). In 2025.12:
 - speed = Δsetpoint · f_rx (°/s²); on a duplicate packet the first iteration extrapolates the previous speed, and the following ones zero it. Extrapolation is off for CRSF/ELRS over UART (`feedforwardInterpolate` is false with `serialrx_provider = CRSF`);
 - `feedforward_jitter_factor` 7 (0…20): multiplier = min(1, ((Δ + Δprev)/2 + 1) / (1 + 7)), where Δ is the change of `rcCommand` per packet. With a step of 7 units (0.7 % of full travel) or more FF passes in full, and with a still stick 1/8 remains;
 - `feedforward_smooth_factor` 65 (0…95): a PT1 on the setpoint speed with the time constant τ = 4 ms · s/(1 − s), s = 65/100, that is, 7.4 ms. The number is normalized to 250 Hz: at any packet rate the smoothing in time is the same (in 4.5 it was a “per packet” coefficient, 25 by default);
@@ -183,7 +201,11 @@ Conclusions. At 50 Hz the PT3 itself cuts FF with its 18 Hz cutoff, and the jitt
 - `feedforward_averaging` 2_POINT (OFF / 2_POINT / 3_POINT / 4_POINT): a moving average over packets, as the last step (the 4.5 default is OFF);
 - the result passes through the PT3 with the setpoint cutoff and is multiplied by `Kf = 0.013754 · f/100`, where `f_roll`/`f_pitch`/`f_yaw` = 120/125/120.
 
-ELRS packet rate and FF. The intervals from `common.cpp` (ELRS 4.1.0, the same in 3.x): LoRa 2.4 GHz 50/150/250/500 Hz give 20,000/6666/4000/2000 µs, F500 gives 2000, and F1000 gives 1000. D250/D500 send every packet 4×/2× at a 1000 µs interval, that is, they give 250/500 Hz of new data. The telemetry slot (by default from 1:16 at 50 Hz to 1:128 at 500 Hz/F1000, configurable down to 1:2) periodically takes the place of an RC packet, and the FC sees a double interval. The higher the rate, the smaller the `rcCommand` step per packet: the jitter filter attenuates FF more on slow movements (the lab, step 3), and gimbal noise gets into FF more. The 4.3 Tuning Notes (the smooth numbers there are in the “per packet” scale of 4.3–4.5; in 2025.12 the scale is normalized to 250 Hz): for 500 Hz `feedforward_smooth_factor` 65–70 and `feedforward_averaging = 2_POINT`, for 250 Hz, 2_POINT and smooth 35–40 (40–50 elsewhere in the document), and for Crossfire 150, 3_POINT. There is no official number for F1000; using the 500 Hz settings as a start is an extrapolation, so check with Blackbox. For motors twitching with still sticks the same notes advise jitter 10–12 and a test flight with FF = 0.
+ELRS packet rate and FF. The higher the rate, the smaller the `rcCommand` step per packet: the jitter filter attenuates FF more on slow movements (the lab, step 3), and gimbal noise gets into FF more.
+
+The packet intervals: LoRa 2.4 GHz 50/150/250/500 Hz give 20,000/6666/4000/2000 µs, F500 gives 2000, and F1000 gives 1000 (from `common.cpp`, ELRS 4.1.0, the same in 3.x). D250/D500 send every packet 4×/2× at a 1000 µs interval, that is, they give 250/500 Hz of new data. The telemetry slot (by default from 1:16 at 50 Hz to 1:128 at 500 Hz/F1000, configurable down to 1:2) periodically takes the place of an RC packet, and the FC sees a double interval.
+
+The settings from the 4.3 Tuning Notes: for 500 Hz `feedforward_smooth_factor` 65–70 and `feedforward_averaging = 2_POINT`, for 250 Hz, 2_POINT and smooth 35–40 (40–50 elsewhere in the document), and for Crossfire 150, 3_POINT. The smooth numbers there are in the “per packet” scale of 4.3–4.5; in 2025.12 the scale is normalized to 250 Hz. There is no official number for F1000; using the 500 Hz settings as a start is an extrapolation, so check with Blackbox. For motors twitching with still sticks the same notes advise jitter 10–12 and a test flight with FF = 0.
 
 ### Feedforward in 4.5.3: the pipeline step by step
 `processRcCommand()` (`fc/rc.c:628`) on every new packet computes x = `rcCommand`/(500 − deadband), `applyRates`, the `*_rate_limit` limit, and calls `calculateFeedforward()` for each of the three axes (`rc.c:499–626`). The coefficients are prepared by `pid_init.c:414–424`. The steps below are in the same order as in the code:
@@ -305,6 +327,8 @@ def quick_rates(x, rc_rate, srate, expo, rc_expo=False):   # applyQuickRates
     return max(-1998, min(1998, x * rcr * sf))
 ```
 
+**How to use this block.** It is a part of the script, so on its own it prints nothing: these are three functions, one for each rate model. `x` is the stick position from −1 to 1, the next three numbers are the settings of the profile, and the result is the rotation rate in deg/s. To try them, save the block as `rates_core.py` in any folder, add the line `print(actual_rates(0.5, 20, 67, 54))` at the end, with no spaces in front, and type `python3 rates_core.py` in a terminal in that folder (on Windows, `py rates_core.py`). Only Python 3 is needed. It prints about 158, the same as the `0.50` row of the `ACTUAL` column below. `bf_rates(0.5, 101, 70, 1)` and `quick_rates(0.5, 100, 67, 0)` both give about 154, the two columns next to it.
+
 The output of `python3 rates_lab.py`:
 ```
 == default 4.5 profile: ACTUAL 7/67/0 ==
@@ -338,6 +362,9 @@ centre    71      71      70
 max |BF-Actual| = 151 deg/s at stick 0.71
 max |Quick-Actual| = 245 deg/s at stick 0.83
 ```
+
+**How to read it.** Each part that starts with `==` is one profile that is being converted. The two lines under the title are the settings the converter found for the other two models, and `RMS` is the average miss: 2.5 deg/s cannot be felt, 95 can. In the table the first column is the stick position, the other three are the rotation rate in each model, so you compare the numbers in one row. The last two lines show the largest difference and at which stick position it occurs.
+
 Analysis. Actual 200/670/0.54 converts to Betaflight 1.01/0.70/0.01 and Quick 100/67/0 with a difference of up to 4 °/s, which the pilot will not feel. The default 70/670/0 does not convert like that: an Actual curve with low expo is close to a parabola, while super rate gives a hyperbola that lies low and shoots up near the end. Matching the center and the maximum is not enough, which is why the converter prints the RMS and the maximum error. The slope at the center matched the formula from the table: 200·1.01·0.99 = 200.
 
 ### Step 2. PT3 smoothing of a stick step
@@ -362,6 +389,9 @@ factor  60: cutoff  53 Hz, t50   6.1 ms, t90  10.2 ms, ripple 1.10
 factor  90: cutoff  37 Hz, t50   7.9 ms, t90  13.9 ms, ripple 1.04
 factor 120: cutoff  28 Hz, t50   9.8 ms, t90  17.6 ms, ripple 1.02
 ```
+
+**How to read it.** In the first table each row is one link. `cutoff_Hz` is the filter setting that the auto mode chooses, `t50_ms` and `t90_ms` are the times after which the setpoint has covered 50 % and 90 % of the step (the delay you feel), and `ripple` is the stepping, where 1 is ideal. To the right of the bar are the same numbers with smoothing switched off. The second list keeps the link and changes only `rc_smoothing_auto_factor`: going down the list, the ripple falls and the delay grows.
+
 The auto mode keeps the stepping constant (≈ 1.3–1.4 at factor 30) and makes the delay proportional to the packet period: going from 50 to 500 Hz cuts the time to 50 % from 22 to 2.1 ms. Without smoothing the delay is half as long, but the setpoint derivative is 9–161 times the norm, which sends impulses into D and FF. Factor 120 at 250 Hz gives 9.8 ms: that is the price of “cinematic” smoothness.
 
 {{diagram:chart-bf-rc-smoothing-step|Auto smoothing with factor 30 (a cutoff of 0.375·f_rx) leaves the delay proportional to the packet period: to 50 % of the step in 22 ms at 50 Hz, 7.2 ms at 150 Hz, 2.1 ms at 500 Hz and 1.0 ms at F1000. An unsmoothed step at 50 Hz arrives earlier, but all at once.}}
@@ -391,10 +421,17 @@ OFF  : 50% / 90% / 100%
 SCALE: 40% / 72% / 80%
 CLIP : 50% / 80% / 80%
 ```
+
+**How to read it.** There are three separate tables. In the first, `FF x` is the share of feedforward that is left at each packet rate for the same stick movement: 1.00 is all of it. In the second, the rows are the stick position and the columns are three settings of the throttle curve, with the result in microseconds from 1000 to 2000. In the third, each row is a mode of the throttle limit, and the three numbers are the throttle you get with the stick at 50, 90 and 100 %.
+
 The same slow movement (half travel in 0.5 s) leaves 27 % of FF on F1000 and 100 % at 50 Hz. A high rate with the default jitter 7 makes smooth movements “softer”, and that is not a tuning mistake. The throttle curve confirms the theory for 4.5: `thr_mid` 40 without expo would give a straight line, while with expo 50 the 40 % point became fixed (1400), and the throttle around it flattened.
 
 ### Step 4. Feedforward 4.5.3 in Python and `debug_mode = FEEDFORWARD`
-The script `ff_lab.py` (228 lines) ports `applyActualRates` and `calculateFeedforward()` from `fc/rc.c` 4.5.3 line by line, with the coefficients from `pid_init.c:414–424`. The simplifications: one axis (roll); `rcCommand` is a smooth ramp (real CRSF is quantized in steps of ≈ 0.62 µs); the RC smoothing PT3 at the output is not modeled. The script prints `feedforwardRaw`, exactly what debug FEEDFORWARD[3] records (×0.1). The core (abridged: without the debug lines and the extrapolation switch):
+The script `ff_lab.py` (228 lines) ports `applyActualRates` and `calculateFeedforward()` from `fc/rc.c` 4.5.3 line by line, with the coefficients from `pid_init.c:414–424`. The simplifications:
+- one axis (roll)
+- `rcCommand` is a smooth ramp (real CRSF is quantized in steps of ≈ 0.62 µs)
+- the RC smoothing PT3 at the output is not modeled
+The script prints `feedforwardRaw`, exactly what debug FEEDFORWARD[3] records (×0.1). The core (abridged: without the debug lines and the extrapolation switch):
 
 ```python
 def step(self, rc_command, setpoint, deflection_abs, interval_us):
@@ -430,6 +467,8 @@ def step(self, rc_command, setpoint, deflection_abs, interval_us):
         ff = max(-limit, min(limit, ff)) if limit > 0.0 else 0.0
     return ff
 ```
+
+**What this block is.** The heart of the script, to be read and not run: it is one method cut out of a class, so without the rest Python gives an error. It is called once for every packet from the receiver. From top to bottom it measures how fast the setpoint changes, handles packets that repeat the previous one, smooths the speed, adds boost, and at the end applies averaging, jitter reduction and the limit near the maximum rate. If you do not program, skip it: the output below and its analysis are enough to do the step.
 
 The output of `python3 ff_lab.py`. Sections 1 (the Actual table) and 5 (the smoothing τ) are omitted, and their numbers are given in the theory; in section 4 the lines for 52–60 ms, where all FF values are 0, are omitted:
 ```
@@ -481,10 +520,10 @@ jitter factor sweep at 500 Hz (delta 3.0/packet):
   500 Hz: first cutoff  18 Hz at   1004 ms, within 1 Hz of final 187 Hz at   1132 ms after power-up
 ```
 Analysis.
-- **Jitter.** The same movement gives an F term of ≈ 32–35 at 50–250 Hz, 23 at 500 Hz and 13 at 1000 Hz. This is not “weak FF on ELRS” but the default jitter 7 with a step of 3 and 1.5 units per packet. The options for 500 Hz on 4.5.3 (the author's choice, check with Blackbox): raise `f_*` or lower jitter to 5 (a multiplier of 0.84). The 4.3 Tuning Notes allow 5 only for racing on a clean link. The downside: a lower jitter lets through more gimbal noise, so for motors twitching with a still stick (the first line of the diagnostics) you go the other way, to 10–12.
-- **Duplicates.** Without extrapolation every second packet gives zero speed, and boost turns that into ±9000 °/s². 2_POINT removes the zigzag almost entirely (0.085), but not to zero, as extrapolation does. That is how 2025.12 works with CRSF: there is no extrapolation, but there is averaging and a PT1 with τ 7.4 ms.
-- **The flip.** Up to 24 ms the limit does not interfere. From 28 ms it cuts FF: (670 − 343)·90 = 29,430, and at the stop FF = 0. Without the limit, on the packet where the setpoint reached 670, FF = 40,500 °/s² (F ≈ 668, more than the `pidsum_limit` of 500), and on the next packet another 29,250 (F ≈ 483). That is the overshoot at the end of a flip.
-- **The first packet after rest.** At 4 ms FF = 1219, although 13 °/s in 4 ms is 3250 °/s². The packets at rest were duplicates, so the speed is computed over two intervals (×0.5) and also passes through the PT1 (×0.75).
+- **Jitter.** Look at section 2 of the output, the `F_term` column; the multiplier for another jitter value is in the `jitter factor sweep` rows. The same movement gives an F term of ≈ 32–35 at 50–250 Hz, 23 at 500 Hz and 13 at 1000 Hz. This is not “weak FF on ELRS” but the default jitter 7 with a step of 3 and 1.5 units per packet. The options for 500 Hz on 4.5.3 (the author's choice, check with Blackbox): raise `f_*` or lower jitter to 5 (a multiplier of 0.84). The 4.3 Tuning Notes allow 5 only for racing on a clean link. The downside: a lower jitter lets through more gimbal noise, so for motors twitching with a still stick (the first line of the diagnostics) you go the other way, to 10–12.
+- **Duplicates.** Look at section 3: compare the `no interpolation` rows with the `4.5.3 interpolation` rows (the output says “interpolation” for what this text calls extrapolation, like the `feedforwardInterpolate` flag in the code). Without extrapolation every second packet gives zero speed, and boost turns that into ±9000 °/s². 2_POINT removes the zigzag almost entirely (0.085), but not to zero, as extrapolation does. That is how 2025.12 works with CRSF: there is no extrapolation, but there is averaging and a PT1 with τ 7.4 ms.
+- **The flip.** Look at section 4, the columns `FF(lim90,b15)` and `FF(lim0)`, rows 24, 28, 40 and 44 ms. Up to 24 ms the limit does not interfere. From 28 ms it cuts FF: (670 − 343)·90 = 29,430, and at the stop FF = 0. Without the limit, on the packet where the setpoint reached 670, FF = 40,500 °/s² (F ≈ 668, more than the `pidsum_limit` of 500), and on the next packet another 29,250 (F ≈ 483). That is the overshoot at the end of a flip.
+- **The first packet after rest.** Look at section 4, the 4 ms row. At 4 ms FF = 1219, although 13 °/s in 4 ms is 3250 °/s². The packets at rest were duplicates, so the speed is computed over two intervals (×0.5) and also passes through the PT1 (×0.75).
 
 **How to read the same thing in Blackbox Explorer (4.5.3).** In the CLI: `set debug_mode = FEEDFORWARD`, `set blackbox_sample_rate = 1/1` (or 1/2 at 8 kHz), `save`. The channels are written only for roll: the axis is hard-coded (`axis == FD_ROLL`, `rc.c:527–624`). The values are updated once per packet, so on the graph they are steps with the period of the link:
 - debug[0]: rawSetpoint × 10 (°/s·10), before RC smoothing;
@@ -505,11 +544,20 @@ rxrange 2 988 2012
 rxrange 3 988 2012
 save
 ```
+
+**Where to type this.** In the CLI tab of Betaflight App with the props off. In each line the first number is the channel (0 is roll, 1 pitch, 2 yaw, 3 throttle, whatever the channel order of the radio), then come the lowest and the highest value it really sends. 988 and 2012 are typical for ELRS: put in the two numbers you have just written down for each channel. `save` writes them and reboots the board.
+
 After the reboot the stops should show 1000 and 2000 ± 2, the center 1500 ± 2, and the throttle at the bottom below 1050. If a stop after `rxrange` falls outside 885…2115 (extended limits in the radio), the channel is considered invalid, and failsafe follows after 300 ms: return the limits to 100 %.
 
 **2. `rc_smoothing_info` with a real link.** The battery is connected, props off, the link has been up for more than 2 s. Run `rc_smoothing_info` at every packet rate you use: 150, 250, 500 Hz, F1000 (ELRS Lua; write down the telemetry ratio). Expected: `Detected Rx frequency` within ±3 % of the packet rate (250/500 for D250/D500), the “setpoint and FF” cutoff = ⌊0.375·f⌋ ± 1 Hz, and both cutoff lines `(auto)` (in 4.5 there are three cutoff lines). If the rate is lower by 10 % or more, these are lost packets: check the antennas and LQ.
 
-**3. Three profiles on a switch.** Profiles 0–2 are filled in a random order that you do not know until landing. No helper is needed: the order is chosen by a random number generator, and the mapping is in a file that you open only after the flight. The one-person procedure: (a) put the three rate sets from the example below into three files `x.txt`, `y.txt`, `z.txt`, each with only the lines `set rates_type`, `set roll_*`, the same `set pitch_*` and yaw, without `rateprofile N` and without the name; (b) shuffle the order without looking at the result: `python -c "import random; o=['x.txt','y.txt','z.txt']; random.shuffle(o); open('order.txt','w').write('\n'.join(o))"`; (c) in a script with the `cli(port, cmds)` function from `bf-cli-automation`, assemble the commands from `order.txt` and upload them without printing them to the screen: `cmds = []`, then for every pair `i, f` from `enumerate(open('order.txt').read().split())` run `cmds += [f'rateprofile {i}'] + open(f).read().splitlines() + [f'set rateprofile_name = P{i}']`, then `out = cli(port, cmds + ['adjrange 0 0 2 900 2100 12 2 0 0', 'save'])`, `open('load.log','w').write(out)` and `print(out.count('###ERROR'))`, which should print 0; (d) until landing do not open `order.txt` and `load.log` and do not open Rateprofile Settings; (e) after the flight and your notes open `order.txt`: line 1 is the file that went into profile P0, line 2 went into P1, and line 3 into P2. An example layout of the three sets (here with the names A/B/C; in the blind variant the names are P0/P1/P2):
+**3. Three profiles on a switch.** Profiles 0–2 are filled in a random order that you do not know until landing. No helper is needed: the order is chosen by a random number generator, and the mapping is in a file that you open only after the flight. The one-person procedure:
+- (a) put the three rate sets from the example below into three files `x.txt`, `y.txt`, `z.txt`, each with only the lines `set rates_type`, `set roll_*`, the same `set pitch_*` and yaw, without `rateprofile N` and without the name
+- (b) shuffle the order without looking at the result: `python -c "import random; o=['x.txt','y.txt','z.txt']; random.shuffle(o); open('order.txt','w').write('\n'.join(o))"`
+- (c) in a script with the `cli(port, cmds)` function from `bf-cli-automation`, assemble the commands from `order.txt` and upload them without printing them to the screen: `cmds = []`, then for every pair `i, f` from `enumerate(open('order.txt').read().split())` run `cmds += [f'rateprofile {i}'] + open(f).read().splitlines() + [f'set rateprofile_name = P{i}']`, then `out = cli(port, cmds + ['adjrange 0 0 2 900 2100 12 2 0 0', 'save'])`, `open('load.log','w').write(out)` and `print(out.count('###ERROR'))`, which should print 0
+- (d) until landing do not open `order.txt` and `load.log` and do not open Rateprofile Settings
+- (e) after the flight and your notes open `order.txt`: line 1 is the file that went into profile P0, line 2 went into P1, and line 3 into P2
+An example layout of the three sets (here with the names A/B/C; in the blind variant the names are P0/P1/P2):
 ```
 rateprofile 0
 set rates_type = ACTUAL
@@ -532,6 +580,9 @@ set rateprofile_name = C
 adjrange 0 0 2 900 2100 12 2 0 0
 save
 ```
+
+**How to use this block.** Each `rateprofile N` line switches to profile N, and the `set` lines under it fill that profile. For the blind test you do not paste the block whole: its lines go into `x.txt`, `y.txt` and `z.txt`, as items (a) to (c) say. If you do not need the blind test, add the `pitch_*` and yaw lines named below and paste it in the CLI tab with the props off. `adjrange` ties the choice of the profile to a switch, and the last line saves and reboots.
+
 This is an example layout; the order of the blocks is rearranged arbitrarily. `pitch_*` in every profile are the same numbers as `roll_*`. `rates_type` applies to all axes, so set yaw to feel the same: 20/67/54 in A and C, 101/70/1 in B. Otherwise yaw in B stays at 7/67/0, which in the Betaflight model is an RC rate of 0.07, and yaw is almost dead. AUX3 (index 2) is a 3-position switch. The bench check: in Betaflight App (PID Tuning → Rateprofile Settings) the maximum of all three profiles is 670 ± 7 °/s, and the OSD shows A/B/C. In the blind variant do not open Rateprofile Settings (the numbers would give the order away): the bench check is that the `###ERROR` count is 0 and the OSD shows P0/P1/P2 as the switch is moved, and the 670 °/s maximum is checked after the flight from Blackbox.
 
 **4. The flight (the props go on here).** A field with a 50 × 50 m margin with nobody inside it, ACRO mode, a height of 5 m or more, Blackbox ≥ 1 kHz. In every profile: 30 s of smooth passes, 5 each of rolls and flips, a series of fast stick stabs. Switch the profile only in level flight at hover throttle. Abort the flight and return the switch to position 1 if the aircraft does not hold level, if LQ is below 70 %, or if a flip does not come out into level flight. The pilot writes down which profiles are the same. The criteria: the pilot considers the profiles holding 20/67/54 and 101/70/1 the same and tells 7/67/0 apart. In Blackbox `setpoint[0]` at full stick is 670 ± 1 % in all three profiles. At half stick travel the setpoint differs by no more than 10 °/s between the “same” ones and by about 27 °/s for the third (158 against 185 °/s). To save the chosen profile: disarm, then a stick save or `save`.

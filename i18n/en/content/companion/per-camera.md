@@ -38,7 +38,12 @@ Onboard vision starts with a frame that reached the program on time. This module
 {{diagram:camera-choice-tree|Choosing a camera starts with whether the frame goes into a control loop: a picture for the operator can live with an IP camera at 100+ ms, navigation needs a global shutter, and CSI versus USB is decided by the cable length, about 30 cm versus 3–5 m.}}
 
 ### Capture with minimal latency
-Principles: (1) do not copy more than necessary, (2) a short buffer queue (1–2 frames), (3) take the **latest** frame, not the first one in the queue, (4) the resolution the task needs (a detector is fine with 640×480), (5) fixed exposure/gain, otherwise auto exposure causes jumps.
+Principles:
+1. do not copy more than necessary
+2. a short buffer queue (1–2 frames)
+3. take the **latest** frame, not the first one in the queue
+4. the resolution the task needs (a detector is fine with 640×480)
+5. fixed exposure/gain, otherwise auto exposure causes jumps.
 
 OpenCV + V4L2 (USB):
 ```python
@@ -57,7 +62,10 @@ while True:
 Pi CSI: `picamera2` (`Picamera2().configure(create_video_configuration(main={"size": (640, 480), "format": "RGB888"}, buffer_count=2))`, `capture_array()`); Jetson: the GStreamer pipeline `nvarguscamerasrc ! nvvidconv ! video/x-raw,format=BGRx ! videoconvert ! video/x-raw,format=BGR ! appsink drop=true max-buffers=1` through `cv2.VideoCapture(pipeline, cv2.CAP_GSTREAMER)`.
 
 ### Measuring latency
-"Glass-to-glass": a stopwatch with milliseconds on a phone screen (or a blinking LED with a timer), the camera looks at it, the program shows the frame next to it; a photo of both gives the difference = capture + processing + display latency. For the stream to the GCS, do the same with the GCS screen. Typical values: CSI + OpenCV locally 30–60 ms; USB MJPEG 60–120 ms; RTSP H.264 to QGC over Wi-Fi 150–300 ms (the player buffering is the main contribution; reduce `latency` in QGC and in the GStreamer receiver).
+"Glass-to-glass": a stopwatch with milliseconds on a phone screen (or a blinking LED with a timer), the camera looks at it, the program shows the frame next to it; a photo of both gives the difference = capture + processing + display latency. For the stream to the GCS, do the same with the GCS screen. Typical values:
+- CSI + OpenCV locally 30–60 ms
+- USB MJPEG 60–120 ms
+- RTSP H.264 to QGC over Wi-Fi 150–300 ms (the player buffering is the main contribution; reduce `latency` in QGC and in the GStreamer receiver)
 
 Compute FPS from the time between frames, not from the declared value; detect drops from gaps in frame numbers/timestamps.
 
@@ -209,6 +217,8 @@ for h in (30, 50, 100):
     print(f"0.5 m object at {h} m: {0.5/(h*p/f):.0f} px  (wide lens 2.75 mm: {0.5/(h*p/2.75e-3):.0f} px)")
 ```
 
+**How to run it and how to read it.** Save the block as `optics.py` and run `python3 optics.py` (on Windows, `py optics.py`); it uses only the standard library. The first three lines are the cameras from the table: sensor width, horizontal field of view and focal length in pixels at full resolution. Then come, for the CM3 in 2304×1296: the ground size of one pixel (GSD) and the frame footprint at three heights, the motion blur in pixels for several exposure times, the rolling shutter skew, and how many pixels a 0.5 m object gets. To try your own camera, change the numbers in `cams` and in the `W, Hh, p, f = ...` line.
+
 ```text
 CM3 (IMX708) 4.74 mm: sensor 6.45 mm, HFOV 68.5 deg, f_px(full 4608) 3386
 CM3 Wide 2.75 mm: sensor 6.45 mm, HFOV 99.1 deg, f_px(full 4608) 1964
@@ -332,6 +342,8 @@ if __name__ == "__main__":
     print(f"no distortion model: corner pixel (1270,710) really maps to ({a[0]:.1f},{a[1]:.1f}) -> error {np.hypot(1270-a[0],710-a[1]):.1f} px")
 ```
 
+**How to run it and how to read it.** Save the block as `calib_lab.py`, install the two libraries once (`python3 -m pip install numpy opencv-python-headless==5.0.0.93`; if pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), first make a virtual environment in that folder, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`) and run `python3 calib_lab.py`. It needs no camera: it draws the board views itself, calibrates three sets (A, B, C) and compares each result with the known truth. In each group: in how many views OpenCV found the board and how much of the frame they cover; the RMS reprojection error in pixels; the focal lengths fx, fy and the principal point cx, cy, with σ in brackets and the truth at the end; the distortion k1, k2; and how far a corner pixel lands from the truth after undistortion. The last line shows the same pixel with no distortion model at all.
+
 ```text
 [A: 25 views, tilt up to 40 deg] views used 25/25, coverage 55% of 40px cells
   RMS reprojection 0.297 px
@@ -359,6 +371,8 @@ Print a 9×6 board with 25 mm squares and check with a ruler that a square is ex
 ### Step 3. Capture
 USB or CSI: the code above, 640×480, fixed exposure; 30 s for the average FPS and drops. Compare BUFFERSIZE 1 and 4.
 
+**What to run.** "The code above" is the OpenCV + V4L2 block in the "Capture with minimal latency" section. Save it on the board with the camera as `capture.py`, install OpenCV (`python3 -m pip install opencv-python`, in a virtual environment as in step 2; on Raspberry Pi OS `sudo apt install python3-opencv` also works) and run `python3 capture.py`. It prints the average fps every 60 frames until you stop it with Ctrl+C. For BUFFERSIZE 4, change the number in the `CAP_PROP_BUFFERSIZE` line and run it again. For a CSI camera on a Pi or a Jetson, open it the way the line under that block shows.
+
 ### Step 4. Glass-to-glass latency
 A stopwatch on a phone → a photo of "screen vs OpenCV window" ×5 → the average. Then with display through `cv2.imshow` turned off (capture + a timestamp on the frame only), estimate the share of the display.
 
@@ -381,6 +395,8 @@ print(f"latency median {np.median(lat):.0f} ms, p95 {np.percentile(lat, 95):.0f}
 ```
 Point the camera so that the window fills almost the whole frame; the result also includes the latency of the monitor itself (5–20 ms), which does not matter when comparing options (USB versus CSI, MJPEG versus YUYV, BUFFERSIZE 1 versus 4).
 
+**How to run the flashing-screen test.** Save the block as `flash_latency.py` on a computer with a screen and a camera pointed at it (this one needs the full `opencv-python`, not `-headless`, because it opens a window) and run `python3 flash_latency.py`. It switches the window 20 times and prints one line: the median and the 95th percentile of the latency in milliseconds. Run it once per option you compare.
+
 ### Step 5. Stream to QGC
 GStreamer UDP H.264 to QGC; glass-to-glass latency to the GCS screen; bitrate versus quality/latency (2 Mbit vs 8 Mbit).
 
@@ -391,7 +407,11 @@ mediamtx or gst-rtsp-server; connect from QGC and VLC at the same time. Compare 
 
 Self-check: the lab is done when all of the following are true. For the calculation part (steps 1–2, no camera), the step 1 script on the example data outputs GSD 2.95 cm/px at 50 m, blur 0.68 and 5.32 px at 1/500 s and skew 89 px at 30 frames/s, and for your own camera you have computed the GSD, the pixels on target and the exposure at which the translational blur is ≤ 0.5 px. The step 2 calibration gives f_x 899 ± 1 px, k₁ −0.279 ± 0.002 and an RMS of about 0.3 px in run A, σ(f_x) of the order of 80 px with an RMS of about 0.4 px in run B, and 160 px at the corner without a distortion model. The calibration of your own camera passes the acceptance from "Moving to real hardware" (RMS < 0.5–1 px, σ(f_x) < 1 %, f_x within 5 % of the datasheet). For the streaming part (steps 3–6, with a camera), FPS is computed from the time between frames, not taken from the declared value, and the median latency is compared with the typical values from the theory (CSI + OpenCV locally 30–60 ms, USB MJPEG 60–120 ms, RTSP H.264 to QGC over Wi-Fi 150–300 ms) allowing for the 5–20 ms of the monitor. If it came out several times larger, look at `BUFFERSIZE` and the player buffering (`latency`). The bitrate is checked against the estimate (~8 KB per frame at 2 Mbit/s and 30 frames/s), and the keyframe interval is 0.5–1 s.
 
-**Reference answer for the self-check.** The correct CM3 optics in 2304×1296: f_px ≈ 1693 px from the datasheet f (1774 px from the datasheet HFOV; the calibration tells you the truth), GSD = h·2.8 µm / 4.74 mm. Typical mistakes: (1) a GSD half the correct value (1.48 instead of 2.95 cm/px at 50 m), because the 1.4 µm pixel of the full mode was used although the algorithm runs in 2×2 binning, so the target looks twice as large as the detector will see it; (2) "the blur is small, so 1/250 s is fine", although only the translational blur was computed and a 90°/s rotation gives 10.6 px; (3) a calibration that is "excellent, RMS 0.4 px" while f_x is 2 % off, because all views are frontal and σ(f_x) was not checked; (4) the GSD is computed from the datasheet HFOV while K for the geometry comes from the calibration, and the numbers in one report disagree by 5 %; use one value, the calibrated one, in all calculations.
+**Reference answer for the self-check.** The correct CM3 optics in 2304×1296: f_px ≈ 1693 px from the datasheet f (1774 px from the datasheet HFOV; the calibration tells you the truth), GSD = h·2.8 µm / 4.74 mm. Typical mistakes:
+1. a GSD half the correct value (1.48 instead of 2.95 cm/px at 50 m), because the 1.4 µm pixel of the full mode was used although the algorithm runs in 2×2 binning, so the target looks twice as large as the detector will see it
+2. "the blur is small, so 1/250 s is fine", although only the translational blur was computed and a 90°/s rotation gives 10.6 px
+3. a calibration that is "excellent, RMS 0.4 px" while f_x is 2 % off, because all views are frontal and σ(f_x) was not checked
+4. the GSD is computed from the datasheet HFOV while K for the geometry comes from the calibration, and the numbers in one report disagree by 5 %; use one value, the calibrated one, in all calculations.
 
 ## diagnostics
 - **Symptom:** the latency grows over time
@@ -428,8 +448,8 @@ Self-check: the lab is done when all of the following are true. For the calculat
 - Raspberry Pi — Camera hardware (table: sensor, pixel, f, HFOV) | https://www.raspberrypi.com/documentation/accessories/camera.html | primary | A
 - Raspberry Pi — Camera Module 3 (IMX708, 4608×2592, 1.4 µm) | https://www.raspberrypi.com/documentation/accessories/camera-module-3.html | primary | A
 - OpenCV — Camera calibration tutorial (Python) | https://github.com/opencv/opencv/blob/5.x/doc/py_tutorials/py_calib3d/py_calibration/py_calibration.markdown | primary | A
-- OpenCV — calib3d (calibrateCameraExtended, stdDeviationsIntrinsics) | https://docs.opencv.org/5.x/d9/d0c/group__calib3d.html | primary | A
-- QGroundControl — Video settings (UDP/RTSP sources) | https://docs.qgroundcontrol.com/Stable_V5.0/en/qgc-user-guide/settings_view/video.html | primary | A
+- OpenCV 5.0 — calib (calibrateCameraExtended, stdDeviationsIntrinsics) | https://docs.opencv.org/5.0/main_modules/calib.html | primary | A
+- QGroundControl — Video settings (UDP/RTSP sources) | https://docs.qgroundcontrol.com/Stable_V5.1/en/qgc-user-guide/settings_view/video.html | primary | A
 
 ## checklist
 - I know the differences between CSI/USB, rolling/global shutter and the formats

@@ -242,7 +242,13 @@ VTOL +25% mass: m=5.36 kg, cruise 201 W, hover 658 W x 2 min -> 55 min
 {{diagram:chart-sizing-endurance|Time grows ever more slowly with the number of parallel cells: 6S3P meets the 25 min requirement, while going from 6S4P to 6S8P adds 2.3 kg for 4.4 min. The 17″ prop at the same mass gives +3.7 min thanks to the lower disc loading.}}
 
 ### Step 5. Sensitivity
-Change one parameter at a time and record the value at which the verdict for the 17″ quad changes to FAIL: payload (1.0 → 1.5 kg), time (25 → 30 min), `frame_frac` (0.18 → 0.22), `usable` (0.85 → 0.75, a winter battery), `cda` (0.06 → 0.12). Note which parameter moves the mass the most: that is the one you have to measure most accurately.
+Change one parameter at a time and record the value at which the verdict for the 17″ quad changes to FAIL:
+- payload (1.0 → 1.5 kg)
+- time (25 → 30 min)
+- `frame_frac` (0.18 → 0.22)
+- `usable` (0.85 → 0.75, a winter battery)
+- `cda` (0.06 → 0.12)
+Note which parameter moves the mass the most: that is the one you have to measure most accurately.
 
 ### Moving to real hardware
 The goal is to check the model on an assembled vehicle with a known motor table.
@@ -253,7 +259,10 @@ The goal is to check the model on an assembled vehicle with a known motor table.
 4. **The log.** Take averages over the hover segment: `BAT.Volt`, `BAT.Curr` (power P = U·I), `CTUN.ThO`; after landing, the learned `MOT_THST_HOVER` (`MOT_HOVER_LEARN` = 2 by default). Per its description in the source it is the "Motor thrust needed to hover expressed as a number from 0 to 1", so the actual T/W ≈ 1 / `MOT_THST_HOVER` (taking into account the voltage compensation `MOT_BAT_VOLT_MAX`/`MOT_BAT_VOLT_MIN`). For the example the prediction is ≈ 0.4–0.5.
 5. **Comparison.** Compute the system FM of your vehicle: FM = P_ideal(m) / (P_log − 10 W). If it differs from the datasheet value by more than 15 %, look for the cause in the troubleshooting below.
 
-Hardware path criteria: the mass is weighed by group and differs from the budget by no more than 10 % (or the budget has been recomputed); the hover power from the log is within ±15 % of the script's prediction with the actual mass; `MOT_THST_HOVER` is no higher than 0.5 (T/W ≥ 2).
+Hardware path criteria:
+- the mass is weighed by group and differs from the budget by no more than 10 % (or the budget has been recomputed)
+- the hover power from the log is within ±15 % of the script's prediction with the actual mass
+- `MOT_THST_HOVER` is no higher than 0.5 (T/W ≥ 2)
 
 Self-check: the lab is done when both paths are complete. Calculation path: the script has been reproduced and its output matches step 3 (convergence in three iterations, mass 3.0 → 3.73 → 4.29 kg; the 17″ quad at 28.8 min and T/W 2.05), the option has been chosen by all three verdict criteria with numbers, the difference between the model and the motor table has been computed and does not exceed 10 %, and the sensitivity table is filled in. Hardware: the mass is weighed by group, the current is calibrated with a clamp meter, and the hover power from the log and `MOT_THST_HOVER` agree with the prediction within ±15 %.
 
@@ -290,7 +299,7 @@ Self-check: the lab is done when both paths are complete. Calculation path: the 
 
 ## references
 - T-Motor MN4014 KV330 — specification and test data (report MN.00026) | https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html | primary | A
-- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.imrbatteries.com/content/molicel_p45b.pdf | primary | A
+- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.molicel.com/wp-content/uploads/INR21700P45B_1.2_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf | primary | A
 - Leishman J. G. Principles of Helicopter Aerodynamics, 2nd ed., Cambridge University Press (momentum theory, FM) | https://openlibrary.org/books/OL3409514M/Principles_of_helicopter_aerodynamics | primary | A
 - Propeller Thrust — NASA Glenn Research Center (actuator disc) | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/propeller-thrust/ | primary | A
 - ArduPilot: AP_MotorsMulticopter.cpp (`MOT_THST_HOVER`, `MOT_HOVER_LEARN`, `MOT_BAT_VOLT_MAX`) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp | primary | A

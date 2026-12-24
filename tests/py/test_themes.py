@@ -1,0 +1,76 @@
+"""Colour themes: own names, and every retired id still leads somewhere."""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site  # noqa: E402
+
+EDITOR_SCHEMES = ("solarized", "dracula", "monokai", "nord", "one dark", "gruvbox", "tokyo", "catppuccin", "github")
+
+
+def test_no_theme_is_named_after_an_editor_scheme():
+    for tid, label, _colour in build_site.THEMES:
+        for name in EDITOR_SCHEMES:
+            assert name not in label.lower() and name.replace(" ", "-") not in tid, (tid, label)
+
+
+def test_retired_ids_map_to_live_themes():
+    live = {t[0] for t in build_site.THEMES}
+    assert set(build_site.THEME_ALIASES.values()) <= live
+    assert not set(build_site.THEME_ALIASES) & live
+
+
+def test_browser_alias_table_matches_the_build():
+    js = (ROOT / "assets/user-data.js").read_text(encoding="utf-8")
+    table = json.loads(re.search(r"var THEME_ALIAS = (\{[^}]*\});", js).group(1))
+    assert table == build_site.THEME_ALIASES
+
+
+def test_every_theme_has_a_css_block_and_no_retired_id_is_styled():
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    styled = set(re.findall(r':root\[data-theme="([a-z0-9-]+)"\]', css))
+    assert styled == {t[0] for t in build_site.THEMES} - {"dark"}
+
+
+def test_soft_themes_and_the_old_skin_setting():
+    ids = [t[0] for t in build_site.THEMES]
+    assert {"soft-light", "soft-dark"} <= set(ids)
+    for name in ("samsung", "one ui", "oneui"):   # an own name, no borrowed brand
+        assert all(name not in label.lower() for _tid, label, _c in build_site.THEMES)
+    # a choice stored as settings.skin while the soft look was a separate switch becomes the theme before paint
+    assert "t=s.theme=s.skin;delete s.skin" in build_site.THEME_BOOT
+    assert "data-skin" not in (ROOT / "assets/site.css").read_text(encoding="utf-8")
+
+
+def test_filled_info_chips_keep_readable_text_in_every_theme():
+    """site.css "depth": a plain span.gc-tag is a chip filled with 6 % of the ink; its muted text (night-ops: ink)
+    must keep 4.5:1 on that fill over every surface it sits on."""
+    import check_contrast as cc
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    assert "span.gc-tag:not([data-state]) { border-color: transparent; background: color-mix(in srgb, var(--gc-ink) 6%, transparent); }" in css
+
+    def ratio(a, b):
+        hi, lo = sorted((cc.luminance(a), cc.luminance(b)), reverse=True)
+        return (hi + .05) / (lo + .05)
+
+    for name, t in cc.themes().items():
+        if name == "contrast":   # keeps its frames, no fill
+            continue
+        ink = cc.rgb(t["--gc-ink"])
+        text = ink if name == "night-ops" else cc.rgb(t["--gc-ink-muted"])
+        for surf in ("--gc-surface-000", "--gc-surface-100", "--gc-surface-200"):
+            bg = cc.rgb(t[surf])
+            chip = tuple(ink[i] * .06 + bg[i] * .94 for i in range(3))
+            assert ratio(text, chip) >= 4.5, (name, surf, round(ratio(text, chip), 2))
+
+
+def test_soft_themes_draw_no_corner_marks():
+    """The console corner marks (site.css "shapes") shrink to zero in the soft themes, but their 2px border still
+    showed as a dot on the rounded corners (Alex, 22 Dec): the soft themes remove them."""
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    for sel in (".gc-card::before", "a.gc-card::after", ".home-hero::before", ".home-hero::after"):
+        assert f':root[data-theme|="soft"] {sel}' in css, sel
+    assert 'content: none; }   /* the console corner marks' in css

@@ -772,6 +772,47 @@
           "article": "link-edgetx"
         },
         {
+          "id": "link-elrs-start",
+          "title": "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер",
+          "level": "L1",
+          "hours": 2,
+          "prerequisites": [
+            "link-protocols"
+          ],
+          "objectives": [
+            "выбрать модуль, приёмник и диапазон и проверить их в Configurator до покупки",
+            "прошить оба конца одной версией 4.x с одним доменом и binding phrase",
+            "подключить serial-приёмник к полётнику и проверить failsafe со снятыми пропеллерами"
+          ],
+          "lab": {
+            "title": "ELRS с нуля: от коробки до проверенного failsafe",
+            "criteria": [
+              "Версии модуля и приёмника начинаются с одной цифры, домен и binding phrase одинаковые — записано",
+              "Приёмник на полном UART, TX и RX крест-накрест, полётник видит вход CRSF",
+              "После бинда светодиод приёмника горит постоянно",
+              "Стики и AUX1 двигаются в конфигураторе в нужную сторону, AUX1 около 1000 и около 2000 мкс",
+              "RSSI на столе на 1 м при минимальной мощности записан и не слабее −40 дБм (шаг 6)",
+              "Failsafe проверен со снятыми пропеллерами: пульт выключен, полётник ушёл в failsafe"
+            ],
+            "measure": {
+              "4": [
+                {
+                  "key": "bench_rssi",
+                  "label": "RSSI на столе, 1 м, минимальная мощность, 2.4 ГГц",
+                  "unit": "дБм",
+                  "min": -40,
+                  "max": 0,
+                  "source": "считает хорошим примерно от −40 дБм до −25 дБм"
+                }
+              ]
+            }
+          },
+          "stacks": [
+            "link"
+          ],
+          "article": "link-elrs-start"
+        },
+        {
           "id": "link-elrs",
           "title": "ExpressLRS: packet rate, телеметрия, LQ",
           "level": "L2",
@@ -837,6 +878,34 @@
             "link"
           ],
           "article": "tx-lua-widgets"
+        },
+        {
+          "id": "tx-lua-firmware",
+          "optional": true,
+          "title": "Скрипты пульта для каждой прошивки: Betaflight, INAV, ArduPilot, PX4",
+          "level": "L2",
+          "hours": 4,
+          "prerequisites": [
+            "tx-lua-widgets"
+          ],
+          "objectives": [
+            "выбрать скрипт на пульт под прошивку полётника: Betaflight TX Lua, INAV Lua Telemetry, Yaapu для ArduPilot или стандартные сенсоры для PX4",
+            "установить пакет на SD-карту под версию EdgeTX и тип экрана и включить нужную телеметрию на полётнике",
+            "разобрать строку полётного режима CRSF четырёх прошивок и проверить свой скрипт на тест-стенде"
+          ],
+          "lab": {
+            "title": "FMcall: голос режима полёта для четырёх прошивок",
+            "criteria": [
+              "luac5.3 -p по fmdec.lua, fmcall.lua и fmscr.lua ничего не печатает",
+              "Тест-стенд печатает decoder: 22 of 22 cases pass и завершается с кодом 0; сессия Betaflight совпадает с эталоном модуля (ANGL — тон 1800 Гц, !FS! — тревога 400 Гц и вибрация, ACRO* — два тона 900 Гц)",
+              "Строки своего полётника из шага 1 добавлены в тест-стенд как случаи и проходят",
+              "Железо (при наличии): арм, дизарм, смена режима, failsafe и потеря телеметрии дают пять разных сигналов, при включении тишина"
+            ]
+          },
+          "stacks": [
+            "link"
+          ],
+          "article": "tx-lua-firmware"
         },
         {
           "id": "link-vtx",
@@ -1453,6 +1522,36 @@
             "electronics"
           ],
           "article": "rf-link-budget"
+        },
+        {
+          "id": "rf-link-quality",
+          "title": "Качество радиолинка: помехи, гармоники, КСВ и настройки, которые решают",
+          "level": "L2",
+          "hours": 3,
+          "prerequisites": [
+            "rf-antennas",
+            "rf-link-budget",
+            "link-elrs",
+            "link-vtx",
+            "el-emi"
+          ],
+          "objectives": [
+            "отличить помеху от слабого сигнала по LQ и RSSI",
+            "посчитать КСВ, отражённую мощность, гармоники и интермодуляцию бортовых передатчиков",
+            "выбрать настройки ExpressLRS и видео ради качества связи, а не максимальной мощности"
+          ],
+          "lab": {
+            "title": "Частотный план и помехи на борту",
+            "criteria": [
+              "Частотный план борта: все передатчики и приёмники с полосами",
+              "Попадания из калькулятора подтверждены или исключены тестом «выкл / вкл»",
+              "КСВ каждой антенны измерен на своём канале"
+            ]
+          },
+          "stacks": [
+            "electronics"
+          ],
+          "article": "rf-link-quality"
         },
         {
           "id": "el-peripherals",
@@ -4033,6 +4132,88 @@
           "article": "comp-raspberry"
         },
         {
+          "id": "comp-resilient-linux",
+          "title": "Живучий бортовой Linux: деградация, store-and-forward, read-only root, watchdog",
+          "level": "L3",
+          "hours": 5,
+          "prerequisites": [
+            "comp-raspberry"
+          ],
+          "objectives": [
+            "составлять таблицу деградации бортового стека и выражать её зависимостями юнитов systemd",
+            "передавать логи и телеметрию через спул на диске, который переживает обрыв линка и отключение питания",
+            "держать корень только для чтения с отдельным диском данных, который не ломает загрузку",
+            "измерять время загрузки и проверять цепочку watchdog до аппаратного таймера"
+          ],
+          "lab": {
+            "title": "Компаньон, который переживает отказы",
+            "criteria": [
+              "Остановка необязательного сервиса не трогает роутер и логгер",
+              "Счёт спула сходится после обрыва и отключения питания",
+              "Корень на overlay, данные на /data, загрузка без флешки завершается",
+              "Время загрузки измерено от питания, падение ядра заканчивается перезагрузкой по watchdog"
+            ]
+          },
+          "stacks": [
+            "companion"
+          ],
+          "article": "comp-resilient-linux"
+        },
+        {
+          "id": "comp-field-updates",
+          "title": "Обновления в поле: A/B-слоты, пробная загрузка и откат без кирпича",
+          "level": "L3",
+          "hours": 4,
+          "prerequisites": [
+            "comp-resilient-linux"
+          ],
+          "objectives": [
+            "выбирать способ обновления бортового компьютера по тому, что оставляет отключение питания посередине",
+            "строить откат из трёх частей: одноразовой пробной загрузки, watchdog и проверки здоровья",
+            "пользоваться autoboot.txt и tryboot Raspberry Pi и сравнивать RAUC, SWUpdate и Mender"
+          ],
+          "lab": {
+            "title": "Пробная загрузка и откат на Raspberry Pi",
+            "criteria": [
+              "Пробная загрузка увидена и откатилась без правки файлов",
+              "Упавшее пробное ядро сброшено watchdog и вернулось в обычную загрузку",
+              "Проверка здоровья отвергла пробу со сломанным стеком",
+              "Составлен план разделов полной A/B-разметки"
+            ]
+          },
+          "stacks": [
+            "companion"
+          ],
+          "article": "comp-field-updates"
+        },
+        {
+          "id": "comp-own-distro",
+          "title": "Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS",
+          "level": "L3",
+          "hours": 6,
+          "prerequisites": [
+            "comp-field-updates"
+          ],
+          "objectives": [
+            "выбирать между Buildroot, Yocto и rpi-image-gen по парку, вариантам и сопровождению",
+            "собирать минимальный образ Raspberry Pi 5 из зафиксированного релиза и хранить конфигурацию в git",
+            "делать корень только для чтения и мерить размер и время загрузки против Raspberry Pi OS"
+          ],
+          "lab": {
+            "title": "Минимальный образ для Raspberry Pi 5",
+            "criteria": [
+              "Стоковый образ Buildroot загружен на Pi 5, время загрузки измерено от питания",
+              "Пересобранный образ с Python и корнем только для чтения",
+              "Сохранённый defconfig пересобирает тот же образ из свежей копии",
+              "Образ второго инструмента загружен, выбор записан"
+            ]
+          },
+          "stacks": [
+            "companion"
+          ],
+          "article": "comp-own-distro"
+        },
+        {
           "id": "comp-jetson-nano",
           "title": "Jetson Nano как компаньон: что он может, чего нет и как выжать максимум",
           "level": "L2",
@@ -4549,6 +4730,34 @@
             "perception"
           ],
           "article": "per-cv"
+        },
+        {
+          "id": "per-yolo",
+          "title": "YOLO для дронов: от размеченных кадров до детектора на борту",
+          "level": "L4",
+          "hours": 5,
+          "prerequisites": [
+            "per-cv"
+          ],
+          "objectives": [
+            "выбирать версию и размер YOLO с учётом лицензии",
+            "собирать датасет в формате YOLO со сплитом по полётам",
+            "дообучать модель и читать P, R, mAP50 и mAP50-95 вместе с порогом",
+            "экспортировать модель на companion-компьютер и проверять её там"
+          ],
+          "lab": {
+            "title": "Свой детектор YOLO",
+            "criteria": [
+              "Сплит по полётам без пересечений",
+              "Метрики на отложенных полётах для .pt и экспортированной модели",
+              "Время инференса измерено на целевой плате",
+              "Рабочий порог выбран по цене ошибки"
+            ]
+          },
+          "stacks": [
+            "perception"
+          ],
+          "article": "per-yolo"
         },
         {
           "id": "per-edge-ml",
@@ -6500,6 +6709,7 @@
             "bf-modes-osd",
             "bf-failsafe",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs",
             "link-vtx",
             "link-digital-video",
@@ -6594,6 +6804,7 @@
             "eng-method-101",
             "link-protocols",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs",
             "rf-antennas",
             "f-motors-esc",
@@ -6752,6 +6963,9 @@
             "emb-basics",
             "emb-protocols",
             "comp-raspberry",
+            "comp-resilient-linux",
+            "comp-field-updates",
+            "comp-own-distro",
             "comp-jetson-nano",
             "ap-companion",
             "eng-ci-configs",
@@ -6774,6 +6988,7 @@
             "per-camera",
             "per-geometry",
             "per-cv",
+            "per-yolo",
             "per-edge-ml",
             "per-visual-nav",
             "nav-vtrn",
@@ -6815,6 +7030,7 @@
             "f-regulations",
             "link-protocols",
             "link-edgetx",
+            "link-elrs-start",
             "link-elrs"
           ]
         },
@@ -6874,6 +7090,7 @@
             "per-geometry",
             "nav-vtrn",
             "per-cv",
+            "per-yolo",
             "per-edge-ml",
             "per-landing",
             "per-depth-avoid",

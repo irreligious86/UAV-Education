@@ -1,6 +1,6 @@
 # Week 3 gap analysis (slot 57)
 
-Maps the topics of `docs/DEV-PLAN-4W.md`, "Week 3, Stage 3: engineering practice" (slots 58 to 81), onto the
+Maps the topics of `archive/plans-2026-12/DEV-PLAN-4W.md`, "Week 3, Stage 3: engineering practice" (slots 58 to 81), onto the
 176 existing lessons, so that week 3 writes only what is missing. Source of the topic list: the slot
 descriptions and the brief, `docs/reviews/2026-12-03/02-audit-and-development-brief.ru.md`, sections 3.2 to 3.6
 and the navigation list.

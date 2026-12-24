@@ -123,6 +123,20 @@ The aircraft disarmed, switched off or flew the wrong way. In the air the recove
 ### How to extend the tree
 Each case of your own: symptom → steps (with facts) → cause → which branch to add it to. In a year this will be your main reference. Some of the course's branches are already collected automatically: the “Failures” page is all the “Troubleshooting” sections of all modules.
 
+### Hardware checks: where each one is taught
+A tree sends you to a check; the method of each check lives in one module, and from each one you bring back a number, not an impression. Look the method up there before you measure, so that the number can be compared with the module's limits and with your own earlier records.
+
+| Check | Where the method is | What you bring back |
+|---|---|---|
+| Safe power-up of a new or repaired build | `f-safety`, "A bench without props: the power-up order" | each step of the order passed before the next one |
+| Supply voltage under load, sag | `el-measure`, step 2 (props on: a tethered test stand under its own rules, or the flight log); `el-power-design`, "Sag and internal resistance" | voltage at no load and at maximum, the length of the dip, the internal resistance |
+| Current and the current sensor | `el-measure`, "Current sensors: shunt and Hall" and "Moving to real hardware" (props off) | the flight controller's current at three points within 3 % of the clamp meter (a course guideline) |
+| Contact quality of power connections | `el-wiring`, step 3b | the resistance from the voltage drop at a known current, in mΩ, for your best joint, an old connector and a cold joint |
+| Assembly checks | `el-wiring`, "5″ build order: steps and checks" | the checks of each build step, done before the next step |
+| Vibration | `ap-logs`, step 1 | `VIBE` median and p95 per axis, clipping count |
+| IMU and compass on the ground | `est-sensors`, steps 1 to 4 | gyro bias and noise, the temperature shift, level ≤ 0.5° after calibration, the field magnitude constant within ±5 % while rotating |
+| Simulation against the bench | `ap-sitl`, step 6 | one quantity measured twice, the difference and its cause |
+
 ### Place in the system
 
 - **Receives:** the arming disable flags (`bf-arming-safety`); the disarm reason and the last seconds of flight from the log (`bf-blackbox`, `ap-logs`); voltages and continuity checks with a multimeter (`el-measure`).
@@ -172,7 +186,12 @@ The reflex from tree 6 works only if your hand has made this movement before. Th
 2. **SITL** (ArduPilot, INAV or PX4; the “from scratch” modules for your firmware). Hover in a position-holding mode at 10 m → switch to manual → hold altitude within a ±2 m corridor for 30 s → back again. Five repetitions in a row without losing altitude. Write down where the throttle stick was at the moment of switching.
 3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer: the time from the call to the click must be within 2 seconds.
 
-After each stage, a line in the logbook: date, aircraft, how many repetitions, maximum altitude loss. Repeat after every change of radio, model or switch layout.
+After each stage, a line in the logbook:
+- date
+- aircraft
+- how many repetitions
+- maximum altitude loss
+Repeat after every change of radio, model or switch layout.
 
 ### Lab
 Three faults found using the tree with the steps recorded; each step confirmed by a measurement or a firmware message; the tree extended with a case of your own.

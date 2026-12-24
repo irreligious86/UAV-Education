@@ -44,7 +44,12 @@ The common steps (firmware, ports, receiver, radio calibration, accelerometer, c
 
 {{lesson:ap-ahrs-choice|How a plane estimates wind and airspeed, when ArduPlane falls back to DCM, and why without an airspeed sensor the position error without GPS grows several times over.}}
 
-Version: ArduPlane 4.7, checked against the 4.7.3 source (`ArduPlane/version.h`: "ArduPlane V4.7.3"). The differences between 4.7 and 4.6.3 in this topic: `FS_SHORT_TIMEOUT` was removed; `ARMING_SKIPCHK` replaces `ARMING_CHECK` (opposite meaning, table in `ap-intro`); the new AUTOLAND mode (number 26) and the "AUTOLAND" values in the failsafe actions; the new `TKOFF_THR_IDLE`. The airspeed and angle names with explicit units appeared earlier, in 4.5; the old names are given once below, because old guides and other people's parameter files are full of them.
+Version: ArduPlane 4.7, checked against the 4.7.3 source (`ArduPlane/version.h`: "ArduPlane V4.7.3"). The differences between 4.7 and 4.6.3 in this topic:
+- `FS_SHORT_TIMEOUT` was removed
+- `ARMING_SKIPCHK` replaces `ARMING_CHECK` (opposite meaning, table in `ap-intro`)
+- the new AUTOLAND mode (number 26) and the "AUTOLAND" values in the failsafe actions
+- the new `TKOFF_THR_IDLE`
+The airspeed and angle names with explicit units appeared earlier, in 4.5; the old names are given once below, because old guides and other people's parameter files are full of them.
 
 Which firmware to take for a first wing: INAV is simpler and runs on cheap FPV flight controllers (`inav-setup-wing`); ArduPlane is for when you need missions, detailed logs, an airspeed sensor, a QuadPlane. In both cases the first aircraft is a 900–1100 mm foam flying wing or a high-wing pusher: they forgive a rough landing.
 
@@ -72,7 +77,12 @@ Which firmware to take for a first wing: INAV is simpler and runs on cheap FPV f
 {{diagram:ap-setup-plane-flow|The 17 setup steps of ArduPlane 4.7: everything up to step 13 is done on the bench with the propeller off, GPS and the airspeed sensor are checked outdoors, and only steps 15–17 happen in the air.}}
 
 ### Outputs and control surface functions
-The firmware computes three demands in units from −4500 to +4500: aileron (positive is roll right), elevator (positive is nose up), rudder (positive is nose right). Throttle runs from 0 to 100. What an output does with them is set by `SERVOn_FUNCTION`. The Plane defaults: output 1 is 4, output 2 is 19, output 3 is 70, output 4 is 21. Timer groups, update rate and servo power are in `ap-outputs`.
+The firmware computes three demands in units from −4500 to +4500: aileron (positive is roll right), elevator (positive is nose up), rudder (positive is nose right). Throttle runs from 0 to 100. What an output does with them is set by `SERVOn_FUNCTION`. The Plane defaults:
+- output 1 is 4
+- output 2 is 19
+- output 3 is 70
+- output 4 is 21
+Timer groups, update rate and servo power are in `ap-outputs`.
 
 | Function | Number | What it receives |
 |---|---|---|
@@ -132,7 +142,21 @@ The order of fixing. First check 2: if a surface goes the wrong way, change `SER
 ### Radio and modes
 Radio calibration is as in `ap-setup-scratch`. After it, a rising pulse width must mean: roll channel to the right, pitch channel stick back, rudder channel to the right, throttle channel forward.
 
-`FLTMODE_CH` on Plane defaults to 8 (on Copter, 5). Six positions by the channel pulse width: up to 1230, 1231–1360, 1361–1490, 1491–1620, 1621–1749, from 1750. The default values of `FLTMODE1..6`: RTL, RTL, FBWA, FBWA, MANUAL, MANUAL. `INITIAL_MODE` is the mode after power-up (MANUAL by default).
+`FLTMODE_CH` on Plane defaults to 8 (on Copter, 5). Six positions by the channel pulse width:
+1. up to 1230
+2. 1231–1360
+3. 1361–1490
+4. 1491–1620
+5. 1621–1749
+6. from 1750
+The default values of `FLTMODE1..6`:
+1. RTL
+2. RTL
+3. FBWA
+4. FBWA
+5. MANUAL
+6. MANUAL
+`INITIAL_MODE` is the mode after power-up (MANUAL by default).
 
 | No. | Mode | Who is in control |
 |---|---|---|
@@ -220,7 +244,11 @@ V_s is the stall speed, calculated in `aero-wing`. On a firmware update the valu
 `STALL_PREVENTION = 1` (the default) limits the demanded bank by load factor. The allowed load factor is n = (V / V_st)², where V_st is `AIRSPEED_STALL`, or `AIRSPEED_MIN` when that is zero; the bank limit = arccos(1 / n), but not less than 25° (with the `FLIGHT_OPTIONS` bit ENABLE_FULL_AERO_LF_ROLL_LIMITS, an airspeed sensor and `AIRSPEED_STALL` > 0 this 25° floor is dropped; the limit never goes below `LEVEL_ROLL_LIMIT`). An example: `AIRSPEED_MIN = 11`, V = 12 m/s: n = 1.19, a limit of 32.8° with `ROLL_LIMIT_DEG = 45`. TECS at the same time raises the minimum airspeed in a turn by a factor of √n. The radius of a steady turn: R = V² / (g × tan φ); 14 m/s and 45° give 20 m.
 
 ### The fixed-wing failsafe
-Detecting RC loss (`radio.cpp`). `THR_FAILSAFE` (default 1): 0 Disabled; 1 Enabled; 2 means RC inputs are ignored on loss but no failsafe action is taken. A loss is one of two things: the throttle pulse width is not above `THR_FS_VALUE` (default 950; the receiver is set to output low throttle on loss), or there have been no valid frames for longer than `RC_FS_TIMEOUT` (default 1 s). The condition has to hold for 10 radio read cycles of 20 ms, another 0.2 s; then "Throttle failsafe on" appears, the roll, pitch and rudder inputs are replaced with neutral, and the throttle with zero. The idle throttle in the calibration must be 40–50 µs above `THR_FS_VALUE`, or the failsafe will trigger from the stick being down.
+Detecting RC loss (`radio.cpp`). `THR_FAILSAFE` (default 1):
+- 0 Disabled
+- 1 Enabled
+- 2 means RC inputs are ignored on loss but no failsafe action is taken
+A loss is one of two things: the throttle pulse width is not above `THR_FS_VALUE` (default 950; the receiver is set to output low throttle on loss), or there have been no valid frames for longer than `RC_FS_TIMEOUT` (default 1 s). The condition has to hold for 10 radio read cycles of 20 ms, another 0.2 s; then "Throttle failsafe on" appears, the roll, pitch and rudder inputs are replaced with neutral, and the throttle with zero. The idle throttle in the calibration must be 40–50 µs above `THR_FS_VALUE`, or the failsafe will trigger from the stick being down.
 
 The short failsafe follows immediately. `FS_SHORT_TIMEOUT` (1.5 s in 4.6.3) was removed in 4.7: only `RC_FS_TIMEOUT` and the 0.2 s of the counter set the delay. The long one comes when more than `FS_LONG_TIMEOUT` has passed since the last valid frame (default 5 s, tested three times a second). During a landing (the LAND stage) the failsafe does not trigger.
 
@@ -261,7 +289,15 @@ The rest:
 - `ARMING_RUDDER` (Plane default 1): 0 Disabled; 1 ArmingOnly; 2 ArmOrDisarm. The gesture: throttle at zero, rudder right for 3 s. With the value 1 you cannot disarm with the stick: you need a switch with `RCx_OPTION = 153` or the ground station.
 - `ARMING_SKIPCHK = 0` means all checks are on (before 4.7, `ARMING_CHECK = 1`); bit 9 is the airspeed sensor check.
 
-Checks that a copter does not have: "ROLL_LIMIT_DEG too small", "PTCH_LIM_MAX_DEG too small", "PTCH_LIM_MIN_DEG too large" (less than 3° in magnitude), "AIRSPEED_MIN too low" (less than 5), "Waiting for RC" (with `THR_FAILSAFE = 1` the receiver has not been seen even once), "Airspeed: 1 need pre-flight calibration" and "not healthy" (only with `ARSPD_USE` > 0), "DO_LAND_START set and RTL_AUTOLAND disabled", "In landing sequence".
+Checks that a copter does not have:
+- "ROLL_LIMIT_DEG too small"
+- "PTCH_LIM_MAX_DEG too small"
+- "PTCH_LIM_MIN_DEG too large" (less than 3° in magnitude)
+- "AIRSPEED_MIN too low" (less than 5)
+- "Waiting for RC" (with `THR_FAILSAFE = 1` the receiver has not been seen even once)
+- "Airspeed: 1 need pre-flight calibration" and "not healthy" (only with `ARSPD_USE` > 0)
+- "DO_LAND_START set and RTL_AUTOLAND disabled"
+- "In landing sequence"
 
 ### Takeoff
 TAKEOFF mode: full throttle, a climb at pitch `TKOFF_LVL_PITCH`, bank limited to `LEVEL_ROLL_LIMIT` (5°) up to the altitude `TKOFF_LVL_ALT`, then flight to a point at distance `TKOFF_DIST` on the takeoff heading and a loiter at `TKOFF_ALT`. All of these parameters exist in 4.7.3:
@@ -304,7 +340,12 @@ A hand launch for the first time: into the wind, full throttle (or TAKEOFF with 
 5. RTL from the switch at a distance of 150–200 m: the plane turns toward home, goes to `RTL_ALTITUDE` and enters a loiter. If it heads off to the side or loses altitude, MANUAL or FBWA and land.
 6. Abort criteria for any stage: airspeed below `AIRSPEED_MIN`, altitude below 30 m in an automatic mode, any surface movement you do not understand.
 
-In the log after the flight (`ap-logs`): `ATT` has the demanded and actual roll and pitch; `ARSP.Airspeed` against `GPS.Spd`; `CTUN.ThO` is the cruise throttle for `TRIM_THROTTLE`; `MODE` and the failsafe messages; `RCOU` shows whether the surfaces run into `SERVOn_MIN/MAX`.
+In the log after the flight (`ap-logs`):
+- `ATT` has the demanded and actual roll and pitch
+- `ARSP.Airspeed` against `GPS.Spd`
+- `CTUN.ThO` is the cruise throttle for `TRIM_THROTTLE`
+- `MODE` and the failsafe messages
+- `RCOU` shows whether the surfaces run into `SERVOn_MIN/MAX`
 
 ### Place in the system
 
@@ -357,6 +398,8 @@ SERVO4_TRIM,1500
 SERVO4_MAX,1900
 SERVO4_REVERSED,0
 ```
+
+**What this block is.** This file and the two below describe the servo outputs of planes A, B and C as lines of an ArduPilot parameter file: the name, a comma, then the value; the text after `#` is a comment for the reader. They are put together by hand: you read them and do not load them into a flight controller. For each output n, `SERVOn_FUNCTION` says which surface it drives (the numbers are in the theory table), `SERVOn_MIN`, `SERVOn_TRIM` and `SERVOn_MAX` are the pulse widths at the ends of the travel and in the middle, and `SERVOn_REVERSED` flips the direction; `MIXING_GAIN` and `MIXING_OFFSET` in the files of B and C set how elevons and V-tail halves mix two demands. The comment after each function line is the "mechanics" note explained in the common data above. Work out both cases for each plane, then compare with the result below.
 
 ```
 # training example, assembled by hand: plane B, flying wing
@@ -423,6 +466,8 @@ SERVO4_REVERSED,1
 # all four outputs have MIN 1100, TRIM 1500, MAX 1900
 ```
 
+**What this block is.** The output file of plane D in the same form, shortened: only the function and `SERVOn_REVERSED` of each output are shown, and the last comment line gives the pulse limits of all four outputs. It is put together by hand and wrong on purpose, so you only read it. Use the "mechanics" comment of each output and the two direction checks from the theory to decide what each `SERVOn_REVERSED` must be, then compare with the result below.
+
 Result. Three outputs are wrong: `SERVO5_REVERSED` must be 1, `SERVO2_REVERSED` must be 1, `SERVO4_REVERSED` must be 0. Only output 1 is right.
 
 - Stick back: both halves get (1800 + 0) × 0.5 = +900. Output 2: 1500 + 80 = 1580, the pulse rose, surface down. Output 4, reversed: 1500 − 80 = 1420, the pulse fell, surface down. Both halves go down instead of up.
@@ -465,7 +510,11 @@ A flying wing of 2 kg, area 0.4 m², V_s = 8.5 m/s (the calculation from `aero-w
 
 (d) What bank does a loiter of `WP_LOITER_RAD = 60` need at 14 m/s, and what radius do you get at 45°?
 
-Result. (a) The GPS mean is (17.0 + 19.0) / 2 = 18.0 m/s: opposite legs cancel the wind. Δp = 16.2² / 2.0 = **131.2 Pa**. The new value is 2.0 × (18.0 / 16.2)² = **2.47**; check: √(131.2 × 2.47) = 18.0 m/s. It is inside the range 1.5–3.0. (b) 1.2 × 8.5 = 10.2 → `AIRSPEED_MIN` is an integer, so 11 fits; 1.5 × 11 = 16.5 ≤ 20, fits; 14 lies between 11 and 20 and above the guide value 1.4 × 8.5 = 11.9, fits. (c) 12 m/s: n = (12 / 11)² = 1.19, arccos(1 / 1.19) = **32.8°**; 14 m/s: n = 1.62, 51.9°, so `ROLL_LIMIT_DEG` applies, **45°**; 11 m/s: n = 1, the lower bound, **25°**. (d) tan φ = 14² / (9.81 × 60) = 0.333, φ = **18.4°**; at 45° R = 196 / 9.81 = **20 m**.
+Result.
+- (a) The GPS mean is (17.0 + 19.0) / 2 = 18.0 m/s: opposite legs cancel the wind. Δp = 16.2² / 2.0 = **131.2 Pa**. The new value is 2.0 × (18.0 / 16.2)² = **2.47**; check: √(131.2 × 2.47) = 18.0 m/s. It is inside the range 1.5–3.0.
+- (b) 1.2 × 8.5 = 10.2 → `AIRSPEED_MIN` is an integer, so 11 fits; 1.5 × 11 = 16.5 ≤ 20, fits; 14 lies between 11 and 20 and above the guide value 1.4 × 8.5 = 11.9, fits.
+- (c) 12 m/s: n = (12 / 11)² = 1.19, arccos(1 / 1.19) = **32.8°**; 14 m/s: n = 1.62, 51.9°, so `ROLL_LIMIT_DEG` applies, **45°**; 11 m/s: n = 1, the lower bound, **25°**.
+- (d) tan φ = 14² / (9.81 × 60) = 0.333, φ = **18.4°**; at 45° R = 196 / 9.81 = **20 m**.
 
 ### Step 5. Three mistakes in a parameter file
 The same wing: a pusher prop, hand launch in TAKEOFF mode, an MS4525 sensor is fitted and is meant to control airspeed, and the receiver stops sending frames on link loss. Find the lines that make the plane dangerous or make it work differently from what was intended.
@@ -502,7 +551,13 @@ RTL_ALTITUDE,100
 RTL_AUTOLAND,0
 ```
 
-Result: there are exactly three mistakes. (1) `RC3_MIN = 940` is below `THR_FS_VALUE = 950`: the throttle stick at the bottom is detected as a link loss, and 0.2 s later the plane goes into CIRCLE; raise the idle throttle in the transmitter to 990–1000 µs and recalibrate, or lower the threshold to 40–50 µs below idle. (2) `ARSPD_USE = 0`: the sensor only displays airspeed; it must be 1. (3) `TKOFF_THR_MINACC = 0` and `TKOFF_THR_MINSPD = 0`: in TAKEOFF the motor starts 0.2 s after arming, while the plane is still in your hand; for a throw with a pusher prop use 15 and 4. The rest is correct: `FS_SHORT_ACTN = 0` with `FS_LONG_ACTN = 1` give CIRCLE and RTL, the airspeeds were checked in step 4, `ARSPD_RATIO = 2.2` is within 1.5–3.0, `ARSPD_AUTOCAL = 0` after the calibration, `ARMING_RUDDER = 1` is the Plane default, `RTL_ALTITUDE = 100` is in meters, and `RTL_AUTOLAND = 0` with no `DO_LAND_START` in the mission is acceptable.
+**What this block is.** A parameter file for the wing described above, in the same form: the name, a comma, then the value. It is put together by hand with mistakes planted on purpose: you read it and do not load it anywhere. It reads in groups from top to bottom: the failsafe (`THR_FAILSAFE` to `FS_LONG_TIMEOUT`), the airspeed sensor (`ARSPD_*`), the speeds and angle limits (`AIRSPEED_MIN` to `STALL_PREVENTION`), the takeoff (`TKOFF_*`), arming (`ARMING_*`) and the return (`RTL_*`). Check each group against the description above and the matching section of the theory, write down the lines that make the plane dangerous or change its behavior, then compare with the result below.
+
+Result: there are exactly three mistakes.
+1. `RC3_MIN = 940` is below `THR_FS_VALUE = 950`: the throttle stick at the bottom is detected as a link loss, and 0.2 s later the plane goes into CIRCLE; raise the idle throttle in the transmitter to 990–1000 µs and recalibrate, or lower the threshold to 40–50 µs below idle.
+2. `ARSPD_USE = 0`: the sensor only displays airspeed; it must be 1.
+3. `TKOFF_THR_MINACC = 0` and `TKOFF_THR_MINSPD = 0`: in TAKEOFF the motor starts 0.2 s after arming, while the plane is still in your hand; for a throw with a pusher prop use 15 and 4
+The rest is correct: `FS_SHORT_ACTN = 0` with `FS_LONG_ACTN = 1` give CIRCLE and RTL, the airspeeds were checked in step 4, `ARSPD_RATIO = 2.2` is within 1.5–3.0, `ARSPD_AUTOCAL = 0` after the calibration, `ARMING_RUDDER = 1` is the Plane default, `RTL_ALTITUDE = 100` is in meters, and `RTL_AUTOLAND = 0` with no `DO_LAND_START` in the mission is acceptable.
 
 ### Moving to real hardware
 The propeller stays off until item 8. The servos are powered from a separate BEC.
@@ -517,7 +572,11 @@ The propeller stays off until item 8. The servos are powered from a separate BEC
 8. Propeller on. The first flight follows the plan from the theory, with the abort criteria written down on paper. After the RTL from the switch has passed, at 100 m or more and within line of sight, switch the transmitter off (stage 4 of `f-safety`); abort: if CIRCLE has not started within 3 s, or the plane heads toward people, transmitter on, FBWA, land.
 9. After the flight: the `.BIN`, `01_after_setup.param`, a comparison with the original.
 
-Hardware acceptance: the six rows of the surface table matched in FBWA and in MANUAL; the failsafe on the ground gave CIRCLE and then RTL; in the log of the first flight `ARSP.Airspeed` differs from the mean `GPS.Spd` over two opposite legs by less than 10 %; in RTL the plane entered a loiter over home at `RTL_ALTITUDE` ± 15 m.
+Hardware acceptance:
+- the six rows of the surface table matched in FBWA and in MANUAL
+- the failsafe on the ground gave CIRCLE and then RTL
+- in the log of the first flight `ARSP.Airspeed` differs from the mean `GPS.Spd` over two opposite legs by less than 10 %
+- in RTL the plane entered a loiter over home at `RTL_ALTITUDE` ± 15 m
 
 Self-check: the lab is done when:
 - step 1: all sixteen pulse widths match exactly, 1700, 1310, 1288, 1740, 1475, 1275, 1700, 1496 for the stick and 1376, 1638, 1595, 1438, 1522, 1633, 1456, 1492 for the tilt, and the surface directions agree with the tables of the theory;
@@ -527,7 +586,11 @@ Self-check: the lab is done when:
 - step 5: exactly three lines are found: `RC3_MIN`, `ARSPD_USE`, and the pair `TKOFF_THR_MINACC`/`TKOFF_THR_MINSPD`;
 - hardware: the four acceptance conditions of the previous paragraph are met, and both parameter files and the log are in your repository.
 
-**Reference for the self-check.** The correct result is the "Result" tables of steps 1–5. Typical wrong ones: (1) a pulse of 1710 instead of 1310 for the right aileron of A: `SERVO5_REVERSED = 1` was forgotten; 1300 instead of 1310: neutral was taken as 1500 and not `SERVO5_TRIM = 1520`; (2) 1450 and 1050 instead of 1475 and 1275 for the elevons: `MIXING_GAIN = 0.5` was skipped; 1725 for the left elevon: "elevator − aileron" and "elevator + aileron" were swapped; (3) in scenario 4 the answer "the mission continues": the action was taken by the mode at the time of the link loss and not at the time of the long event; in scenario 1 a short event at 1.5 s: that is `FS_SHORT_TIMEOUT` from 4.6, which does not exist in 4.7; (4) `ARSPD_RATIO` 2.22 instead of 2.47: the speed ratio was not squared.
+**Reference for the self-check.** The correct result is the "Result" tables of steps 1–5. Typical wrong ones:
+1. a pulse of 1710 instead of 1310 for the right aileron of A: `SERVO5_REVERSED = 1` was forgotten; 1300 instead of 1310: neutral was taken as 1500 and not `SERVO5_TRIM = 1520`
+2. 1450 and 1050 instead of 1475 and 1275 for the elevons: `MIXING_GAIN = 0.5` was skipped; 1725 for the left elevon: "elevator − aileron" and "elevator + aileron" were swapped
+3. in scenario 4 the answer "the mission continues": the action was taken by the mode at the time of the link loss and not at the time of the long event; in scenario 1 a short event at 1.5 s: that is `FS_SHORT_TIMEOUT` from 4.6, which does not exist in 4.7
+4. `ARSPD_RATIO` 2.22 instead of 2.47: the speed ratio was not squared.
 
 ## diagnostics
 - **Symptom:** in MANUAL the surfaces respond to the sticks correctly, in FBWA the plane rolls over or pitches up

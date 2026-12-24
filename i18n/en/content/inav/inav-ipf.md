@@ -32,7 +32,25 @@ The INAV Programming Framework (IPF) is a way to add logic to the aircraft witho
 logic <rule> <enabled> <activatorId> <operation> <opA type> <opA value> <opB type> <opB value> <flags>
 ```
 
-Operand types: 0 Value, 1 Get RC Channel, 2 Flight, 3 Flight Mode, 4 Logic Condition, 5 GVAR, 6 Programming PID, 7 Waypoints. Operations: comparisons (equal, greater than, lower than), logic (AND, OR, NOT), arithmetic, Set/Increase/Decrease GVAR, Override Throttle Scale, Override RC Channel, Set VTx Power Level and others. In 9.0 operations 55 (Set Gimbal Sensitivity) and 56 (Override Minimum Ground Speed) and flight operands 46–49 (minimum ground speed, wind speed and direction, relative wind offset) were appended to the lists; the old numbers did not shift. Configurator 9 also has the JavaScript Programming tab (marked as beta): JavaScript code is transpiled into the same logic conditions, so the limitations stay the same.
+Operand types:
+- 0 Value
+- 1 Get RC Channel
+- 2 Flight
+- 3 Flight Mode
+- 4 Logic Condition
+- 5 GVAR
+- 6 Programming PID
+- 7 Waypoints
+Operations:
+- comparisons (equal, greater than, lower than)
+- logic (AND, OR, NOT)
+- arithmetic
+- Set/Increase/Decrease GVAR
+- Override Throttle Scale
+- Override RC Channel
+- Set VTx Power Level
+- others
+In 9.0 operations 55 (Set Gimbal Sensitivity) and 56 (Override Minimum Ground Speed) and flight operands 46–49 (minimum ground speed, wind speed and direction, relative wind offset) were appended to the lists; the old numbers did not shift. Configurator 9 also has the JavaScript Programming tab (marked as beta): JavaScript code is transpiled into the same logic conditions, so the limitations stay the same.
 
 ### The 9.1.0 numbers: how to build a `logic` line without the configurator
 The numbers are taken from `programming/logic_condition.h` 9.1.0. They have not changed since 8.0.1: operations 0–54 and flight operands 0–45 are in the same places, and 9.x only appended new ones at the end. The workflow is this:
@@ -71,7 +89,25 @@ Table 2 lists the key flight operands (type 2), with units from `logic_condition
 | 12 | altitude | cm | 45 | uplink RSSI | dBm |
 | 13 | vertical speed | cm/s | 47 / 48 (9.x) | wind: speed / direction | cm/s / deg, −1 = no estimate |
 
-Table 3 lists the flight modes (type 3); the value is 1 while the mode is active: 0 FAILSAFE, 1 MANUAL, 2 RTH, 3 POSHOLD (LOITER on a fixed wing), 4 CRUISE, 5 ALTHOLD, 6 ANGLE, 7 HORIZON, 8 AIRMODE, 9 USER1, 10 USER2, 11 COURSE HOLD, 12 USER3, 13 USER4, 14 ACRO, 15 WP mission, 16 ANGLE HOLD. These are the framework's own numbers, and they **do not match** the mode numbers in `aux` (RTH is 10 there).
+Table 3 lists the flight modes (type 3); the value is 1 while the mode is active:
+- 0 FAILSAFE
+- 1 MANUAL
+- 2 RTH
+- 3 POSHOLD (LOITER on a fixed wing)
+- 4 CRUISE
+- 5 ALTHOLD
+- 6 ANGLE
+- 7 HORIZON
+- 8 AIRMODE
+- 9 USER1
+- 10 USER2
+- 11 COURSE HOLD
+- 12 USER3
+- 13 USER4
+- 14 ACRO
+- 15 WP mission
+- 16 ANGLE HOLD
+These are the framework's own numbers, and they **do not match** the mode numbers in `aux` (RTH is 10 there).
 
 Table 4 covers waypoints (type 7): 0 a mission is in progress (0/1), 1 the current waypoint index (from 1), 2 / 3 the action of the current / next waypoint, 4 the distance to the next waypoint (m), 5 the distance from the previous waypoint (m), 6–9 user action 1–4 on this leg (0/1), 10–13 user action 1–4 on the next leg. How a user action turns into PINIO is in `inav-missions` and `inav-led-pinio-beeper`.
 
@@ -182,6 +218,8 @@ logic 0 1 -1 2 2 1 0 100 0
 logic 1 1 0 25 0 3 0 0 0
 save
 ```
+
+**Where to type this.** In INAV Configurator, connect the board over USB, open the CLI tab and paste the three lines; `save` writes them and reboots the board. Props off, as in the whole lab. Then open the Programming tab: rules 0 and 1 from step 1 should be there with the same values, and the tab shows the state of each rule live. If the CLI answers a line with `### ERROR`, that line has a wrong number of fields or a number this firmware version does not know.
 
 The format: `logic <rule> <enabled> <activator> <operation> <A type> <A value> <B type> <B value> <flags>`. Here operation 2 is GREATER_THAN, 25 is SET_VTX_POWER_LEVEL, flight operand 1 is the home distance (m). The numbers are checked against `programming/logic_condition.h` 9.1.0; in 8.0.1 they are the same (in 9.0 new operations and operands were only appended at the end). On another version, check the Programming Framework documentation of that version before pasting.
 

@@ -135,7 +135,13 @@ EIRP per the specifications. DJI O3/O4 Pro: FCC < 33 dBm (≈ 2 W), CE < 14 dBm 
 | Grid | `vcd_video_system = HD`, the canvas from the goggles | `osd_video_system` = HDZERO, DJIWTF, AVATAR, BF43COMPAT, BFHDCOMPAT, DJI_NATIVE | set by the flight controller, per screen: `OSDn_TXT_RES` 0 = 30×16 (the default: HD goggles will show the SD grid), 1 = 50×18, 2 = 60×22; `MSP_OPTIONS` bit 2 = Betaflight symbols, bit 3 = INAV (bit 0 only for protocol 33); the full table by system is in `ap-osd-video` |
 | Baud rate | 115200 | 115200 | `SERIALn_BAUD = 115` |
 
-Which INAV 9.1 value (the same in 8.0.1) to set for each system: HDZero: HDZERO (50×18); Walksnail: AVATAR (53×20); DJI O4 and goggles with the INAV font: DJI_NATIVE (53×20, OSD type “INAV” in the goggles); DJI O3 on stock firmware: BFHDCOMPAT (53×20, the Betaflight font, some icons shown as “?”); Air Unit/Vista under WTFOS: DJIWTF (60×22); old DJI without WTFOS: BF43COMPAT (30×16).
+Which INAV 9.1 value (the same in 8.0.1) to set for each system:
+- HDZero: HDZERO (50×18)
+- Walksnail: AVATAR (53×20)
+- DJI O4 and goggles with the INAV font: DJI_NATIVE (53×20, OSD type “INAV” in the goggles)
+- DJI O3 on stock firmware: BFHDCOMPAT (53×20, the Betaflight font, some icons shown as “?”)
+- Air Unit/Vista under WTFOS: DJIWTF (60×22)
+- old DJI without WTFOS: BF43COMPAT (30×16)
 
 The bit numbers in the masks differ between firmwares: 131072 in INAV is `FUNCTION_VTX_FFPV`. Do not copy `serial` lines between firmwares.
 
@@ -248,6 +254,8 @@ def validate(lines, provider="CRSF"):
             notes.append(f"{PORT_NAME[dp]}: MSP baud {baud}; DJI, Walksnail and HDZero Race V3 expect 115200")
     return True, notes, dp
 ```
+
+**How to put the file together.** `hd_osd_calc.py` is one file made of the three Python blocks of this lesson, in order: the block above, the step 3 functions and the step 3 `__main__` block. Paste them one after another into `hd_osd_calc.py`; it needs only Python 3. The path argument points at the Betaflight source, which the script reads to check its bit table: get it next to the script with `git clone --depth 1 -b 4.5-maintenance https://github.com/betaflight/betaflight.git` (about 170 MB). Without the argument the script skips that check and prints only the examples, starting with `== 1. masks`.
 
 To run it: `python3 hd_osd_calc.py betaflight/src/main/io/serial.h` (a clone of the 4.5-maintenance branch; on the `serial.h` from 2025.12.5 the script will report the extra GIMBAL bit). The beginning of the output:
 
@@ -436,7 +444,11 @@ Propellers are off in all steps. Flying is needed only in step 6.
 5. **Recording.** Record 60 s on the bench. The file opens on a PC, and the OSD (if it is recorded) and the time are visible in it. Note where the recording goes: the air unit or the goggles.
 6. **Flight.** Open area, nobody within 15 m (30 m for 7″ and larger and for an X8) of the takeoff point and the flight path; on any abort sign land and disarm. A 60 s hover, then a circuit of 2–3 minutes. The OSD warnings are visible, and recording started by itself (`Auto Record on Takeoff` on DJI). Latency is measured by the method from `link-digital-video`.
 
-Abort on: a smell, the overheat protection blinking, the receiver disappearing after saving Ports (a sign of a config reset), the OSD blinking or disappearing in flight.
+Abort on:
+- a smell
+- the overheat protection blinking
+- the receiver disappearing after saving Ports (a sign of a config reset)
+- the OSD blinking or disappearing in flight
 
 Self-check: the lab is complete when:
 - **Calculation (without hardware)**: `hd_osd_calc.py` has been run against the `serial.h` of the 4.5 branch (the line `17 bits OK`; for 2025.12 note in your notes that the GIMBAL bit was added). For your own aircraft your notes contain the `serial` line and the decomposition of the mask (the sum of the bits equals the mask, as 131073 = MSP + VTX_MSP), the `validate()` verdict (VALID, DisplayPort on the right UART), a table of `set osd_*_pos` for the canvas of your system in which at least one position is recalculated by hand following the LQ check (46, 1) → 3118, and the list of elements that `osdInit()` would clamp on another canvas, matching part 4 of the script output on your layout.

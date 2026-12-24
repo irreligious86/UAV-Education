@@ -21,7 +21,7 @@ related:
 next:
   - des-thrust-stand
 source: i18n/en/content/design/des-sizing.md
-source_hash: 07fca499f2b1
+source_hash: 993b64bd9236
 ---
 
 ## summary
@@ -244,7 +244,13 @@ VTOL +25% mass: m=5.36 kg, cruise 201 W, hover 658 W x 2 min -> 55 min
 {{diagram:chart-sizing-endurance|Час зростає з кількістю паралелей дедалі повільніше: 6S3P закриває ТЗ 25 хв, а перехід від 6S4P до 6S8P додає 2.3 кг заради 4.4 хв. Проп 17″ за тієї самої маси дає +3.7 хв завдяки меншому навантаженню на диск.}}
 
 ### Крок 5. Чутливість
-Змінюй по одному параметру й запиши, за якого значення вердикт квадро 17″ змінюється на FAIL: вантаж (1.0 → 1.5 кг), час (25 → 30 хв), `frame_frac` (0.18 → 0.22), `usable` (0.85 → 0.75 — зимова АКБ), `cda` (0.06 → 0.12). Познач, який параметр найсильніше рухає масу, — його й треба виміряти найточніше.
+Змінюй по одному параметру й запиши, за якого значення вердикт квадро 17″ змінюється на FAIL:
+- вантаж (1.0 → 1.5 кг)
+- час (25 → 30 хв)
+- `frame_frac` (0.18 → 0.22)
+- `usable` (0.85 → 0.75 — зимова АКБ)
+- `cda` (0.06 → 0.12)
+Познач, який параметр найсильніше рухає масу, — його й треба виміряти найточніше.
 
 ### Перехід на реальне залізо
 Мета — перевірити модель на зібраному апараті з відомою таблицею мотора.
@@ -255,7 +261,10 @@ VTOL +25% mass: m=5.36 kg, cruise 201 W, hover 658 W x 2 min -> 55 min
 4. **Лог.** Середні на ділянці зависання: `BAT.Volt`, `BAT.Curr` (потужність P = U·I), `CTUN.ThO`; після посадки — вивчений `MOT_THST_HOVER` (`MOT_HOVER_LEARN` = 2 типово). За описом у вихідному коді це «тяга зависання від 0 до 1», тож фактичний T/W ≈ 1 / `MOT_THST_HOVER` (з урахуванням компенсації напруги `MOT_BAT_VOLT_MAX`/`MOT_BAT_VOLT_MIN`). Для прикладу прогноз ≈ 0.4–0.5.
 5. **Порівняння.** Порахуй системний FM свого апарата: FM = P_ideal(m) / (P_лог − 10 Вт). Якщо він розходиться з даташитним більше ніж на 15 % — шукай причину в діагностиці нижче.
 
-Критерії шляху на залізі: масу зважено за групами, і вона відрізняється від бюджету не більше ніж на 10 % (або бюджет перераховано); потужність зависання з логу в межах ±15 % від прогнозу скрипта з фактичною масою; `MOT_THST_HOVER` не вище 0.5 (T/W ≥ 2).
+Критерії шляху на залізі:
+- масу зважено за групами, і вона відрізняється від бюджету не більше ніж на 10 % (або бюджет перераховано)
+- потужність зависання з логу в межах ±15 % від прогнозу скрипта з фактичною масою
+- `MOT_THST_HOVER` не вище 0.5 (T/W ≥ 2)
 
 Самоперевірка: лабораторну виконано, коли (розрахунковий шлях) скрипт відтворено і його вивід збігся з кроком 3 (збіжність за три ітерації, маса 3.0 → 3.73 → 4.29 кг; квадро 17″ — 28.8 хв і T/W 2.05), варіант вибрано за всіма трьома критеріями вердикту з числами, різницю моделі й таблиці мотора пораховано і вона не перевищує 10 %, а таблицю чутливості заповнено; (залізо) масу зважено за групами, струм відкалібровано кліщами, потужність зависання з логу й `MOT_THST_HOVER` звірено з прогнозом у межах ±15 %.
 
@@ -292,7 +301,7 @@ VTOL +25% mass: m=5.36 kg, cruise 201 W, hover 658 W x 2 min -> 55 min
 
 ## references
 - T-Motor MN4014 KV330 — специфікація й таблиця випробувань (report MN.00026) | https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html | primary | A
-- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.imrbatteries.com/content/molicel_p45b.pdf | primary | A
+- Molicel INR-21700-P45B Product Data Sheet v1.2 | https://www.molicel.com/wp-content/uploads/INR21700P45B_1.2_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf | primary | A
 - Leishman J. G. Principles of Helicopter Aerodynamics, 2nd ed., Cambridge University Press (теорія імпульсів, FM) | https://openlibrary.org/books/OL3409514M/Principles_of_helicopter_aerodynamics | primary | A
 - Propeller Thrust — NASA Glenn Research Center (диск-актуатор) | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/propeller-thrust/ | primary | A
 - ArduPilot: AP_MotorsMulticopter.cpp (`MOT_THST_HOVER`, `MOT_HOVER_LEARN`, `MOT_BAT_VOLT_MAX`) | https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_MotorsMulticopter.cpp | primary | A

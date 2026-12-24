@@ -20,15 +20,19 @@ next:
 ---
 
 ## summary
-EKF3 in ArduPilot and EKF2 in PX4 are the same technique repeated for 24 states. This module explains it in one dimension, then with two states (height and vertical speed, where covariance appears): prediction from a model, correction from a measurement, covariance as "how unsure am I," the Kalman gain as the trade-off between them, and the innovation as the "expected versus observed" difference. You implement a 1D altitude filter from a barometer and an accelerometer (~30 lines), see what it does with a baro outlier, and how this looks in the log: `XKF4.SV/SP/SH/SM` (normalized innovations), `XKF3` (innovations), `XKF1/XKF2` (states, bias).
+EKF3 in ArduPilot and EKF2 in PX4 are the same technique repeated for 24 states. Here you take it apart on one number, the altitude, and then on two: altitude and vertical speed. After the lesson you can explain why the filter trusts a sensor more at one moment and less at another, and what its two tuning knobs change. In an ArduPilot log you can read how far the filter's expectation was from the measurement. In the lab you write an altitude filter in ~30 lines, spoil its barometer and watch how it copes. No hardware is needed: only Python and, for the last step, an ArduPilot log.
 
 {{lesson:ap-ahrs-choice|How this filter lives inside ArduPilot: a lane per IMU, innovation gates, source sets and the DCM backup, with real SITL logs.}}
 
 ## theory
 ### The problem
-You have a motion model (how the state evolves on its own) and measurements (noisy, sometimes infrequent). You want a state estimate better than either one alone, plus an honest estimate of its uncertainty.
+The barometer gives you the altitude, but its reading is noisy, and prop wash or a door makes it jump. The accelerometer notices every maneuver at once, but it has a small constant error, a bias, and an altitude computed from the accelerometer alone drifts away. Neither sensor is good enough alone.
+
+In the filter's language, you have a motion model (how the state evolves on its own) and measurements (noisy, sometimes infrequent). You want a state estimate better than either one alone, plus an honest estimate of its uncertainty. The Kalman filter is the recipe for mixing the two.
 
 ### One Kalman step (scalar)
+At every step the filter does two things: first it guesses, then it corrects the guess from the measurement. The less sure it is of the guess, the more it trusts the measurement. Below is the same thing in symbols; the numbers follow right after, in the worked example.
+
 The state is x (for example, altitude), and its uncertainty is P (the variance of the estimate).
 1. **Prediction**: x⁻ = f(x) (from the model: x + v·Δt), P⁻ = P + Q, where Q is the process noise ("how wrong the model can be over one step").
 2. **Innovation**: y = z − h(x⁻), the measurement minus what you expected. S = P⁻ + R is its variance (R is the measurement noise).
@@ -52,6 +56,8 @@ The scalar filter is optimal only when one number describes the state, the model
 - **Noise is not white.** Vibration and prop wash are correlated in time; the filter treats them as independent samples and becomes overconfident. This is handled by a larger R, by notch filtering before the filter, or by modeling the disturbance as a state.
 
 ### Two states: height and vertical speed
+{{lesson:math-linalg-rot|Matrix times vector, the order in a product of matrices and the transpose are shown there on rotations; here the same operations work on a 2×2 covariance, which holds two variances on the diagonal and, off it, how strongly the two errors are linked.}}
+
 State x = [h, v]ᵀ, covariance P is a 2×2 matrix: the variances of h and v on the diagonal, their covariance off it. Model "constant speed plus an unknown acceleration a with variance σa²", time step Δt:
 - **Transition matrix** F = [[1, Δt], [0, 1]]: h⁻ = h + v·Δt, v⁻ = v. If the accelerometer is used as an input u, add B·u with B = [Δt²/2, Δt]ᵀ (practice step 1 uses this B, with a simpler diagonal Q and a bias as a third state).
 - **Process noise** Q = G·Gᵀ·σa² with G = [Δt²/2, Δt]ᵀ, that is Q = σa²·[[Δt⁴/4, Δt³/2], [Δt³/2, Δt²]]: an unknown constant acceleration during one step moves h by a·Δt²/2 and v by a·Δt, so the noise enters both states, correlated (the discrete white-noise acceleration model, also called piecewise white noise; the continuous-time model gives a different Q).
@@ -84,7 +90,12 @@ print("climb 3-10 s: v estimate mean", est[w, 1].mean().round(2), "m/s, rms v er
 print("rms h error:", np.sqrt(np.mean((est[:, 0] - h_true) ** 2)).round(3), "m (baro noise 0.3 m)")
 print("after the stop at 10 s, v estimate falls below 1 m/s after", round(t[(t >= 10) & (est[:, 1] < 1.0)][0] - 10, 1), "s")
 ```
-Output (NumPy, `seed=0`): `steady gain K: [0.227 0.293]`, `climb 3-10 s: v estimate mean 2.01 m/s, rms v error 0.15`, `rms h error: 0.134 m (baro noise 0.3 m)`, `after the stop at 10 s, v estimate falls below 1 m/s after 0.6 s`. The gain settles at a constant pair that depends only on σa, R and Δt, not on the data: 0.23 of each altitude innovation goes into h, and v changes by 0.29 m/s per meter of innovation. The speed comes out of a sensor that does not measure speed, and the altitude error is less than half the baro noise. The 0.6 s lag after the stop (0.6–0.8 s with other seeds; the altitude error briefly reaches about 0.4 m) is the price of σa = 1: the model does not know about the stop and learns it only from the following baro readings. With an accelerometer as an input (practice step 1) this lag almost disappears.
+Output (NumPy, `seed=0`):
+- `steady gain K: [0.227 0.293]`
+- `climb 3-10 s: v estimate mean 2.01 m/s, rms v error 0.15`
+- `rms h error: 0.134 m (baro noise 0.3 m)`
+- `after the stop at 10 s, v estimate falls below 1 m/s after 0.6 s`
+The gain settles at a constant pair that depends only on σa, R and Δt, not on the data: 0.23 of each altitude innovation goes into h, and v changes by 0.29 m/s per meter of innovation. The speed comes out of a sensor that does not measure speed, and the altitude error is less than half the baro noise. The 0.6 s lag after the stop (0.6–0.8 s with other seeds; the altitude error briefly reaches about 0.4 m) is the price of σa = 1: the model does not know about the stop and learns it only from the following baro readings. With an accelerometer as an input (practice step 1) this lag almost disappears.
 
 ### Q and R: what they mean and how to tune them
 - **R** is the rated measurement noise: the barometer variance at rest, the σ² of the GPS position (it grows with HDOP). You can **measure** it: log on the ground, take the signal variance.
@@ -105,8 +116,20 @@ A complementary filter is a Kalman filter with a fixed K. A real Kalman filter a
 ### Innovations and gates
 An innovation y with variance S gives the normalized quantity y²/S. In ArduPilot, `XKF4.SV/SP/SH/SM` (velocity, position, height, compass) are the square root of the test ratio, that is, the ratio "innovation / largest allowed innovation" itself, where the allowance is set by the gates (`EK3_VEL_I_GATE`, `EK3_HGT_I_GATE`, `EK3_MAG_I_GATE`, as a percentage of σ): < 1 means the measurement is accepted, > 1 means it is **rejected**. A healthy flight shows values < 0.5. This protects against GPS and compass outliers: one bad sample will not break the estimate. But if measurements stay outside the gates, the filter "drifts off" on the model until it resets (a lane switch, a reset, an EKF failsafe).
 
+The innovations themselves are logged in `XKF3`, and the states and bias in `XKF1/XKF2`.
+
 ### What is in the EKF3 state vector
-24 states: quaternion (4), NED velocity (3), NED position (3), gyro bias (3), accelerometer bias (3), earth magnetic field NED (3), body magnetic field (3), NE wind (2). Measurements: GPS position/velocity, baro, compass, airspeed, rangefinder, optical flow, external navigation, beacons, wheel encoders. There are several **cores (lanes)**, one per IMU; the active one is chosen by the smallest error (`XKF4.PI`, `NKF`→`XKF`).
+24 states: quaternion (4), NED velocity (3), NED position (3), gyro bias (3), accelerometer bias (3), earth magnetic field NED (3), body magnetic field (3), NE wind (2). Measurements:
+- GPS position/velocity
+- baro
+- compass
+- airspeed
+- rangefinder
+- optical flow
+- external navigation
+- beacons
+- wheel encoders
+There are several **cores (lanes)**, one per IMU; the active one is chosen by the smallest error (`XKF4.PI`, `NKF`→`XKF`).
 
 {{diagram:estimation-sources|EKF3 inputs and outputs: what the filter takes from the sensors and what it gives to the control loops.}}
 
@@ -180,8 +203,15 @@ report()
 ```
 Expected: a bias of about 0.2 by the end of the flight, an altitude error well below the 0.3 m baro noise, a mean NIS of about 1. With `seed=0` it prints `bias: 0.202 RMS h error: 0.044 NIS mean: 1.0 | 20-30 s: mean error: 0.014 max |error|: 0.1 NIS mean: 0.95 rejected: 1`.
 
+**How to run it and how to read it.** Save both blocks one after the other into one file, `kalman_lab.py`, install numpy once (`python3 -m pip install numpy`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and run `python3 kalman_lab.py`. The `report()` call at the end prints one line: the bias estimate at the end of the flight, the RMS altitude error and the mean NIS for the whole flight, then, after `|`, the same for the 20–30 s window plus `rejected`, the number of baro readings in that window that the 3σ gate threw out. NIS is the squared normalized innovation: a mean near 1 means the filter's own uncertainty matches the real errors.
+
 ### Step 1b. The Q and R knobs
-Four settings: the baseline `report()`, `report(q_acc=5)` (×10), `report(q_acc=0.05)` (×0.1), `report(r_baro=0.9)` (×10). Run each on three signals: quiet (`bias_step` not set), with an accelerometer error jump `bias_step=0.5`, and with a jump `bias_step=1.0`, for example `report(0.5, q_acc=0.05)`. The jump is a model error, exactly what Q is supposed to cover: from second 20 the accelerometer reads 0.5 or 1 m/s² high (this is what vibration after a change in motor regime or sensor warm-up does), while the filter expects only slow drift from the bias (`q_bias`).
+Four settings:
+- the baseline `report()`
+- `report(q_acc=5)` (×10)
+- `report(q_acc=0.05)` (×0.1)
+- `report(r_baro=0.9)` (×10)
+Run each on three signals: quiet (`bias_step` not set), with an accelerometer error jump `bias_step=0.5`, and with a jump `bias_step=1.0`, for example `report(0.5, q_acc=0.05)`. The jump is a model error, exactly what Q is supposed to cover: from second 20 the accelerometer reads 0.5 or 1 m/s² high (this is what vibration after a change in motor regime or sensor warm-up does), while the filter expects only slow drift from the bias (`q_bias`).
 
 On the quiet signal the model is almost exact: the accelerometer measures the maneuvers itself, so little depends on `q_acc` there, and the time for the v estimate to reach 1.8 m/s is the same (0.21 s) for any `q_acc`; this metric does not distinguish the Q knob. Three numbers in the 20–30 s window, right after the jump, do: the mean h error (the systematic lag of the estimate, in meters), the maximum |error| and the mean NIS. For an honest filter the mean NIS over the window's 1000 samples lies within 1 ± 0.09 (95%), and over the whole flight (6000 samples) within 1 ± 0.04. The last column is how many of the window's measurements the 3σ gate rejected.
 
@@ -202,15 +232,45 @@ On the quiet signal the model is almost exact: the accelerometer measures the ma
 
 The numbers are the output of `report` with `seed=0`; with the same seed yours should match to the last digit. State in one line what each knob does (this is exactly what `EK3_ACC_P_NSE` and `EK3_ALT_M_NSE` do), and separately: which number in the table shows that Q is too small, and why the quiet signal does not show it.
 
+**How to run the twelve variants.** Replace the last line `report()` of `kalman_lab.py` with the calls you need, one per line (for example `report(0.5, q_acc=0.05)`), or run `python3 -i kalman_lab.py` and type them one at a time at the `>>>` prompt. Each call prints one line in the format of step 1, and each line gives one row of the table.
+
 ### Step 2. A barometer outlier
 On the quiet signal (`t, h_true, acc, baro = make()`), insert a +5 m jump into `baro` for 1 s (prop wash, a door): without the gate the estimate jumps; with the gate the measurement is rejected, the normalized innovation is > 3, and the estimate follows the accelerometer. Make the jump long (10 s): the filter eventually "gives in," as it should (gates do not protect against a systematic error).
+
+{{lesson:data-python|For the plot with and without the gate you need matplotlib; it is installed there together with the rest of the Python stack for data.}}
 
 ### Step 3. Connecting to the log
 Take an ArduPilot log: `XKF4.SH` (the normalized height innovation) and `XKF3.IPD` (the down position innovation) during takeoff and landing; `XKF2.AZ` is the accel Z bias estimate. Compare with what your filter did.
 
+{{lesson:ap-sitl|No log of your own yet? A simulator flight writes the same kind of log into the working folder, and the same tools read it: MAVExplorer, Mission Planner, pymavlink.}}
+
 Self-check: the lab is done when the filter on the synthetic signal gives the expected result (a bias of about 0.2, an RMS altitude error well below 0.3 m, a mean NIS of about 1) and the outlier is plotted with and without the gate. In addition, the step 1b table for the twelve runs comes from your own run and matches the one above (RMS h error, mean and maximum error in the 20–30 s window, mean NIS, number of rejected measurements), and `XKF4.SH`, `XKF3.IPD` and `XKF2.AZ` from your own log are compared with the normalized innovation and bias of your filter.
 
-**Reference for the self-check.** The knobs in one line: Q (`q_acc`, `EK3_ACC_P_NSE` in the firmware) is how much you distrust the model, R (`r_baro`, `EK3_ALT_M_NSE` in the firmware) is how much you distrust the measurement. `q_acc` ×10 makes the estimate follow the baro noise more: on the quiet signal the RMS h error grows from 0.044 to 0.068 m, but the accelerometer error jump becomes barely noticeable (a mean error in the window of 0.04–0.07 m, NIS 0.95–0.97, within 1 ± 0.09). `q_acc` ×0.1 on the quiet signal gives an RMS even slightly below the baseline (0.039 m) and NIS around 1: the model is accurate, and the small Q gives no sign of itself. With the 0.5 m/s² jump the same small Q means lag: a mean error of 0.19 m against 0.15 m for the baseline and 0.04 m for ×10, a maximum of 0.56 m, a window NIS of 1.83, 1.7 times the 1.09 bound, and the gate rejected 34 measurements out of 1000. With the 1.0 m/s² jump the small-Q filter diverges: the last measurement is accepted at 22.5 s, after that the gate rejects everything, the estimate follows the accelerometer with the wrong bias, and the error is 7.9 m at second 25, 35 m at second 30 and over 600 m by the end of the flight; the bias estimate freezes at 0.41 instead of 1.2. The baseline survives the same jump (a maximum of 0.65 m, NIS 2.19: the filter is already dishonest, but measurements still get through), and ×10 does not notice it. `r_baro` ×10 tells the filter the baro is noisier than it is: the mean NIS falls far below 1 (0.10), the filter overestimates its uncertainty; with the jump it lags the most (0.39 and 0.77 m), while NIS stays below 1: an inflated R hides the model error, so NIS below 1 does not mean "all is well." With another seed the numbers shift: for the 0.5 jump on seeds 1–4 the whole-flight RMS is 0.074–0.079 m (baseline) and 0.105–0.117 m (×0.1), the window NIS 1.23–1.30 and 1.58–1.78; the order of the settings stays the same. The conclusion about Q: a small Q does harm exactly when the real model error is larger than the declared one; on a quiet segment you see it neither in the RMS nor in the NIS. A 1 s jump with the gate: normalized innovation > 3, measurements rejected, the estimate follows the accelerometer and does not jump by 5 m; a 10 s jump: the estimate eventually moves to the false +5 m. Common wrong results: NIS far from 1 already on the baseline run, which means variance and σ were mixed up (R = 0.3², not 0.3); the bias does not converge to 0.2, which means the sign of the bias in the model (v += (a − b)·dt) does not match the sign in the generator. In the log, `XKF4.SH` < 0.5 is a healthy flight, and > 1 means the height measurement was rejected by the gate.
+**Reference for the self-check.** The knobs in one line:
+- Q (`q_acc`, `EK3_ACC_P_NSE` in the firmware) is how much you distrust the model.
+- R (`r_baro`, `EK3_ALT_M_NSE` in the firmware) is how much you distrust the measurement.
+
+How to see it in the table:
+- `q_acc` ×10 makes the estimate follow the baro noise more: on the quiet signal the RMS h error grows from 0.044 to 0.068 m, but the accelerometer error jump becomes barely noticeable (a mean error in the window of 0.04–0.07 m, NIS 0.95–0.97, within 1 ± 0.09).
+- `q_acc` ×0.1 on the quiet signal gives an RMS even slightly below the baseline (0.039 m) and NIS around 1: the model is accurate, and the small Q gives no sign of itself.
+- With the 0.5 m/s² jump the same small Q means lag: a mean error of 0.19 m against 0.15 m for the baseline and 0.04 m for ×10, a maximum of 0.56 m, a window NIS of 1.83, 1.7 times the 1.09 bound, and the gate rejected 34 measurements out of 1000.
+- With the 1.0 m/s² jump the small-Q filter diverges: the last measurement is accepted at 22.5 s, after that the gate rejects everything, the estimate follows the accelerometer with the wrong bias, and the error is 7.9 m at second 25, 35 m at second 30 and over 600 m by the end of the flight; the bias estimate freezes at 0.41 instead of 1.2.
+- The baseline survives the same jump (a maximum of 0.65 m, NIS 2.19: the filter is already dishonest, but measurements still get through), and ×10 does not notice it.
+- `r_baro` ×10 tells the filter the baro is noisier than it is: the mean NIS falls far below 1 (0.10), the filter overestimates its uncertainty; with the jump it lags the most (0.39 and 0.77 m), while NIS stays below 1: an inflated R hides the model error, so NIS below 1 does not mean "all is well."
+
+With another seed the numbers shift: for the 0.5 jump on seeds 1–4 the whole-flight RMS is 0.074–0.079 m (baseline) and 0.105–0.117 m (×0.1), the window NIS 1.23–1.30 and 1.58–1.78; the order of the settings stays the same.
+
+The conclusion about Q: a small Q does harm exactly when the real model error is larger than the declared one; on a quiet segment you see it neither in the RMS nor in the NIS.
+
+The barometer outlier:
+- A 1 s jump with the gate: normalized innovation > 3, measurements rejected, the estimate follows the accelerometer and does not jump by 5 m.
+- A 10 s jump: the estimate eventually moves to the false +5 m.
+
+Common wrong results:
+- NIS far from 1 already on the baseline run, which means variance and σ were mixed up (R = 0.3², not 0.3).
+- The bias does not converge to 0.2, which means the sign of the bias in the model (v += (a − b)·dt) does not match the sign in the generator.
+
+In the log, `XKF4.SH` < 0.5 is a healthy flight, and > 1 means the height measurement was rejected by the gate.
 
 ## diagnostics
 - **Symptom:** `XKF4.SH` > 1 on takeoff

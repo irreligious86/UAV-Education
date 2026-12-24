@@ -94,7 +94,13 @@ Decision: 6S2P P42A, 8.4 Ah: 6.7 Ah usable at 80 % DoD / 16 A = 25 min.
 Consequences: +180 g, sag under punch ~1.5 V, no aggressive manoeuvres; BATT_* thresholds for Li-Ion.
 Alternatives: LiPo 6S 8000 (heavier, hover ~18 A, 21 min at 80 % DoD), hybrid (out of budget).
 ```
-Six months later, the question "why Li-Ion here?" is answered by a file, not by memory. The format was proposed by Michael Nygard (2011): title, context, decision, status, consequences. Statuses: proposed, accepted, deprecated, or superseded with a link to the new ADR. An old ADR is not rewritten or deleted but marked as superseded: the history of the decisions is the value. The files live in the project repository, one per decision, numbered (`doc/arch/adr-003.md` in Nygard's layout).
+Six months later, the question "why Li-Ion here?" is answered by a file, not by memory. The format was proposed by Michael Nygard (2011):
+- title
+- context
+- decision
+- status
+- consequences
+Statuses: proposed, accepted, deprecated, or superseded with a link to the new ADR. An old ADR is not rewritten or deleted but marked as superseded: the history of the decisions is the value. The files live in the project repository, one per decision, numbered (`doc/arch/adr-003.md` in Nygard's layout).
 
 ### Verification and validation
 - **Verification** asks "did we build it right?": every requirement → a test with a method; the test plan goes in stages: analysis/calculation → SITL → bench (no props) → tethered/low flight → flight. The result of every test is a record with the date, the config (a tag!), the log and the verdict.
@@ -108,11 +114,23 @@ Six months later, the question "why Li-Ion here?" is answered by a file, not by 
 Part of the analysis is already written for you. ArduPilot 4.7.3 has a set of SITL autotests (`Tools/autotest/`), and for a requirement like `R-SAF-01` there is a ready-made test, `ThrottleFailsafe` (`Tools/autotest/arducopter.py:897`). Among other things, it sets `SIM_RC_FAIL` = 1 and checks how the firmware reacts. You run a single test like this: `./Tools/autotest/autotest.py build.Copter test.Copter.ThrottleFailsafe` (the name is parsed at `autotest.py:534–545`). Citing such a test in the matrix is legitimate if the firmware tag and your parameter file are recorded. The upstream test checks the logic with its own test values of `FS_*` (it cycles through several `FS_THR_ENABLE` values itself in subtests) and on the stock SITL model, not with your parameter file. So you add your own SITL run with your own parameters, as in `eng-ci-configs`.
 
 ### Baseline, reviews and interfaces
-A **baseline** is a frozen set: the requirements, the tagged config, the BOM and the FMEA as of a date. After it, every change goes only through the change process below; otherwise the traceability matrix lies, because a "pass" refers to a different version. In practice a baseline is a git tag under which all the artifacts of the package live, not just the firmware.
+A **baseline** is a frozen set:
+- the requirements
+- the tagged config
+- the BOM
+- the FMEA as of a date
+After it, every change goes only through the change process below; otherwise the traceability matrix lies, because a "pass" refers to a different version. In practice a baseline is a git tag under which all the artifacts of the package live, not just the firmware.
 
 **Review gates.** In large programs, moving between phases goes through reviews: requirements, preliminary design, critical design, test readiness. A solo developer needs two gates, each with its questions on paper. Before the build: every requirement has a method and a test, and the top FMEA risks have mitigations. Before the first flight: all tests of the "analysis" and "bench" stages have passed, the failsafe has been checked, and the baseline is tagged.
 
-The **interface table** is a lightweight ICD (interface control document). A row of the table: from → to, physical layer (connector, wire, 3.3/5 V level), protocol and speed (CRSF at 420 000 baud, MAVLink 2 at 921 600), power (who supplies it, current), owner, test. Most integration failures are an interface without a row or a row without a test.
+The **interface table** is a lightweight ICD (interface control document). A row of the table:
+- from → to
+- physical layer (connector, wire, 3.3/5 V level)
+- protocol and speed (CRSF at 420 000 baud, MAVLink 2 at 921 600)
+- power (who supplies it, current)
+- owner
+- test
+Most integration failures are an interface without a row or a row without a test.
 
 ### Reference: the package artifacts and how to check them
 
@@ -272,6 +290,8 @@ print(f"holes: {holes}")
 sys.exit(1 if holes else 0)
 ```
 
+**How to run it.** Any folder will do, for example the root of your project repository; save the block in a plain-text editor such as VS Code or Notepad++, not Word, and open a terminal in that folder. The part `echo $?` after the semicolon prints the exit code of the script: here it is 1, because holes are found: the three planted mistakes and one test that was not run. In Windows PowerShell type `py trace_lab.py; echo $LASTEXITCODE` instead. Your output must match the block below; the paragraph after it reads the four numbered parts. The three tables you replace later are the text blocks `REQS`, `TESTS` and `FMEA` at the top of the file, and with your own data an exit code of 0 means that no hole was found.
+
 The script output (Python 3, run while preparing the module; exit code 1):
 
 ```text
@@ -322,7 +342,12 @@ Assemble the package (items 1–9), put it aside for a week, then go through it 
 
 Self-check: the lab is done when the requirements have IDs and are traced to tests in the matrix, the FMEA with 15+ rows and mitigations for the top three risks is ready, and the README and the changelog have survived your own rereading a week later: every question that came up is recorded and closed with an edit to the document. For the step 4 script (the hardware-free path): on the built-in data the output matches the reference: `R-OPS-02` is flagged "vague term, no number", the matrix has exactly three holes (`R-PWR-03` without a test, `T-40` not run, `T-77` without a requirement), the FMEA is sorted 216 → 168 → 162 → 72 → 60 with flags on `F-07` and `F-15`, block 4 prints 120 values and 24 triples, `holes: 4`, exit code 1. On your own tables: `holes: 0` and exit code 0.
 
-**Reference answer for self-check.** Compare your rows with the worked example. A correct requirement looks like `R-SAF-01`: a number in the statement (signal lost for more than 1 s → RTL), a verification method, a source (FMEA row `F-07`) and a test with a numeric expectation (`T-12`: RTL within 1.5 s, landing within 3 m). A correct FMEA row: RPN = S × O × D recalculated after the mitigation and lowered through O or D, as in 162 → 81 with D 6 → 3. Common mistake #1: a requirement without a number, so its test ends up being "by feel"; rewrite it with a number and a method. Common mistake #2: the matrix still has a requirement without a test or a test without a requirement; that is a hole, not a formatting nit. Common mistake #3: the script printed `holes: 3` on the built-in data: test `T-40` with an empty result was counted as passed; "not run" is a hole too. Common mistake #4: a safety requirement closed only by a SITL test; by the NASA methods that is analysis, and it still needs a test on hardware.
+**Reference answer for self-check.** Compare your rows with the worked example. A correct requirement looks like `R-SAF-01`:
+- a number in the statement (signal lost for more than 1 s → RTL)
+- a verification method
+- a source (FMEA row `F-07`)
+- a test with a numeric expectation (`T-12`: RTL within 1.5 s, landing within 3 m)
+A correct FMEA row: RPN = S × O × D recalculated after the mitigation and lowered through O or D, as in 162 → 81 with D 6 → 3. Common mistake #1: a requirement without a number, so its test ends up being "by feel"; rewrite it with a number and a method. Common mistake #2: the matrix still has a requirement without a test or a test without a requirement; that is a hole, not a formatting nit. Common mistake #3: the script printed `holes: 3` on the built-in data: test `T-40` with an empty result was counted as passed; "not run" is a hole too. Common mistake #4: a safety requirement closed only by a SITL test; by the NASA methods that is analysis, and it still needs a test on hardware.
 
 ## diagnostics
 - **Symptom:** there are requirements, but the tests are "by feel"
@@ -354,7 +379,7 @@ Self-check: the lab is done when the requirements have IDs and are traced to tes
 - NASA Systems Engineering Handbook, §5.3 Product Verification (methods: inspection, analysis, demonstration, test) | https://www.nasa.gov/seh/5-3-product-verification | primary | A
 - INCOSE Guide to Writing Requirements v4 (2023) — summary sheet: characteristics C1–C15, rules R1–R42 | https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf | primary | A
 - Easy Approach to Requirements Syntax (EARS) — patterns and origin | https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax | secondary | B
-- AIAG — FMEA: AIAG & VDA FMEA Handbook (7-step approach, Action Priority instead of RPN) | https://aiag.org/FMEA | primary | B
+- AIAG — FMEA: AIAG & VDA FMEA Handbook (7-step approach, Action Priority instead of RPN) | https://blog.aiag.org/its-here...claim-your-copy-of-the-new-aiag-vda-fmea-handbook-today | primary | B
 - Michael Nygard — Documenting Architecture Decisions (2011) | https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions | primary | A
 - ArduPilot source, tag Copter-4.7.3: Tools/autotest/arducopter.py (ThrottleFailsafe) | https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/Tools/autotest/arducopter.py | primary | A
 

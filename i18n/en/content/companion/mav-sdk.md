@@ -97,6 +97,8 @@ async def main():
 asyncio.run(main())
 ```
 
+As printed, run this example only against SITL: it arms and starts the mission by itself.
+
 In 4.x the `MissionItem` constructor takes keyword arguments with defaults (NaN for "not set"), so the long positional call from the gRPC version is no longer needed. This is the path for PX4; for ArduPilot this code is not enough, see the next section.
 
 ### MAVSDK and ArduPilot 4.7: five pitfalls
@@ -297,6 +299,16 @@ async def main():
 asyncio.run(main())
 ```
 
+**How to run it and how to read it.** Save the block as `mavsdk_lab.py` next to the `venv` folder from step 1, start SITL in another terminal and run `./venv/bin/python mavsdk_lab.py`. Without an argument it connects to `tcpout://127.0.0.1:5830`, SITL instance 7 as above; for a SITL started without `-I`, give the address yourself: `./venv/bin/python mavsdk_lab.py tcpout://127.0.0.1:5760` for a bare `arducopter`, or port 5762 under `sim_vehicle.py`, where MAVProxy already holds 5760. As printed, run it only against SITL: it arms and takes off by itself; what to remove before hardware is in "Moving to real hardware" below. Each output line starts with the seconds since the script started, then one step:
+- connection
+- health
+- arming
+- takeoff
+- mission progress
+- RTL
+- landing
+If a wait runs out, the script stops with `TimeoutError` and the name of the step it was waiting for.
+
 The run output (MAVSDK 4.2.1, ArduCopter 4.7.2 SITL, November 25, 2026; the `[Error]` line is an ERROR-level log line from the MAVSDK core, which the filter lets through):
 
 ```text
@@ -346,7 +358,11 @@ The same script on the companion with the address `serial:///dev/ttyAMA0:921600`
 
 Self-check: the lab is done when (SITL) `mavsdk.__version__` = 4.2.1 and the package has `lib/libcmavsdk.so` but no `mavsdk_server`; the script runs through to `landed and disarmed` without a single TimeoutError; the raw mission has 2·N items for N items with a speed, seq 0 is home with `frame=0`, and the latitude offsets of the waypoints, recomputed with the formula Δ·10⁻⁷·111 320, match the specified 40/80/120 m to within ±0.5 m; the plugin's progress goes 1/N … N/N, and MISSION_CURRENT goes through the even seq numbers; the position sample rate equals the requested one ±10 %. On hardware, the three acceptance criteria from the previous subsection are met as well.
 
-**Reference answer for self-check.** A correct run looks like the step 2 output: health within 40–45 s after SITL starts (the EKF starts using GPS), 8 raw items for 4 plan items, progress 1/4 … 4/4, 5 Hz position. Typical wrong results: (1) `TimeoutError: health: no result in 120 s` with SITL alive: `set_rate_health`/`set_rate_position` were not called, and ArduCopter 4.7 streams default to 0; (2) of the three route waypoints only two are flown, and seq 0 contains the home coordinates: there is no placeholder item; (3) progress `-1/0` while MISSION_CURRENT is coming in: the plan was "forgotten" after the failed `download_mission()` and has to be uploaded again; (4) `no autopilot in 10 s` with SITL running: the TCP port is already taken by another client.
+**Reference answer for self-check.** A correct run looks like the step 2 output: health within 40–45 s after SITL starts (the EKF starts using GPS), 8 raw items for 4 plan items, progress 1/4 … 4/4, 5 Hz position. Typical wrong results:
+1. `TimeoutError: health: no result in 120 s` with SITL alive: `set_rate_health`/`set_rate_position` were not called, and ArduCopter 4.7 streams default to 0
+2. of the three route waypoints only two are flown, and seq 0 contains the home coordinates: there is no placeholder item
+3. progress `-1/0` while MISSION_CURRENT is coming in: the plan was "forgotten" after the failed `download_mission()` and has to be uploaded again
+4. `no autopilot in 10 s` with SITL running: the TCP port is already taken by another client.
 
 ## diagnostics
 - **Symptom:** the MAVSDK script hangs at startup or fails on the health timeout

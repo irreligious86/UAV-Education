@@ -41,8 +41,12 @@ This works and is flight-proven, so start with it. You need your own navigation 
 
 {{lesson:per-depth-avoid|Which depth sensor sees what, how a depth map becomes 72 `OBSTACLE_DISTANCE` sectors, and how to check stopping in front of a wall in SITL.}}
 
+{{fw:px4}}
+
 ### PX4 1.17: what exists and what is gone
 Collision prevention works **only in Position mode**, as the description of every one of its parameters says (`collisionprevention_params.c:50–86`). `CP_DIST` defaults to −1, that is, disabled; `CP_DELAY` = 0.4 s is the combined sensor and controller delay, which enters the braking distance calculation; `CP_GUIDE_ANG` = 30° is how far it may turn the setpoint toward a free sector; `CP_GO_NO_DATA = 0` forbids moving where the sensor does not see. In Mission and Offboard PX4 does not avoid obstacles. The PX4-Avoidance external planner interface with the `COM_OBS_AVOID` parameter existed in 1.15.4 (`commander_params.c:707`) and is already absent from the 1.16.2 and 1.17.0 trees (a conclusion from the code). So for PX4, avoidance in automatic flight is always your own node on the companion computer publishing `TrajectorySetpoint`.
+
+{{/fw}}
 
 ### Map representations
 - **Occupancy grid**, 2D: a cell holds the probability of being occupied (in ROS `nav_msgs/OccupancyGrid`: 0–100, −1 means unknown). It is updated along rangefinder/lidar beams: free along the beam, occupied at its end (log-odds, to accumulate evidence).
@@ -64,12 +68,25 @@ The raw A* path is a "staircase" of cells. **Smoothing** (shortcut): drop interm
 **Inflation.** Inflation radius = the vehicle radius to the prop tips + 2σ of the position error + a margin. For a vehicle with a 0.6 m radius and a 0.4 m margin on a 0.5 m grid that is 2 cells: in the lab the path grew from 35.94 to 37.94 m, and after the shortcut it became 36.80 m in two segments. Binary inflation (occupied/free) gives a path hugging the edge of the inflated zone; a costmap with a cost that decays around the obstacle pushes the path further away if there is room.
 
 ### Local planning and reaction
-The global plan is built from a map that is already outdated by the time you fly. The local level reacts to what is visible now: vector fields (VFH), the dynamic window (DWA), MPC, or simply "stop and replan". Rates: global 0.5–2 Hz, local 10–20 Hz, setpoints 20–50 Hz. The layers should be separate nodes (module ros2-app-arch), and the last line of defense is the autopilot (simple avoidance / collision prevention) and the fence.
+The global plan is built from a map that is already outdated by the time you fly. The local level reacts to what is visible now:
+- vector fields (VFH)
+- the dynamic window (DWA)
+- MPC
+- simply "stop and replan"
+Rates: global 0.5–2 Hz, local 10–20 Hz, setpoints 20–50 Hz. The layers should be separate nodes (module ros2-app-arch), and the last line of defense is the autopilot (simple avoidance / collision prevention) and the fence.
 
 {{diagram:planning-layers|The navigation layers and their rates; the last line of defense is the autopilot.}}
 
 ### Nav2 and drones
-Nav2 is the ROS 2 navigation stack: the BT navigator (behavior trees), planners (NavFn, Smac, Theta*), controllers (DWB, Regulated Pure Pursuit, MPPI, Graceful, Rotation Shim), costmap layers, the collision monitor, the velocity smoother, recovery behaviors (the `nav2_*` packages in the navigation2 repository). It is designed for ground robots (2D, nonholonomic models). For a multicopter at a constant altitude you can use it (a holonomic model, `cmd_vel` → GUIDED/Offboard velocities), but 3D planning, altitude and flight dynamics are outside its scope. Many drone projects take the costmap layers and the BT ideas from Nav2 and write their own planner or take one from research stacks (for example, EGO-Planner, Fast-Planner, for experienced users).
+Nav2 is the ROS 2 navigation stack:
+- the BT navigator (behavior trees)
+- planners (NavFn, Smac, Theta*)
+- controllers (DWB, Regulated Pure Pursuit, MPPI, Graceful, Rotation Shim)
+- costmap layers
+- the collision monitor
+- the velocity smoother
+- recovery behaviors (the `nav2_*` packages in the navigation2 repository)
+It is designed for ground robots (2D, nonholonomic models). For a multicopter at a constant altitude you can use it (a holonomic model, `cmd_vel` → GUIDED/Offboard velocities), but 3D planning, altitude and flight dynamics are outside its scope. Many drone projects take the costmap layers and the BT ideas from Nav2 and write their own planner or take one from research stacks (for example, EGO-Planner, Fast-Planner, for experienced users).
 
 ### From plan to setpoints
 1. A path in the `map` frame (ENU) → intermediate points every 1–3 m.
@@ -119,7 +136,14 @@ Nav2 is the ROS 2 navigation stack: the BT navigator (behavior trees), planners 
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_grid_planner.py
 ```
-Read `grid_planner.py`: inflation, the octile heuristic, the no-corner-cutting rule, shortcut. Add a test: the path with inflation is longer than the path without it, but not shorter than the straight line. Output on a clean examples tree (Python 3, pytest): `8 passed in 0.03s`; with your test it should become 9.
+Read `grid_planner.py`:
+- inflation
+- the octile heuristic
+- the no-corner-cutting rule
+- shortcut
+Add a test: the path with inflation is longer than the path without it, but not shorter than the straight line. Output on a clean examples tree (Python 3, pytest): `8 passed in 0.03s`; with your test it should become 9.
+
+**What you need and where to run it.** The commands go from the root of the course repository: `cd` takes you into the course's ROS 2 package, and its tests need only Python 3 and pytest, not ROS (`python3 -m pip install pytest` once). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. On Ubuntu, write `python3` instead of `python`: a plain `python` command exists only with the `python-is-python3` package. Your new test goes into `test/test_grid_planner.py` next to the existing ones, as one more `def test_…():` function; pytest finds it by the `test_` prefix and then prints `9 passed`.
 
 ### Step 2. Expanded cells, inflation, unknown cells, log-odds
 The script below goes next to the package (`examples/ros2-docker/ws/src/uav_ros2_labs/nav_lab.py`) and imports `inflate`, `shortcut`, `line_free`, `path_length` from it. It has its own search so that it can count expanded cells and vary the heuristic weight w: 0 is Dijkstra, 1 is A*, 2 is weighted A*. A 60 × 40 grid of 0.5 m cells (30 × 20 m), a wall at x = 30 from the bottom edge up to y = 29, a gap at the top.
@@ -209,6 +233,8 @@ for k, z in enumerate("HHHMM", 1):
     print(f"   beam {k} {'hit ' if z == 'H' else 'miss'}  L = {l:+.3f}  p = {1 - 1 / (1 + math.exp(l)):.3f}")
 ```
 
+**How to run it.** Save the block as `nav_lab.py` in `examples/ros2-docker/ws/src/uav_ros2_labs`, the step 1 folder that holds the `uav_ros2_labs` package and `test/`, and run `python3 nav_lab.py` there. It needs no ROS and nothing to install: the standard library plus `grid_planner.py`, which it imports from the package next to it. The "forest" is drawn with a fixed seed, so your output should match the one below digit for digit.
+
 Output (Python 3.13):
 
 ```text
@@ -266,6 +292,8 @@ OADJ State 0 point 0/0 OA -35.362542 149.165230
 OADJ State 2 point 1/4 OA -35.363023 149.165379
 OADJ State 2 point 2/4 OA -35.362780 149.165379
 ```
+
+**How to run it.** Run the commands from `examples/sitl-nav-labs`, with ArduCopter SITL built from the `Copter-4.7.2` tag as in `ap-sitl` and pymavlink installed; first `export ARDUPILOT=~/ardupilot` (your checkout), or `run_lab.sh` stops at once. A line that starts with `$` is a command you type, without the `$`; the lines under it are what it prints. The SITL run takes 1–2 minutes of real time, and `oadj.py` then reads the log that the run left in `sitl-run/oa/logs/`. Numbers move by a few per cent between runs, so compare yours with the pass criteria, not digit by digit. Run `oa_dijkstra_lab.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off.
 
 The `OADJ` log has four path points (`TotPoints = 4`, `State = 2` means a path was found; the `State = 0` record logs NOT_REQUIRED with the OA point equal to the goal itself, 80 m north: AP_OADijkstra writes the destination unchanged whenever no detour is needed, e.g. on the final straight leg after the last intermediate point); the intermediate points converted to meters are (26.49 m north, 13.53 m east) and (53.54, 13.53). Checking against the theory: the vertices of the square are moved out by 5/√2 = 3.54 m along each axis, so the plan (0, 0) → (26.46, 13.54) → (53.54, 13.54) → (80, 0) is 29.72 + 27.07 + 29.72 = 86.5 m long, and 87.0 m was measured.
 

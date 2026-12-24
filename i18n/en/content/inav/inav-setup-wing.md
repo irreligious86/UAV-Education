@@ -101,6 +101,8 @@ INAV 6.1.0 SITL
 [SOCKET] ::1 connected to UART1
 ```
 
+**Where you see this.** You type nothing here. When you press Start on the SITL tab of Configurator, these lines appear in the console window of that tab. Read them top to bottom: the version, `Configurator only` (no flight simulator is attached), whether `eeprom.bin` with the settings was loaded, and which TCP ports serve UART1 and UART2. The last line means that Configurator has connected to UART1. If you see `Unable to bind socket` instead, another SITL is already running: close it and press Start again. Next, the Mixer tab.
+
 For flight, use the profile “[Standard] RealFlight Flying Wing” (RealFlight with RealFlight Link enabled) or X-Plane with the “AR Wing” aircraft.
 
 ### Step 2. Platform and mixer
@@ -117,6 +119,8 @@ smix 2 2 0 -50 0 -1
 smix 3 2 1 50 0 -1
 save
 ```
+
+**Where to type this.** In the CLI tab of Configurator, prop off: paste the whole block and press Enter. The last line, `save`, stores it and reboots the board; this block and every other `set` block of this lab is entered the same way. `mmix` is the motor (one motor, throttle only), `smix` are the servo rules: rule number, servo number, input (0 roll, 1 pitch), rate in percent. Then go back to the Mixer tab: the diagram must show Flying Wing, and moving the sticks on the radio must move both elevons on the Outputs tab. The direction check itself is the table of step 6.
 
 Elevon 1 gets +50 % roll and +50 % pitch, elevon 2 gets −50 % roll and +50 % pitch: with full roll and full pitch the sum does not exceed 100 %. For an airplane with a tail the preset is “Airplane”: the elevator is 100 % pitch (servo 1), the ailerons are 100 % roll on servos 2 and 3, the rudder is 100 % yaw (servo 4). Check on the Mixer diagram which output the servo physically needs: in INAV 7+ the outputs of one timer must have the same function, and `timer_output_mode` switches a whole timer to AUTO, MOTORS, SERVOS or LED (an output for an LED strip).
 
@@ -147,6 +151,8 @@ elevon 12 deg -> 12.5 mm at trailing edge
 elevon 15 deg -> 15.5 mm at trailing edge
 ```
 
+**How to get these numbers.** The script is not part of the lesson, and you do not need it: it is one formula. In a terminal run `python3 -c "import math; [print(d, round(60*math.sin(math.radians(d)),1)) for d in (8,12,15)]"`, and it prints the same three pairs. Put your own elevon chord in millimetres instead of `60`. Each line reads as: this many degrees of throw is this many millimetres of movement at the trailing edge. Next, hold a ruler at the trailing edge, give full stick and compare with these numbers.
+
 Take the throws from the wing's manual; if there is none, the guideline for the first flight is ±12° in roll. Reduce them through `manual_roll_rate`/`manual_pitch_rate` for MANUAL and through `roll_rate`/`pitch_rate` for the stabilized modes. Do not cut `min`/`max` instead of the throws: then the sum of roll and pitch gets clipped.
 
 ### Step 7. Accelerometer, board alignment and CG
@@ -160,6 +166,8 @@ CG at 18% MAC: 133 mm from root LE
 CG at 20% MAC: 138 mm from root LE
 MAC = 229 mm at y = 276 mm, MAC LE = 92 mm behind root LE
 ```
+
+**How to read this output.** `wing_setup.py` is not shipped with the lesson; the output matters, and you can check it by hand with the aero-wing formulas. The last line comes first: the mean aerodynamic chord (MAC) is 229 mm long and its leading edge lies 92 mm behind the root leading edge. Each CG line is that 92 mm plus a share of the MAC, for example `92 + 0.18 × 229 ≈ 133` mm. All distances are measured along the root chord from its leading edge. Next, mark the three points on the root chord with a pencil.
 
 Mark 126–138 mm on the root chord and aim for 133 mm. Balance with the battery, GPS and camera installed; the forward end of the range is safer for the first flight.
 
@@ -179,7 +187,13 @@ set battery_capacity_critical = 900
 The calibration is done on hardware (Moving, B4). An example with the numbers from the script: multimeter 16.42 V, OSD 16.08 V, the old `vbat_scale` 1100 → 1100 × 16.42 / 16.08 = **1123**. After the flight, the flight controller counted 2860 mAh, the charger put in 3180 → 250 × 2860 / 3180 = **225**.
 
 ### Step 9. Modes and arming
-Modes (SITL verifies the assignments): ARM on a separate two-position switch; MANUAL on a separate switch, always available; ANGLE / NAV CRUISE / NAV RTH on a three-position switch; NAV LAUNCH on a separate switch (or `feature FW_LAUNCH`, and then the launch is enabled on every arm); AUTO TUNE and SERVO AUTOTRIM on a free channel (SERVO AUTOTRIM appears in the list only without `feature FW_AUTOTRIM`). Look up the reason for an arming block in `status` (inav-intro).
+Modes (SITL verifies the assignments):
+- ARM on a separate two-position switch
+- MANUAL on a separate switch, always available
+- ANGLE / NAV CRUISE / NAV RTH on a three-position switch
+- NAV LAUNCH on a separate switch (or `feature FW_LAUNCH`, and then the launch is enabled on every arm)
+- AUTO TUNE and SERVO AUTOTRIM on a free channel (SERVO AUTOTRIM appears in the list only without `feature FW_AUTOTRIM`)
+Look up the reason for an arming block in `status` (inav-intro).
 
 ### Step 10. Failsafe
 ```
@@ -246,7 +260,13 @@ Safety: the prop stays off until F2. Connect the battery only while holding the 
 - **F5. RTH and the loiter.** Fly 200–300 m away at an altitude of 40 m and activate NAV RTH: the wing climbs to 50 m, turns around and loiters over home. Measure the radius on the OSD (the distance to home oscillates around 60 m). Then run the failsafe test per `f-safety` stage 4: first trigger the FAILSAFE mode from a switch and confirm RTH, then turn the radio off at 150–300 m with the flight path clear of people; RTH must activate by itself. Abort: if RTH has not started within 2 s, or the wing heads away or toward people, turn the radio on and take MANUAL.
 - **F6. Backup.** Download the blackbox log, take a `diff all` after autotune and autotrim, and save both next to the servo table.
 
-What you should get: a servo table without a single reversal in the result column; the CG within 126–138 mm; a voltage error < 0.05 V/cell; mAh within 5 % of the charger; the launch log shows the throw, the 0.5 s delay and the throttle going to 1700; an RTH loiter with a radius of 60 ± 15 m.
+What you should get:
+- a servo table without a single reversal in the result column
+- the CG within 126–138 mm
+- a voltage error < 0.05 V/cell
+- mAh within 5 % of the charger
+- the launch log shows the throw, the 0.5 s delay and the throttle going to 1700
+- an RTH loiter with a radius of 60 ± 15 m
 
 Self-check: the lab is done when:
 - **SITL:** the file `inav-wing-sitl.txt` holds a `diff all` with `platform_type = AIRPLANE`, four `smix` rules, `failsafe_procedure = RTH`, `failsafe_throttle_low_delay = 0`, `nav_rth_allow_landing = NEVER` and the autolaunch settings; the CG (15–20 % MAC) and the throws in mm are calculated (for the wing from the example these are 126–138 mm and 8.4 / 12.5 / 15.5 mm for 8° / 12° / 15°); if you have RealFlight/X-Plane, an autolaunch log and a recording of the loiter over home are saved;

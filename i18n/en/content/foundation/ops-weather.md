@@ -55,6 +55,7 @@ A propeller's thrust is proportional to the air density ρ, and the power needed
 
 ### Cold and batteries
 - The internal resistance of lithium cells grows several times in the cold: under load the voltage sags more, the flight controller sees “low voltage” sooner, and the capacity actually delivered falls.
+- How much: a battery that gives 100 % of its capacity at 27 °C typically gives only about 50 % at −18 °C (BU-501); the capacity comes back when the cells warm up.
 - Rules: keep batteries warm (an inside pocket, an insulated bag, a heat pack) at 20–25 °C before takeoff; for the first 30–60 s hover at low throttle while the cells warm up from their own current; do not lower the voltage warning threshold “so it stops beeping”; plan the flight time 20–30 % shorter than in summer (the 30–60 s and 20–30 % are course guidelines; the loss depends on the cell temperature and chemistry, so check the mAh the charger puts back after a winter flight).
 - **Do not charge** LiPo when cold (below ~5–10 °C: the threshold depends on the manufacturer, Gens Ace says 10 °C, see f-power), because lithium plates on the anode, the cell degrades and becomes dangerous.
 - Mechanics and electronics: thickened grease, brittle plastic, condensation when you bring a cold aircraft into the warmth; let it warm up in a closed case before powering it on.
@@ -77,7 +78,13 @@ METAR XXXX 081230Z 27012G22KT 9999 BKN015 04/01 Q1013
 The wind at flight altitude comes from the winds-aloft forecast (weather services with a breakdown by levels, or the wind at 925 hPa ≈ 750 m) and, above all, from an anemometer at the site.
 
 ### The “go / no-go” sheet
-Numbers in advance, not on site: the gust limit for the aircraft, the minimum battery temperature at takeoff, the minimum temperature/dew point spread (start at no less than 3 °C: at 0–2 °C fog and icing are likely, 3 °C is already “damp”, as the signs above show; course guideline), visibility (visual line of sight per your country's rules), and no precipitation. The decision is made before leaving and confirmed at the site with an anemometer.
+Numbers in advance, not on site:
+- the gust limit for the aircraft
+- the minimum battery temperature at takeoff
+- the minimum temperature/dew point spread (start at no less than 3 °C: at 0–2 °C fog and icing are likely, 3 °C is already “damp”, as the signs above show; course guideline)
+- visibility (visual line of sight per your country's rules)
+- no precipitation
+The decision is made before leaving and confirmed at the site with an anemometer.
 
 ### Place in the system
 
@@ -118,11 +125,19 @@ print(f"DA {da:.0f} m, ρ/ρ0 {r:.2f}, thrust {r:.0%}, hover power {1 / r ** 0.5
 # DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%
 ```
 
+**How to run it.** Save the block as `density_alt.py` and run `python3 density_alt.py`; it needs only Python 3. As written it computes the reference case, 2000 m and +30 °C, and prints the line in its last comment. For your own site, change the two numbers in `density_alt(2000, 30)`: the field elevation in metres and the outside air temperature in °C. `thrust` is the share of its sea-level thrust that the same propeller gives at the same rpm, and `hover power` is how much power the hover takes compared with sea level.
+
 ### Step 4. Decoding a report
 Take the current METAR and TAF of the nearest aerodrome, decode them item by item, convert the wind to m/s, assess the risk of fog and icing from the temperature/dew point spread.
 
 ### Step 5. Your own “go / no-go” sheet
-Fill it in for your aircraft: gust limit, battery temperature, dew point, visibility, precipitation. Attach it to the field trip checklist (the “Field operations” module).
+Fill it in for your aircraft:
+- gust limit
+- battery temperature
+- dew point
+- visibility
+- precipitation
+Attach it to the field trip checklist (the “Field operations” module).
 
 Self-check: the lab is done when the wind-by-height table is calculated, and the formula was first checked on the example from the theory (7 m/s at 10 m → ≈ 9.7 m/s at 100 m with α = 1/7; gusts from the report or ×1.3–1.5 over the mean); your aircraft's gust limit is derived as 50–60 % of its maximum horizontal speed and confirmed by a log (hover throttle in wind below ~70 %); the density altitude and thrust loss are calculated for two cases, and the script on the reference 2000 m and +30 °C prints `DA 3025 m, ρ/ρ0 0.74, thrust 74%, hover power 116%`; the report is decoded by the same items as the METAR example (wind and gusts in m/s, visibility, clouds, temperature and dew point, pressure), and a conclusion about fog and icing is written down from the temperature/dew point spread; every line of the “go / no-go” sheet has a number in it.
 
@@ -144,10 +159,11 @@ Self-check: the lab is done when the wind-by-height table is calculated, and the
   - What to do: move the takeoff point to the windward side or several obstacle heights away.
 
 ## references
-- WMO — Manual on Codes (METAR/TAF code forms) | https://library.wmo.int/idurl/4/35713 | primary | A
+- WMO — Manual on Codes (METAR/TAF code forms) | https://library.wmo.int/records/item/35713-manual-on-codes-international-codes-volume-i-1 | primary | A
 - NOAA Aviation Weather Center — decoded METAR/TAF | https://aviationweather.gov/data/metar/ | primary | A
 - NASA — Earth Atmosphere Model (standard atmosphere) | https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html | primary | B
 - FAA — Pilot's Handbook of Aeronautical Knowledge (Weather Theory, Density Altitude) | https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak | primary | A
+- Battery University — BU-501: Discharging at High and Low Temperatures (capacity at −18 °C about 50 % of that at 27 °C; accessed 2026-12-20) | https://batteryuniversity.com/article/bu-501-discharging-at-high-and-low-temperatures | secondary | B
 
 ## checklist
 - I calculate the wind at the working altitude from the wind at 10 m and account for gusts

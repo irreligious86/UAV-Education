@@ -95,7 +95,7 @@ The input is a map of the flight from the pilot's position: the azimuth spread �
 | Source | Example | What to configure and check |
 |---|---|---|
 | MAVLink | ArduPilot AntennaTracker 4.7.3 firmware on a separate flight controller with servos | `SYSID_TARGET` (0 = auto detect); its own position from a GPS or `START_LATITUDE`/`START_LONGITUDE`; `SERVO_YAW_TYPE`/`SERVO_PITCH_TYPE`: 0 Position, 1 OnOff, 2 ContinuousRotation; `YAW_RANGE` 360, `PITCH_MIN`/`PITCH_MAX` −90/90; targets closer than `DISTANCE_MIN` = 5 m are not tracked |
-| CRSF through the ELRS Backpack | a tracker with a Backpack receiver (example: Sentinel) | `Backpack → Telemetry = ESPNOW` (ELRS 3.4+); the aircraft's GPS arrives in the transmitter's telemetry; the tracker within 10 m of the module, preferably 5 m; Telem Ratio from 1:2 to 1:16 |
+| CRSF through the ELRS Backpack | a tracker with a Backpack receiver (example: Sentinel) | `Backpack → Telemetry = ESPNOW` (ELRS 3.4+); the aircraft's GPS arrives in the transmitter's telemetry; the tracker within 10 m of the module, preferably 5 m; Telem Ratio 1:2 or 1:4 at 50–100 Hz packet rates, 1:2 to 1:8 at 250 Hz and above |
 | INAV analog video | Sentinel reading an OSD line | `osd_telemetry = ON` (default `OFF`) |
 
 How to check: carry the aircraft in a circle at 50–100 m and the tracker keeps it in the beam; at the far point compare the RSSI with the patch and with the omnidirectional antenna: for 8 and 2 dBi expect about +6 dB. A relay is needed only when the aircraft is beyond the pilot's radio line of sight, and that is almost always beyond visual line of sight too, i.e. BVLOS with a separate authorization (`f-regulations`).
@@ -118,7 +118,13 @@ How to check: carry the aircraft in a circle at 50–100 m and the tracker keeps
 > - **Safety:** change antennas only with the VTX or transmitter off — a VTX without an antenna can burn out; range test — props off, battery connected and the vehicle can be armed from the radio
 
 ### Step 1. Inventory
-For each antenna on the aircraft and on the ground: band, type, polarization (and the hand of circular), gain, connector (SMA/RP-SMA, U.FL/MMCX). Check that the polarizations match in each link.
+For each antenna on the aircraft and on the ground:
+- band
+- type
+- polarization (and the hand of circular)
+- gain
+- connector (SMA/RP-SMA, U.FL/MMCX)
+Check that the polarizations match in each link.
 
 ### Step 2. Orientation
 Draw the patterns (the dipole donut, the patch sector) projected onto the aircraft in typical attitudes: hover, a 45° bank, 1 km out at a height of 100 m (elevation angle ~6°). Make sure that in every attitude both ends "see" each other outside a null.

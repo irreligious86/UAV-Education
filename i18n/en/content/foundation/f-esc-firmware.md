@@ -253,7 +253,13 @@ If the battery flew off or came unclipped, everything goes silent: the ESC has n
 > - **Safety:** props off for passthrough and after flashing; in flight nobody within 15 m (30 m for 7″ and larger), PREARM on 7″+; abort: land and disarm on desync, motor twitch, ESC overheat; touch motors only after disconnecting the battery
 
 ### Step 1. Inventory
-Props off: passthrough needs the battery connected, and ESC Configurator can spin the motors. Through passthrough, read each ESC: firmware and version, layout/target, PWM frequency, timing, direction. Write the table into the aircraft's spec sheet.
+Props off: passthrough needs the battery connected, and ESC Configurator can spin the motors. Through passthrough, read each ESC:
+- firmware and version
+- layout/target
+- PWM frequency
+- timing
+- direction
+Write the table into the aircraft's spec sheet.
 
 ### Step 2. Bidir DShot and RPM
 If the firmware supports it, enable bidirectional DShot and the number of poles in the flight controller. Betaflight: the Motors tab, with the motors spun up (without props), shows RPM and the error percentage. Write down the eRPM and the mechanical RPM at 10 % throttle, check the conversion formula with your number of poles.

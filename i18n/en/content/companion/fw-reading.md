@@ -59,7 +59,10 @@ Checking against theory: in `AC_PID::update_all()`, see that D is the derivative
 
 ### A minimal patch and SITL
 Betaflight: `make SITL` builds the firmware for Linux (`obj/main/betaflight_SITL.elf`), which talks to a simulator (RealFlight/gazebo over UDP) or simply lets you connect the Configurator over TCP: changes to CLI/parameter logic can be checked without hardware; for PID logic there are unit tests in `src/test/unit/` (`make test`, gtest), for example `pid_unittest.cc`.
-ArduPilot: `Tools/autotest/sim_vehicle.py -v ArduCopter --console --map` builds and starts SITL; patch → rebuild → SITL flight → log; autotests in `Tools/autotest/arducopter.py` (`./Tools/autotest/autotest.py build.Copter test.Copter.<Test>`).
+ArduPilot:
+- `Tools/autotest/sim_vehicle.py -v ArduCopter --console --map` builds and starts SITL
+- patch → rebuild → SITL flight → log
+- autotests in `Tools/autotest/arducopter.py` (`./Tools/autotest/autotest.py build.Copter test.Copter.<Test>`)
 
 A minimal change for the lab (safe and testable): add a GCS message or a log field (ArduPilot: `gcs().send_text(MAV_SEVERITY_INFO, ...)` on an event; Betaflight: a new `DEBUG_` mode with your own value), or change a parameter limit or default and see the effect in SITL.
 

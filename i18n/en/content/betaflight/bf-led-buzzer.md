@@ -67,7 +67,14 @@ The behavior of the functions in STATUS:
 ### The palette and `mode_color`
 `color <i> <h>,<s>,<v>`: i 0…15, H 0…359, S and V 0…255. Saturation is **inverted** (`hsvToRgb24()`: `sat = 255 − s`): S = 0 is the pure color, 255 is white. That is why WHITE = `0,255,255` and RED = `0,0,255`. A number out of range is an error, and the color is zeroed to black. The defaults: 0 BLACK, 1 WHITE, 2 RED, 3 ORANGE, 4 YELLOW, 5 LIME_GREEN, 6 GREEN, 7 MINT_GREEN, 8 CYAN, 9 LIGHT_BLUE, 10 BLUE, 11 DARK_VIOLET, 12 MAGENTA, 13 DEEP_PINK, 14–15 black.
 
-`mode_color <mode> <function> <color>`: modes 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × directions 0–5: the colors for `F` (priority HEADFREE, MAG, HORIZON, ANGLE, otherwise ORIENTATION; BARO is not used). The ORIENTATION defaults: N WHITE, E DARK_VIOLET, S RED, W DEEP_PINK, U BLUE, D ORANGE. `mode_color 6 <0…7> <color>` sets the special colors: disarmed, armed, animation, background, blink background, GPS no satellites / no fix / fix. `mode_color 7 0 <channel>` sets the channel of the `T` overlay (3 by default, throttle).
+`mode_color <mode> <function> <color>`: modes 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × directions 0–5: the colors for `F` (priority HEADFREE, MAG, HORIZON, ANGLE, otherwise ORIENTATION; BARO is not used). The ORIENTATION defaults:
+- N WHITE
+- E DARK_VIOLET
+- S RED
+- W DEEP_PINK
+- U BLUE
+- D ORANGE
+`mode_color 6 <0…7> <color>` sets the special colors: disarmed, armed, animation, background, blink background, GPS no satellites / no fix / fix. `mode_color 7 0 <channel>` sets the channel of the `T` overlay (3 by default, throttle).
 
 ### Profiles and brightness
 - **STATUS** (the default): everything above.
@@ -91,7 +98,11 @@ The mask of disabled conditions is stored in `beeper_off_flags`, but it is not a
 - `beeper -NAME` disables, `beeper NAME` enables, `beeper -ALL` / `beeper ALL` act on all at once; in a `diff` a disabled condition looks like `beeper -RX_LOST`.
 - The name is compared **by prefix, case-insensitively**, and the first match in the table is taken: `beeper -RX` will disable RX_LOST.
 
-Modes on switches (`aux`, ids per `msp_box.c`): **13 BEEPER**: while it is active, `beeperUpdate()` requests RX_SET every 10 ms, and the beeper sounds continuously 0.1 s / 0.1 s; **52 BEEPER MUTE**: `beeper()` immediately silences everything, including RX_LOST, and with it the RX_LOST beacon; the RX_SET beacon in 2025.12 (the BEEPER switch with the link alive) is not silenced by MUTE; **37 GPS BEEP SATELLITE COUNT**: the number of satellites (with the GPS feature); **15 LEDLOW**: turns the strip off.
+Modes on switches (`aux`, ids per `msp_box.c`):
+- **13 BEEPER**: while it is active, `beeperUpdate()` requests RX_SET every 10 ms, and the beeper sounds continuously 0.1 s / 0.1 s
+- **52 BEEPER MUTE**: `beeper()` immediately silences everything, including RX_LOST, and with it the RX_LOST beacon; the RX_SET beacon in 2025.12 (the BEEPER switch with the link alive) is not silenced by MUTE
+- **37 GPS BEEP SATELLITE COUNT**: the number of satellites (with the GPS feature)
+- **15 LEDLOW**: turns the strip off
 
 ### Conditions, priorities, sound
 The mask bit = `1 << (number in beeperMode_e − 1)` (`BEEPER_GET_FLAG`), not the row number in the table. The priority is the second field of `beeperTable[]`, 0 being the highest. The sound comes from the `beep_*` arrays (the unit is 10 ms): “+500 −500” is 500 ms of sound, 500 ms of pause; there is no repeat inside a sequence, the calling code repeats it. The table is the output of the step 6 script on the 4.5.3 and 2025.12.5 sources.
@@ -224,7 +235,7 @@ The search procedure:
 ## practice
 > **Lab card**
 > - **Goal:** use ports of the firmware logic to take apart `led` lines, colors, the current budget, beeper masks and the RX_LOST and beacon timeline, build a strip and beeper config and check it on the bench
-> - **Equipment and software:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), the 4.5 and 2025.12 sources; your aircraft with a strip and a beeper, a multimeter, an ammeter, a separate BEC if there is a shortfall
+> - **Equipment and software:** Python 3, the scripts `examples/bf-led-buzzer/led_lab.py` and `lab2.py`, the 4.5.5 and 2025.12.5 sources; your aircraft with a strip and a beeper, a multimeter, an ammeter, a separate BEC if there is a shortfall
 > - **Input data:** the `led` lines of the layout from the theory; the example BEC of 2 A and 0.9 A of other loads; the “20 mA per channel at 255” model; `failsafe_delay` = 15
 > - **Steps:** 1–6, calculation in Python (`led`, grid, current, masks, timeline, `rxfail`); 7, config; hardware: 1–7, bench without props (continuity, timers, current, beeper, beacon, `rxfail`, profiles); the flight is optional, at night
 > - **Expected result:** the script output in your notes; the worst-case current and BEC margin for your layout; `timer show` / `dma show`; current measured at 100 and 30 %; the RX_LOST, beacon, BEEPER MUTE and `rxfail` signals written down
@@ -232,12 +243,15 @@ The search procedure:
 > - **Typical errors:** “SE” gives violet (`F` takes the first direction bit); `0,0::C:0` cuts the strip short; `beeper -RX` disabled the needed signal; the LED on a motor timer (the ESC beeps “no signal”); 5 V sag (a reboot on white)
 > - **Safety:** props off, battery through a current limiter; continuity checks before power; abort on: smell, hot strip or BEC, FC reboot, 5 V below 4.75 V, a motor twitch or hot motors after the beacon, another mode on in the rxfail test; flight: at night at 30 % brightness, only where allowed, a site known in daylight, nobody within 30 m, an observer, land on any warning
 
-Betaflight SITL cannot be built here, and SITL has no strip or beeper anyway. The main path is two scripts (the course working folder, stage 6): `bf-led-buzzer.led_lab.py` (steps 1–5) and `bf-led-buzzer.lab2.py` (step 6). The tables are taken from the source, and the logic repeats the firmware. The current is the model “20 mA per channel at 255”; on hardware it is checked with an ammeter.
+Betaflight SITL cannot be built here, and SITL has no strip or beeper anyway. The main path is two Python scripts from the course repository: `examples/bf-led-buzzer/led_lab.py` (steps 1–5) and `examples/bf-led-buzzer/lab2.py` (step 6); their shared module `bfsrc.py` lies next to them. The scripts hold no firmware tables: they read the tables from the Betaflight source you download and repeat the firmware's logic on them. The current is the model “20 mA per channel at 255”; on hardware it is checked with an ammeter.
 
-The output of steps 1–5 was captured on the source of the `4.5-maintenance` branch (commit `7dcc851`). Its `version.h` already says 4.5.6, but there is no such release: the latest release of the branch is 4.5.5. The `src/` code matches it except for the version number in `version.h`; apart from that only build files differ. From here on in the module this tree is called “4.5-maintenance”. The second argument of the script, the 2025.12 tree, is needed only for the comparison line in step 4. The parsing of `led`, the palette and the masks are computed the same way in 2025.12; what differs is the table of beeper conditions, the three new base functions of the strip (`P`, `E`, `U`), and the beacon timing and the RX_LOST condition in step 5 (covered in the theory). Step 6 was captured on 4.5.3 and 2025.12.5: the script reads `io/beeper.h`, `io/beeper.c`, `cli/cli.c`, `rx/rx.h`, and ports the logic of `flight/failsafe.c` and `rx/rx.c` by hand; beeper.c/.h, failsafe.c, rx.c/.h are the same in 4.5.3 and 4.5.5 (cli.c differs, but not in the `rxfail` code).
+**How to repeat it.** You need only Python 3; nothing to install. The sources of the two versions (nothing to build): `git clone --depth 1 --branch 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5` (about 170 MB) and `git clone --depth 1 --branch 2025.12.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-2025.12` (about 250 MB). From the folder that holds `examples/`, run the two commands below. The first prints five sections, `== Step 1` … `== Step 5`, one per step, and with `--svg grid.svg` draws the layout with its colours into the file `grid.svg` (open it in a browser). The second prints the five sections of step 6. Each output block below is a piece of that output, and after the block it says how to read it.
+
+The output of steps 1–5 was captured on the source of the `4.5-maintenance` branch (commit `7dcc851`). Its `version.h` already says 4.5.6, but there is no such release: the latest release of the branch is 4.5.5. The `src/` code matches it except for the version number in `version.h`; apart from that only build files differ. From here on in the module this tree is called “4.5-maintenance”. The second argument of the script, the 2025.12 tree, is needed only for the comparison line in step 4. The parsing of `led`, the palette and the masks are computed the same way in 2025.12; what differs is the table of beeper conditions, the three new base functions of the strip (`P`, `E`, `U`), and the beacon timing and the RX_LOST condition in step 5 (covered in the theory). Step 6 was captured on 4.5.3 and 2025.12.5: the script reads `io/beeper.h`, `io/beeper.c`, `cli/cli.c`, `rx/rx.h`, and ports the logic of `flight/failsafe.c` and `rx/rx.c` by hand; beeper.c/.h, failsafe.c, rx.c/.h are the same in 4.5.3 and 4.5.5 (cli.c differs, but not in the `rxfail` code). To repeat it, take the 4.5.5 release: on it, on 4.5.3 and on 4.5-maintenance the output of both scripts is the same.
 
 ```
-python3 -I bf-led-buzzer.led_lab.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main --svg grid.svg
+python3 -I examples/bf-led-buzzer/led_lab.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main --svg grid.svg
+python3 -I examples/bf-led-buzzer/lab2.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main
 ```
 
 ### Step 1. Parsing `led` lines
@@ -258,9 +272,9 @@ The core is a port of `parseLedStripConfig()`:
 ```
 
 ```text
-led 3 14,1:EN:FW:0       -> 0x0C0401E1  prints 'led 3 14,1:NE:FW:0'
-led 4 14,14:SE:FW:0      -> 0x180401EE  prints 'led 4 14,14:ES:FW:0'
-led 10 0,0::C:0          -> 0x00000000  prints 'led 10 0,0::C:0'
+led 3 14,1:EN:FW:0     -> 0x0C0401E1  prints 'led 3 14,1:NE:FW:0'
+led 4 14,14:SE:FW:0    -> 0x180401EE  prints 'led 4 14,14:ES:FW:0'
+led 10 0,0::C:0         -> 0x00000000  prints 'led 10 0,0::C:0'
 strip length = 10 (updateLedCount stops at the first all-zero entry; led 10 0,0::C:0 is that terminator)
   1,1:NW:FCW:0           -> '1,1:NW:CW:0'  packed 0x24040011
   17,1::C:2              -> '1,1::C:2'  packed 0x00800011
@@ -280,6 +294,7 @@ The layout: 0–3 on the front arms (NW/NE), 4–7 on the rear ones, 8–9 in th
   led 8: fn L dirs    hsv (120, 0, 255) -> rgb (0, 255, 0)   20.0 mA
   total 380 mA (model, 20 mA per channel at 255)
   L function at battery  20 %: hue   0 -> rgb (255, 0, 0)
+  L function at battery  60 %: hue  60 -> rgb (255, 255, 0)
 quadrants (updateDimensions): north y<=7, south y>=8, west x<=7, east x>=8
 ```
 
@@ -304,6 +319,8 @@ A 2 A BEC and 0.9 A of other loads are an example; substitute your own. Calculat
 Bit = `1 << (enum − 1)` per `beeperMode_e`, not per the table:
 
 ```text
+    'beeper -GYRO' -> Disabled GYRO_CALIBRATED
+    'beeper -ON_USB' -> Disabled ON_USB
     'beeper -RX' -> Disabled RX_LOST
     'beeper -ARM' -> Disabled ARMING
   beeper_off_flags = 0x00020013 -> off: ['GYRO_CALIBRATED', 'RX_LOST', 'ARMING', 'ON_USB']
@@ -313,7 +330,7 @@ Bit = `1 << (enum − 1)` per `beeperMode_e`, not per the table:
   2025.12: removed ['CRASH_FLIP', 'RC_SMOOTHING_INIT_FAIL'], added ['CRASHFLIP']; ARMING_GPS_NO_FIX bit 23 -> 22
 ```
 
-`beeper -RX`, typed “for short”, disabled the most needed signal. Masks are not portable between 4.5 and 2025.12; carry them over by names (and remember that the name CRASH_FLIP is written CRASHFLIP in 2025.12).
+The first two commands (`-GYRO`, `-ON_USB`) are as in a typical `diff` of a racing aircraft. `beeper -RX`, typed “for short”, disabled the most needed signal. Masks are not portable between 4.5 and 2025.12; carry them over by names (and remember that the name CRASH_FLIP is written CRASHFLIP in 2025.12).
 
 ### Step 5. The RX_LOST and beacon timeline
 A model of `beeperUpdate()` at 100 Hz, with `beacon RX_LOST` enabled; “TX off” is the moment the firmware recognized the signal loss:
@@ -322,15 +339,15 @@ A model of `beeperUpdate()` at 100 Hz, with `beacon RX_LOST` enabled; “TX off�
   A) never armed since power-up, TX off at 0 s: buzzer starts 0 times, DShot beacons 0
   B) armed 0 s, disarmed 1.0 s, TX off 1.5 s: buzzer on at [1.5, 2.51, 3.52, 4.53, 5.54] s
      DShot beacon at [2.5, 3.51, 4.52, 5.53] s (guard 1200 ms after disarm, interval > 950 ms)
-  C) armed and TX off at 1.5 s (still armed): buzzer 2 starts, DShot beacons 0 (motors running)
-  D) BEEPER switch on, disarmed: buzzer on at [0.0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.26, 1.47] ... s
-     DShot beacon at [0.0, 0.52, 1.04, 1.57, 2.09, 2.62] s (interval > 450 ms)
+  C) armed and TX off at 1.5 s (stays armed in this model): buzzer 5 starts, DShot beacons 0 (motors running)
+  D) BEEPER switch on at 0 s, disarmed: buzzer on at [0.0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.26, 1.47] ... s
+     DShot beacon at [0.0, 0.52, 1.04, 1.57, 2.09, 2.62] ... s (beacon RX_SET on, interval > 450 ms)
 ```
 
 A, “turned the radio off on the bench, and it is silent”: there was no arm. B: the first beacon no sooner than 2.2 s (disarm + 1.2), then once per ~1 s. C: no beacon while armed. D: the BEEPER switch gives a beacon every ~0.52 s.
 
 ### Step 6. Conditions, `rxfail` and “who beeps after a crash”
-The script takes the beeper tables from both trees and ports `cliRxFailsafe()`, `beeper()`, `beeperUpdate()` (both versions), the RX_LOST condition and the 300 ms channel hold. It uses 10 ms ticks, `failsafe_delay` = 15 and both `beacon` conditions enabled. Section 1 of the output is the condition table in the theory, section 5 is the BEC example from “The strip hardware” (16 white LEDs, +140 mA against the 220 needed). To run it: `python3 -I bf-led-buzzer.lab2.py <4.5>/src/main <2025.12>/src/main`. Sections 2–4:
+The script takes the beeper tables from both trees and ports `cliRxFailsafe()`, `beeper()`, `beeperUpdate()` (both versions), the RX_LOST condition and the 300 ms channel hold. It uses 10 ms ticks, `failsafe_delay` = 15 and both `beacon` conditions enabled. Section 1 of the output is the condition table in the theory, section 5 is the BEC example from “The strip hardware” (16 white LEDs, +140 mA against the 220 needed). To run it: the second command at the start of the practice. Sections 2–4:
 
 ```text
 == 2. beeper_off_flags
@@ -339,33 +356,32 @@ The script takes the beeper tables from both trees and ports `cliRxFailsafe()`, 
   decode 0x00400000: 4.5 ['RC_SMOOTHING_INIT_FAIL']  2025.12 ['ARMING_GPS_NO_FIX']
 
 == 3. rxfail (index 0..3 = roll, pitch, yaw, throttle; AUXn = 3 + n)
-  rxfail 10            -> rxfail 10 h
-  rxfail 10 a          -> ###ERROR IN rxfail: PARSING FAILED###
-  rxfail 10 s          -> ###ERROR IN rxfail: INVALID ARGUMENT COUNT###
-  rxfail 10 s 2000     -> rxfail 10 s 2000
-  rxfail 7 s 1990      -> rxfail 7 s 1975
-  rxfail 7 s 2500      -> rxfail 7 s 2250
-  rxfail 3 a           -> rxfail 3 a
-  rxfail 10 h 2000     -> ###ERROR IN rxfail: PARSING FAILED###
-  rxfail 18 h          -> ###ERROR IN rxfail: CHANNEL NOT BETWEEN 0 AND 17###
+  rxfail 10           -> rxfail 10 h
+  rxfail 10 a         -> ###ERROR IN rxfail: PARSING FAILED###
+  rxfail 10 s         -> ###ERROR IN rxfail: INVALID ARGUMENT COUNT###
+  rxfail 10 s 2000    -> rxfail 10 s 2000
+  rxfail 7 s 1990     -> rxfail 7 s 1975
+  rxfail 7 s 2500     -> rxfail 7 s 2250
+  rxfail 3 a          -> rxfail 3 a
+  rxfail 10 h 2000    -> ###ERROR IN rxfail: PARSING FAILED###
+  rxfail 18 h         -> ###ERROR IN rxfail: CHANNEL NOT BETWEEN 0 AND 17###
 
-== 4. beeper arbitration after link loss (10 ms ticks, failsafe_delay 15, beacon RX_LOST and RX_SET enabled)
+== 4. who beeps after link loss (12 s, 10 ms ticks, failsafe_delay 15, beacon RX_LOST and RX_SET on)
   A crash, disarm 0 s, TX off 2 s, battery, no USB
-    4.5      buzzer: first 3.49 s, sequences ['RX_LOST'] x9 in 12 s; DShot beacons 9 first (3.49, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from None
-    2025.12  buzzer: first 3.49 s, sequences ['RX_LOST'] x9 in 12 s; DShot beacons 19 first (3.49, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from None
+    4.5      buzzer: first 3.5 s, sequences RX_LOST x9; DShot beacons 9, first 3.5 s (RX_LOST); strip 4 Hz (RACE/BEACON) from -
+    2025.12  buzzer: first 3.5 s, sequences RX_LOST x9; DShot beacons 19, first 3.5 s (RX_LOST); strip 4 Hz (RACE/BEACON) from -
   B FC rebooted on impact: boot 0 s, no link, never armed
-    4.5      buzzer: first None s, sequences [] x0 in 12 s; DShot beacons 0 first None; strip 4 Hz (RACE/BEACON) from None
-    2025.12  buzzer: first 5.01 s, sequences ['RX_LOST'] x7 in 12 s; DShot beacons 16 first (5.01, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from None
+    4.5      buzzer: first -, sequences - x0; DShot beacons 0, first -; strip 4 Hz (RACE/BEACON) from -
+    2025.12  buzzer: first 5.01 s, sequences RX_LOST x7; DShot beacons 16, first 5.01 s (RX_LOST); strip 4 Hz (RACE/BEACON) from -
   C = B + rxfail <BEEPER ch> s 2000
-    4.5      buzzer: first 0.3 s, sequences ['RX_SET'] x56 in 12 s; DShot beacons 21 first (1.24, 'RX_SET'); strip 4 Hz (RACE/BEACON) from 0.3
-    2025.12  buzzer: first 0.3 s, sequences ['RX_LOST', 'RX_SET'] x30 in 12 s; DShot beacons 16 first (5.01, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from 0.3
+    4.5      buzzer: first 0.3 s, sequences RX_SET x56; DShot beacons 21, first 1.24 s (RX_SET); strip 4 Hz (RACE/BEACON) from 0.3 s
+    2025.12  buzzer: first 0.3 s, sequences RX_LOST+RX_SET x30; DShot beacons 16, first 5.01 s (RX_LOST); strip 4 Hz (RACE/BEACON) from 0.3 s
   D bench: USB in, never armed, TX off 2 s
-    4.5      buzzer: first None s, sequences [] x0 in 12 s; DShot beacons 0 first None; strip 4 Hz (RACE/BEACON) from None
-    2025.12  buzzer: first None s, sequences [] x0 in 12 s; DShot beacons 0 first None; strip 4 Hz (RACE/BEACON) from None
-
+    4.5      buzzer: first -, sequences - x0; DShot beacons 0, first -; strip 4 Hz (RACE/BEACON) from -
+    2025.12  buzzer: first -, sequences - x0; DShot beacons 0, first -; strip 4 Hz (RACE/BEACON) from -
 ```
 
-How to read it. A: RX_LOST starts 1.49 s after the last packet (that is `failsafe_delay`, not 100 ms), and there are 9 beacons in 8.5 s in 4.5 and 19 in 2025.12 (the intervals from the theory). B: the FC reboot erased WAS_EVER_ARMED, so 4.5 is silent; 2025.12 starts at 5 s, when failsafe monitoring turns on. C: `rxfail … s 2000` on the BEEPER channel gives sound and the strip from 0.3 s in both versions; the RX_SET beacon in 4.5 from 1.24 s (the 1.2 s guard from boot), while in 2025.12 the motors wait for RX_LOST, because the RX_SET beacon needs a live link. D: on USB nothing beeps. Section 3: AUX does not accept `a`, and the value is quantized down in steps of 25 and clipped at 2250.
+How to read it. A: RX_LOST starts at 3.5 s: the last packet came at 1.99 s, and the firmware waits for more than `failsafe_delay` = 1.5 s (not 100 ms), and there are 9 beacons in 8.5 s in 4.5 and 19 in 2025.12 (the intervals from the theory). B: the FC reboot erased WAS_EVER_ARMED, so 4.5 is silent; 2025.12 starts at 5 s, when failsafe monitoring turns on. C: `rxfail … s 2000` on the BEEPER channel gives sound and the strip from 0.3 s in both versions; the RX_SET beacon in 4.5 from 1.24 s (the 1.2 s guard from boot), while in 2025.12 the motors wait for RX_LOST, because the RX_SET beacon needs a live link. D: on USB nothing beeps. Section 3: AUX does not accept `a`, and the value is quantized down in steps of 25 and clipped at 2250.
 
 ### Step 7. The config
 ```
@@ -398,13 +414,13 @@ The layout is the same as in the theory and in `bf-modes-osd`. The other `led` l
 **Flight** (optional, at night, brightness 30 %; only where night flight is allowed, `f-regulations`, at a site known in daylight, nobody within 30 m, with an observer; land on any warning): 2 min of hover; the voltage sag in the OSD is no more than without the strip + 0.1 V (a course guideline).
 
 Self-check: the lab is complete when:
-- (calculation) the first script has been run on the source (write down the version), the output of steps 1–5 is saved in your notes and matches the output in the module (on 4.5-maintenance: `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`), and you have written down in your own words why “SE” gave violet and why `0,0::C:0` cuts the strip short (compare with the reference below);
+- (calculation) the first script has been run on the source (write down the version), the output of steps 1–5 is saved in your notes and matches the output in the module (on 4.5.5 or 4.5-maintenance: `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`), and you have written down in your own words why “SE” gave violet and why `0,0::C:0` cuts the strip short (compare with the reference below);
 - (calculation) the second script printed the same lines of sections 2–4 as in step 6: the mask `0x00020082`, `rxfail 7 s 1990 -> rxfail 7 s 1975`, scenario B for 4.5 without sound, scenario C with the first sound at 0.3 s;
 - (calculation) for your own layout the worst-case current is calculated (white at 100 %: 60 mA per LED in the model, 10 of them draw 600 mA, 32 draw 1920 mA) along with the BEC margin; a margin of less than 20 % of (I_BEC − I_other) means a separate BEC;
 - (hardware) your notes contain `timer show` / `dma show` where LED_STRIP does not share a timer with MOTOR, and the current measurements at 100 and 30 % next to the model's numbers; 5 V under load is no lower than 4.75 V (a course guideline);
 - (hardware) you heard for yourself and wrote down: RX_LOST `failsafe_delay` after turning the radio off, the beacon no sooner than 1.2 s after the disarm, BEEPER MUTE silences the beeper, and `rxfail` on the BEEPER channel gives sound without the radio right after boot.
 
-**Reference for self-check.** “SE” is violet because the `F` function takes the first direction bit in the order N, E, S, W: for “SE” that is E, not S; the fix is the direction `S`. `led 10 0,0::C:0` packs into `0x00000000`, and `updateLedCount` stops at the first zero entry: everything after it is not part of the strip. If your current for 32 white LEDs at 30 % came out as 576 mA instead of 572, the brightness was applied to the current, not to the channel value (76 out of 255). If the beacon in timeline B comes before 2.2 s, the 1200 ms guard after the disarm was not taken into account; if the beeper sounds in scenario A, the model does not check the 4.5 RX_LOST condition. In the second script: RX_LOST in scenario A at 2.1 s instead of 3.49 means the link loss was taken as 100 ms, not `failsafe_delay`; an RX_SET beacon in scenario C for 2025.12 means the live-link condition was left out; `rxfail 7 s 1990` = 1990 means the quantization down in steps of 25 was forgotten.
+**Reference for self-check.** “SE” is violet because the `F` function takes the first direction bit in the order N, E, S, W: for “SE” that is E, not S; the fix is the direction `S`. `led 10 0,0::C:0` packs into `0x00000000`, and `updateLedCount` stops at the first zero entry: everything after it is not part of the strip. If your current for 32 white LEDs at 30 % came out as 576 mA instead of 572, the brightness was applied to the current, not to the channel value (76 out of 255). If the beacon in timeline B comes before 2.2 s, the 1200 ms guard after the disarm was not taken into account; if the beeper sounds in scenario A, the model does not check the 4.5 RX_LOST condition. In the second script: RX_LOST in scenario A at 2.1 s instead of 3.5 means the link loss was taken as 100 ms, not `failsafe_delay`; an RX_SET beacon in scenario C for 2025.12 means the live-link condition was left out; `rxfail 7 s 1990` = 1990 means the quantization down in steps of 25 was forgotten.
 
 ## diagnostics
 - **Symptom:** the strip does not light up

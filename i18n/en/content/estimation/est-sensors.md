@@ -51,14 +51,18 @@ It measures the magnetic field (µT or mG) on three axes; heading is the project
 - The compass orientation relative to the FC (`COMPASS_ORIENT`) is a common mistake with an external compass; ArduPilot can detect it automatically during calibration.
 
 ### Compass calibration: which method, and how to check it
-The input is three questions: can you rotate the vehicle by hand; does the field depend on current (the length of `MAG` in the log changes with throttle); which firmware. The order is always the same: mechanics first (compass on a mast, away from power wires, see `el-emi`), then orientation, then calibration, and only the remaining interference is subtracted in software.
+The input is three questions:
+- can you rotate the vehicle by hand
+- does the field depend on current (the length of `MAG` in the log changes with throttle)
+- which firmware
+The order is always the same: mechanics first (compass on a mast, away from power wires, see `el-emi`), then orientation, then calibration, and only the remaining interference is subtracted in software.
 
 | Situation | ArduPilot 4.7.3 | PX4 1.18.0 | INAV 9.1.0 |
 |---|---|---|---|
 | External compass orientation | `COMPASS_AUTO_ROT = 2` (default): checks and fixes it after calibration | `SENS_MAG_AUTOROT = 1` (default) | manual: `align_mag` in 90° steps or `align_mag_roll/pitch/yaw` in tenths of a degree |
 | You can rotate the vehicle | rotation calibration, threshold `COMPASS_CAL_FIT = 16` for the first compass if it is external; 32 for internal and the others | calibration in QGC, `SENS_MAG_SIDES = 63`, all six sides (`CAL_MAG_SIDES` is kept for legacy QGC) | `mag_calibration_time` = 30 s (20–120); writes `magzero_*` (offsets) and `maggain_*` (per-axis scale) |
 | You cannot rotate it | Large Vehicle MagCal (`MAV_CMD_FIXED_MAG_CAL_YAW`, a known heading): offsets only | the same command; `commander calibrate mag quick` without a heading assumes the nose points north | no equivalent in the source |
-| Current interference | CompassMot (Copter only, not helicopters; spins the motors with props on) or MagFit from a log with current | `CAL_MAG_COMP_TYP`: 1 throttle-based, 2/3 current-based from battery 0/1; the `CAL_MAGn_XCOMP/YCOMP/ZCOMP` coefficients are computed by `mag_compensation.py` from a ULog | no current compensation, only moving the compass |
+| Current interference | CompassMot (Copter only, not helicopters; spins the motors with props on, but flipped and moved one position so that they push the aircraft down, the aircraft firmly secured; ArduPilot instructions, as in `ap-sensors`) or MagFit from a log with current | `CAL_MAG_COMP_TYP`: 1 throttle-based, 2/3 current-based from battery 0/1; the `CAL_MAGn_XCOMP/YCOMP/ZCOMP` coefficients are computed by `mag_compensation.py` from a ULog | no current compensation, only moving the compass |
 
 MagFit (ArduPilot, WebTools MAGFit or MAVExplorer) fits the parameters to an already recorded flight using the Earth field model. The documentation's requirements: several full turns, at least a few minutes of log, segments on the ground and in hand excluded; offsets are usually enough. The result is accepted if the heading deviation after fitting is under 10°; if the heading correction exceeds 20°, look for a different fault first. MagFit does not replace the rotation calibration before flight. A worked example with numbers is in `ap-sensors`.
 
@@ -70,7 +74,12 @@ How to check that the calibration worked:
 - INAV: all `magzero_*` at zero and `maggain_*` = 1024 means there is no calibration or it failed.
 
 ### Barometer (briefly; more in the altitude module)
-Pressure is converted to altitude via the standard atmosphere. Errors: temperature drift, airflow from the props, weather (a drift of 1–3 m in half an hour), solar heating. Good MEMS baros resolve ~10 cm, with ~0.5 m of noise unfiltered.
+Pressure is converted to altitude via the standard atmosphere. Errors:
+- temperature drift
+- airflow from the props
+- weather (a drift of 1–3 m in half an hour)
+- solar heating
+Good MEMS baros resolve ~10 cm, with ~0.5 m of noise unfiltered.
 
 ### What the firmware does with raw data
 ArduPilot: `INS_GYRO_FILTER`/`INS_ACCEL_FILTER` (a 20 Hz LPF for the accel by default), notches, then EKF3 estimates the gyro and accelerometer biases **in flight** (EKF states: `XKF1.GX/GY/GZ` is the gyro bias, `XKF2.AX/AY/AZ` the accel bias). Betaflight: filters and the complementary attitude filter (the Attitude module).

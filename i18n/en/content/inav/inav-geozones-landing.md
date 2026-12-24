@@ -30,7 +30,12 @@ RTH from `inav-gps` answers the question “at what altitude to fly home”. Thi
 
 ## theory
 ### Four mechanisms and what connects them
-This module covers four add-ons to RTH: geozones, safehome, trackback and fixed-wing autoland. Read in order: first the common units and the coordinate conversion (this section), then geozones (the line format, the “inside” test, initialization and arming, the zone actions and their link to RTH); after them safehome and trackback, and at the end `fwapproach` and the approach geometry. The sections on zone actions and on aborting a landing contain warnings about cases where the automation takes control away or flies the aircraft down: read them before the first flight with zones. Basic RTH and home are in `inav-gps`, the old fixed-wing landing and the wind estimate in `inav-wing`, fixed-wing failsafe in `inav-setup-wing`, the rangefinder for the flare in `inav-sensors-extra`.
+This module covers four add-ons to RTH:
+- geozones
+- safehome
+- trackback
+- fixed-wing autoland
+Read in order: first the common units and the coordinate conversion (this section), then geozones (the line format, the “inside” test, initialization and arming, the zone actions and their link to RTH); after them safehome and trackback, and at the end `fwapproach` and the approach geometry. The sections on zone actions and on aborting a landing contain warnings about cases where the automation takes control away or flies the aircraft down: read them before the first flight with zones. Basic RTH and home are in `inav-gps`, the old fixed-wing landing and the wind estimate in `inav-wing`, fixed-wing failsafe in `inav-setup-wing`, the rangefinder for the flare in `inav-sensors-extra`.
 
 All four work on top of RTH and store coordinates the same way: **latitude and longitude are integers, degrees × 10⁷; altitudes are in centimeters**. 50.0012600° is written as `500012600`. Coordinates from maps with six decimal places are padded with a zero to seven.
 
@@ -166,7 +171,14 @@ Autoland is used if `nav_rth_allow_landing` allows landing (`inav-gps`), the pla
 The autolaunch settings `nav_fw_launch_*` are in `inav-wing`.
 
 ### What the code builds: states and geometry
-The states of `fwAutolandState_t` (operand 41 in `inav-ipf`): 0 idle, 1 loiter, 2 downwind, 3 base leg, 4 final approach, 5 glide, 6 flare.
+The states of `fwAutolandState_t` (operand 41 in `inav-ipf`):
+- 0 idle
+- 1 loiter
+- 2 downwind
+- 3 base leg
+- 4 final approach
+- 5 glide
+- 6 flare
 
 1. **A climb or descent to approach alt** over the landing point (tolerance 150 cm or `nav_wp_enforce_altitude` if it is greater than 0).
 2. **Loiter**: 30 s (`FW_LAND_LOITER_MIN_TIME`) are counted from the start of the landing sequence, that is, they include the climb or descent of item 1; during this time the wind estimator gathers data. While there is no wind estimate or no heading is suitable, the timer restarts and the wing keeps circling.
@@ -234,6 +246,8 @@ geozone vertex 2 0 499991000 299979000
 geozone vertex 2 1 6000 0
 ```
 
+**What this block is.** Zone lines from a CLI config, for decoding on paper. Each `geozone` line follows `geozone <id> <shape> <type> <min alt> <max alt> <sea level> <action> <vertex count>` from the theory, and each `geozone vertex` line is `geozone vertex <zone id> <vertex idx> <lat> <lon>`, with the coordinates in degrees × 10⁷ and, for a circle, the radius in vertex 1. On your own board, `geozone` and `geozone vertex` typed without arguments in the CLI tab of INAV Configurator print the same tables. Make one row per zone: shape, type, altitudes in meters, action, then the vertices in local meters with the factors given above.
+
 For each zone write down the shape, the type, the altitude range in meters, the action. Convert the vertices to local meters. Zone 0 has a slanted northern side: find its equation N(E).
 
 ### Step 2. Eight positions
@@ -260,6 +274,8 @@ safehome 2 0 500004500 300007000
 safehome 3 1 500012600 299986000
 ```
 
+**What this block is.** Four safehome lines, for reading: each is `safehome <n> <enabled> <lat> <lon>` from the theory, with the coordinates in degrees × 10⁷. Turn each one into local meters north and east of the origin with the factors above, then into a distance; that is the whole calculation. On your own board, `safehome` in the CLI tab prints the same list.
+
 Arming at the origin, `safehome_max_distance = 20000`. Calculate the distances and name the selected index. Where does the aircraft go with `safehome_usage_mode = RTH_FS` and RTH from the switch? What happens with `safehome_max_distance = 15000`?
 
 ### Step 4. Build the approach
@@ -285,6 +301,8 @@ set nav_rth_allow_landing = NEVER
 set safehome_usage_mode = RTH
 ```
 
+**What this block is.** A config as `diff all` would show it, for reading, not for pasting: it holds the three reasons. Decode the `geozone` lines as in step 1, then count the `geozone vertex` lines against the vertex count, and read the `fwapproach` line in the format `fwapproach <index> <approach alt> <land alt> <direction> <heading1> <heading2> <sea level>` from the theory, checking which safehome its index belongs to.
+
 The owner expects: the zone keeps the wing inside the field, and on RTH it lands at safehome 3 with an approach heading of 270° or 180°. Name three reasons why neither will happen. (The landing prohibition `nav_rth_allow_landing = NEVER` as a fixed-wing failsafe setting is covered in `inav-setup-wing`.)
 
 ### Moving to real hardware
@@ -296,7 +314,11 @@ The order, if you have a wing. The propeller stays off until item 4.
 4. Only after manual flights and a tested RTH and failsafe on this wing, with nobody within 30 m of the path and the altitude within your legal ceiling. The first flight: an altitude from 80 m, but no closer than 20 m to the FZ ceiling, ANGLE, approach the FZ border at a 45° angle; expect the turn no closer than 1.5 loiter radii. Keep a finger on the MANUAL switch: a geozone action takes control away. Do not enter ANGLE or HORIZON above the FZ ceiling: in the 10-meter layer above the ceiling the code flies the wing down toward altitude 0.
 5. Autoland: the first time with a field length margin of at least L on both sides of the safehome and with no people on the axis; be ready to deflect a stick by more than `nav_fw_launch_land_abort_deadband`: after an abort the wing loiters and will not land by itself.
 
-The criteria on hardware: the `GEOZONE` flag changes together with the position of the zone; the safehome number in the OSD matches the distance calculation; logic operand 41 went through the values 1 → 2 → 3 → 4 → 5. The operand itself is not visible on the screen: write it with a logic rule (operation 18, Set GVAR) to a global variable and put the element of that variable (GVAR 0…3) on the OSD; how to write rules is in `inav-ipf`.
+The criteria on hardware:
+- the `GEOZONE` flag changes together with the position of the zone
+- the safehome number in the OSD matches the distance calculation
+- logic operand 41 went through the values 1 → 2 → 3 → 4 → 5
+The operand itself is not visible on the screen: write it with a logic rule (operation 18, Set GVAR) to a global variable and put the element of that variable (GVAR 0…3) on the OSD; how to write rules is in `inav-ipf`.
 
 Self-check: the lab is done when:
 - step 1: zone 0 is a polygon, FZ, 0–120 m, AVOID, vertices (−200.4; −300.5), (−200.4; 300.5), (601.1; 300.5), (400.8; −300.5) m, the northern side N = 500.9 + 0.3334 × E; zone 1 is a circle, NFZ, 0–80 m, POS_HOLD, center (350.7; 100.2), radius 120 m; zone 2 is a circle, NFZ, from 30 m with no ceiling, RTH, center (−100.2; −150.3), radius 60 m (tolerance 0.2 m);

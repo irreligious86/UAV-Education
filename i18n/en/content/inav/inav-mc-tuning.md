@@ -273,7 +273,15 @@ set pitch_rate = 36
 set yaw_rate = 25
 ```
 
-Find: a) kP, kI, kD and kCD of roll and pitch; b) the roll P term at an error of 50 °/s and its share of the limit; c) the roll rate at full stick and at 60 % of the travel; d) by what factor TPA attenuates P and D at throttle 1800 and what happens to I; e) the rate setpoint in ANGLE at an angle error of 10° and the angle limit in degrees. `diff` prints only the differences from the defaults: what is not in it is taken from the defaults table.
+**What this block is.** A fragment of a `diff` from control profile 1, assembled by hand for this exercise: you read it, you do not paste it. On your own board the same kind of lines appear when you type `diff` or `diff all` in the CLI tab of INAV Configurator. Each `set` line is one setting that differs from the default; the settings missing here are at their defaults, and you need those defaults for the questions. Work through a)–e) on paper with the formulas from the theory.
+
+Find:
+- a) kP, kI, kD and kCD of roll and pitch
+- b) the roll P term at an error of 50 °/s and its share of the limit
+- c) the roll rate at full stick and at 60 % of the travel
+- d) by what factor TPA attenuates P and D at throttle 1800 and what happens to I
+- e) the rate setpoint in ANGLE at an angle error of 10° and the angle limit in degrees
+`diff` prints only the differences from the defaults: what is not in it is taken from the defaults table.
 
 ### Step 2. EZ Tune: three sets of sliders
 Calculate the values EZ Tune writes for sets A, B and C and fill in the table (the PIDs of the three axes, the rates, expo, five filter values, `d_boost_min`). Drop the fractional part.
@@ -323,6 +331,8 @@ set ez_filter_hz = 90
 set ez_response = 80
 ```
 
+**What this block is.** Another hand-made config fragment, for reading, not for pasting: three of its lines are mistakes a Betaflight pilot makes. Read the lines before `control_profile 1` as board-wide settings and the lines after it as settings of that profile, and check each one against the theory: what it means in INAV, and what else it switches on or overrides.
+
 ### Moving to real hardware
 The order is the same as in the table “The tuning order for a GPS copter”. The props come off for the whole time you work with the CLI and go on only before the flight. Before the first flight after changing PIDs or filters: a `diff all` backup (`inav-cli-backup`), the ANGLE switch in a known position, nobody within 15 m (30 m for 7″+), and a PREARM switch assigned on 7″+. Altitude: no more than 3 m in manual modes; navigation-mode checks (ALTHOLD, POSHOLD, stops from speed) at 5–10 m. If it oscillates or drifts, switch to ANGLE and land. After 30 seconds of hover, land and check the motors by hand. Hot motors mean that the filters let noise through: restore the previous cutoff. Change one group of settings per flight. The criteria for hardware: in the hover log, `gyroADC` follows `axisRate` without oscillation; in ALTHOLD, the altitude holds within ±0.5 m; after the stick is released in POSHOLD, the aircraft does not come back by more than 1 m.
 
@@ -352,7 +362,10 @@ Step 2.
 | `smith_predictor_delay`, ms | 1.45 | 1.77 | 0.99 |
 | `d_boost_min` | 1.0 | 1.0 | 0.6 |
 
-Pitch D in B: 23 · 120 / 100 = 27.6, then · 1.20 = 33.12 → 33: two sliders are at work, `ez_damping` and `ez_axis_ratio`. `setpoint_kalman_q` in C is changed by `ez_filter_hz`: 160 ≥ 150, so 200 + 200 · 10 / 150 = 213. I in B: `ez_stability` = 100, so roll stayed at 75, and pitch = 75 · 1.20 = 90: `ez_axis_ratio` raised it. Typical errors: a pitch D of 32 means the fraction of roll was dropped first (27) and then it was multiplied by 1.2; yaw calculated like roll (P = 36 instead of 40 in B) means the half sensitivity was forgotten; `rc_expo` left at 70 in all sets, although expo depends on `ez_rate`.
+Pitch D in B: 23 · 120 / 100 = 27.6, then · 1.20 = 33.12 → 33: two sliders are at work, `ez_damping` and `ez_axis_ratio`. `setpoint_kalman_q` in C is changed by `ez_filter_hz`: 160 ≥ 150, so 200 + 200 · 10 / 150 = 213. I in B: `ez_stability` = 100, so roll stayed at 75, and pitch = 75 · 1.20 = 90: `ez_axis_ratio` raised it. Typical errors:
+- a pitch D of 32 means the fraction of roll was dropped first (27) and then it was multiplied by 1.2
+- yaw calculated like roll (P = 36 instead of 40 in B) means the half sensitivity was forgotten
+- `rc_expo` left at 70 in all sets, although expo depends on `ez_rate`
 
 Step 3.
 
@@ -363,7 +376,10 @@ Step 3.
 | 3 | leave the PIDs alone; the compass: alignment, calibration, interference | a heading error rotates the acceleration correction relative to the direction to the point. In the air, ANGLE at once |
 | 4 | `nav_mc_vel_z_p` ↓ to 100; `nav_mc_hover_thr` = 1480 | 150 / 66.7 = 2.25 µs per cm/s against 1.5: the inner altitude loop is overtuned, and the 9.x estimator relies more on the accelerometer, so the old margin is gone. A hover_thr of 1300 makes I hold 180 µs |
 
-Typical errors: in case 1, raising `nav_mc_pos_xy_p` (the target stays at 12 m, and the return becomes sharper); in case 3, lowering `nav_mc_vel_xy_p` (the spiral becomes slower but does not go away); in case 4, changing the `inav_w_z_*` weights instead of the PIDs.
+Typical errors:
+- in case 1, raising `nav_mc_pos_xy_p` (the target stays at 12 m, and the return becomes sharper)
+- in case 3, lowering `nav_mc_vel_xy_p` (the spiral becomes slower but does not go away)
+- in case 4, changing the `inav_w_z_*` weights instead of the PIDs
 
 Step 4. 1) `rpm_gyro_filter_enabled = ON`, but no port has function 262144: the filter is not initialized, and DShot in INAV does not return RPM. You need an ESC telemetry wire to the RX of a free UART and `serial <n> 262144 …`. 2) `ez_enabled = ON` together with a manual `mc_p_roll = 55` and `gyro_main_lpf_hz = 110`: at boot, EZ Tune writes roll P = 40 · 80 / 100 = 32 and a cutoff of 90 Hz. You have to change `ez_response` and `ez_filter_hz` or turn EZ Tune off. 3) `nav_mc_bank_angle = 40` with `max_angle_inclination_*` = 300: navigation is limited to 30°, and the acceleration limit is g · tan 30° = 5.66 m/s² instead of 8.23, so in strong wind the aircraft drifts off the point, and ANGLE will not give more than 30° either. Not errors: `DSHOT300`, `looptime = 500` (the default; a real `diff` would not have this line), `nav_manual_speed = 1000`. A typical miss is to call the absence of `dshot_bidir` an error: INAV has no such setting.
 

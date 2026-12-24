@@ -35,6 +35,7 @@ from content_pipeline import (  # noqa: E402
     extract_section,
     format_inline,
     load_manifest,
+    module_body_span,
     parse_front_matter,
     parse_pipe_references,
     parse_yaml_references,
@@ -49,7 +50,7 @@ ROOT = _scripts.parent
 CURRICULUM_PATH = ROOT / "data" / "curriculum.json"
 GC = "lib/ground-control-ui/dist"
 REPO_URL = "https://github.com/irreligious86/UAV-Education"
-SITE_TITLE = "UAV Student"
+SITE_TITLE = "UAV Education"
 
 PAGES = {  # titles are translated with _() where used
     "glossary": "Глоссарий",
@@ -79,7 +80,7 @@ esc = html.escape
 SYMPTOM_KEYS = ("**Симптом:**", "**Symptom:**", "**Příznak:**", "Симптом:", "Symptom:", "Příznak:")
 FIELD_KEYS = {
     "cause": ("возможная причина", "можлива причина", "possible cause", "možná příčina"),
-    "fix": ("что сделать", "что проверить", "що зробити", "що перевірити", "what to do", "what to check", "fix", "co udělat", "co zkontrolovat"),
+    "fix": ("что сделать", "что делать", "что проверить", "що зробити", "що робити", "що перевірити", "what to do", "what to check", "fix", "co udělat", "co zkontrolovat"),
     "evidence": ("в логе", "что видно", "у лозі", "у логу", "в логу", "у журналі", "що видно", "in the log", "what you see", "evidence", "v logu", "co je vidět"),
     "consequence": ("последствия", "наслідки", "consequences", "důsledky"),
 }
@@ -185,28 +186,63 @@ def lang_head(a: str) -> str:
     return "\n  <!--LANG-ALTERNATES-->"
 
 
+# The order of the language list (Alex, 22 Dec): English first, then Ukrainian, then Russian. English is also the
+# language for a visitor who has chosen none and whose browser asks for neither Ukrainian nor Russian.
+LANG_ORDER = ("en", "uk", "ru")
+DEFAULT_LANG = LANG_ORDER[0]
+
+# Before anything paints: an explicit choice (assets/i18n.js) moves every page to that language. Without one, a page
+# of the source tree (the site root, whose URL names no language, as in a link shared on Facebook) goes to the
+# browser's language (inside the Facebook or Instagram app: the app's language): uk -> /uk/, ru stays, anything
+# else -> /en/. A page under /uk/ or /en/ opens as sent, and
+# ?lang=keep or a crawler (it indexes every tree through hreflang) are never moved.
 LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */"
                  "(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');"
-                 "if(!c||c===h||/[?&]lang=keep\\b/.test(location.search))return;"
+                 "if(/[?&]lang=keep\\b/.test(location.search))return;"
+                 "if(!c&&h==='" + i18n.SOURCE + "'&&!/\\bbot\\b|bot\\/|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){"
+                 "c='" + DEFAULT_LANG + "';var u=navigator.userAgent,w=navigator.languages||[navigator.language||''];"
+                 # Facebook's and Instagram's own browsers: the app's language (FBLC/uk_UA; Instagram (...; uk_UA; ...)),
+                 # else the default (Alex, 22 Dec), not the phone's
+                 "if(/FBAN\\/|FBAV\\/|FB_IAB\\/|Instagram /.test(u)){var a=/FBLC\\/([a-z]{2})_/.exec(u)||/Instagram [^(]*\\([^)]*?; ([a-z]{2})_[A-Z]{2};/.exec(u);w=a?[a[1]]:[]}"
+                 "for(var i=0;i<w.length;i++){var m=/^(en|uk|ru)\\b/i.exec(w[i]||'');if(m){c=m[1].toLowerCase();break}}}"
+                 "if(!c||c===h)return;"
                  "var l=document.querySelector('link[rel=alternate][hreflang=\"'+c+'\"]');"
                  "if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>")
 
 
 # Colour themes (assets/site.css, [data-theme=...]). The first is the default. Adding one: an entry here,
 # a block in site.css, the id in supabase user_settings (pattern, no migration needed) and its label in i18n.
+# The names are the operating modes of the onboard console (identity "onboard console", site.css), not the
+# names of editor colour schemes: the palettes are the site's own.
 THEMES = (
-    ("dark", "Ground Control — зелёная, по умолчанию", "#0b0f0c"),
-    ("blue-horizon", "Blue Horizon — сине-голубая", "#070d16"),
+    ("dark", "Штатный — зелёный, по умолчанию", "#0b0f0c"),
+    ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
+    ("pcb", "Плата — паяльная маска и медь", "#07140f"),
+    ("amber-crt", "Янтарный терминал", "#0d0a05"),
+    ("neural", "Нейроядро — фиолетовый", "#0d0a17"),
+    ("cryo", "Криорежим — холодная сталь", "#0e1318"),
+    ("night-ops", "Ночной вылет — красная подсветка", "#080000"),
+    ("daylight", "Дневной — светлый чертёж", "#ffffff"),
     ("contrast", "Высокий контраст", "#000000"),
-    ("dracula", "Dracula", "#21222c"),
-    ("nord", "Nord", "#2e3440"),
-    ("tokyo-night", "Tokyo Night", "#16161e"),
-    ("catppuccin-mocha", "Catppuccin Mocha", "#181825"),
-    ("one-dark", "One Dark", "#21252b"),
-    ("solarized-dark", "Solarized Dark", "#002b36"),
-    ("github-dark", "GitHub Dark", "#0d1117"),
-    ("github-light", "GitHub Light — светлая", "#ffffff"),
+    # "soft-*" (Alex, 22 Dec): an experiment inspired by phone interfaces, which changes the shape as well as the
+    # colours: rounded cards, a large title with air above it, pill buttons, the lesson bar at the bottom of a phone
+    # screen. It was a separate "interface style" switch until Alex asked for it to be two themes in this list.
+    ("soft-light", "Мягкий — светлый", "#f2f3f7"),
+    ("soft-dark", "Мягкий — тёмный", "#0f1115"),
 )
+# Theme ids the site used to offer (palettes of editor colour schemes, retired 2026-12-22) and the mode each one
+# becomes, so a stored choice keeps working. The same table is in assets/user-data.js (THEME_ALIAS) for settings
+# that arrive from the account; tests/py/test_themes.py keeps the two equal.
+THEME_ALIASES = {
+    "dracula": "neural",
+    "catppuccin-mocha": "neural",
+    "nord": "cryo",
+    "one-dark": "cryo",
+    "tokyo-night": "blue-horizon",
+    "github-dark": "blue-horizon",
+    "solarized-dark": "pcb",
+    "github-light": "daylight",
+}
 # The GitHub Pages copy forwards every visitor to the server, same page, and carries this browser's study data
 # (progress, notes, bookmarks, settings, history, language) along once, in the URL fragment; the server side
 # takes it in only where it has nothing yet. Runs before anything paints.
@@ -234,8 +270,11 @@ AUTH_BOOT = ("<script>/* guest or signed in, before first paint (assets/account.
              "(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}"
              "document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>")
 THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"
-              "(function(){try{var t=(JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{}).theme,"
-              "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ";"
+              "(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,"
+              "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ","
+              "was=" + json.dumps(THEME_ALIASES, separators=(",", ":")) + ";"
+              "if(/^soft-(light|dark)$/.test(s.skin)){t=s.theme=s.skin;delete s.skin;localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
+              "if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
               "if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);"
               "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script>")
 
@@ -260,17 +299,21 @@ def lang_switch(base: str = "") -> str:
     langs = "".join(
         f'<option value="{l["code"]}" lang="{l["htmlLang"]}"' + (" selected" if l is cur else "")
         + f'>{esc(l["short"])} · {esc(l["name"])}</option>'
-        for l in i18n.LANGS)
+        for l in sorted(i18n.LANGS, key=lambda l: LANG_ORDER.index(l["code"])))
     themes = "".join(f'<option value="{tid}">{esc(_(label))}</option>' for tid, label, _c in THEMES)
-    paths = "".join(f'<option value="{v}">{t}</option>' for v, t in
-                    (("", esc(_("не выбран"))), ("betaflight", "Betaflight"), ("inav", "INAV"), ("ardupilot", "ArduPilot"), ("px4", "PX4")))
+    # one checkbox per firmware, all ticked by default (Alex 23 Dec): the only place the choice is made. assets/fw-filter.js
+    # keeps it in settings.firmwarePath (the one key the account's settings row allows for it) and reloads the page.
+    fws = "".join(f'<label class="acc-check"><input type="checkbox" data-fw-toggle="{f}" checked> {FW_NAMES[f]}</label>' for f in FIRMWARES)
     return f"""
       <label class="site-lang"><span class="visually-hidden">{_("Язык")}</span><select data-lang-select aria-label="{_("Язык")}">{langs}</select></label>
       <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="{_("Настройки")}" title="{_("Настройки")}"><span aria-hidden="true">⚙</span></summary>
         <div class="site-settings__panel">
+          <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">{_("Язык")}</span><select data-lang-select>{langs}</select></label>
           <label class="site-settings__row"><span class="gc-label gc-muted">{_("Оформление")}</span><select data-setting="theme">{themes}</select></label>
-          <label class="site-settings__row"><span class="gc-label gc-muted">{_("Мой путь по прошивке")}</span><select data-setting="firmwarePath">{paths}</select></label>
-          <label class="acc-check"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">{_("Мои прошивки")}</legend>{fws}
+            <p class="gc-muted site-settings__note">{_("Уроки снятых прошивок убираются со страниц. Общие уроки остаются всегда.")}</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>{_("Применить")}</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> {_("Показывать подсказки к ссылкам на уроки")}</label>
           <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> {_("Открывать курс сразу на уроке, где я остановился")}</label>
           <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> {_("Открывать панель конспекта на странице урока")}</label>
           <p class="gc-muted site-settings__note guest-only">{_("Ты без аккаунта: настройки и язык хранятся только в этом браузере. Войди в кабинет — и они будут с тобой на любом устройстве.")}</p>
@@ -344,12 +387,43 @@ def sec_attr(section: str) -> str:
     return f' data-section="{esc(section)}"' if section else ""
 
 
+FIRMWARES = ("betaflight", "inav", "ardupilot", "px4")   # the sections assets/fw-filter.js folds
+
+
+FW_TAGS: dict[str, list[str]] = json.loads((ROOT / "data" / "firmware-tags.json").read_text(encoding="utf-8"))["lessons"]
+FW_NAMES = {"betaflight": "Betaflight", "inav": "INAV", "ardupilot": "ArduPilot", "px4": "PX4"}
+
+
+def fw_attr(tags) -> str:
+    """data-fw attribute: the firmwares an element belongs to (data/firmware-tags.json). assets/fw-filter.js takes the
+    element out of the page when none of them is ticked in the settings; no attribute = no firmware, always there."""
+    tags = [tags] if isinstance(tags, str) else list(tags or [])
+    tags = [t for t in tags if t in FIRMWARES]
+    return f' data-fw="{" ".join(tags)}"' if tags else ""
+
+
+def module_fw(m: dict) -> list[str]:
+    return FW_TAGS.get(m["id"], [])
+
+
 def module_section(m: dict) -> str:
     art = m.get("articleMeta") or {}
     return art.get("stack") or (m.get("stacks") or [""])[0]
 
 
-def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "") -> str:
+# the site mark: a quadcopter seen from above, drawn in the current colour (assets/site.css .site-brand__mark)
+BRAND_MARK = ('<svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">'
+              '<path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/>'
+              '<circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg>')
+
+
+# Link cards (Facebook, Instagram, messengers): their robots read the page itself with no browser language, so the
+# root home page, the address people share, describes the course in English, the default language (Alex, 22 Dec).
+OG_LOCALE = {"ru": "ru_RU", "uk": "uk_UA", "en": "en_US"}
+HOME_CARD_EN = "UAV engineering course: from flight physics to your own firmware and companion computers."
+
+
+def layout(*, title: str, base: str, body: str, active: str, description: str = "", extra_head: str = "", section: str = "", subbar: str = "", home: bool = False, fw: str = "") -> str:
     nav_items = [
         ("course", f"{base}index.html", _("Курс")),
         ("ref", f"{base}ref/index.html", _("Справочник")),
@@ -359,19 +433,28 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
     ]   # progress, exams and the admin page live in the account area ("Кабинет", added by assets/account.js)
     current = ' aria-current="page"'
     nav = "\n".join(
-        f'        <a href="{href}"{current if key == active else ""}>{label}</a>'
+        f'        <a href="{href}" data-nav="{key}"{current if key == active else ""}>{label}</a>'
         for key, href, label in nav_items
     )
     full_title = SITE_TITLE if title == SITE_TITLE else f"{title} — {SITE_TITLE}"
     a = base + up()   # shared assets live at the repository root, above the language tree
     L = i18n.BY_CODE[i18n.lang()]
+    desc = description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.')
+    card_lang = L["code"]
+    if home and card_lang == i18n.SOURCE:
+        desc, card_lang = HOME_CARD_EN, DEFAULT_LANG
+    card = (f'\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="{SITE_TITLE}">'
+            f'\n  <meta property="og:title" content="{esc(full_title)}">\n  <meta property="og:description" content="{esc(desc)}">'
+            f'\n  <meta property="og:locale" content="{OG_LOCALE[card_lang]}">'
+            + "".join(f'\n  <meta property="og:locale:alternate" content="{OG_LOCALE[c]}">' for c in LANG_ORDER if c != card_lang)
+            + '\n  <meta name="twitter:card" content="summary">')
     return f"""<!doctype html>
 <html lang="{L['htmlLang']}" data-theme="dark" data-lang="{L['code']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(full_title)}</title>
-  <meta name="description" content="{esc(description or _('Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.'))}">
+  <meta name="description" content="{esc(desc)}">{card}
   <link rel="icon" href="{a}assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{a}manifest.webmanifest">
   <meta name="theme-color" content="#0b0f14">
@@ -384,28 +467,32 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <script src="{a}assets/backend-config.js" defer></script>
   <script src="{a}assets/account.js" defer></script>
   <script src="{a}assets/grading.js" defer></script>
+  <script src="{a}assets/fw-filter.js" defer></script>
   <script src="{a}assets/app.js" defer></script>
+  <script src="{a}assets/lesson-ref.js" defer></script>
   <script src="{a}assets/uav-quiz.js" defer></script>
   <script src="{a}assets/uav-tasks.js" defer></script>
   <script src="{a}assets/offline.js" defer></script>
   <script src="{a}assets/history.js" defer></script>
   <script src="{a}assets/user-data.js" defer></script>
-  <script src="{a}assets/notes.js" defer></script>{extra_head}
+  <script src="{a}assets/notes.js" defer></script>
+  <script src="{a}assets/nav.js" defer></script>{extra_head}
 </head>
-<body class="gc-root{'' if '<article class="module"' in body else ' page-wide'}" data-base="{base}" data-root="{a}"{sec_attr(section)}>
+<body class="gc-root{' page-lesson' if '<article class="module"' in body else ' page-wide'}{' has-lessonbar' if subbar else ''}" data-base="{base}" data-root="{a}"{sec_attr(section)}{f' data-fw-page="{esc(fw)}"' if fw else ""}>
   <header class="site-header">
     <div class="gc-container site-header__inner">
-      <a class="site-brand" href="{base}index.html"><span class="site-brand__mark" aria-hidden="true">◆</span> {SITE_TITLE}</a>
+      <a class="site-brand" href="{base}pages/about.html" title="{_("О курсе")}">{BRAND_MARK}<span class="site-brand__name">{SITE_TITLE}</span></a>
       <nav class="gc-nav" aria-label="{_('Разделы сайта')}">
 {nav}
-      </nav>{lang_switch(base)}
+      </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="{_('Перейти к уроку по названию')}" title="{_('Перейти к уроку по названию (клавиша /)')}"><span aria-hidden="true">⌕</span><span class="quick-open__label">{_('Перейти к уроку')}</span><kbd aria-hidden="true">/</kbd></button>{lang_switch(base)}
     </div>
   </header>
-  <main class="gc-container site-main">
+{subbar}  <main class="gc-container site-main">
 {body}
   </main>
   <footer class="gc-container site-footer gc-muted">
-    <p>{_('Открытый курс')} · <a href="{REPO_URL}">{_('исходники на GitHub')}</a> · <a href="{ROADMAP_URL}">{_('план развития')}</a> · <a href="{a}curriculum/curriculum.html">{_('для разработчика')}</a> · <a href="{a}curriculum/growth.html">{_('рост курса')}</a> · CC BY-NC-SA 4.0</p>
+    <p>{_('Открытый курс')} · <a href="{REPO_URL}">{_('проект на GitHub')}</a><span data-staff-only hidden> · <a href="{ROADMAP_URL}">{_('план развития')}</a> · <a href="{a}curriculum/curriculum.html">{_('для разработчика')}</a> · <a href="{a}curriculum/growth.html">{_('рост курса')}</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
   </footer>
 </body>
 </html>
@@ -449,18 +536,42 @@ def module_row(m: dict, n: int, base: str, path_id: str | None = None, shared: b
     sec_title = (m.get("articleMeta") or {}).get("stackTitle")
     if sec_title:
         tags.insert(0, f'<span class="gc-tag sec-chip"{sec_attr(module_section(m))}>{esc(sec_title)}</span>')
-    return f"""          <li class="track-module{' track-module--planned' if planned else ''}" data-module-id="{esc(m['id'])}"{sec_attr(module_section(m))}>
+    if module_section(m) not in FIRMWARES:   # a shared lesson says which firmwares it touches; a firmware's own lesson has its section chip
+        tags[1:1] = [f'<span class="gc-tag fw-chip">{FW_NAMES[f]}</span>' for f in module_fw(m)]
+    return f"""          <li class="track-module{' track-module--planned' if planned else ''}" data-module-id="{esc(m['id'])}"{sec_attr(module_section(m))}{fw_attr(module_fw(m))}>
             <span class="track-module__num">{n:02d}</span>
             <a class="track-module__title" href="{base}m/{esc(m['id'])}.html{q}">{esc(m['title'])}</a>
             <span class="track-module__tags">{''.join(tags)}</span>
           </li>"""
 
 
+
+def route_chart(legs: list[tuple[str, str, str, str, list[str]]], label: str, code: str) -> str:
+    """The chart of a hub page: one cell per leg (track or path stage) with its number, name, a line of facts and the
+    reader's progress, linked to the leg's section. legs: (anchor, number, name, facts, published module ids).
+    code: the console's short name for a leg (MSN for a track, STG for a path stage), shown over the number."""
+    cells = "\n".join(
+        f'        <li><a class="route__leg" href="#{esc(anchor)}"><span class="route__n" data-code="{code}">{esc(n)}</span><span class="route__name">{esc(name)}</span>'
+        f'<span class="route__meta gc-muted">{esc(facts)}</span>'
+        f'<span class="gc-progress" aria-hidden="true" data-progress-of="{esc(",".join(ids))}" style="--gc-value: 0%"></span></a></li>'
+        for anchor, n, name, facts, ids in legs)
+    return f"""    <nav class="route" aria-label="{label}">
+      <ol class="route__legs">
+{cells}
+      </ol>
+    </nav>"""
+
+
+def published_ids(module_ids: list[str], model: dict) -> list[str]:
+    return [i for i in module_ids if i in model["modules"] and model["modules"][i]["status"] == "published"]
+
+
 def render_group(g: dict, model: dict, base: str) -> str:
     mods = [model["modules"][i] for i in g["moduleIds"]]
     published_ids = [m["id"] for m in mods if m["status"] == "published"]
     total_h = sum(float(m.get("hours") or 0) for m in mods)
-    kicker = (
+    code = f'<b class="track__code" aria-hidden="true">{"MSN-%02d" % g["index"] if g["kind"] == "track" else "OPT"}</b> '
+    kicker = code + (
         _("Трек {n}", n=g["index"]) + f' · {esc(g.get("level", ""))} · {esc(g.get("audience", ""))}'
         if g["kind"] == "track"
         else _("Электив")
@@ -479,12 +590,11 @@ def render_group(g: dict, model: dict, base: str) -> str:
     goal = f'\n        <p class="track__goal">{esc(g["goal"])}</p>' if g.get("goal") else ""
     qual_link = (f'\n        <p class="track__control"><a href="{base}pages/qualification.html?dir=engineer">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>'
                  if g["id"] == "engineer" else "")
-    written = sum(1 for m in mods if m["status"] == "published")
     return f"""      <section class="track gc-panel" id="track-{esc(g['id'])}" aria-labelledby="track-{esc(g['id'])}-title">
-        <p class="gc-label gc-muted">{kicker}</p>
+        <p class="gc-label gc-muted track__kicker"><span>{kicker}</span> <a class="track__up" href="#tracks">↑ {_("к карте")}</a></p>
         <h2 class="gc-title" id="track-{esc(g['id'])}-title">{esc(g['title'])}</h2>{goal}
         <div class="track__stats gc-muted">
-          <span>{_("{n} модулей", n=len(mods))} · {hours_text(total_h)} · {_("написано {n}", n=written)}</span>
+          <span>{_("{n} модулей", n=len(mods))} · {hours_text(total_h)}</span>
           <span data-progress-label="{esc(','.join(published_ids))}"></span>
         </div>
         <div class="gc-progress" role="progressbar" aria-label="{_("Пройдено в треке «{t}»", t=esc(g['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(published_ids))}" style="--gc-value: 0%"></div>
@@ -509,13 +619,13 @@ def path_steps_attr(p: dict, model: dict) -> str:
 def render_path_card(p: dict, model: dict, base: str) -> str:
     mods = [model["modules"][i] for i in p["moduleIds"]]
     pub = [m["id"] for m in mods if m["status"] == "published"]
-    return f"""        <a class="gc-card path-card" href="{base}path/{esc(p['id'])}.html" data-path-card="{esc(p['id'])}">
+    return f"""        <a class="gc-card path-card" href="{base}path/{esc(p['id'])}.html" data-path-card="{esc(p['id'])}"{fw_attr(p['id'])}>
           <p class="gc-label gc-muted">{_("По прошивке")}</p>
           <strong>{esc(p['title'])}</strong>
           <div class="gc-muted">{esc(p['subtitle'])}</div>
           <div class="path-card__continue gc-muted" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></div>
-          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}"></span></div>
-          <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
+          <div class="gc-card__meta"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-progress-label="{esc(','.join(pub))}" data-fw-all></span></div>
+          <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути {t}", t=esc(p['title']))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" data-fw-all style="--gc-value: 0%"></div>
         </a>"""
 
 
@@ -535,7 +645,8 @@ def render_path(p: dict, model: dict) -> str:
     shared = shared_module_ids(model)
     n = 0
     stages = []
-    for st in p["stages"]:
+    legs = []
+    for k, st in enumerate(p["stages"], start=1):
         rows = []
         for mid in st["modules"]:
             if mid not in model["modules"]:
@@ -543,8 +654,9 @@ def render_path(p: dict, model: dict) -> str:
             n += 1
             m = model["modules"][mid]
             rows.append(module_row(m, n, base, path_id=p["id"], shared=mid in shared))
-        stages.append(f"""      <section class="track gc-panel">
-        <p class="gc-label gc-muted">{_("Этап")}</p>
+        legs.append((f"stage-{k}", f"{k:02d}", st["title"], _("{n} шагов", n=len(rows)), published_ids(st["modules"], model)))
+        stages.append(f"""      <section class="track gc-panel" id="stage-{k}">
+        <p class="gc-label gc-muted track__kicker"><span><b class="track__code" aria-hidden="true">STG-{k:02d}</b> {_("Этап")} {k}</span> <a class="track__up" href="#stages">↑ {_("к карте")}</a></p>
         <h2 class="gc-title">{esc(st['title'])}</h2>
         <ol class="track__modules">
 {chr(10).join(rows)}
@@ -560,18 +672,95 @@ def render_path(p: dict, model: dict) -> str:
                  f'<p class="track__control"><a href="{base}pages/qualification.html?dir={esc(p["id"])}">{_("Практическая квалификация")}</a> <span class="gc-muted">{_("— приёмка итоговых проектов: обязательные пункты, рубрика, защита")}</span></p>') if caps else ""
     body = f"""    <p class="gc-breadcrumb"><a href="{base}index.html">{_("Курс")}</a><span>{_("Путь: {t}", t=esc(p['title']))}</span></p>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // ROUTE {esc(p['id']).upper()}</p>
       <h1 class="gc-display">{esc(p['title'])}</h1>
       <p class="home-hero__lead">{esc(p['goal'])}</p>
-      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span><span class="gc-tag" data-state="ok">{_("написано {n}", n=len(pub))}</span><span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(mods) - len(pub))}</span></div>
-      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}"></span></p>
-      <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" style="--gc-value: 0%"></div>
-      <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
+      <div class="home-hero__stats"><span class="gc-tag" data-path-total="{path_step_count(p)}">{_("{n} шагов", n=path_step_count(p))}</span></div>
+      <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(pub))}" data-fw-all></span></p>
+      <div class="gc-progress" role="progressbar" aria-label="{_("Прогресс по пути")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(pub))}" data-fw-all style="--gc-value: 0%"></div>
       <p class="path-continue"><a class="gc-card" data-path-continue="{esc(p['id'])}" data-path-steps="{path_steps_attr(p, model)}" hidden></a></p>
       <p class="gc-muted home-hero__note">{_("Иди по порядку: каждый шаг опирается на предыдущие. Модули с тегом «общий» входят и в другие пути — пройденный один раз, такой модуль засчитан везде. Открывай уроки отсюда: тогда кнопки «назад/дальше» ведут по шагам именно этого пути.")}</p>
     </section>
+    <h2 class="gc-title section-title" id="stages">{_("Этапы")}</h2>
+{route_chart(legs, _("Этапы"), "STG")}
 {chr(10).join(stages)}
     {caps_html}"""
-    return layout(title=_("Путь {t}", t=p['title']), base=base, body=body, active="course", description=p["goal"])
+    return layout(title=_("Путь {t}", t=p['title']), base=base, body=body, active="course", description=p["goal"],
+                  fw=p["id"] if p["id"] in FIRMWARES else "")
+
+
+def course_map(model: dict, base: str) -> str:
+    """The course at a glance (Alex 23 Dec): one shared base, then two ways through the same lessons — by firmware
+    (four paths) or by skill (the tracks in order) — and the practice that closes it. Every cell is a link.
+    A firmware's cell carries data-fw, so a switched-off firmware leaves the picture too (assets/fw-filter.js)."""
+    tracks = [g for g in model["groups"] if g["kind"] == "track"]
+    first, rest = tracks[0], tracks[1:]
+    home = f"{base}index.html"
+    fws = "".join(
+        f'<a class="gc-card cmap__node cmap__node--fw" href="{base}path/{esc(p["id"])}.html"{sec_attr(p["id"])}{fw_attr(p["id"])}>'
+        f'<strong>{esc(p["title"])}</strong> <span>{esc(p["subtitle"])}</span> '
+        f'<span class="cmap__meta">{_("{n} шагов", n=path_step_count(p))}</span></a>' for p in model["paths"])
+    skills = "".join(
+        f'<li><a class="gc-card cmap__node cmap__node--step" href="{home}#track-{esc(g["id"])}"><b>{g["index"] + 1:02d}</b> '
+        f'<strong>{esc(g["title"])}</strong> <span class="cmap__meta">{esc(g.get("level", ""))}</span></a></li>' for g in rest)
+    n_caps = sum(1 for g in model["groups"] if g.get("capstone"))
+    return f"""    <figure class="cmap" aria-label="{_("Как устроен курс")}">
+      <div class="cmap__row">
+        <p class="cmap__label"><b>1</b> {_("Основа — нужна всем")}</p>
+        <a class="gc-card cmap__node cmap__node--base" href="{home}#track-{esc(first["id"])}"><strong>{esc(first["title"])}</strong>
+          <span>{esc(first.get("goal", ""))}</span> <span class="cmap__meta">{esc(first.get("level", ""))} · {_("{n} модулей", n=len(first["moduleIds"]))}</span></a>
+      </div>
+      <div class="cmap__row cmap__row--fork">
+        <p class="cmap__label"><b>2</b> {_("Дальше — одним из двух способов")}</p>
+        <div class="cmap__fork">
+          <section class="cmap__way"><h3>{_("По прошивке")}</h3>
+            <p>{_("Выбираешь свою прошивку и идёшь по шагам к результату: аппарат настроен и летает.")}</p>
+            <div class="cmap__fws">{fws}</div></section>
+          <p class="cmap__or" aria-hidden="true">{_("или")}</p>
+          <section class="cmap__way"><h3>{_("По навыкам")}</h3>
+            <p>{_("Идёшь по трекам подряд, все прошивки вперемешку: чтобы понимать, а не только настраивать.")}</p>
+            <ol class="cmap__steps">{skills}</ol></section>
+        </div>
+        <p class="cmap__note">{_("Уроки одни и те же: пройденный засчитывается и в пути, и в треке.")}</p>
+      </div>
+      <div class="cmap__row">
+        <p class="cmap__label"><b>3</b> {_("Закрепи практикой")}</p>
+        <div class="cmap__ends">
+          <a class="gc-card cmap__node" href="{base}projects/index.html"><strong>{_("Проекты")}</strong> <span class="cmap__meta">{_("{n} программных проектов", n=len(model.get("projects", [])))}</span></a>
+          <a class="gc-card cmap__node" href="{home}#tracks"><strong>{_("Итоговые проекты треков")}</strong> <span class="cmap__meta">{n_caps}</span></a>
+          <a class="gc-card cmap__node" href="{base}pages/qualification.html"><strong>{_("Практическая квалификация")}</strong> <span class="cmap__meta">{_("зачёт по делу")}</span></a>
+        </div>
+      </div>
+    </figure>"""
+
+
+def render_about(model: dict) -> str:
+    """What the course is and how to use it: the page the site mark leads to (Alex 23 Dec). The "Курс" tab is the map."""
+    base = "../"
+    where = "".join(f'<li><a href="{href}">{label}</a> — {text}</li>' for href, label, text in (
+        ("../index.html", _("Курс"), _("карта: пути по прошивкам, треки по навыкам и твой прогресс.")),
+        ("../ref/index.html", _("Справочник"), _("те же уроки, разложенные по прошивкам и стекам, плюс чек-листы, формулы и карточки настройки.")),
+        ("glossary.html", _("Глоссарий"), _("термины с короткими определениями и ссылкой на урок, где термин разобран.")),
+        ("fails.html", _("Журнал фейлов"), _("симптом → причина → исправление: искать, когда что-то пошло не так.")),
+        ("search.html", _("Поиск"), _("по всему тексту уроков: параметр, термин или симптом своими словами.")),
+        ("account.html", _("Кабинет"), _("прогресс, закладки, конспекты и экзамены; с аккаунтом они есть на любом устройстве.")),
+    ))
+    body = f"""    <p class="gc-breadcrumb"><a href="../index.html">{_("Курс")}</a><span>{_("О курсе")}</span></p>
+    <h1 class="gc-display">{_("О курсе")}</h1>
+    <p class="module-lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}</p>
+    <p><a class="gc-tag" data-state="ok" href="../index.html">{_("Открыть карту курса")} →</a></p>
+    <h2 class="gc-title section-title">{_("Как устроен курс")}</h2>
+{course_map(model, base)}
+    <div class="gc-prose module-body about">
+      <h2>{_("Как учиться")}</h2>
+      <p>{_("Курс рассчитан на самостоятельное прохождение: наставника и проверяющего нет, весь процесс — на этих страницах. Цикл одного модуля: теория → практика по шагам → самопроверка по критериям в конце практики (число, лог или тест, которые ты получаешь сам) → квиз → расчётные задачи → чек-лист. Модуль отмечаешь пройденным ты сам, когда сошлись критерии и пройдены квиз и задачи. Итоговый проект пути проверяешь по его критериям готовности, автотестам и рубрике самооценки.")}</p>
+      <p>{_("Пути по прошивкам независимы: можно идти по нескольким параллельно в своём темпе — у каждого свой прогресс и своя кнопка «Продолжить». Общие модули засчитываются во всех путях сразу.")}</p>
+      <h2>{_("Свои прошивки")}</h2>
+      <p>{_("В настройках (значок ⚙ вверху справа) отметь прошивки, которые изучаешь. Уроки остальных прошивок уберутся со страниц, общие уроки останутся. Урок, который касается двух прошивок, остаётся, пока отмечена хотя бы одна из них.")}</p>
+      <h2>{_("Что где лежит")}</h2>
+      <ul>{where}</ul>
+    </div>"""
+    return layout(title=_("О курсе"), base=base, body=body, active="about")
 
 
 def render_home(model: dict) -> str:
@@ -580,33 +769,28 @@ def render_home(model: dict) -> str:
     electives = [g for g in model["groups"] if g["kind"] == "elective"]
     all_published = [m["id"] for m in model["modules"].values() if m["status"] == "published"]
     core = [i for g in tracks for i in g["moduleIds"]]
-    core_written = sum(1 for i in core if model["modules"][i]["status"] == "published")
-    toc = "\n".join(
-        f'          <a class="gc-tag" href="#track-{esc(g["id"])}">{g["index"]}. {esc(g["title"])}</a>' for g in tracks
-    )
+    legs = [(f"track-{g['id']}", f"{g['index']:02d}", g["title"],
+             f'{g.get("level", "")} · ' + _("{n} модулей", n=len(g["moduleIds"])), published_ids(g["moduleIds"], model)) for g in tracks]
     cap = model["curriculum"].get("capstoneElective")
     backlog = ", ".join(model["curriculum"].get("backlogTopics", []))
     body = f"""    <a class="gc-card resume-card" data-resume hidden></a>
     <section class="home-hero">
+      <p class="gc-label gc-muted sheet-code">UAV-EDU // MISSION CONTROL</p>
       <h1 class="gc-display">{_("Инженерный курс по БПЛА")}</h1>
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
       <div class="home-hero__stats">
-        <span class="gc-tag">{_("{n} модулей в ядре", n=len(core))}</span>
-        <span class="gc-tag" data-state="ok">{_("написано {n}", n=core_written)}</span>
-        <span class="gc-tag" data-state="caution">{_("в работе {n}", n=len(core) - core_written)}</span>
+        <span class="gc-tag">{_("Модулей: {n} ({c} в ядре + {e} по выбору)", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
       </div>
       <p class="gc-label gc-muted progress-ui">{_("Твой прогресс")} <span data-progress-label="{esc(','.join(all_published))}"></span></p>
       <div class="gc-progress" role="progressbar" aria-label="{_("Твой прогресс по курсу")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-of="{esc(','.join(all_published))}" style="--gc-value: 0%"></div>
       <p class="gc-muted home-hero__note progress-ui">{_("Прогресс хранится в аккаунте")} · <a href="pages/progress.html">{_("подробная ведомость")}</a></p>
       <p class="gc-muted home-hero__note guest-only"><a href="pages/account.html">{_("Войди в кабинет")}</a>{_(", чтобы видеть свой прогресс, закладки и конспекты на любом устройстве.")}</p>
-      <p class="ready-filter"><label class="gc-muted"><input type="checkbox" data-ready-only> {_("Показывать только готовые модули")}</label></p>
     </section>
 
     <section class="choose" aria-labelledby="choose-title">
-      <h2 class="gc-title" id="choose-title">{_("Как учиться")}</h2>
-      <p>{_("Курс рассчитан на самостоятельное прохождение: наставника и проверяющего нет, весь процесс — на этих страницах. Цикл одного модуля: теория → практика по шагам → самопроверка по критериям в конце практики (число, лог или тест, которые ты получаешь сам) → квиз → расчётные задачи → чек-лист. Модуль отмечаешь пройденным ты сам, когда сошлись критерии и пройдены квиз и задачи. Итоговый проект пути проверяешь по его критериям готовности, автотестам и рубрике самооценки.")}</p>
-      <p class="gc-muted">{_("Пути по прошивкам независимы: можно идти по нескольким параллельно в своём темпе — у каждого свой прогресс и своя кнопка «Продолжить». Общие модули засчитываются во всех путях сразу.")}</p>
+      <h2 class="gc-title" id="choose-title">{_("Пути по прошивкам")}</h2>
+      <p class="gc-muted"><a href="pages/about.html">{_("Как устроен курс и как учиться")} →</a></p>
       <div class="gc-grid path-grid">
 {chr(10).join(render_path_card(p, model, base) for p in model["paths"])}
       </div>
@@ -623,9 +807,8 @@ def render_home(model: dict) -> str:
     </section>
 
     <h2 class="gc-title section-title" id="tracks">{_("По навыкам: треки")}</h2>
-    <nav class="home-toc" aria-label="{_("Треки")}">
-{toc}
-    </nav>
+    <p class="fw-status" data-fw-status hidden></p>
+{route_chart(legs, _("Треки"), "MSN")}
 
 {chr(10).join(render_group(g, model, base) for g in tracks)}
 
@@ -647,7 +830,7 @@ def render_home(model: dict) -> str:
       if (h && ids.indexOf(h) !== -1) location.replace("m/" + h + ".html");
     })();
   </script>""" % json.dumps(sorted(model["modules"]))
-    return layout(title=SITE_TITLE, base=base, body=body, active="course", extra_head=redirect)
+    return layout(title=SITE_TITLE, base=base, body=body, active="course", extra_head=redirect, home=True)
 
 
 # ---------------------------------------------------------------- module page
@@ -838,6 +1021,76 @@ def sitl_note(m: dict) -> str:
             f'<a href="{href}">{_("Что прогон в симуляторе доказывает, а что требует стенда, настоящих датчиков или полёта")}</a>.</p></div>\n')
 
 
+LAB_FILES = ROOT / "files"                  # downloadable lab files: one zip per examples/<dir>, plus the whole set
+COURSE_ZIP = "uav-course-files.zip"
+EXAMPLES_REF = re.compile(r"examples/([a-z0-9][a-z0-9-]*)")
+LAB_ZIP_SIZES: dict[str, int] = {}
+
+
+def _tracked(prefix: str) -> list[str]:
+    """Files under prefix as git tracks them, so local caches, logs and lab outputs never end up in a zip."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "-z", "--", prefix], cwd=ROOT, capture_output=True, check=True).stdout
+        return sorted(x for x in out.decode().split("\0") if x)
+    except (OSError, subprocess.CalledProcessError):   # not a git checkout: every file but caches
+        return sorted(f.relative_to(ROOT).as_posix() for f in (ROOT / prefix).rglob("*")
+                      if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc")
+
+
+def _write_zip(name: str, rels: list[str]) -> None:
+    """Byte-for-byte reproducible zip: stored (no compression, so no zlib version differences), sorted,
+    fixed dates and modes; written only when the bytes change, so a rebuild leaves git clean."""
+    import io
+    import os
+    import zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
+        for rel in rels:
+            info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
+            info.external_attr = (0o755 if os.access(ROOT / rel, os.X_OK) else 0o644) << 16
+            info.create_system = 3                     # Unix, also when published from Windows
+            z.writestr(info, (ROOT / rel).read_bytes())
+    data = buf.getvalue()
+    out = LAB_FILES / name
+    if not out.is_file() or out.read_bytes() != data:
+        out.parent.mkdir(exist_ok=True)
+        out.write_bytes(data)
+    LAB_ZIP_SIZES[name] = len(data)
+
+
+def write_lab_zips() -> None:
+    """files/<dir>.zip for every examples/<dir> (it unpacks to examples/<dir>/..., so lesson commands work as
+    written) and files/uav-course-files.zip with all of examples/ and tools/lua/."""
+    everything = _tracked("examples")
+    dirs = sorted({r.split("/")[1] for r in everything if r.count("/") >= 2})
+    for d in dirs:
+        _write_zip(f"{d}.zip", [r for r in everything if r.startswith(f"examples/{d}/")])
+    _write_zip(COURSE_ZIP, everything + _tracked("tools/lua"))
+    keep = {f"{d}.zip" for d in dirs} | {COURSE_ZIP}
+    for f in LAB_FILES.glob("*.zip"):
+        if f.name not in keep:
+            f.unlink()
+
+
+def kb(n: int) -> str:
+    return _("{n} КБ", n=max(1, round(n / 1024)))
+
+
+def lab_files_note(m: dict, base: str) -> str:
+    """The «Файлы лабы» line at the top of a practice that uses examples/: decided on the source text,
+    so every language shows the same archives."""
+    src = strip_front_matter((ROOT / m["articleMeta"]["sourceFile"]).read_text(encoding="utf-8"))
+    dirs = [d for d in dict.fromkeys(EXAMPLES_REF.findall(src)) if f"{d}.zip" in LAB_ZIP_SIZES]
+    if not dirs:
+        return ""
+    href = f"{base}{up()}files/"
+    links = ", ".join(f'<a href="{href}{d}.zip" download>{d}.zip</a> ({kb(LAB_ZIP_SIZES[d + ".zip"])})' for d in dirs)
+    course = f'<a href="{href}{COURSE_ZIP}" download>{COURSE_ZIP}</a> ({kb(LAB_ZIP_SIZES[COURSE_ZIP])})'
+    return (f'<div class="gc-callout" data-state="info" data-lab-files><p><strong>{_("Файлы лабы:")}</strong> {links}. '
+            f'{_("Распакуй архив в папку курса: внутри лежит <code>examples/…</code>, поэтому команды урока работают как написаны. Все файлы курса одним архивом:")} {course}.</p></div>\n')
+
+
 def article_sections(m: dict) -> tuple[str, str]:
     """Return (summary_html, body_html) for a published article."""
     art = m["articleMeta"]
@@ -854,7 +1107,7 @@ def article_sections(m: dict) -> tuple[str, str]:
     for key, heading in (("theory", _("Теория")), ("practice", _("Практика"))):
         block = extract_section(body, key)
         if block:
-            note = sitl_note(m) if key == "practice" else ""
+            note = (lab_files_note(m, "../") + sitl_note(m)) if key == "practice" else ""
             parts.append(f"<h2>{heading}</h2>\n{note}{block_to_paragraphs(block)}")
     diag = extract_section(body, "diagnostics")
     if diag:
@@ -916,6 +1169,79 @@ def with_heading_ids(page: str, rel: str, module_id: str | None = None) -> str:
     return page
 
 
+LESSON_TOC = "<!--lesson-toc-->"
+
+
+def lesson_toc(page: str) -> str:
+    """Fill the contents list of the lesson bar from the h2 headings of the lesson body; runs after with_heading_ids,
+    so every entry points at the stable id of its section."""
+    span = module_body_span(page)
+    items = [(i, re.sub(r"<[^>]+>", "", t).strip()) for i, t in HEADING_ID_RE.findall(page, *span) if f'<h2 id="{i}"' in page] if span else []
+    if len(items) < 2:
+        return page.replace(LESSON_TOC, "")
+    lis = "".join(f'<li><a href="#{esc(i)}">{t}</a></li>' for i, t in items)
+    return page.replace(LESSON_TOC, f'<nav class="lesson-toc" id="lesson-toc" aria-label="{_("Содержание урока")}">'
+                                    f'<p class="gc-label gc-muted">{_("Содержание")}</p><ol>{lis}</ol></nav>')
+
+
+_REF_SKIP_RE = re.compile(r"(<a\b.*?</a>|<pre\b.*?</pre>)", re.S)
+_REF_CODE_RE = re.compile(r"<code>([a-z0-9]+(?:-[a-z0-9]+)+)</code>")
+
+
+def lesson_refs(html_text: str, model: dict, self_id: str) -> str:
+    """Inline code that names a published lesson (`f-physics`) becomes a link to it with a hint card
+    (assets/lesson-ref.js, Alex 22 Dec). Code inside links and code blocks stays as it is; so does the page's own id."""
+    pub = {k for k, v in model["modules"].items() if v["status"] == "published"} - {self_id}
+
+    def one(mm):
+        i = mm.group(1)
+        if i not in pub:
+            return mm.group(0)
+        return f'<a class="lesson-ref" href="{esc(i)}.html" data-lesson-ref="{esc(i)}"><code>{esc(i)}</code></a>'
+    out = "".join(part if _REF_SKIP_RE.fullmatch(part) else _REF_CODE_RE.sub(one, part)
+                  for part in _REF_SKIP_RE.split(html_text))
+    return _bare_lesson_refs(out, pub)
+
+
+_REF_TAG_RE = re.compile(r"(<[^>]+>)")
+_REF_NO_TEXT = ("a", "code", "pre", "svg", "script", "style", "button", "textarea", "select", "title")
+
+
+def _bare_lesson_refs(html_text: str, pub: set[str]) -> str:
+    """A lesson id written as plain text ("подробно: bf-ports" in a table cell) is the same kind of pointer as one in
+    backticks: a bare id told the reader nothing and led nowhere (Alex 23 Dec). It becomes the same link with the hint
+    card. Text inside links, code, diagrams and form controls is left alone."""
+    if not pub:
+        return html_text
+    word = re.compile(r"(?<![\w/#.=-])(" + "|".join(sorted(map(re.escape, pub), key=len, reverse=True)) + r")(?![\w/-]|\.[a-z])")
+    link = lambda mm: f'<a class="lesson-ref" href="{esc(mm.group(1))}.html" data-lesson-ref="{esc(mm.group(1))}"><code>{esc(mm.group(1))}</code></a>'
+    depth, parts = 0, []
+    for part in _REF_TAG_RE.split(html_text):
+        if part.startswith("<"):
+            name = re.match(r"</?([a-zA-Z0-9]+)", part)
+            if name and name.group(1).lower() in _REF_NO_TEXT and not part.endswith("/>"):
+                depth += -1 if part.startswith("</") else 1
+            parts.append(part)
+        else:
+            parts.append(word.sub(link, part) if depth <= 0 and "-" in part else part)
+    return "".join(parts)
+
+
+def lesson_cards(model: dict) -> dict:
+    """id -> [title, where it belongs, level label, one-line summary] for the hint cards (api/v1/lessons.json)."""
+    out = {}
+    for m in model["modules"].values():
+        if m["status"] != "published":
+            continue
+        body = strip_front_matter(module_source(m))
+        summary = " ".join(" ".join(l for l in extract_section(body, "summary").splitlines() if not LESSON_RE.match(l.strip())).split())
+        summary = re.sub(r"[*`]", "", summary)
+        first = re.split(r"(?<=[.!?])\s", summary, maxsplit=1)[0]
+        out[m["id"]] = [m["title"], m.get("groupTitle") or (m.get("articleMeta") or {}).get("stackTitle") or "",
+                        _(LEVEL_LABELS.get(m["level"], m["level"])), first[:220]]
+    return out
+
+
 def render_module(m: dict, model: dict) -> str:
     base = "../"
     planned = m["status"] == "planned"
@@ -926,7 +1252,7 @@ def render_module(m: dict, model: dict) -> str:
         crumbs.append(f'<a href="{base}index.html#track-{esc(m["group"])}">{esc(m["groupTitle"])}</a>')
     elif art:
         crumbs.append(f'<a href="{base}ref/{esc(art["stack"])}.html">{esc(art["stackTitle"])}</a>')
-    crumbs.append(f"<span>{esc(m['title'])}</span>")
+    crumbs.append(f'<span aria-current="page">{esc(m["title"])}</span>')
 
     tags = [f'<span class="gc-tag" title="{_("Уровень")}">{esc(_(LEVEL_LABELS.get(m["level"], m["level"])))}</span>']
     if art.get("stack"):
@@ -948,7 +1274,9 @@ def render_module(m: dict, model: dict) -> str:
         blocks.append(f'<div class="gc-callout" data-state="ok"><strong>{_("После модуля ты умеешь")}</strong><ul>{lis}</ul></div>')
     prereq = [model["modules"][p] for p in m.get("prerequisites", []) if p in model["modules"]]
     if prereq:
-        links = ", ".join(f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>' for p in prereq)
+        # a prerequisite carries its firmwares: assets/fw-filter.js tags it when all of them are switched off
+        links = ", ".join(f'<a href="{esc(p["id"])}.html"' + (f' data-prereq-fw="{" ".join(module_fw(p))}"' if module_fw(p) else "")
+                          + f'>{esc(p["title"])}</a>' for p in prereq)
         blocks.append(f'<p class="gc-muted">{_("Перед этим модулем:")} {links}</p>')
     lab = m.get("lab")
     if isinstance(lab, dict):
@@ -957,10 +1285,12 @@ def render_module(m: dict, model: dict) -> str:
             for i, c in enumerate(lab.get("criteria", []))
         )
         blocks.append(
-            f'<div class="gc-callout lab"><p class="gc-label gc-muted">{_("Лабораторная")}</p><strong>{esc(lab["title"])}</strong>'
+            # folded by default (Alex, 22 Dec): the summary shows the lab's name and how many criteria are ticked
+            f'<details class="gc-callout lab"><summary class="lab__summary"><span class="gc-label gc-muted">{_("Лабораторная")}'
+            f' <span class="lab__count" data-lab-count></span></span><strong class="lab__title">{esc(lab["title"])}</strong></summary>'
             f'<p class="gc-muted lab__hint">{_("Зачтено, когда у каждого пункта есть результат: запись (✎) или файл грейдера (⚙); одна галочка — только «выполнено»:")}</p><ul class="gc-checklist">{items}</ul>'
             + (f'<p class="lab__hint"><a href="{base}pages/config-check.html">{_("Проверить свой diff all или .param")}</a></p>' if m["id"] in CONFIG_CHECK_LABS else "")
-            + '</div>'
+            + '</details>'
         )
     elif lab:
         blocks.append(f'<div class="gc-callout"><strong>{_("Лабораторная")}</strong><div>{esc(lab)}</div></div>')
@@ -1021,8 +1351,22 @@ def render_module(m: dict, model: dict) -> str:
     related_html = render_related(m, model)
 
     lead = f'<p class="module-lead">{summary_html}</p>' if summary_html else ""
+    # an arrow with no neighbour is a link without href: assets/nav.js gives it one when the active path has a step there
+    step = lambda x, cls, label, arrow: (
+        f'<a class="lesson-bar__btn" {cls}' + (f' href="{esc(x["id"])}.html" title="{esc(x["title"])}"' if x else "")
+        + f' aria-label="{label}">{arrow}</a>')
+    subbar = f"""  <div class="lesson-bar" data-lesson-bar>
+    <nav class="gc-container lesson-bar__inner" aria-label="{_("Навигация урока")}">
+      <p class="gc-breadcrumb lesson-bar__crumbs">{''.join(crumbs)}</p>
+      <button type="button" class="lesson-bar__btn lesson-bar__toc" data-toc-toggle aria-controls="lesson-toc" aria-expanded="false" aria-label="{_("Содержание урока")}" title="{_("Содержание урока")}" hidden>{BAR_ICONS["toc"]}</button>
+      {step(prev, "data-bar-prev", _("Предыдущий урок"), BAR_ICONS["prev"])}
+      {step(nxt, "data-bar-next", _("Следующий урок"), BAR_ICONS["next"])}
+    </nav>
+    <div class="lesson-bar__progress" aria-hidden="true"><span data-read-progress></span></div>
+    {LESSON_TOC}
+  </div>
+"""
     body = f"""    <article class="module" data-module-page="{esc(m['id'])}">
-      <p class="gc-breadcrumb">{''.join(crumbs)}</p>
       {module_hero(m, base)}
       <h1 class="module-title">{esc(m['title'])}</h1>
       <div class="module-tags">{''.join(tags)}{DONE_BADGE}</div>
@@ -1030,14 +1374,15 @@ def render_module(m: dict, model: dict) -> str:
       {lead}
       {''.join(blocks)}
       <div class="gc-prose module-body">
-{content}
+{lesson_refs(content, model, m["id"])}
       </div>
       {done_toggle}
       {related_html}
       {pager_html}
     </article>"""
-    return with_heading_ids(layout(title=m["title"], base=base, body=body, active="course", description=" ".join(m.get("objectives", [])),
-                                   section=module_section(m), extra_head=widget_scripts(content if not planned else "", base)), f"m/{m['id']}.html", m["id"])
+    return lesson_toc(with_heading_ids(layout(title=m["title"], base=base, body=body, active="course", description=" ".join(m.get("objectives", [])),
+                                              section=module_section(m), fw=" ".join(module_fw(m)), extra_head=widget_scripts(content if not planned else "", base), subbar=subbar),
+                                       f"m/{m['id']}.html", m["id"]))
 
 
 # ---------------------------------------------------------------- capstone
@@ -1229,11 +1574,9 @@ def render_ref_index(model: dict) -> str:
     cards = []
     for s in model["stacks"]:
         mods = [model["modules"][i] for i in s["ids"] if i in model["modules"]]
-        done = sum(1 for m in mods if m["status"] == "published")
         cards.append(
-            f'<a class="gc-card" href="{esc(s["key"])}.html"{sec_attr(s["key"])}><strong>{esc(s["title"])}</strong>'
-            f'<div class="gc-card__meta"><span class="gc-tag" data-state="ok">{_("написано {n}", n=done)}</span>'
-            f'<span class="gc-tag">{_("всего {n}", n=len(mods))}</span></div></a>'
+            f'<a class="gc-card" href="{esc(s["key"])}.html"{sec_attr(s["key"])}{fw_attr(s["key"])}><strong>{esc(s["title"])}</strong>'
+            f'<div class="gc-card__meta"><span class="gc-tag">{_("{n} модулей", n=len(mods))}</span></div></a>'
         )
     pages = "".join(f'<a class="gc-card" href="../pages/{k}.html"><strong>{esc(_(v))}</strong></a>' for k, v in PAGES.items())
     if model.get("projects"):
@@ -1259,14 +1602,15 @@ def render_ref_stack(stack: dict, model: dict) -> str:
         where = f'<span class="gc-tag">{_("трек: {t}", t=esc(m["groupTitle"]))}</span>' if m["group"] else ""
         pending = ' data-state="pending"' if planned else ""
         cards.append(
-            f'<a class="gc-card" href="../m/{esc(m["id"])}.html"{pending} data-module-id="{esc(m["id"])}">'
+            f'<a class="gc-card" href="../m/{esc(m["id"])}.html"{pending} data-module-id="{esc(m["id"])}"{fw_attr(module_fw(m))}>'
             f'<strong>{esc(m["title"])}</strong><div class="gc-card__meta">{level_tag(m["level"])}{status_tag(m["status"])}{where}'
             f'{DONE_BADGE}</div></a>'
         )
     body = f"""    <p class="gc-breadcrumb"><a href="index.html">{_("Справочник")}</a><span>{esc(stack['title'])}</span></p>
     <h1 class="gc-display">{esc(stack['title'])}</h1>
     <div class="gc-grid ref-grid">{''.join(cards)}</div>"""
-    return layout(title=stack["title"], base=base, body=body, active="ref", section=stack["key"])
+    return layout(title=stack["title"], base=base, body=body, active="ref", section=stack["key"],
+                  fw=stack["key"] if stack["key"] in FIRMWARES else "")
 
 
 def parse_diagnostics(block: str) -> list[tuple[str, list[str]]]:
@@ -1275,6 +1619,14 @@ def parse_diagnostics(block: str) -> list[tuple[str, list[str]]]:
     for raw in block.splitlines():
         line = raw.strip()
         if not line.startswith("- "):
+            # a field on its own indented line under the symptom bullet ("  Возможная причина: …"), not a bullet of its own:
+            # skipping it left the journal's Cause and Fix empty (Alex 23 Dec)
+            if out and line and raw[:1].isspace():
+                keys = tuple(k for ks in FIELD_KEYS.values() for k in ks)
+                if line.lower().startswith(keys) or not out[-1][1]:
+                    out[-1][1].append(line)
+                else:
+                    out[-1][1][-1] += " " + line
             continue
         text = line[2:].strip()
         sym = next((k for k in SYMPTOM_KEYS if text.startswith(k)), None)
@@ -1286,52 +1638,70 @@ def parse_diagnostics(block: str) -> list[tuple[str, list[str]]]:
 
 
 def render_fails(model: dict) -> str:
-    """Journal of failures: every diagnostics entry from every published module, grouped by track."""
+    """Journal of failures: every diagnostics entry from every published module, grouped by track, then by module.
+
+    1400 cards in one column were a wall nobody could scroll through (Alex 23 Dec): each module's cases fold into a
+    <details> with a count, the tracks get a jump bar with counts, and a filter opens the modules that match."""
     base = "../"
     sections = []
-    toc_ids = []
+    toc = []
     total = 0
+
+    def field(label: str, text: str, cls: str) -> str:
+        return f'<p class="fail__row fail__row--{cls}"><span class="fail__label">{label}</span> <span>{format_inline(text)}</span></p>' if text else ""
+
     for g in model["groups"]:
-        rows = []
+        mods = []
+        n_group = 0
         for mid in g["moduleIds"]:
             m = model["modules"][mid]
             if m["status"] != "published":
                 continue
             raw = module_source(m)
             entries = parse_diagnostics(extract_section(strip_front_matter(raw), "diagnostics"))
+            rows = []
             for symptom, details in entries:
-                cause = next((d for d in details if d.lower().startswith(FIELD_KEYS["cause"])), "")
-                fix = next((d for d in details if d.lower().startswith(FIELD_KEYS["fix"])), "")
-                evidence = next((d for d in details if d.lower().startswith(FIELD_KEYS["evidence"])), "")
-                consequence = next((d for d in details if d.lower().startswith(FIELD_KEYS["consequence"])), "")
-                cause = cause.split(":", 1)[1].strip() if ":" in cause else cause
-                fix = fix.split(":", 1)[1].strip() if ":" in fix else fix
-                evidence = evidence.split(":", 1)[1].strip() if ":" in evidence else evidence
-                consequence = consequence.split(":", 1)[1].strip() if ":" in consequence else consequence
+                got = {}
+                for key in ("cause", "fix", "evidence", "consequence"):
+                    d = next((d for d in details if d.lower().startswith(FIELD_KEYS[key])), "")
+                    got[key] = d.split(":", 1)[1].strip() if ":" in d else d
                 sym = format_inline(symptom[:1].upper() + symptom[1:])
-                extra = ""
-                if evidence:
-                    extra += f'<p><span class="gc-muted">{_("Что видно в логе/приборе:")}</span> {format_inline(evidence)}</p>'
-                if consequence:
-                    extra += f'<p><span class="gc-muted">{_("Последствия:")}</span> {format_inline(consequence)}</p>'
                 rows.append(
                     f'<div class="gc-card fail"><strong class="fail__symptom">{sym}</strong>'
-                    f'<p><span class="gc-muted">{_("Причина:")}</span> {format_inline(cause)}</p>{extra}'
-                    f'<p><span class="gc-muted">{_("Исправление:")}</span> {format_inline(fix)}</p>'
-                    f'<a class="gc-tag" href="{base}m/{esc(mid)}.html">{esc(m["title"])}</a></div>'
+                    + field(_("Причина:"), got["cause"], "cause")
+                    + field(_("Что видно в логе/приборе:"), got["evidence"], "evidence")
+                    + field(_("Последствия:"), got["consequence"], "consequence")
+                    + field(_("Исправление:"), got["fix"], "fix")
+                    + "</div>"
                 )
-                total += 1
-        if rows:
-            toc_ids.append(g)
+            if rows:
+                n_group += len(rows)
+                mods.append(
+                    f'<details class="fails__module"{fw_attr(module_fw(m))}><summary><span class="fails__module-title">{esc(m["title"])}</span>'
+                    f'<span class="fails__count">{len(rows)}</span></summary>'
+                    f'<div class="fails__list">{"".join(rows)}</div>'
+                    f'<p class="fails__lesson"><a href="{base}m/{esc(mid)}.html">{_("Открыть урок")} →</a></p></details>'
+                )
+        if mods:
+            total += n_group
+            toc.append((g["kind"] == "track", f'<a class="fails__jump" href="#fails-{esc(g["id"])}"><span>{esc(g["title"])}</span><span class="fails__count">{n_group}</span></a>'))
             sections.append(
-                f'<h2 id="fails-{esc(g["id"])}">{esc(g["title"])}</h2>'
-                f'<div class="fails__list">{"".join(rows)}</div>'
+                f'<section class="fails__group" id="fails-{esc(g["id"])}"><h2>{esc(g["title"])} <span class="fails__count">{n_group}</span></h2>'
+                f'{"".join(mods)}</section>'
             )
-    toc = "".join(f'<a class="gc-tag" href="#fails-{esc(g["id"])}">{esc(g["title"])}</a>' for g in toc_ids)
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Журнал ошибок и фейлов")}</span></p>
     <h1 class="gc-display">{_("Журнал ошибок и фейлов")}</h1>
     <p class="gc-muted">{_('{n} случаев из разделов «Диагностика» всех написанных модулей, по схеме симптом → причина → что видно в логе или приборе → последствия → исправление. Собирается автоматически при сборке сайта; чтобы добавить кейс — допиши диагностику в модуль. Разборы реальных инцидентов — в модуле <a href="../m/ops-case-studies.html">«Разбор реальных аварий»</a>.', n=total)}</p>
-    <div class="home-toc">{toc}</div>
+    <div class="fails__tools">
+      <label class="glossary-filter" hidden data-fails-filter-wrap><span class="gc-label">{_("Найти по симптому")}</span>
+        <input class="search-input" type="search" data-fails-filter autocomplete="off" placeholder="{_("Например: дрожит, не армится, GPS, перегрев")}">
+        <span class="gc-muted" data-fails-count aria-live="polite"></span></label>
+      <nav class="fails__toc" aria-label="{_("Разделы журнала")}">
+        <p class="gc-label gc-muted">{_("Треки")}</p><div class="fails__jumps">{"".join(t for k, t in toc if k)}</div>
+        <p class="gc-label gc-muted">{_("Элективы")}</p><div class="fails__jumps">{"".join(t for k, t in toc if not k)}</div>
+      </nav>
+      <p class="gc-muted fails__hint">{_("Нажми на урок, чтобы раскрыть его случаи.")} <button type="button" class="gc-tag" data-fails-all hidden>{_("Раскрыть все")}</button></p>
+    </div>
     <div class="fails">{"".join(sections)}</div>"""
     return layout(title=_("Журнал фейлов"), base=base, body=body, active="fails")
 
@@ -1410,15 +1780,18 @@ def render_firmware(model: dict) -> str:
 def render_glossary(model: dict) -> str:
     base = "../"
     data = load_glossary()
-    terms = sorted(data["terms"], key=lambda t: t["term"].lower())
+    terms = sorted(data["terms"], key=lambda t: t["term"].replace("`", "").lower())   # `PARAM` terms by their name, not first
     cards = []
     for t in terms:
         mod = model["modules"].get(t.get("module"))
-        link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html">{esc(mod["title"])}</a>' if mod else ""
-        cards.append(f'<div class="gc-card glossary-entry"><h3>{esc(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
+        link = f'<a class="gc-tag" href="{base}m/{esc(mod["id"])}.html" title="{esc(mod["title"])}"><span>{esc(mod["title"])}</span></a>' if mod else ""
+        cards.append(f'<div class="gc-card glossary-entry"><h3 title="{esc(t["term"].replace("`", ""))}">{format_inline(t["term"])}</h3><p>{format_inline(t["def"])}</p>{link}</div>')
     body = f"""    <p class="gc-breadcrumb"><a href="../ref/index.html">{_("Справочник")}</a><span>{_("Глоссарий")}</span></p>
     <h1 class="gc-display">{_("Глоссарий")}</h1>
     <p class="gc-muted">{_("{n} терминов. Каждый ведёт к модулю, где объясняется подробно.", n=len(terms))}</p>
+    <label class="glossary-filter" hidden data-glossary-filter-wrap><span class="gc-label">{_("Найти термин")}</span>
+      <input class="search-input" type="search" data-glossary-filter autocomplete="off" placeholder="{_("Начни вводить слово: PID, UART, failsafe…")}">
+      <span class="gc-muted" data-glossary-count aria-live="polite"></span></label>
     <div class="gc-grid ref-grid glossary">{"".join(cards)}</div>"""
     return layout(title=_("Глоссарий"), base=base, body=body, active="glossary")
 
@@ -1439,6 +1812,14 @@ def module_map_tag(model: dict) -> str:
         out[p["id"]] = {"t": p["title"], "u": f"projects/{p['id']}.html", "s": "", "st": _("Проекты")}
     data = json.dumps(out, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
     return f'\n    <script type="application/json" id="nb-modules">{data}</script>'
+
+
+# Lesson bar icons: inline SVG, so the three buttons share one size and stroke whatever font the glyphs would fall into
+# (the text arrows "←" and "→" came from different fonts on phones; Alex, 22 Dec).
+_BAR_SVG = '<svg class="lesson-bar__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="{}"/></svg>'
+BAR_ICONS = {"toc": _BAR_SVG.format("M2.5 4h11M2.5 8h11M2.5 12h11"),
+             "prev": _BAR_SVG.format("M10 3 5 8l5 5"),
+             "next": _BAR_SVG.format("M6 3l5 5-5 5")}
 
 
 HEADING_ID_RE = re.compile(r'<h[2-4] id="([^"]+)"[^>]*>(.*?)</h[2-4]>', re.S)
@@ -1539,6 +1920,7 @@ def render_account(model: dict) -> str:
         <a class="gc-card" href="progress.html#notes"><strong>Конспекты</strong><div class="gc-muted">твои заметки к урокам и разделам, поиск и выгрузка</div></a>
         <a class="gc-card" href="exam.html" data-acc-exams><strong>Экзамены</strong><div class="gc-muted">экзамены курса: начать, сдать, посмотреть результат</div></a>
         <a class="gc-card" href="admin.html" data-acc-admin hidden><strong>Админка</strong><div class="gc-muted">роли, группы, экзамены, обратная связь</div></a>
+        <a class="gc-card" href="course-3d.html" data-acc-super hidden><strong>Структура курса в 3D</strong><div class="gc-muted">дерево курса: треки, элективы и модули</div></a>
       </div>
       <div class="acc-lists">
         <div><p class="gc-label gc-muted">Последние закладки</p><div data-nb-list="bookmarks" data-nb-compact="5"></div></div>
@@ -1693,6 +2075,47 @@ def render_competencies() -> str:
                              f'\n  <script src="{base}{up()}assets/competencies-page.js" defer></script>')
 
 
+def render_course_3d(model: dict) -> str:
+    """Course structure as a 3D tree (assets/course-3d.js, assets/course-3d-page.js), opened from the account page by
+    the superadmin. The <details> tree is the same structure without scripts; the scene reads api/v1/curriculum.json."""
+    base = "../"
+
+    def group(g: dict) -> str:
+        mods = [model["modules"][i] for i in g["moduleIds"]]
+        rows = "".join(f'\n            <li><a href="{base}m/{esc(m["id"])}.html">{esc(m["title"])}</a> {level_tag(m["level"])}</li>' for m in mods)
+        return (f'\n        <details data-c3d-node="g:{esc(g["id"])}"><summary>{esc(g["title"])} <span class="gc-muted">· {len(mods)}</span></summary>'
+                f'\n          <ul>{rows}\n          </ul>\n        </details>')
+
+    def branch(node: str, title: str, elective: bool) -> str:
+        groups = [g for g in model["groups"] if (g["kind"] == "elective") == elective]
+        n = sum(len(g["moduleIds"]) for g in groups)
+        return (f'\n      <details data-c3d-node="{node}" open><summary>{title} <span class="gc-muted">· {n}</span></summary>'
+                + "".join(group(g) for g in groups) + "\n      </details>")
+
+    keys = "".join(f'<span class="c3d__key" data-level="{lv}">{lv}</span>' for lv in ("L1", "L2", "L3", "L4"))
+    body = f"""    <h1 class="gc-display">{_("Структура курса в 3D")}</h1>
+    <p class="gc-muted">{_("Курс деревом: треки и элективы, в них модули. Нажми на ветку, чтобы развернуть или свернуть её, на модуль — чтобы увидеть сведения о нём. Вращение: тяни одним пальцем или мышью; масштаб: щипок или колесо; сдвиг: двумя пальцами или с клавишей Shift.")}</p>
+    <div class="c3d" data-c3d hidden>
+      <canvas class="c3d__canvas" role="img" aria-label="{_("Трёхмерное дерево курса. Та же структура списком — ниже на странице.")}"></canvas>
+      <div class="c3d__bar">
+        <button type="button" class="gc-tag" data-c3d-act="expand">{_("Развернуть всё")}</button>
+        <button type="button" class="gc-tag" data-c3d-act="collapse">{_("Свернуть всё")}</button>
+        <button type="button" class="gc-tag" data-c3d-act="reset">{_("Сбросить вид")}</button>
+        <button type="button" class="gc-tag" data-c3d-act="full" aria-pressed="false">{_("На весь экран")}</button>
+      </div>
+      <div class="c3d__info" data-c3d-info aria-live="polite" hidden></div>
+    </div>
+    <p class="gc-callout" data-state="critical" data-c3d-error hidden>{_("Не удалось загрузить данные курса.")}</p>
+    <p class="c3d__keys gc-muted"><span>{_("Цвет модуля — уровень:")}</span>{keys}</p>
+    <section class="c3d-tree">
+      <h2 class="gc-title">{_("Дерево курса")}</h2>{branch("core", _("Треки"), False)}{branch("electives", _("Элективы"), True)}
+    </section>"""
+    return layout(title=_("Структура курса в 3D"), base=base, body=body, active="course",
+                  extra_head=f'\n  <link rel="stylesheet" href="{base}{up()}assets/course-3d.css">'
+                             f'\n  <script src="{base}{up()}assets/course-3d.js" defer></script>'
+                             f'\n  <script src="{base}{up()}assets/course-3d-page.js" defer></script>')
+
+
 CONFIG_CHECK_LABS = {"bf-setup-scratch", "inav-setup-scratch", "ap-setup-scratch", "px4-setup-scratch"}   # labs the configuration checker has rules for
 
 
@@ -1744,6 +2167,11 @@ def render_admin(model: dict) -> str:
           <button type="submit" class="gc-tag">создать группу</button>
         </form>
         <ul class="progress-labs" data-adm-cohorts></ul>
+      </div>
+      <div class="gc-panel" data-adm-super-panel hidden>
+        <p class="gc-label gc-muted">Отображение курса</p>
+        <label class="acc-check"><input type="checkbox" data-ready-only> Показывать только готовые модули</label>
+        <p class="gc-muted">Прячет на курсе и на путях модули, которые ещё не написаны (тег «СКОРО»). Действует для твоего аккаунта; у студентов этой настройки нет.</p>
       </div>
       <div class="gc-panel" data-adm-invites-panel hidden>
         <p class="gc-label gc-muted">Добавить пользователя</p>
@@ -1829,7 +2257,7 @@ def search_index(model: dict) -> list[dict]:
         headings = " ".join(h.strip() for h in re.findall(r"^###\s+(.+)$", body, flags=re.M))
         docs.append({
             "id": m["id"], "type": "module", "title": m["title"], "url": f"m/{m['id']}.html",
-            "group": m.get("groupTitle") or "", "level": m["level"],
+            "group": m.get("groupTitle") or "", "level": m["level"], "section": module_section(m), "fw": " ".join(module_fw(m)),
             "summary": summary[:300], "headings": headings,
             "text": strip_md(body)[:6000],
             # the module's own front matter: a translated module carries its tags in its language
@@ -1853,16 +2281,37 @@ def search_index(model: dict) -> list[dict]:
     return docs
 
 
-def render_search() -> str:
+SEARCH_EXAMPLES = ("PID", "failsafe", "GPS", "ELRS", "Blackbox", "вибрации", "OSD", "VTX", "компас", "rpm_filter_min_hz", "ATC_RAT_RLL_P", "MAVLink")
+
+
+def render_search(model: dict) -> str:
+    """Search page. With the box empty it was a blank screen (Alex 23 Dec): it now offers example queries,
+    the firmware paths, the reference stacks and the reference pages, and hides them once the student types."""
     base = "../"
-    body = """    <h1 class="gc-display">Поиск</h1>
+    chips = "".join(f'<button type="button" class="gc-tag" data-search-example="{esc(q)}">{esc(_(q) if q.isascii() is False else q)}</button>' for q in SEARCH_EXAMPLES)
+    paths = "".join(f'<a class="gc-card search-help__card" href="../path/{esc(p["id"])}.html"{fw_attr(p["id"])}><strong>{esc(p["title"])}</strong>'
+                    f'<span class="gc-muted">{_("{n} модулей", n=len(p["moduleIds"]))}</span></a>' for p in model["paths"])
+    stacks = "".join(f'<a class="gc-tag" href="../ref/{esc(st["key"])}.html"{fw_attr(st["key"])}>{esc(st["title"])}</a>' for st in model["stacks"])
+    refs = "".join(f'<a class="gc-tag" href="{k}.html">{esc(_(v))}</a>' for k, v in PAGES.items())
+    body = f"""    <h1 class="gc-display">{_("Поиск")}</h1>
     <form class="search-form" role="search" onsubmit="return false">
-      <label class="gc-label gc-muted" for="q">Модули, термины, симптомы</label>
-      <input id="q" class="search-input" type="search" autocomplete="off" placeholder="например: rpm_filter_min_hz, failsafe, инверсия">
+      <label class="gc-label gc-muted" for="q">{_("Модули, термины, симптомы")}</label>
+      <input id="q" class="search-input" type="search" autocomplete="off" placeholder="{_("например: rpm_filter_min_hz, failsafe, инверсия")}">
     </form>
-    <p class="gc-muted" id="search-status">Начни вводить запрос.</p>
+    <p class="gc-muted" id="search-status">{_("Начни вводить запрос.")}</p>
+    <div class="search-help" id="search-help">
+      <section><h2 class="gc-label">{_("Попробуй запрос")}</h2>
+        <div class="search-help__chips">{chips}</div>
+        <p class="gc-muted search-help__tip">{_("Имя параметра вводи как есть — ATC_RAT_RLL_P, rpm_filter_min_hz; симптом — своими словами: «дрожит», «не армится», «уходит в сторону».")}</p></section>
+      <section><h2 class="gc-label">{_("Начать по своей прошивке")}</h2>
+        <div class="gc-grid search-help__grid">{paths}</div></section>
+      <section><h2 class="gc-label">{_("Справочник по стекам")}</h2>
+        <div class="search-help__chips">{stacks}</div></section>
+      <section><h2 class="gc-label">{_("Материалы")}</h2>
+        <div class="search-help__chips">{refs}</div></section>
+    </div>
     <div id="search-results" class="search-results" aria-live="polite"></div>"""
-    return layout(title=_("Поиск"), base=base, body=tr_html(body), active="search",
+    return layout(title=_("Поиск"), base=base, body=body, active="search",
                   extra_head=f'\n  <script src="{base}{up()}assets/search.js" defer></script>')
 
 
@@ -2167,6 +2616,8 @@ self.addEventListener("fetch", (event) => {{
   // Cached, a profile or progress read came back stale (a changed photo did not show on the device that changed
   // it), and with ignoreSearch one user's answer could be served for another query in the same browser.
   if (/^\/(rest|auth|storage|functions|realtime)\/v1(\/|$)/.test(url.pathname)) return;
+  // Lab archives: straight to the network, so a fixed examples/ file is never served from an old cached zip.
+  if (url.pathname.includes("/files/") && url.pathname.endsWith(".zip")) return;
   event.respondWith((async () => {{
     const cache = await caches.open(VERSION);
     // pages, scripts, styles and data: network first (revalidated past the HTTP cache), the cache only offline,
@@ -2202,7 +2653,7 @@ self.addEventListener("fetch", (event) => {{
 """
     write(ROOT / "sw.js", sw)
     manifest = {
-        "name": SITE_TITLE, "short_name": "UAV Student", "lang": "ru", "start_url": "./index.html",
+        "name": SITE_TITLE, "short_name": "UAV Education", "lang": "ru", "start_url": "./index.html",
         "scope": "./", "display": "standalone", "background_color": "#0b0f14", "theme_color": "#0b0f14",
         "description": "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
@@ -2215,6 +2666,7 @@ def write(path: Path, text: str) -> None:
         tree = ROOT / i18n.lang_dir() if i18n.lang_dir() else ROOT
         alts = alternates_for(path.relative_to(tree).as_posix())
         head = "".join(f'\n  <link rel="alternate" hreflang="{i18n.BY_CODE[c]["htmlLang"]}" href="{u}">' for c, u in alts.items())
+        head += f'\n  <link rel="alternate" hreflang="x-default" href="{alts[DEFAULT_LANG]}">'   # the language for everyone else
         text = text.replace("\n  <!--LANG-ALTERNATES-->", head + "\n  " + LANG_REDIRECT, 1)
         for c, u in alts.items():
             text = text.replace(f'href="#lang-{c}"', f'href="{u}"', 1)
@@ -2272,7 +2724,8 @@ def build_language(code: str) -> dict:
         for t in sorted(TASKS_SRC.glob("*.json")):
             bank = json.loads(localized_text(t))
             write(out / "tasks" / t.name, json.dumps(build_task_variants(bank), ensure_ascii=False) + "\n")
-    write(out / "pages" / "search.html", render_search())
+    write(out / "pages" / "search.html", render_search(model))
+    write(out / "pages" / "about.html", render_about(model))
     write(out / "pages" / "progress.html", render_progress(model))
     write(out / "pages" / "account.html", render_account(model))
     write(out / "pages" / "admin.html", render_admin(model))
@@ -2281,6 +2734,7 @@ def build_language(code: str) -> dict:
     write(out / "pages" / "config-check.html", render_config_check())
     write(out / "pages" / "qualification.html", render_qualification())
     write(out / "pages" / "competencies.html", render_competencies())
+    write(out / "pages" / "course-3d.html", render_course_3d(model))
     write(out / "api" / "v1" / "grading.json", json.dumps(grading_meta(model), ensure_ascii=False, indent=2) + "\n")
     write(out / "api" / "v1" / "qualifications.json", json.dumps(qualifications_api(), ensure_ascii=False, indent=1) + "\n")
     write(out / "api" / "v1" / "competencies.json", json.dumps(competencies_api(), ensure_ascii=False, indent=1) + "\n")
@@ -2289,6 +2743,13 @@ def build_language(code: str) -> dict:
     # current name in the page's language, not by the text saved with the bookmark (assets/notes.js)
     write(out / "api" / "v1" / "headings.json", json.dumps(HEADINGS, ensure_ascii=False, separators=(",", ":")) + "\n")
     write(out / "api" / "v1" / "curriculum.json", json.dumps(api_payload(model), ensure_ascii=False, indent=2) + "\n")
+    # titles only, for the quick jump in the header (assets/nav.js): [url, title, where it belongs, firmwares];
+    # the firmwares ("ardupilot px4", "" for none) are what the firmware filter reads (assets/fw-filter.js)
+    jump = [[f"path/{p['id']}.html", p["title"], _("Путь"), p["id"] if p["id"] in FIRMWARES else ""] for p in model["paths"]]
+    jump += [[f"m/{m['id']}.html", m["title"], m["groupTitle"] or (m.get("articleMeta") or {}).get("stackTitle") or "", " ".join(module_fw(m))]
+             for m in model["modules"].values() if m["status"] == "published"]
+    write(out / "api" / "v1" / "nav.json", json.dumps(jump, ensure_ascii=False, separators=(",", ":")) + "\n")
+    write(out / "api" / "v1" / "lessons.json", json.dumps(lesson_cards(model), ensure_ascii=False, separators=(",", ":")) + "\n")
     return model
 
 
@@ -2322,6 +2783,7 @@ def write_js_catalogs() -> None:
 
 
 def main() -> None:
+    write_lab_zips()
     write_js_catalogs()
     assert i18n.LANGS[0]["code"] == i18n.SOURCE, "the source language is built first: translations reuse its heading ids"
     stats = []

@@ -102,7 +102,19 @@ Switching in flight (`NavEKF3::UpdateFilter`) happens only on an armed vehicle a
 The key point for your choice: cores protect against the failure of **one IMU**. All cores see the same GPS, compass and baro, so they do not cure a common sensor failure. In SITL with GPS switched off the firmware still switched cores 0.1 s before the failsafe (step 3), to no effect, because the second core was in the same situation.
 
 ### The source sets EK3_SRC1..3 and how to switch them
-A set is five parameters: `EK3_SRCn_POSXY`, `_VELXY`, `_POSZ`, `_VELZ`, `_YAW`. The values (`AP_NavEKF_Source.cpp`): POSXY is 0 None, 3 GPS, 4 Beacon, 6 ExternalNav; VELXY has the same plus 5 OpticalFlow and 7 WheelEncoder; POSZ is 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav; VELZ is 0, 3, 4, 6; YAW is 0 None, 1 Compass, 2 GPS, 3 GPS with Compass Fallback, 6 ExternalNav, 8 GSF. Defaults: set 1 is 3/3/1/3/1, sets 2 and 3 are all 0 except POSZ = 1 (baro). Which sources to use for flow, beacons and mocap is tabulated in `nav-indoor`.
+A set is five parameters:
+- `EK3_SRCn_POSXY`
+- `_VELXY`
+- `_POSZ`
+- `_VELZ`
+- `_YAW`
+The values (`AP_NavEKF_Source.cpp`):
+- POSXY is 0 None, 3 GPS, 4 Beacon, 6 ExternalNav
+- VELXY has the same plus 5 OpticalFlow and 7 WheelEncoder
+- POSZ is 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav
+- VELZ is 0, 3, 4, 6
+- YAW is 0 None, 1 Compass, 2 GPS, 3 GPS with Compass Fallback, 6 ExternalNav, 8 GSF
+Defaults: set 1 is 3/3/1/3/1, sets 2 and 3 are all 0 except POSZ = 1 (baro). Which sources to use for flow, beacons and mocap is tabulated in `nav-indoor`.
 
 The active set is changed in three ways, all usable in flight:
 
@@ -287,6 +299,8 @@ elif exp == 'lane':
 sitl.terminate()
 ```
 
+**How to run it.** Save the block as `ahrs_lab.py` in the root of your ArduPilot checkout (`~/ardupilot`) and run it from there: it starts `build/sitl/bin/arducopter` and reads `Tools/autotest/default_params/copter.parm` by these relative paths. It needs only pymavlink (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. The script starts SITL by itself, without MAVProxy: `python3 ahrs_lab.py gpsloss` for step 3, `flow` for step 4 (with the `flow.parm` of step 4 saved in the same folder) and `lane` for step 5; a second argument changes the instance (default 5, TCP 5810) if another SITL is already running. A run takes about two minutes of real time and stops SITL at the end. The boot lines below appear only if you change `quiet=True` to `quiet=False` in the `pump(45, …)` line. Steps 2 and 6 have no mode of their own: replace the lines between `pump(45, quiet=True)` and `sitl.terminate()` with the commands of the step, for step 2 for example `setp('AHRS_EKF_TYPE', 0); mode('STABILIZE'); m.arducopter_arm(); pump(10); setp('AHRS_EKF_TYPE', 3); pump(2)`. The dataflash logs, with the `XKF4` records of step 5, go to `logs/` in the same folder, and `mavlogdump.py --types XKF4 logs/<newest>.BIN` prints them (`logs/LASTLOG.TXT` holds the number of the newest). Run `ahrs_lab.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off.
+
 Boot (the first 45 s, printed without `quiet` in my run):
 
 ```
@@ -442,6 +456,8 @@ while (r := log.recv_match(type=['SIM', 'POS', 'XKF2', 'XKF4', 'MSG'])) is not N
               f' SS=0x{xkf4.SS:x}')
 ```
 
+**How to run it.** Save this block as `poserr.py`. Its first argument is the folder you started the plane SITL in (the script reads the newest `.BIN` in its `logs/`), then the start and end of the window in seconds since boot and the print step, for example `python3 poserr.py ~/plane-run 100 180 5` around the 110–170 s GPS gap. The lesson has no ready script for the plane flight itself: from an empty folder start `~/ardupilot/build/sitl/bin/arduplane -S -w --model plane --defaults ~/ardupilot/Tools/autotest/models/plane.parm`, set `SIM_WIND_SPD`, `SIM_WIND_DIR` and `ARSPD_USE` as above, and fly TAKEOFF and LOITER from MAVProxy or with pymavlink lines as in `ap-sitl`.
+
 The output (GPS off at 110.0 s, on at 170.0 s) is a selection from the two runs side by side, with some lines and the fields `N=` and `SS` omitted:
 
 ```
@@ -465,9 +481,21 @@ ARSPD_USE = 1                                         ARSPD_USE = 0
 3. **First flight with props.** Altitude 5–10 m, AltHold on a switch, nobody within 15 m (30 m for 7″ and larger). Switch to set 2 only over a level, textured surface within rangefinder range; keep a finger on AltHold. A compass-less copter: take off in AltHold, fly straight for 5–10 s at 3–5 m/s until `yaw aligned using GPS`, and only then use Loiter.
 4. **Plane.** Before flying without GPS check `ARSPD_USE = 1` and that `XKF4.SS` bit 17 (rejecting airspeed) does not come up in straight flight; the wind estimate `XKF2.VWN/VWE` over the first 2–3 turns should agree in direction with the weather forecast. Do not switch GPS off in the air on a real vehicle; use the log of a real loss if you have had one.
 
-Hardware acceptance criteria: `EKF3 IMU0 is using GPS` before every arming in position-controlled modes; `XKF4.SV/SP/SM` < 0.5 in a calm hover; not a single `lane switch` in 10 flights; on a compass-less copter the yaw aligns in less than 10 s of straight flight; on a plane the `XKF2` wind differs from the forecast by no more than 3 m/s.
+Hardware acceptance criteria:
+- `EKF3 IMU0 is using GPS` before every arming in position-controlled modes
+- `XKF4.SV/SP/SM` < 0.5 in a calm hover
+- not a single `lane switch` in 10 flights
+- on a compass-less copter the yaw aligns in less than 10 s of straight flight
+- on a plane the `XKF2` wind differs from the forecast by no more than 3 m/s
 
-Self-check: the lab is done when, for the SITL path: (1) in step 2 you got the line `AHRS: not using configured AHRS type` and arming failed; (2) in step 3 the change to LAND with `EKF Failsafe: changed to Land Mode` came 8.1 ± 0.5 s by the log (`PARM` → `ERR` 17/1; 8.3 s by the script output) after `SIM_GPS1_ENABLE = 0`, with variances no higher than 0.02 and flags 0x033f → 0x0025; (3) in step 4, after `Using EKF Source Set 2` and GPS off, the vehicle stays in LOITER for 35 s with flags 0x016f; (4) in step 5 the lane switch came 0.75 ± 0.3 s after `PARM SIM_ACC1_BIAS_Z` in the log, and 0.44 is converted to 2.2σ; (5) in step 6 `yaw aligned using GPS` came after 4–6 s of straight flight; (6) in step 7 the error after 60 s is 11.5 ± 2 m with the sensor and 96 ± 10 m without it, and the estimate Δw · t = 12 m agrees with the first number to within 3 m. For hardware, use the acceptance criteria above.
+Self-check: the lab is done when, for the SITL path:
+1. in step 2 you got the line `AHRS: not using configured AHRS type` and arming failed
+2. in step 3 the change to LAND with `EKF Failsafe: changed to Land Mode` came 8.1 ± 0.5 s by the log (`PARM` → `ERR` 17/1; 8.3 s by the script output) after `SIM_GPS1_ENABLE = 0`, with variances no higher than 0.02 and flags 0x033f → 0x0025
+3. in step 4, after `Using EKF Source Set 2` and GPS off, the vehicle stays in LOITER for 35 s with flags 0x016f
+4. in step 5 the lane switch came 0.75 ± 0.3 s after `PARM SIM_ACC1_BIAS_Z` in the log, and 0.44 is converted to 2.2σ
+5. in step 6 `yaw aligned using GPS` came after 4–6 s of straight flight
+6. in step 7 the error after 60 s is 11.5 ± 2 m with the sensor and 96 ± 10 m without it, and the estimate Δw · t = 12 m agrees with the first number to within 3 m
+For hardware, use the acceptance criteria above.
 
 **Reference for the self-check.**
 

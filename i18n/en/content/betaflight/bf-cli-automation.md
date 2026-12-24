@@ -19,18 +19,18 @@ next: []
 ---
 
 ## summary
-Once you have more than one drone, configuring them by clicking through the Configurator is a recipe for mistakes. The Betaflight CLI is available over an ordinary serial port, so it can be scripted, and a board can be identified without the CLI at all, over the MSP protocol. This module shows how the firmware switches a port between MSP and the CLI, what format the CLI replies in and how to tell a reply from the prompt, and collects the pitfalls of bulk configuration: floating COM ports, `save` and `exit` that reboot (in 4.5.3, even with `noreboot`), “silent” value fixes on save and at boot, the substring search in `get`, batch mode, and the incompatibility of `diff all` between 4.5 and 2025.12. The lab needs no hardware: on SITL builds of Betaflight 4.5.3 and 2025.12.5 made from source, a Python script does everything it would do with a board over USB and catches real value fixes made by the firmware.
+Once you have more than one drone, configuring them by clicking through the Configurator is a recipe for mistakes. The Betaflight CLI is available over an ordinary serial port, so it can be scripted, and a board can be identified without the CLI at all, over the MSP protocol. After this lesson you can find the right board among several connected ones, change settings from a script and prove that they were saved, and keep configs under version control. The lab needs no hardware: a Python script works with the firmware running on your computer as an ordinary program and catches the cases where the firmware silently corrected a value you wrote.
 
 ## theory
 ### How entering the CLI works
 A flight controller on USB is a virtual COM port (USB CDC). The baud rate in the port settings does not matter for USB CDC; 115200 is the convention. The `#` character puts the controller into the CLI, `exit` leaves it with a reboot.
 
-The mechanism comes from the sources (`msp/msp_serial.c`, `cli/cli.c`, the same in 4.5.3 and 2025.12.5 unless stated otherwise). By default the port listens for MSP. Every byte that is not part of an MSP frame is treated by the firmware as “non-MSP data”: a `#` byte queues a request to enter the CLI, a `reboot_character` byte (`R` by default, code 82, range 48–126) queues a request to reboot into the bootloader. The request is executed only once the port has been silent for 100 ms, and the versions behave differently: in 4.5.3 any byte that arrives before those 100 ms have elapsed, on the next pass of the task, cancels the entry (`msp_serial.c:519–522`: “abort pending request”), so `#` followed immediately by a command gives “the CLI did not open”; in 2025.12 only `$` clears the request (`msp_serial.c:535–539`), but bytes that arrive before the entry are lost. The order for both: `#`, wait for the prompt, then the commands. While the aircraft is armed, non-MSP bytes are ignored (`fc/tasks.c`: `ARMING_FLAG(ARMED) ? MSP_SKIP_NON_MSP_DATA`): on an armed drone `#` does nothing, and that is a protection, not a bug. The same mechanism gives a pitfall: a script that sends arbitrary text to the port before entering the CLI may accidentally send `R` and drop the board into DFU.
+By default the port listens for MSP (the binary protocol the Configurator uses to talk to the board). Every byte that is not part of an MSP frame is treated by the firmware as “non-MSP data”: a `#` byte queues a request to enter the CLI, a `reboot_character` byte (`R` by default, code 82, range 48–126) queues a request to reboot into the bootloader (the mechanism comes from the sources `msp/msp_serial.c` and `cli/cli.c`; it is the same in 4.5.3 and 2025.12.5 unless stated otherwise). The request is executed only once the port has been silent for 100 ms, and the versions behave differently. In 4.5.3 any byte that arrives before those 100 ms have elapsed, on the next pass of the task, cancels the entry, so `#` followed immediately by a command gives “the CLI did not open” (`msp_serial.c:519–522`: “abort pending request”). In 2025.12 only `$` clears the request, but bytes that arrive before the entry are lost (`msp_serial.c:535–539`). The order for both: `#`, wait for the prompt, then the commands. While the aircraft is armed, non-MSP bytes are ignored (`fc/tasks.c`: `ARMING_FLAG(ARMED) ? MSP_SKIP_NON_MSP_DATA`): on an armed drone `#` does nothing, and that is a protection, not a bug. The same mechanism gives a pitfall: a script that sends arbitrary text to the port before entering the CLI may accidentally send `R` and drop the board into DFU.
 
 After the entry the firmware prints `Entering CLI Mode, type 'exit' to return, or 'help'` (in 2025.12, `... to reboot ...`), sets the `CLI` arming disable flag and prints the prompt: exactly the 4 bytes `\r\n# `. The CLI echoes every character it receives, so the reply to a command is the echo, a line break, the output and `\r\n# ` again. A line longer than 256 characters (`CLI_IN_BUFFER_SIZE`) is silently truncated, and everything after `#` in a line is treated as a comment (so if the board is already in the CLI from a previous session, a lone `#` starts a comment and swallows the next command: in testing the short script below, that is how the `version` command was lost; the safe entry is `#\n` sent in a single write to the port: then both bytes arrive in one pass, and it works in both states), and errors are printed in the format `###ERROR IN <command>: <text>###`. In the CLI all bytes of the port go to the CLI: MSP does not answer on this port (in 4.5.3, on any port: `fc/tasks.c` returns before `mspSerialProcess`; in 2025.12 the CLI state is kept per port, and the other MSP ports work), Blackbox does not log (`fc/core.c`: `if (!cliMode && blackboxConfig()->device)`), and the telemetry task does not run (`fc/tasks.c`: `if (!cliMode && featureIsEnabled(FEATURE_TELEMETRY))`). The Configurator shows “no connection” during this time; that is normal.
 
 ### MSP: identify a board without entering the CLI
-MSP v1 is the Configurator's binary protocol: a request is `$M<`, a size byte, a command byte, the payload and a checksum, which is the XOR of the size, the command and the payload; a reply starts with `$M>`, and an unsupported command gives `$M!`. Five commands are enough to find the right board, and none of them requires the CLI, reboots, or sets an arming block:
+In MSP v1 a request is `$M<`, a size byte, a command byte, the payload and a checksum, which is the XOR of the size, the command and the payload; a reply starts with `$M>`, and an unsupported command gives `$M!`. Five commands are enough to find the right board, and none of them requires the CLI, reboots, or sets an arming block:
 
 | Command (number) | Reply | 4.5.3 (SITL) | 2025.12.5 (SITL) |
 |---|---|---|---|
@@ -115,9 +115,9 @@ def cli(port, cmds, timeout=3.0):
 ports = glob.glob("/dev/ttyACM*")                              # Linux; Windows: COM*
 for p in ports:
     name = cli(p, ["get craft_name"])
-    if re.search(r"^craft_name = viking7\r?$", name, re.M):   # anchored: not viking70
+    if re.search(r"^craft_name = viking\r?$", name, re.M):   # anchored: not vikings
         text = cli(p, ["version", "diff all"])
-        open("viking7/betaflight/diff-all.txt", "w").write(text)
+        open("viking/betaflight/diff-all.txt", "w").write(text)
         break
 else:
     sys.exit("craft not found")
@@ -125,7 +125,12 @@ else:
 Normalization before a commit: remove the date/time lines from `version` and the `# ` echo, sort the blocks; otherwise `git diff` is noisy (the “CI” module). This short version enters the CLI on every port just for the name, which is tolerable for a one-off backup (the port is closed without `exit`, and the board stays in the CLI with the arming block until it is power-cycled); for a fleet, find the board by `MSP_NAME`, as in the practice.
 
 ### What is worth automating and what is not
-Worth it: a `diff all` backup before every flying day; checking invariants (failsafe, poles, bidir) on the downloaded config; bulk changes of `craft_name`/the VTX table across a fleet; downloading logs through `msc`. Not worth it: bulk “PID rollout” onto different aircraft (different mechanics), any changes without re-reading with `get` after `save`.
+Worth it:
+- a `diff all` backup before every flying day
+- checking invariants (failsafe, poles, bidir) on the downloaded config
+- bulk changes of `craft_name`/the VTX table across a fleet
+- downloading logs through `msc`
+Not worth it: bulk “PID rollout” onto different aircraft (different mechanics), any changes without re-reading with `get` after `save`.
 
 {{diagram:bf-cli-session|A CLI session over serial: wait for the prompt, re-read values after set, find the port again after save.}}
 
@@ -159,8 +164,17 @@ mkdir -p fakesdk/bin && for t in gcc g++ gdb objcopy objdump readelf size; do
                                                                      # -> obj/betaflight_2025.12.5_SITL
 ```
 
+**What you need and where to run it.** Linux or WSL with `git`, `make` and `gcc`. Make a folder, for example `bf-lab`, and get the two versions into it: `git clone --depth 1 --branch 4.5.3 https://github.com/betaflight/betaflight.git bf453` and `git clone --depth 1 --branch 2025.12.5 https://github.com/betaflight/betaflight.git bf2025`. Run the block from `bf-lab`: the first two lines make a `fakesdk` folder with links that carry the ARM compiler's names but point to the system tools, then each version is built. The result is the firmware as an ordinary Linux program, and the two versions put it in different places: `bf453/obj/main/betaflight_SITL.elf` and `bf2025/obj/betaflight_2025.12.5_SITL`, as the comments in the block show (2025.12 also needs the empty `src/config/configs` folder that the block creates). Step 2 needs both paths.
+
 ### Step 2. The lab script
-The script does six steps: (1) identification over MSP; (2) a batch of `set` and `save` on 4.5.3; (3) a search by `MSP_NAME` after the “reboot”, re-reading every key and downloading `diff all`; (4) pasting this `diff all` into 2025.12.5 as is; (5) a “port” by renaming `d_min_roll → d_max_roll`, `save noreboot`, a re-read, a non-interactive STX/ETX request; (6) a comparison of the two `diff all` outputs by key. To run it: `python3 -I bf_cli_lab.py <SITL 4.5.3> <SITL 2025.12.5> work`; port 5761 must be free (the script checks this itself), otherwise someone else's SITL would answer (that is what happened on the first run: a leftover 2025.12 process answered instead of the fresh 4.5.3).
+The script does six steps:
+1. identification over MSP
+2. a batch of `set` and `save` on 4.5.3
+3. a search by `MSP_NAME` after the “reboot”, re-reading every key and downloading `diff all`
+4. pasting this `diff all` into 2025.12.5 as is
+5. a “port” by renaming `d_min_roll → d_max_roll`, `save noreboot`, a re-read, a non-interactive STX/ETX request
+6. a comparison of the two `diff all` outputs by key
+To run it: `python3 -I bf_cli_lab.py <SITL 4.5.3> <SITL 2025.12.5> work`; port 5761 must be free (the script checks this itself), otherwise someone else's SITL would answer (that is what happened on the first run: a leftover 2025.12 process answered instead of the fresh 4.5.3).
 
 ```python
 """Betaflight CLI + MSP automation lab on SITL (4.5.3 and 2025.12.5).
@@ -292,7 +306,7 @@ def parse_diff(text):
     return out
 
 
-CHANGES = {"craft_name": "viking2", "failsafe_delay": "10",
+CHANGES = {"craft_name": "viking", "failsafe_delay": "10",
            "failsafe_procedure": "GPS-RESCUE", "d_roll": "30", "d_min_roll": "20"}
 
 PROCS = []
@@ -324,7 +338,7 @@ def run(bin453, bin2025, work):
         got = get(p, k)
         print(f"   {'OK  ' if got == v else 'FAIL'} {k:20s} wrote {v:10s} read {got}")
     diff453, _ = cli(p, "diff all", timeout=15)
-    open(os.path.join(work, "viking2_4.5.3_diff.txt"), "w").write(diff453 + "\n")
+    open(os.path.join(work, "viking_4.5.3_diff.txt"), "w").write(diff453 + "\n")
     print(f"   diff all: {len(diff453.splitlines())} lines saved")
     p.close(); proc.terminate(); proc.wait()
 
@@ -351,7 +365,7 @@ def run(bin453, bin2025, work):
         got = get(p, k)
         print(f"   {'OK  ' if got == v else 'FAIL'} {k:20s} wrote {v:10s} read {got}")
     diff2025, _ = cli(p, "diff all", timeout=15)
-    open(os.path.join(work, "viking2_2025.12.5_diff.txt"), "w").write(diff2025 + "\n")
+    open(os.path.join(work, "viking_2025.12.5_diff.txt"), "w").write(diff2025 + "\n")
     p.write(b"exit noreboot\n"); time.sleep(1.0)
     print("  ", p.read(4096).decode().strip().replace("\r\n", " | "),
           "| SITL alive:", proc.poll() is None, "| MSP_NAME:", identify(p)["name"])
@@ -375,12 +389,14 @@ if __name__ == "__main__":
                 pr.terminate()
 ```
 
+**How to run it and how to read it.** Save the block as `bf_cli_lab.py` in `bf-lab`, install pyserial once (`python3 -m pip install pyserial`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`) and run `python3 -I bf_cli_lab.py bf453/obj/main/betaflight_SITL.elf bf2025/obj/betaflight_2025.12.5_SITL work` with the virtual environment active (`-I` ignores packages installed with `pip install --user`, so `import serial` would fail outside it). You don't start SITL yourself: the script starts each version as needed, in `work/fc453` and `work/fc2025`, and saves both `diff all` files into `work`. The output has six sections, one per step of the script; in the re-read lines, `OK` or `FAIL` says whether the value read back equals the value written, and step 3 below goes through them.
+
 ```text
 == 1. MSP identify (no CLI, no reboot)
    {'api': '1.46', 'variant': 'BTFL', 'version': '4.5.3', 'name': '', 'uid': '000000000100000002000000'}
 == 2. CLI: batch of set, then save
    Command batch started
-   craft_name set to viking2
+   craft_name set to viking
    failsafe_delay set to 10
    failsafe_procedure set to GPS-RESCUE
    d_roll set to 30
@@ -388,9 +404,9 @@ if __name__ == "__main__":
    Command batch ended
    save -> FC reboots, SITL exit code 0
 == 3. after reboot: find by MSP_NAME, re-read every key with get
-   MSP_NAME = viking2
+   MSP_NAME = viking
    raw `get d_roll`: align_board_roll = 0 | Allowed range: -180 - 360 |  | d_roll = 30 | profile 0 | Allowed range: 0 - 250 | Default value: 40
-   OK   craft_name           wrote viking2    read viking2
+   OK   craft_name           wrote viking     read viking
    OK   failsafe_delay       wrote 10         read 10
    OK   failsafe_procedure   wrote GPS-RESCUE read GPS-RESCUE
    OK   d_roll               wrote 30         read 30
@@ -402,12 +418,12 @@ if __name__ == "__main__":
    ###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING### | ###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###
 == 5. 'port' by renaming d_min_roll -> d_max_roll, save noreboot
    # saving
-   OK   craft_name           wrote viking2    read viking2
+   OK   craft_name           wrote viking     read viking
    OK   failsafe_delay       wrote 10         read 10
    FAIL failsafe_procedure   wrote GPS-RESCUE read DROP
    OK   d_roll               wrote 30         read 30
    FAIL d_max_roll           wrote 20         read 0
-   exit noreboot |  | # leaving CLI mode, no reboot | SITL alive: True | MSP_NAME: viking2
+   exit noreboot |  | # leaving CLI mode, no reboot | SITL alive: True | MSP_NAME: viking
    STX/ETX: b'\x02failsafe_delay = 10\r\nAllowed range: 1 - 200\r\nDefault value: 15\r\n\x03'
 == 6. semantic diff 4.5.3 -> 2025.12.5 (by key, not by text line)
    master     failsafe_procedure   GPS-RESCUE -> -
@@ -417,18 +433,18 @@ if __name__ == "__main__":
 ```
 
 ### Step 3. What each line of the output proves
-- Step 1 of the output: identification went over MSP, and the board did not enter the CLI. Version 4.5.3 came back as `4.5.3`, and 2025.12.5 as `25.12.5`: a version check on the first byte would have broken.
-- Steps 2–3: all five values on 4.5.3 survived `save` and the boot: `OK`. The `raw get d_roll` line shows why the reply has to be parsed with an anchor: `align_board_roll = 0` came first.
-- Step 4: the only error is `d_min_roll`, and because of it the batch was not saved at all; this is the correct behavior, not a failure.
-- Step 5: after the “port” by renaming there are two `FAIL` lines: `failsafe_procedure` became `DROP` (SITL has no GPS Rescue, and the value is outside the list: the 2025.12 check), and `d_max_roll` became 0 (less than `d_roll`). Not a single command printed an error; these are the silent fixes. `exit noreboot` left SITL alive, and MSP answers again.
-- Step 6: a line-by-line `git diff` of the two files would also show the change of the version line with the build date; the comparison by key shows the four real changes of meaning, including the disappearance of `d_roll = 30` from the 2025.12 diff, because 30 is already the default there.
+- Output section 1: identification went over MSP, and the board did not enter the CLI. Version 4.5.3 came back as `4.5.3`, and 2025.12.5 as `25.12.5`: a version check on the first byte would have broken.
+- Output sections 2–3: all five values on 4.5.3 survived `save` and the boot: `OK`. The `raw get d_roll` line shows why the reply has to be parsed with an anchor: `align_board_roll = 0` came first.
+- Output section 4: the only error is `d_min_roll`, and because of it the batch was not saved at all; this is the correct behavior, not a failure.
+- Output section 5: after the “port” by renaming there are two `FAIL` lines: `failsafe_procedure` became `DROP` (SITL has no GPS Rescue, and the value is outside the list: the 2025.12 check), and `d_max_roll` became 0 (less than `d_roll`). Not a single command printed an error; these are the silent fixes. `exit noreboot` left SITL alive, and MSP answers again.
+- Output section 6: a line-by-line `git diff` of the two files would also show the change of the version line with the build date; the comparison by key shows the four real changes of meaning, including the disappearance of `d_roll = 30` from the 2025.12 diff, because 30 is already the default there.
 
 {{diagram:bf-cli-apply-verify|The edit script: a backup, set and save, finding the port again after the reboot, get for every key and a second backup — git diff must show exactly the CHANGES lines.}}
 
 ### Step 4. Keep configs as code
 1. A folder per drone, with `configs/` and `logs/` inside.
 2. The file name: `<drone>_<board>_<YYYY-MM-DD>_diff.txt`, so sorting by name = sorting by date.
-3. Before changes, make a backup; after them, a new `diff all` (`viking2_after_diff.txt`, with the same command as the backup); compare them with an ordinary `git diff`. Use `diff all`, not plain `diff`: a plain `diff` saves only the current PID and rate profile, and the other three pairs of profiles will not make it into the backup.
+3. Before changes, make a backup; after them, a new `diff all` (`viking_after_diff.txt`, with the same command as the backup); compare them with an ordinary `git diff`. Use `diff all`, not plain `diff`: a plain `diff` saves only the current PID and rate profile, and the other three pairs of profiles will not make it into the backup.
 4. Keep the `# Betaflight / … <build date>` line before committing, but compare the files by key (`parse_diff` from the script): the build date changes on every reflash and looks like a config change in a line-by-line diff.
 
 ### Moving to real hardware
@@ -459,17 +475,38 @@ def find_craft(name, ports=None):
 
 if __name__ == "__main__":
     print(find_craft(sys.argv[1], sys.argv[2:] or None))
-# python3 find_craft.py viking2 socket://127.0.0.1:5768 socket://127.0.0.1:5761   (SITL 2025.12.5 running)
+# python3 find_craft.py viking socket://127.0.0.1:5768 socket://127.0.0.1:5761   (SITL 2025.12.5 running)
 #   socket://127.0.0.1:5768: no MSP (SerialException)
-#   socket://127.0.0.1:5761: BTFL 25.12.5 name='viking2' uid=000000000100000002000000
-# ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking2', 'uid': '000000000100000002000000'})
+#   socket://127.0.0.1:5761: BTFL 25.12.5 name='viking' uid=000000000100000002000000
+# ('socket://127.0.0.1:5761', {'api': '1.47', 'variant': 'BTFL', 'version': '25.12.5', 'name': 'viking', 'uid': '000000000100000002000000'})
 ```
 
-Then on each board: a `diff all` backup, the batch of `set` commands from `CHANGES`, `save`, finding the port again (on Windows the COM number may change; wait up to 10 s in a loop, a course guideline), re-reading every key. Abort: if the board is not found within 10 s after `save`, do not repeat the write, reconnect USB and start from the backup; on any `###ERROR` line in the batch, do not send `save`. Criteria on hardware: both boards are found by name without entering the CLI; after `save` every key from `CHANGES` is re-read with status `OK` or an explained `FAIL` (a firmware fix that you can name from the table above); `diff all` before and after differ in exactly the lines from `CHANGES` and nothing else; the run on the second board goes without editing the code: only `craft_name` in the arguments changes.
+Then on each board:
+1. a `diff all` backup
+2. the batch of `set` commands from `CHANGES`
+3. `save`
+4. finding the port again (on Windows the COM number may change; wait up to 10 s in a loop, a course guideline)
+5. re-reading every key
+Abort: if the board is not found within 10 s after `save`, do not repeat the write, reconnect USB and start from the backup; on any `###ERROR` line in the batch, do not send `save`. Criteria on hardware:
+- both boards are found by name without entering the CLI
+- after `save` every key from `CHANGES` is re-read with status `OK` or an explained `FAIL` (a firmware fix that you can name from the table above)
+- `diff all` before and after differ in exactly the lines from `CHANGES` and nothing else
+- the run on the second board goes without editing the code: only `craft_name` in the arguments changes
 
-Self-check: the lab is complete when (SITL) both versions are built and answer over MSP: 4.5.3 with API 1.46 and version `4.5.3`, 2025.12.5 with API 1.47 and version `25.12.5`; after `save` on 4.5.3 the process exits with code 0, and after the restart all five keys are `OK`; pasting the 4.5.3 `diff all` into 2025.12.5 gives exactly one error, `INVALID NAME: d_min_roll = 20`, and a refused `save`; after the rename there are exactly two `FAIL` lines, `failsafe_procedure → DROP` and `d_max_roll → 0`; the STX/ETX request returns `failsafe_delay = 10` framed by the bytes `\x02` and `\x03`; the comparison by key prints 4 lines. On hardware, the criteria are those from the section “Moving to real hardware”.
+Self-check: the lab is complete when, on SITL:
+- both versions are built and answer over MSP: 4.5.3 with API 1.46 and version `4.5.3`, 2025.12.5 with API 1.47 and version `25.12.5`
+- after `save` on 4.5.3 the process exits with code 0, and after the restart all five keys are `OK`
+- pasting the 4.5.3 `diff all` into 2025.12.5 gives exactly one error, `INVALID NAME: d_min_roll = 20`, and a refused `save`
+- after the rename there are exactly two `FAIL` lines, `failsafe_procedure → DROP` and `d_max_roll → 0`
+- the STX/ETX request returns `failsafe_delay = 10` framed by the bytes `\x02` and `\x03`
+- the comparison by key prints 4 lines
+On hardware, the criteria are those from the section “Moving to real hardware”.
 
-**Reference for self-check.** A correct output matches the one above except for the build date in the version line and the commit hash. Typical wrong ones: (1) in step 3 `FAIL d_roll … read 0`: the `get` reply was parsed without an anchor, and the `align_board_roll` line matched; (2) step 1 immediately shows `25.12.5` and `name: viking2`: a 2025.12 SITL left over from the previous run answered on port 5761, and your own could not bind the port; (3) the script hangs after `exit noreboot`: there is no prompt after leaving the CLI, so you have to read with a timeout, not until `# `; (4) there is not a single `FAIL` on 4.5.3, and you expected the failsafe fix: 4.5.3 has no “value outside the list → DROP” check, and the “GPS-RESCUE without feature GPS” rule is not built into SITL (SITL has no GPS); on a flight board with a GPS build it will trigger.
+**Reference for self-check.** A correct output matches the one above except for the build date in the version line and the commit hash. Typical wrong ones:
+1. in output section 3 `FAIL d_roll … read 0`: the `get` reply was parsed without an anchor, and the `align_board_roll` line matched
+2. output section 1 immediately shows `25.12.5` and `name: viking`: a 2025.12 SITL left over from the previous run answered on port 5761, and your own could not bind the port
+3. the script hangs after `exit noreboot`: there is no prompt after leaving the CLI, so you have to read with a timeout, not until `# `
+4. there is not a single `FAIL` on 4.5.3, and you expected the failsafe fix: 4.5.3 has no “value outside the list → DROP” check, and the “GPS-RESCUE without feature GPS” rule is not built into SITL (SITL has no GPS); on a flight board with a GPS build it will trigger.
 
 ## diagnostics
 - **Symptom:** the script “lost” the drone after save

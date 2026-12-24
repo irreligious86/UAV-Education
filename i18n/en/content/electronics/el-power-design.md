@@ -63,13 +63,13 @@ ESCs switch the windings at tens of kHz, and the current in the battery wires je
 
 Orders of magnitude: a 0.3 m power lead loop is about 0.3 µH; if the ESC current changes by 30 A in 10 µs, the spike is 0.9 V, and in 1 µs it is already 9 V on top of 25.2 V. Hence the capacitor voltage: the "30 % on top" rule is only the minimum: 1.3 × 25.2 = 32.8 V for 6S. On 6S the spikes during motor braking exceed 35 V, so the course uses 50 V, 1.98 × full charge (for 4S: 35 V, 2.1 ×; a course guideline), and 35 V on 6S is a common cause of bulging capacitors. The second capacitor parameter is the allowed ripple current from the datasheet: the AC component of the ESC current flows through the capacitor on the power bus and heats it by I²·ESR; a hot capacitor loses capacitance and fails. If there are several ESCs on the power bus (an octocopter, individual ESCs), each one gets a capacitor.
 
-**Which capacitor for which class.** ESC manufacturers give a minimum, not a calculation: FETtec for its 35/45 A 4-in-1 ESCs on 6S specifies at least 470 µF at 50 V together with its own spike absorber (Spike Absorber); Holybro ships a 1000 µF 35 V capacitor with the Tekko32 F4 4-in-1 50 A and "highly recommends" it for 6S. On 6S the course uses 50 V per the calculation above (35 V is only 1.39 × the 25.2 V full charge): the 35 V from the Holybro kit is the manufacturer's minimum, not a margin.
+**Which capacitor for which class.** ESC manufacturers give a minimum, not a calculation: FETtec makes an additional capacitor mandatory on 6S: at least 330 µF at 50 V with ESR < 1 Ω for its 4-in-1 35 A (the 337CKE050M is supplied) and at least 470 µF at 50 V for the 4-in-1 45 A; Holybro ships a 1000 µF 35 V capacitor with the Tekko32 F4 4-in-1 50 A and "highly recommends" it for 6S. On 6S the course uses 50 V per the calculation above (35 V is only 1.39 × the 25.2 V full charge): the 35 V from the Holybro kit is the manufacturer's minimum, not a margin.
 
 | Class | Capacitor (course guideline) | Why |
 |---|---|---|
 | Whoop and AIO 1–2S | usually no separate one (an estimate) | low voltage and current, ceramics on the board |
 | 3–5" on 4S | 470–1000 µF, 35 V, low ESR | 35 V = 2.1 × 16.8 V |
-| 5–7" on 6S, 4-in-1 stack | 1000 µF, 50 V, low ESR (the FETtec minimum is 470 µF 50 V) | braking spikes above 35 V |
+| 5–7" on 6S, 4-in-1 stack | 1000 µF, 50 V, low ESR (the FETtec minimum is 330 µF 50 V for the 35 A, 470 µF 50 V for the 45 A) | braking spikes above 35 V |
 | 10" and X8, individual ESCs | a capacitor at each ESC, voltage with the same margin over full charge | a long bus, each ESC has its own wire inductance |
 
 Add a second capacitor in parallel if the gyro noise above 300 Hz did not drop after the first one (the criterion is in the practice) or if the capacitor is warm after a flight, meaning the ripple current exceeds its rated ripple current. The check after fitting is the same: the gyro spectrum before and after, and a cold capacitor body after a flight.
@@ -113,7 +113,13 @@ The currents come from the Amass datasheets (linked in the sources): the UL1977 
 ### Wire gauges
 {{widget:wire-drop}}
 
-The rule for short runs on board is the **continuous** (cruise) current: 12 AWG up to ~60–80 A, 14 AWG up to ~40–50 A, 16 AWG up to ~25 A, 18 AWG up to ~15 A (a course guideline), 20–22 AWG for signal and 5 V branches up to 2–3 A. The **peak** current (a punch, seconds) is checked not against this line but against the drop criterion below: ≤ 1 % of the pack voltage across the power pair. So 14 AWG on a 5" with 60–100 A peaks (`f-power`) passes with short leads: a 0.2 m loop at 100 A drops 0.17 V, 0.75 % of 22.2 V. Long wires on a wing go one size up.
+The rule for short runs on board is the **continuous** (cruise) current:
+- 12 AWG up to ~60–80 A
+- 14 AWG up to ~40–50 A
+- 16 AWG up to ~25 A
+- 18 AWG up to ~15 A (a course guideline)
+- 20–22 AWG for signal and 5 V branches up to 2–3 A
+The **peak** current (a punch, seconds) is checked not against this line but against the drop criterion below: ≤ 1 % of the pack voltage across the power pair. So 14 AWG on a 5" with 60–100 A peaks (`f-power`) passes with short leads: a 0.2 m loop at 100 A drops 0.17 V, 0.75 % of 22.2 V. Long wires on a wing go one size up.
 
 Where the numbers come from. Wire resistance R = ρ·L / A, with copper ρ = 1.724·10⁻⁸ Ω·m at 20 °C and the AWG diameter d = 0.127 mm × 92^((36 − n)/39). That gives 12 AWG 5.21 mΩ/m, 14 AWG 8.28, 16 AWG 13.17 (the same table as in `el-wiring`). Resistance rises by 0.393 % per degree: a hot wire at 80 °C is 1.236 times worse than a cold one. For the 7″ power lead (15 cm each of plus and minus, a 0.3 m loop) on an 80 A punch: 12 AWG drops 0.125 V (0.6 % of 22.2 V) with 10 W of heat in the wire, 14 AWG 0.20 V and 15.9 W, 16 AWG 0.32 V and 25 W. The course criterion (a guideline): a drop across the power lead at peak current of ≤ 1 % of the pack voltage, and heat that the wire can shed over the duration of the punch; for the continuous cruise current (35 A) the same calculation: 14 AWG 3 W, 12 AWG 1.9 W.
 
@@ -198,7 +204,15 @@ Draw the tree for your build with the currents on each branch (from the table an
 For each branch: BEC type (buck/LDO), a rating ≥ 1.5 × the total, an input voltage with margin for a fully charged 6S (25.2 V). Wire gauge per the table.
 
 ### Step 3. Calculating the design with the script
-The main path is a calculation without hardware. The script calculates the worked 7″ 6S: the BEC branches, the power lead in four gauges and the connectors, the spike and the capacitor voltage, the video LC filter at four ESRs, the inrush current and precharge, reverse polarity protection, the P-MOSFET gate and the TVS choice. Put your own loads into `B5` and `B12`, your wire length and currents, and you get your own design.
+The main path is a calculation without hardware. The script calculates the worked 7″ 6S:
+- the BEC branches
+- the power lead in four gauges and the connectors
+- the spike and the capacitor voltage
+- the video LC filter at four ESRs
+- the inrush current and precharge
+- reverse polarity protection
+- the P-MOSFET gate and the TVS choice
+Put your own loads into `B5` and `B12`, your wire length and currents, and you get your own design.
 
 ```python
 # power_lab.py — power distribution design for a 7" 6S quad: BEC sizing, wire drop,
@@ -274,7 +288,7 @@ print(f"with {VZ:.0f} V Zener + {RG / 1e3:.0f} kOhm: VGS = -{VZ:.0f} V, Zener {i
 # --- 8. TVS on the 6S bus (Littelfuse SMBJ, 600 W 10/1000 us): stand-off >= full charge,
 #        clamp at rated pulse current <= the BEC's absolute maximum input
 TVS = [("SMBJ24A", 24.0, 26.7, 29.5, 38.9), ("SMBJ26A", 26.0, 28.9, 31.9, 42.1), ("SMBJ28A", 28.0, 31.1, 34.4, 45.4)]
-for bec_max in (36.0, 60.0):
+for bec_max in (38.0, 60.0):
     for name, vr, vbr, vbr_max, vc in TVS:
         ok_vr = vr >= V_FULL; ok_vc = vc <= bec_max
         print(f"{name} vs {V_FULL} V bus, BEC max {bec_max:.0f} V: VR {vr} V {'ok' if ok_vr else 'below full charge'}, "
@@ -313,9 +327,9 @@ precharge 10 Ohm: I_peak 2.5 A, tau 10.4 ms, 5tau 52 ms, P_peak 64 W
 reverse protection 2 A: Schottky 0.4 V -> 0.8 W; P-MOSFET 10 mOhm -> 0.04 W
 P-MOSFET gate without clamp: VGS = -25.2 V, limit +-20 V -> over the limit
 with 12 V Zener + 10 kOhm: VGS = -12 V, Zener 1.32 mA, 16 mW, resistor 17 mW
-SMBJ24A vs 25.2 V bus, BEC max 36 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
-SMBJ26A vs 25.2 V bus, BEC max 36 V: VR 26.0 V ok, VC 42.1 V above BEC max
-SMBJ28A vs 25.2 V bus, BEC max 36 V: VR 28.0 V ok, VC 45.4 V above BEC max
+SMBJ24A vs 25.2 V bus, BEC max 38 V: VR 24.0 V below full charge, VC 38.9 V above BEC max
+SMBJ26A vs 25.2 V bus, BEC max 38 V: VR 26.0 V ok, VC 42.1 V above BEC max
+SMBJ28A vs 25.2 V bus, BEC max 38 V: VR 28.0 V ok, VC 45.4 V above BEC max
 SMBJ24A vs 25.2 V bus, BEC max 60 V: VR 24.0 V below full charge, VC 38.9 V ok
 SMBJ26A vs 25.2 V bus, BEC max 60 V: VR 26.0 V ok, VC 42.1 V ok
 SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
@@ -323,6 +337,8 @@ SMBJ28A vs 25.2 V bus, BEC max 60 V: VR 28.0 V ok, VC 45.4 V ok
 8S pack 33.6 V on SMBJ26A (VBR 28.9-31.9 V): conducts
 8S pack 33.6 V on SMBJ28A (VBR 31.1-34.4 V): may conduct
 ```
+
+**How to run it and read the output.** Make a folder, for example `uav-labs`, save the block there as `power_lab.py`, open a terminal in that folder and type `python3 power_lab.py`. It needs only Python 3, no packages and no hardware: it calculates the worked 7″ 6S example and finishes at once. The output follows the eight parts of the script, in the order of its `# --- N.` comments. The `BEC` lines give the rating to buy and the battery current at an empty (18.0 V) and a full (25.2 V) pack; the line under each compares the heat of an LDO with the loss of the buck. The `AWG` lines give the drop and heat of the power lead at cruise (35 A) and at a punch (80 A): look for the gauge that passes two checks: the cruise current (35 A) must be within that gauge's continuous limit from the wire rule in the theory (14 AWG up to ~40–50 A, 16 AWG only ~25 A), and the drop at the punch (80 A) must stay at or below 1 % of the pack voltage. In the worked example 16 AWG fails both (35 A is more than 25 A; 1.4 %), and 14 AWG is the thinnest that passes (35 A within 40–50 A; 0.9 %). The `LC` lines show the peak and the attenuation of the video filter for four capacitor ESRs; the `precharge`, `P-MOSFET` and `SMBJ` lines answer the inrush, gate and TVS questions, with `ok` or the reason a choice fails. To calculate your own build, change `B5` and `B12` (and, in part 2, the 0.30 m loop and the 35 A and 80 A currents) and run it again. If the unchanged script prints other numbers than the block above, the copy is incomplete.
 
 ### Step 4. Checking the formulas by hand
 Recalculate four numbers without the script and compare them with the output:
@@ -371,7 +387,7 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
   - Possible cause: the pack voltage under load drops below the BEC's minimum input.
   - What to do: compare the BEC's minimum input from the datasheet with the voltage at the end of the flight at the peak; a BEC with a lower minimum input or a separate BEC for the FC.
 - **Symptom:** the BEC burned out during braking on 6S, although there is a TVS at its input
-  - Possible cause: the TVS clamping voltage at pulse current is above the BEC's input limit (SMBJ26A: 42.1 V, while the BEC is rated for 36 V).
+  - Possible cause: the TVS clamping voltage at pulse current is above the BEC's input limit (SMBJ26A: 42.1 V, while the LMR33630's absolute maximum input is 38 V).
   - What to do: compare VC from the TVS datasheet with the BEC's absolute maximum input; use a BEC with a higher input limit, or a TVS with a lower VC while keeping VR at 25.2 V or above.
 - **Symptom:** the reverse polarity P-MOSFET died the first time it was powered on 6S, though it worked on 4S
   - Possible cause: the gate has no Zener, so VGS = −25.2 V against a ±20 V limit.
@@ -383,7 +399,8 @@ Self-check: the lab is done when (calculation path) the step 3 script produced o
 ## references
 - ArduPilot — Powering the Flight Controller (flight controller power, power module, redundancy) | https://ardupilot.org/copter/docs/common-powering-the-pixhawk.html | primary | A
 - Oscar Liang — Capacitors for noise filtering in mini quad | https://oscarliang.com/capacitors-mini-quad | secondary | B
-- FETtec — How to use caps and FETtec Spike Absorber (6S: at least 470 µF 50 V) | https://fettec.freshdesk.com/support/solutions/articles/60000468482-how-to-use-caps-and-fettec-spike-absorber- | primary | A
+- FETtec — 4in1 ESC 35A Manual, p. 5 (6S: mandatory, at least 330 µF 50 V, ESR < 1 Ω, 337CKE050M supplied) | https://fettec.net/media/pdf/02/ef/6e/FETtec_ESC_35A_Manual.pdf | primary | A
+- FETtec — 4in1 ESC 45A Manual (6S: at least 470 µF 50 V) | https://fettec.net/media/pdf/cf/1e/c0/FETtec_ESC_45a_Manual.pdf | primary | A
 - Holybro — Tekko32 F4 4in1 50A ESC spec (1000 µF 35 V capacitor included, "highly recommended for 6s") | https://cdn.shopify.com/s/files/1/0604/5905/7341/files/Holybro_Tekko32_F4_4in1_50A_ESC_spec_7f900ab6-7c29-483f-86a9-260c69b669fd.pdf | primary | A
 - INAV — Battery documentation | https://github.com/iNavFlight/inav/blob/master/docs/Battery.md | primary | A
 - Amass — XT90H-M datasheet (UL1977 30 A; 60 A for 1 min; recommended current 45/50/55 A on 12/10/8 AWG at a 60 K rise) | https://atta.szlcsc.com/upload/public/pdf/source/20220706/D6369ADC773D7B5378E901BEE0D5B60C.pdf | primary | A

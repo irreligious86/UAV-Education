@@ -17,7 +17,7 @@ related:
   - bf-led-buzzer
 next: []
 source: i18n/en/content/betaflight/bf-custom.md
-source_hash: 969aba787bec
+source_hash: d74766b84f35
 ---
 
 ## summary
@@ -104,10 +104,27 @@ Configurator 10.10 за списком опцій іще й **ховає вкл�
 {{lesson:bf-cli|Як зберігати `diff all`, читати `dump` і автоматизувати перевірки CLI — там докладно.}}
 
 ### Чого немає у збірці, того немає ніде
-Головний ризик власної збірки в тому, що помилки мовчать. Прапорець `USE_*` прибирає код цілком: параметри, команди CLI, елементи OSD, режими. Прошивка при цьому завантажується й літає, просто функції немає. Найпідступніші — таблиці значень: імена протоколів у `serialrx_provider` і `motor_pwm_protocol` одні на всі збірки. Тому `set serialrx_provider = CRSF` і `set motor_pwm_protocol = DSHOT600` приймаються без помилки і у збірці без CRSF або DShot, а приймач і мотори мовчать, і це схоже на помилку проводки (`bf-ports`). Зникають зовсім параметри підсистеми (`dshot_bidir`, `gps_*`) і команди (`servo`, `smix`, `led`, `gpspassthrough`). Якщо збірка не влазить, компонувальник GNU ld повідомляє, що регіон `FLASH1` переповнено на N байтів; заповнення кожного регіону друкує `-Wl,--print-memory-usage` (`Makefile:295`).
+Головний ризик власної збірки в тому, що помилки мовчать. Прапорець `USE_*` прибирає код цілком:
+- параметри
+- команди CLI
+- елементи OSD
+- режими
+Прошивка при цьому завантажується й літає, просто функції немає. Найпідступніші — таблиці значень: імена протоколів у `serialrx_provider` і `motor_pwm_protocol` одні на всі збірки. Тому `set serialrx_provider = CRSF` і `set motor_pwm_protocol = DSHOT600` приймаються без помилки і у збірці без CRSF або DShot, а приймач і мотори мовчать, і це схоже на помилку проводки (`bf-ports`). Зникають зовсім параметри підсистеми (`dshot_bidir`, `gps_*`) і команди (`servo`, `smix`, `led`, `gpspassthrough`). Якщо збірка не влазить, компонувальник GNU ld повідомляє, що регіон `FLASH1` переповнено на N байтів; заповнення кожного регіону друкує `-Wl,--print-memory-usage` (`Makefile:295`).
 
 ### Відновлення конфігу після зміни збірки
-`diff all` улаштовано так (`cli.c:6197–6376`): рядок версії, `batch start`, `defaults nosave` (скидання до типових значень), потім `board_name`, `manufacturer_id`, `resource`, `feature`, `serial`, `set` за розділами, профілі й наприкінці `save`. Поки йде batch, **будь-яка** помилка позначає весь пакет. Рядок із неіснуючим параметром дає `INVALID NAME`, відсутня команда — `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Тоді `save` наприкінці не зберігає нічого і друкує:
+`diff all` улаштовано так (`cli.c:6197–6376`):
+1. рядок версії
+2. `batch start`
+3. `defaults nosave` (скидання до типових значень)
+4. потім `board_name`
+5. `manufacturer_id`
+6. `resource`
+7. `feature`
+8. `serial`
+9. `set` за розділами
+10. профілі
+11. наприкінці `save`
+Поки йде batch, **будь-яка** помилка позначає весь пакет. Рядок із неіснуючим параметром дає `INVALID NAME`, відсутня команда — `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Тоді `save` наприкінці не зберігає нічого і друкує:
 
 - `###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING###`
 - `###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###`
@@ -177,7 +194,7 @@ make SPEEDYBEEF405V4 EXTRA_FLAGS="-DUSE_..."
 ## practice
 > **Паспорт лабораторної**
 > - **Мета:** передбачити, які рядки старого `diff all` прийме урізана збірка і чи збережеться конфіг, порахувати бюджет флешу і на залізі підтвердити зникнення вимкненої підсистеми
-> - **Обладнання та ПЗ:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, лабораторна `bf-custom.lab.py` (логіка `cli.c` 4.5.3); своя плата на столі, git
+> - **Обладнання та ПЗ:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, скрипт `examples/bf-custom/lab.py` (логіка `cli.c` 4.5.3) і вихідний код Betaflight 4.5.3; своя плата на столі, git
 > - **Вихідні дані:** десять рядків старого `diff all` збірки 4.5.3 для F405 (з GPS, стрічкою, DShot) і збірка без `GPS`, `LED_STRIP` і `SERVOS`; розміри `FLASH1`: F411 — 480 КБ, F405 — 992 КБ
 > - **Кроки:** 1 — вправа без заліза (перенесення `diff all`), 2 — розрахунок бюджету флешу, 3 — залізо: дві збірки на платі на столі, пропелери зняті
 > - **Очікуваний результат:** прогноз для кожного рядка; розрахунок заповнення флешу; розміри двох збірок; вивід `version`/`status` з BUILD KEY; підтвердження зникнення підсистеми; конфігурація збірки в git
@@ -205,18 +222,50 @@ ls build/MatekF405-Wing/bin/             # arduplane.apj / .bin / .hex
 Вимкнення функції: додати в `hwdef.dat` плати (або в окремий файл extra hwdef) рядок виду `define AP_<FEATURE>_ENABLED 0`, перезібрати, перевірити розмір у виводі збирання. Для першого досвіду простіше Custom Firmware Builder на сайті.
 
 ### Крок 1. Вправа без заліза: перенесення `diff all` в іншу збірку
-Ситуація. На F405 стояла хмарна збірка 4.5.3 з GPS, LED-стрічкою, DShot і аналоговим OSD. GPS зняли, стрічку й серви теж, і зібрали нову прошивку без `GPS`, `LED_STRIP` і `SERVOS`. У нову збірку вставляють старий `diff all`; у ньому, серед іншого, такі рядки: `feature GPS`, `feature LED_STRIP`, `led 0 0,0::C:0`, `set serialrx_provider = CRSF`, `set motor_pwm_protocol = DSHOT600`, `set dshot_bidir = ON`, `set gps_provider = UBLOX`, `set gps_rescue_min_sats = 7`, `set ledstrip_profile = STATUS`, `set osd_vbat_pos = 2401`, наприкінці `save`.
+Ситуація. На F405 стояла хмарна збірка 4.5.3 з GPS, LED-стрічкою, DShot і аналоговим OSD. GPS зняли, стрічку й серви теж, і зібрали нову прошивку без `GPS`, `LED_STRIP` і `SERVOS`. У нову збірку вставляють старий `diff all`; у ньому, серед іншого, такі рядки:
+- `feature GPS`
+- `feature LED_STRIP`
+- `led 0 0,0::C:0`
+- `set serialrx_provider = CRSF`
+- `set motor_pwm_protocol = DSHOT600`
+- `set dshot_bidir = ON`
+- `set gps_provider = UBLOX`
+- `set gps_rescue_min_sats = 7`
+- `set ledstrip_profile = STATUS`
+- `set osd_vbat_pos = 2401`
+- наприкінці `save`
 
-Передбач для кожного рядка: прийметься, `unavailable`, `INVALID NAME` чи `UNKNOWN COMMAND`, — і чи збережеться конфіг. Потім звір із лабораторною: `bf-custom.lab.py` повторює логіку `cliGet`/`cliSet`/`cliFeature`/batch із `cli.c` 4.5.3. Вивід скрипта для нової збірки:
+Передбач для кожного рядка: прийметься, `unavailable`, `INVALID NAME` чи `UNKNOWN COMMAND`, — і чи збережеться конфіг. Потім звір прогноз зі скриптом.
 
-- `feature GPS` → `unavailable` (без помилки), `feature LED_STRIP` → `Enabled LED_STRIP` (мовчки, хоча коду стрічки немає);
-- `led …` → `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`;
-- `gps_provider`, `gps_rescue_min_sats`, `ledstrip_profile` → `###ERROR IN set: INVALID NAME: …###`;
-- `serialrx_provider`, `motor_pwm_protocol`, `dshot_bidir`, `osd_vbat_pos` → `… set to …`;
-- підсумок: помилок 6 (чотири в рядках і дві у відповіді `save`), збережено: `False`; після другого ручного `save` — `True`.
+**Як повторити.** Скрипт лежить у репозиторії курсу: `examples/bf-custom/lab.py`. Це програма на Python, яка проганяє твої рядки за правилами `cli.c` 4.5.3. Вона не вгадує, що є у збірці: читає таблицю команд, налаштування та списки їхніх значень із вихідного коду Betaflight 4.5.3, викидає те, що препроцесор викине у збірці без `GPS`, `LED_STRIP` і `SERVOS`, і відповідає на кожен рядок так, як відповів би CLI. Потрібен лише Python 3 (встановлювати нічого не треба) і вихідний код тієї самої версії: `git clone --depth 1 --branch 4.5.3 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5.3` (близько 170 МБ, збирати нічого не потрібно). З теки, де лежить `examples/`, запусти `python3 -I examples/bf-custom/lab.py ~/src/betaflight-4.5.3`. Без інших аргументів скрипт бере десять рядків вище в тій рамці, у якій їх дає `diff all`: на початку `batch start`, наприкінці `save`, і ще один `save`, який ти набереш руками. Розділ 1 виводу:
+
+```text
+== 1. old diff into a build without GPS, LED_STRIP, SERVOS
+   also off with them: GPS_LAP_TIMER, GPS_NMEA, GPS_PLUS_CODES, GPS_RESCUE, GPS_UBLOX, LED_STRIP_STATUS_MODE
+batch start                        -> Command batch started
+feature GPS                        -> unavailable
+feature LED_STRIP                  -> Enabled LED_STRIP
+led 0 0,0::C:0                     -> ###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###   [command not in this build]
+set serialrx_provider = CRSF       -> serialrx_provider set to CRSF
+set motor_pwm_protocol = DSHOT600  -> motor_pwm_protocol set to DSHOT600
+set dshot_bidir = ON               -> dshot_bidir set to ON
+set gps_provider = UBLOX           -> ###ERROR IN set: INVALID NAME: gps_provider = UBLOX###   [not in this build]
+set gps_rescue_min_sats = 7        -> ###ERROR IN set: INVALID NAME: gps_rescue_min_sats = 7###   [not in this build]
+set ledstrip_profile = STATUS      -> ###ERROR IN set: INVALID NAME: ledstrip_profile = STATUS###   [not in this build]
+set osd_vbat_pos = 2401            -> osd_vbat_pos set to 2401
+save                               -> ###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING###
+                                      ###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###
+                                      saved: False
+save                               -> # saving
+                                      Rebooting
+                                      saved: True
+errors: 6, applied in memory: 5 lines
+```
+
+Як читати. Ліворуч твій рядок, праворуч відповідь CLI, у квадратних дужках скрипт пише, чому рядок не пройшов. Другий рядок виводу — опції, що пішли разом із прибраними: без `GPS` немає й `GPS_RESCUE`, без `LED_STRIP` немає `LED_STRIP_STATUS_MODE`, а команді `led` потрібна саме вона. `feature GPS` відповідає `unavailable` без помилки, а `feature LED_STRIP` вмикається мовчки, хоча коду стрічки у збірці немає: `cliFeature` у 4.5.3 перевіряє лише GPS і RANGEFINDER. Команда `led`, налаштування GPS і `ledstrip_profile` зі збірки зникли, і кожен такий рядок встановлює прапорець помилки пакета. Тому перший `save` відмовляє ще двома помилками (усього 6) — `saved: False`; п'ять прийнятих рядків при цьому застосовано в пам'яті, і другий `save` їх записує — `saved: True`. Далі звір вивід зі своїм прогнозом. Для своєї збірки запусти скрипт із `--without` і її опціями (`--without GPS OSD_SD`) та `--diff` із файлом своїх рядків.
 
 ### Крок 2. Бюджет флешу
-Та сама лабораторна рахує місце під основний код (регіон `FLASH1`): F411 — 480 КБ, F405 — 992 КБ. Прошивка 450 КБ на F411 займає 93.8 % `FLASH1`, вільно 30 КБ: проходить за орієнтиром курсу (запас ≥ 5 %, 24 КБ). 470 КБ — 97.9 %, вільно 10 КБ: збирається, але орієнтир не виконано. 490 КБ не влазить: компонувальник повідомить про переповнення `FLASH1` на 10 КБ. Прибирати починай із того, чого немає на борту: другий тип OSD, зайві протоколи приймача й телеметрії.
+Розділ 2 того самого виводу — місце під основний код (регіон `FLASH1`); його розмір скрипт читає зі скриптів компонувальника `src/link/stm32_flash_f411.ld` і `stm32_flash_f405.ld`: F411 — 480 КБ, F405 — 992 КБ. Прошивка 450 КБ на F411 займає 93.8 % `FLASH1`, вільно 30 КБ: проходить за орієнтиром курсу (запас ≥ 5 %, 24 КБ). 470 КБ — 97.9 %, вільно 10 КБ: збирається, але орієнтир не виконано. 490 КБ не влазить: компонувальник повідомить про переповнення `FLASH1` на 10 КБ. Прибирати починай із того, чого немає на борту: другий тип OSD, зайві протоколи приймача й телеметрії.
 
 ### Крок 3. Лабораторна на залізі
 Збери дві прошивки ArduPlane для своєї плати: стандартну і без однієї підсистеми. Порівняй розмір бінарників, проший другу в SITL-подібний стенд (плата на столі) і переконайся, що вимкнена підсистема справді зникла з параметрів. Для Betaflight те саме: дві хмарні збірки, що відрізняються однією опцією (наприклад, `GPS`). Пропелери зняті на всіх кроках — перевіряються лише CLI і вкладки.

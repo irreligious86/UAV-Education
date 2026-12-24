@@ -5,22 +5,19 @@ by hand, and how a change gets from an idea to the published site.
 
 ## Source and generated files
 
-The site is static and committed to `main`; the VPS (`learn.voron-cloud.uk`) pulls it every 10
-minutes and serves it as it is. The GitHub Pages copy only forwards visitors to the VPS. Edit sources only. The build overwrites everything generated,
-and CI fails when generated files differ from what the sources produce.
+The site is static and committed to `main`. The VPS (`learn.voron-cloud.uk`) deploys the `production`
+branch, which `.github/workflows/promote.yml` moves only to `main` commits whose CI passed, and serves it
+as it is; the GitHub Pages copy only forwards visitors to the VPS (`docs/DEPLOY-VPS.md`). Edit sources only.
+The build overwrites everything generated, and CI fails when generated files differ from what the sources produce.
 
-| Kind | Paths | Edit by hand? |
-|---|---|---|
-| Lesson build sources (Russian files today) | `content/<section>/<id>.md`, `content/quiz/<id>.json`, `content/tasks/<id>.json`, `content/pages/` | yes |
-| Translations | `i18n/<lang>/content/…` (lessons, quizzes, task banks), `i18n/<lang>/{ui,data,diagrams}.json` | yes |
-| Course data | `data/` (`curriculum.json`, `content-manifest.json`, `glossary.json`, `formulas.json`, `projects.json`, `references.json`) | yes |
-| Site code and styles | `assets/` (except `assets/diagrams/`, `assets/i18n/` which are generated), `scripts/` | yes |
-| Diagrams | sources in `scripts/diagrams/`; SVG output in `assets/diagrams/` | sources only |
-| Lab starters, graders, tools | `examples/`, `tools/` | yes |
-| Database | `supabase/migrations/` (append only, never edit an applied migration; the server applies new files within 10 minutes of `main`, so run `supabase/tests` locally first), `supabase/tests/` | yes |
-| Tests | `tests/` | yes |
-| Generated site | `index.html`, `m/`, `ref/`, `pages/`, `cap/`, `path/`, `projects/`, `quiz/`, `tasks/`, `api/`, `en/`, `uk/`, `ua/` (redirects for old links), `curriculum/`, `sw.js`, `manifest.webmanifest`, `docs/activity/` | **no** |
-| Design system | `lib/ground-control-ui` (git submodule pinned to a release tag) | no; update the pin |
+Which directories are sources and which are generated, and which script writes what: **`ARCHITECTURE.md`**,
+section *Repository layout* (the one place this is described). Rules on top of it:
+
+- Nothing listed there as generated (for example `m/`, `en/`, `uk/`, `ref/`, `pages/`, `api/`) is edited by hand.
+- Diagrams: edit the sources in `scripts/diagrams/`, not the SVGs they write to `assets/diagrams/`.
+- Database: `supabase/migrations/` is append only; never edit an applied migration. The server applies new
+  files within 10 minutes of their deployment, so run `supabase/tests` locally first.
+- Design system: `lib/ground-control-ui` is not edited here; update the pinned release tag instead.
 
 ## Languages
 
@@ -82,12 +79,10 @@ node --test tests/js/*.test.js
 
 | File | What |
 |---|---|
-| `docs/DEV-PLAN-4W.md` | current four-week plan, one step every hour (since 2026-12-03 evening) |
-| `docs/NEXT-STEPS.md` | rolling plan: the next hourly runs, rewritten at the end of every run |
-| `docs/PLAN-INBOX.md` | Alex's corrections to the plan, read before every step |
+| `docs/PLAN.md` | the single current plan: status, work queue, who does what, merge rules, owner's decisions |
 | `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`) |
 | `docs/DEPLOY-VPS.md` | VPS deployment and the accounts backend |
 | `docs/I18N.md` | languages and translation workflow |
 | `docs/MULTIUSER-PLAN.md` | accounts, roles and access rules |
-| `ARCHITECTURE.md`, `ROADMAP.md` | site layers and longer-term direction |
-| `PROJECT-DIRECTIVES.md`, `archive/` | historical first-stage directives; `docs/` wins on any conflict |
+| `ARCHITECTURE.md` | repository layout, site layers, contracts |
+| `archive/plans-2026-12/` | plans cancelled on 2026-12-22 (old roadmap, four-week plan, rolling queue, inbox, first-stage directives); history only, `docs/` wins on any conflict |

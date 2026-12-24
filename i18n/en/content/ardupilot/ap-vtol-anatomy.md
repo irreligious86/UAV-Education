@@ -44,7 +44,22 @@ A QuadPlane exists only in ArduPlane: there is no separate "VTOL firmware". Whil
 
 The numbers are how many parameters have that prefix in the ArduPlane 4.7.2 definitions and in ArduCopter 4.7.2 SITL (the count is step 2 of the practice; the ArduCopter definitions themselves list a few more, `MOT_` 25 and `ATC_` 66, because of helicopter and other frame-specific entries). The matches 61 = 61 and 32 = 32 are no accident: it is the same code with a `Q_` prefix. So everything you know about copter tuning from `ap-tuning` carries over to QuadPlane hover one to one, allowing for the names.
 
-The plane half does not go anywhere: `RLL_RATE_*`, `PTCH_RATE_*`, `RLL2SRV_*`/`PTCH2SRV_*` (the fixed-wing angle and rate loops), `TECS_*` (height and speed through throttle and pitch), `NAVL1_*` (track; ArduPlane 4.7 has only L1, and NPFG belongs to PX4), `AIRSPEED_*`, and `ARSPD_*`. Shared by both halves: state estimation (AHRS and EKF), GPS, the barometer, the battery monitor, the receiver, `SERVOn_FUNCTION`, the mission, logging, and the failsafe framework.
+The plane half does not go anywhere:
+- `RLL_RATE_*`, `PTCH_RATE_*`, `RLL2SRV_*`/`PTCH2SRV_*` (the fixed-wing angle and rate loops)
+- `TECS_*` (height and speed through throttle and pitch)
+- `NAVL1_*` (track; ArduPlane 4.7 has only L1, and NPFG belongs to PX4)
+- `AIRSPEED_*`
+- `ARSPD_*`
+Shared by both halves:
+- state estimation (AHRS and EKF)
+- GPS
+- the barometer
+- the battery monitor
+- the receiver
+- `SERVOn_FUNCTION`
+- the mission
+- logging
+- the failsafe framework
 
 Who is in control at any moment is decided by the mode (`QuadPlane::update()`):
 
@@ -116,7 +131,32 @@ The names `AIRSPEED_MIN` and `AIRSPEED_CRUISE` apply from 4.5; in older QuadPlan
 **The first-enable trap.** With `Q_FRAME_CLASS = 1` (Quad, the default) `setup()` assigns Motor1…Motor4 to outputs 5…8, but only where `SERVOn_FUNCTION = 0` and only if that function is not yet on any output (`SRV_Channels::set_aux_channel_default()`). If output 5 has a servo whose function was never set, after the reboot the servo receives a motor signal. It is the same class of error as in the HeeWing case in `ap-quadplane`: the "output → device" map comes first, then `Q_ENABLE`.
 
 ### Frame: class and type
-`Q_FRAME_CLASS` (default 1): 1 Quad, 2 Hexa, 3 Octa, 4 OctaQuad, 5 Y6, 7 Tri (tilt tricopter), 10 Single/Dual (tailsitter), 14 Deca, 15 and 17 a matrix from Lua. The value 12, DodecaHexa, is in the parameter's value list, but `QuadPlane::setup()` in 4.7.2 does not support it: you get the configuration error "Unsupported Q_FRAME_CLASS 12". `Q_FRAME_TYPE` (default 1): 0 Plus, 1 X, 2 V, 3 H, 4 V-Tail, 5 A-Tail, 10–11 Y6, 12 BetaFlightX, 13 DJIX, 14 ClockwiseX, 15 I, 16–17 NYT, 18 BetaFlightXReversed, 19 Y4. The meaning is the same as for a copter's `FRAME_CLASS`/`FRAME_TYPE`: motor order and rotation. A 4+1 is a Quad X plus a separate cruise motor on the Throttle output (70); a tilt-rotor adds `Q_TILT_*`, a tailsitter adds `Q_TAILSIT_*`. Choosing the layout is covered in `ap-quadplane`.
+`Q_FRAME_CLASS` (default 1):
+- 1 Quad
+- 2 Hexa
+- 3 Octa
+- 4 OctaQuad
+- 5 Y6
+- 7 Tri (tilt tricopter)
+- 10 Single/Dual (tailsitter)
+- 14 Deca
+- 15 and 17 a matrix from Lua
+The value 12, DodecaHexa, is in the parameter's value list, but `QuadPlane::setup()` in 4.7.2 does not support it: you get the configuration error "Unsupported Q_FRAME_CLASS 12". `Q_FRAME_TYPE` (default 1):
+- 0 Plus
+- 1 X
+- 2 V
+- 3 H
+- 4 V-Tail
+- 5 A-Tail
+- 10–11 Y6
+- 12 BetaFlightX
+- 13 DJIX
+- 14 ClockwiseX
+- 15 I
+- 16–17 NYT
+- 18 BetaFlightXReversed
+- 19 Y4
+The meaning is the same as for a copter's `FRAME_CLASS`/`FRAME_TYPE`: motor order and rotation. A 4+1 is a Quad X plus a separate cruise motor on the Throttle output (70); a tilt-rotor adds `Q_TILT_*`, a tailsitter adds `Q_TAILSIT_*`. Choosing the layout is covered in `ap-quadplane`.
 
 ### What is tuned like a copter and what like a plane
 The two halves are tuned with different tools and in different modes:
@@ -212,6 +252,8 @@ Start SITL and read the parameters (through MAVProxy `param show`, a ground stat
   Q_M_THST_HOVER   0.35
 ```
 
+**What this block is.** Lines picked from the parameter list of the running simulator, not commands to type. To get them yourself, start `sim_vehicle.py -v ArduPlane -f quadplane` as in `ap-sitl` and wait for the MAVProxy prompt (the mode name, `MANUAL>`). There `param show Q_ENABLE` prints one parameter, and `param show SERVO*_FUNCTION` prints the function of every output at once. The left column is the parameter name, the right one its value.
+
 `quadplane.parm` does not set a single `SERVOn_FUNCTION`, yet outputs 5–8 have 33–36 (Motor1–Motor4): `setup_default_channels(4)` assigned them for the Quad frame. Output 3 is the cruise throttle (70), and it belongs to the plane half. Note for yourself which outputs of your aircraft were free (function 0) before `Q_ENABLE`: that is exactly where the motors will land.
 
 Notice the pair `AIRSPEED_MIN = 13` and `Q_ASSIST_SPEED = 18`: in SITL assistance comes on above the minimum airspeed. That is a deliberate setting of the test aircraft, but on your aircraft it would mean that the transition completes not at 13 but at 18 m/s, which you can see in the practice of `ap-vtol-modes`.
@@ -226,6 +268,8 @@ names = [n for g in d.values() for n in g]
 for pre in ("Q_A_", "Q_P_", "Q_M_", "Q_TILT_", "Q_TAILSIT_", "Q_ASSIST_", "RLL_RATE_", "TECS_"):
     print(pre, sum(n.startswith(pre) for n in names))
 ```
+
+**How to run it.** Save the block as `prefix_count.py` in a folder of your own, for example `uav-labs`; only Python 3 is needed. The file it reads is the list of all ArduPlane 4.7.2 parameters with their descriptions, in JSON form. Make it yourself from the ArduPilot source you downloaded in `ap-sitl`. In the ArduPilot folder type `git checkout Plane-4.7.2`, then `python3 Tools/autotest/param_metadata/param_parse.py --vehicle ArduPlane --format json`: it writes `apm.pdef.json` there, and nothing has to be built. Afterwards `git checkout Copter-4.7.3` returns you to the version from `ap-sitl`. If Python answers `No module named 'lxml'`, install that library first: `python3 -m pip install lxml`. Copy the file next to the script as `plane-4.7.2.pdef.json` and type `python3 prefix_count.py plane-4.7.2.pdef.json` (on Windows, `py` in place of `python3`). The short script prints eight lines, each a prefix and the number of parameters that start with it; the first line and the example names in the block below come from the full version.
 
 ```text
 all parameters: 5722, Q_*: 231
@@ -267,6 +311,8 @@ Q_RTL_MODE,1
 SCHED_LOOP_RATE,300
 ```
 
+**What this block is.** Eight lines of a parameter file in the form `NAME,VALUE`, the form in which a ground station saves parameters to a file (in Mission Planner, the “Save to file” button of the full parameter list). The fragment was put together by hand for this exercise: read it on paper, and do not load it into an aircraft or into SITL.
+
 Find the three entries that will keep the aircraft from arming or make it dangerous on the bench, and the one that will simply not be applied.
 
 ### Moving to real hardware
@@ -278,11 +324,18 @@ On a real aircraft the steps are the same, but with the rule "propellers off unt
 4. In QSTABILIZE on the bench, tilt the aircraft by hand: the motors on the side that went down speed up, and the surfaces oppose the tilt as well. In MANUAL the lift motors of a 4+1 do not spin at all, and on a tilt-rotor the tilting motors point forward.
 5. Only after that, props on and a short hover in QSTABILIZE at 1–2 m. Nobody within 30 m. Abort: a jerk, a spin or oscillation means throttle to zero and disarm.
 
-Criteria for hardware: every output with a Motor1…Motor8 function is connected to an ESC; Motor Test spins the motors in the frame order; in MANUAL with the throttle raised the lift motors of a 4+1 are stopped (on a tilt-rotor they point forward); arming passes without "Q_ASSIST_SPEED is not set" and "setup not complete".
+Criteria for hardware:
+- every output with a Motor1…Motor8 function is connected to an ESC
+- Motor Test spins the motors in the frame order
+- in MANUAL with the throttle raised the lift motors of a 4+1 are stopped (on a tilt-rotor they point forward)
+- arming passes without "Q_ASSIST_SPEED is not set" and "setup not complete"
 
 Self-check: the lab is done when (SITL and source) for step 1 you have written down outputs 5–8 with functions 33–36 and output 3 with function 70 and explained that `setup_default_channels` assigned them; for step 2 the numbers match the output above exactly (231 `Q_*`, 61 `Q_A_`, 32 `Q_P_`, 25 `Q_M_`); for step 3 all eight symptoms are assigned to a side as in the reference below; for step 4 exactly three errors and one inapplicable line are found. For hardware, use the criteria in the subsection above.
 
-**Reference for the self-check.** Step 3: 1 is copter (notch, `Q_A_RAT_PIT_*`); 2 is plane (`RLL_RATE_*`, AUTOTUNE); 3 is VTOL + plane (`AIRSPEED_MIN` ≥ 1.2 V_s = 13.2 m/s and no lower; complete the transition with a margin); 4 is VTOL: bits 0 and 2 = speed assistance, with `Q_ASSIST_SPEED` above the airspeed CRUISE holds at zero throttle (`AIRSPEED_MIN`); 5 is copter (`Q_M_THST_HOVER`, `Q_P_D_*`); 6 is plane (`TECS_*`); 7 is normal; 8 is VTOL (surface and tilt directions, bit 0 of `Q_OPTIONS`). Step 4: the errors are `Q_ASSIST_SPEED,0` (arming: "Q_ASSIST_SPEED is not set"), the pair `RTL_AUTOLAND,1` + `Q_RTL_MODE,1` (arming: "unset one of RTL_AUTOLAND or Q_RTL_MODE"), and `SERVO5_FUNCTION,4`: output 5 has an aileron, so `set_aux_channel_default()` does not put Motor1 there, and arming fails with "Motors: no SERVOx_FUNCTION set to Motor1"; the inapplicable line is `ATC_RAT_RLL_P` (ArduPlane has no such parameter; you need `Q_A_RAT_RLL_P`). Typical wrong answers: (1) symptom 2 is assigned to the copter "because it is a QuadPlane": at cruise the lift motors are stopped and there is no `QTUN`; (2) symptom 7 is "fixed" by reversing the surfaces: it is the normal fixed-wing stabilization in a Q mode; (3) `SCHED_LOOP_RATE,300` is taken for an error: 300 ≥ 100, and it is the SITL value.
+**Reference for the self-check.** Step 3: 1 is copter (notch, `Q_A_RAT_PIT_*`); 2 is plane (`RLL_RATE_*`, AUTOTUNE); 3 is VTOL + plane (`AIRSPEED_MIN` ≥ 1.2 V_s = 13.2 m/s and no lower; complete the transition with a margin); 4 is VTOL: bits 0 and 2 = speed assistance, with `Q_ASSIST_SPEED` above the airspeed CRUISE holds at zero throttle (`AIRSPEED_MIN`); 5 is copter (`Q_M_THST_HOVER`, `Q_P_D_*`); 6 is plane (`TECS_*`); 7 is normal; 8 is VTOL (surface and tilt directions, bit 0 of `Q_OPTIONS`). Step 4: the errors are `Q_ASSIST_SPEED,0` (arming: "Q_ASSIST_SPEED is not set"), the pair `RTL_AUTOLAND,1` + `Q_RTL_MODE,1` (arming: "unset one of RTL_AUTOLAND or Q_RTL_MODE"), and `SERVO5_FUNCTION,4`: output 5 has an aileron, so `set_aux_channel_default()` does not put Motor1 there, and arming fails with "Motors: no SERVOx_FUNCTION set to Motor1"; the inapplicable line is `ATC_RAT_RLL_P` (ArduPlane has no such parameter; you need `Q_A_RAT_RLL_P`). Typical wrong answers:
+1. symptom 2 is assigned to the copter "because it is a QuadPlane": at cruise the lift motors are stopped and there is no `QTUN`
+2. symptom 7 is "fixed" by reversing the surfaces: it is the normal fixed-wing stabilization in a Q mode
+3. `SCHED_LOOP_RATE,300` is taken for an error: 300 ≥ 100, and it is the SITL value.
 
 ## diagnostics
 - **Symptom:** after `Q_ENABLE = 1` the station shows no `Q_A_*` parameters at all

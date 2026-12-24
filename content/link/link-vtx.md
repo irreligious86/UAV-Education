@@ -22,7 +22,7 @@ related:
   - bf-modes-osd
 next: []
 source: i18n/en/content/link/link-vtx.md
-source_hash: 705d037b208d
+source_hash: fa8a8f183d5c
 ---
 
 ## summary
@@ -42,8 +42,15 @@ vtxtable powerlevels 3
 vtxtable powervalues 14 20 26
 vtxtable powerlabels 25 100 400
 ```
+**Что это за блок.** Сокращённый пример, чтобы прочитать синтаксис, а не таблица для вставки: он объявляет 5 бендов, но показывает только 2 строки `band`. Каждая строка — команда CLI Betaflight; полная таблица вводится во вкладке CLI в Betaflight Configurator, с `save` в конце, или загружается на вкладке Video Transmitter. Первые две строки задают размер таблицы: сколько бендов и сколько каналов в каждом. Каждая строка `band` заполняет один бенд, её поля перечислены ниже. Последние три строки описывают мощность: сколько уровней, какое значение уходит в VTX для каждого уровня и какую подпись для него показывает OSD.
 
-Поля строки band: номер, имя, буква, режим, восемь частот. Частота `0` блокирует канал.
+Поля строки band:
+- номер
+- имя
+- буква
+- режим
+- восемь частот
+Частота `0` блокирует канал.
 
 ### FACTORY против CUSTOM
 - FACTORY: Betaflight отправляет VTX номер бенда и канала, VTX использует свою встроенную таблицу. Частоты в таблице FC нужны только для отображения — поэтому они обязаны совпадать с реальной таблицей VTX.
@@ -76,7 +83,10 @@ vtxtable powerlabels 25 100 400
 - **SmartAudio** (TBS, версии 1/2/2.1): один провод TX-пин FC → VTX, 4800 бод, инверсия не нужна, но у части VTX нужна подтяжка (Betaflight всегда шлёт 2 стоп-бита); версии ломают совместимость — в CLI `vtx_info` показывает, что VTX ответил.
 - **IRC Tramp**: тоже один провод, свои команды, всегда CUSTOM-частоты.
 - **MSP** (цифровые системы через MSP DisplayPort): VTX-настройки идут по тому же UART, что и OSD; таблица строится по тому, что сообщает air unit.
-Проверка: CLI `get vtx` → `vtx_band/channel/power/freq`; `vtx_info` → что сообщило устройство; `vtxtable` → таблица.
+Проверка:
+- CLI `get vtx` → `vtx_band/channel/power/freq`
+- `vtx_info` → что сообщило устройство
+- `vtxtable` → таблица
 
 ### VTX в INAV 9.1: что иначе, чем выше
 Всё сказанное про `vtxtable` к INAV не относится: такой команды в INAV нет, бенды (1 A, 2 B, 3 E, 4 F, 5 Race) и каналы 1–8 зашиты в прошивку (`settings.yaml`, `drivers/vtx_common.h` 9.1.0). Правило перевода «хочу N мВт» → настройка:
@@ -130,6 +140,7 @@ set vtx_power = 1
 set vtx_low_power_disarm = ON
 save
 ```
+**Куда это вводить.** Во вкладку CLI в Betaflight Configurator, полётник подключён по USB; по одной строке, после каждой Enter. `get vtx` ничего не меняет: он печатает все настройки, в имени которых есть `vtx`, и их текущие значения, так что сначала запиши их. Числа в строках `set` — это позиции в твоей `vtxtable`, а не мегагерцы и не милливатты: бенд 4, канал 1 и уровень мощности 1 здесь — пример, а ты вводишь бенд и канал, которые нашёл в шаге 1. `save` сохраняет значения и перезагружает полётник. Новый канал доходит до VTX, только когда у VTX есть питание: если для этого нужно подключить аккумулятор, сначала сними пропеллеры и выполни пункт 0 шага 1 (антенна прикручена, pit mode или минимальная мощность); результат проверяется в шаге 3 по OSD или очкам.
 
 `ON` в примере — для полётов группой; одному на поле — `UNTIL_FIRST_ARM` (правило в теории). Видео-приёмник (очки, наземка) переключи на ту же частоту. Для цифровых систем (Walksnail, DJI, HDZero) канал меняется в их меню, логика выбора та же.
 
@@ -180,7 +191,7 @@ save
 
 ## references
 - VTX — Betaflight Development Docs | https://betaflight.com/docs/wiki/guides/current/VTX | primary | A
-- VTX Tables — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/vtx-tables | primary | A
+- VTX Tables — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/VTX | primary | A
 - How to Setup VTX Table in Betaflight — Oscar Liang | https://oscarliang.com/smartaudio-tramp-vtx-control-vtxtables/ | secondary | B
 - 5.8GHz FPV Channels & Frequency Chart (IMD: 2 × f1 − f2, example F2/F4/F6) — Oscar Liang | https://oscarliang.com/fpv-channels/ | secondary | B
 

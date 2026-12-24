@@ -26,7 +26,7 @@ related:
 next:
   - f-aero-props
 source: i18n/en/content/foundation/f-mechanics.md
-source_hash: cfe632cb0306
+source_hash: 3ff4527992e1
 ---
 
 ## summary
@@ -54,7 +54,11 @@ source_hash: cfe632cb0306
 | INAV 9.1.0 | `throttle_tilt_comp_str` 0 (вимк.), 0–100 % | в Angle і Horizon газ вище холостого множиться на 1 + (1/cos φ − 1) × str/100, cos φ обмежено 0.6 (близько 53°) (`fc/fc_core.c`); у навігаційних режимах прошивка вмикає 100 % сама | оцінка курсу: 50 — str 100 множить газ, а не тягу, і через нелінійність тяги перекомпенсовує: при газі зависання 40 % і крені 30° потрібно близько 44 % газу (крива 0.65, `f-physics`), str 100 дає 46 %, str 50 — 43 % |
 | ArduPilot 4.7 | `ATC_ANGLE_BOOST` 1 (увімк.) | газ × 1/cos **поточного** нахилу корпусу (`_thrust_angle_rad` з `thrust_vector_rotation_angles()`, `AC_AttitudeControl.cpp`), cos обмежено знизу 0.1; вище приблизно 84° (cos нахилу менший за 0.1) добавка спадає до нуля до 90° (`inverted_factor`, `AC_AttitudeControl_Multi.cpp`); у Stabilize і режимах з утриманням висоти, в Acro — ні (аргумент `apply_angle_boost` у `set_throttle_out()` в `ArduCopter/mode_stabilize.cpp` і `mode_acro.cpp`) | залишити типове значення |
 
-Правило курсу: Acro-5" — не чіпати (не діє); Angle у новачка, cinewhoop і зйомка в Angle — увімкнути зі стартового значення; ArduPilot — залишити 1. Перевірка: в Angle крен 30° з нерухомим стіком газу — висота за логом (баро або GPS) чи за предметом відомої висоти тримається; апарат просідає — значення вище (у Betaflight добавка мала: 40 на крені 30° при `thr_corr_angle` 450 дає близько 1.6 % ходу, на 45° і крутіше — 2.4 %, а крену 30° на газі зависання 40 % потрібно близько +4 %; звідси старт близько 100), набирає висоту — нижче.
+Правило курсу:
+- Acro-5" — не чіпати (не діє)
+- Angle у новачка, cinewhoop і зйомка в Angle — увімкнути зі стартового значення
+- ArduPilot — залишити 1
+Перевірка: в Angle крен 30° з нерухомим стіком газу — висота за логом (баро або GPS) чи за предметом відомої висоти тримається; апарат просідає — значення вище (у Betaflight добавка мала: 40 на крені 30° при `thr_corr_angle` 450 дає близько 1.6 % ходу, на 45° і крутіше — 2.4 %, а крену 30° на газі зависання 40 % потрібно близько +4 %; звідси старт близько 100), набирає висоту — нижче.
 
 **4. Розворот (координований віраж).** Доцентрове прискорення v²/r дає горизонтальна складова тяги: m·v²/r = m·g·tan φ → **r = v² / (g·tan φ)**. 15 м/с при крені 30°: r = 225 / 5.66 = 40 м. Щоб вписатися в радіус 20 м на тій самій швидкості, потрібен крен 49° і газ ×1.52.
 
@@ -126,7 +130,7 @@ I за креном/тангажем: мотори+пропи на L, АКБ і 
   - Що зробити: переважити, звіритися з таблицею на своїй напрузі, оглянути пропи.
 
 ## references
-- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.17/en/flight_stack/controller_diagrams.html | primary | A
+- Controller Diagrams — PX4 Autopilot documentation (further reading: how the flight stack turns these forces into cascaded control loops; not a source for the equations here) | https://docs.px4.io/v1.18/en/flight_stack/controller_diagrams.html | primary | A
 - Beard, R. W., "Quadrotor Dynamics and Control, Rev 0.1", BYU Faculty Publications 1325, 2008 (lecture notes; Newton–Euler dynamics) | https://scholarsarchive.byu.edu/facpub/1325/ | primary | A
 - Newton's laws and drag — NASA Glenn Beginner's Guide to Aeronautics | https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ | secondary | B
 - Betaflight 2025.12.5: flight/imu.c, fc/core.c (`thr_corr_value`, `thr_corr_angle`) | https://github.com/betaflight/betaflight/blob/2025.12.5/src/main/flight/imu.c | primary | A

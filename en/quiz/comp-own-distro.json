@@ -1,0 +1,94 @@
+{
+  "module": "comp-own-distro",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "You change the toolchain in Buildroot's menuconfig and run `make`. Programs on the target crash. Why?",
+      "options": [
+        "Buildroot does not track configuration changes, and a toolchain change needs a full rebuild",
+        "The new toolchain is not supported on the Raspberry Pi 5 at all",
+        "`make` only rebuilds the kernel, never the packages of the root",
+        "The SD card was written before the build had finished"
+      ],
+      "answer": 0,
+      "explain": "Buildroot's manual: it does not try to detect what must be rebuilt after a configuration change, and a changed toolchain generally needs a complete rebuild (`make clean all`)."
+    },
+    {
+      "q": "Which file do you commit to git so that a clean copy of Buildroot rebuilds your image?",
+      "options": [
+        "The whole `.config` together with `output/target`",
+        "The file written by `make savedefconfig`",
+        "`output/images/sdcard.img` itself",
+        "`build.log` from the last successful build"
+      ],
+      "answer": 1,
+      "explain": "`make savedefconfig` writes only the options that differ from the defaults, and `make BR2_DEFCONFIG=<file> defconfig` restores them. `output/` is build output, not a description."
+    },
+    {
+      "q": "In Buildroot, what keeps the root file system read-only after boot?",
+      "options": [
+        "`BR2_INIT_SYSTEMD` together with the default skeleton of systemd",
+        "Turning off `BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW`",
+        "`BR2_TARGET_ROOTFS_EXT2_SIZE=\"120M\"`",
+        "`BR2_TOOLCHAIN_EXTERNAL_BOOTLIN`"
+      ],
+      "answer": 1,
+      "explain": "The root is mounted read-only at boot and, by default, remounted read-write early. Turn that option off and it stays read-only; systemd, the root size and the toolchain have nothing to do with it."
+    },
+    {
+      "q": "BitBake stops with a layer compatibility error. Your layers: openembedded-core `wrynose`, meta-yocto `wrynose`, meta-raspberrypi `master`. What do you change?",
+      "options": [
+        "Check out meta-raspberrypi `wrynose` too, with the matching BitBake",
+        "Set `MACHINE = \"raspberrypi4-64\"` instead of raspberrypi5",
+        "Remove meta-yocto, since the Poky reference distribution is not needed on a Pi",
+        "Add `LICENSE_FLAGS_ACCEPTED = \"synaptics-killswitch\"`"
+      ],
+      "answer": 0,
+      "explain": "All layers must come from the same release series: each layer's layer.conf declares the series it is compatible with. The license flag is a different problem, and the machine name changes nothing."
+    },
+    {
+      "q": "Why does a second `bitbake core-image-minimal` with nothing changed take a fraction of the first build's time?",
+      "options": [
+        "BitBake skips the build entirely when the image file already exists in the deploy folder",
+        "BitBake reuses the results of tasks whose inputs did not change (the shared state cache)",
+        "The second run downloads prebuilt Raspberry Pi OS packages",
+        "Yocto keeps the whole build in RAM between runs"
+      ],
+      "answer": 1,
+      "explain": "BitBake records the inputs of every task and reuses results it already has. Prebuilt Debian packages are how rpi-image-gen works, not Yocto."
+    },
+    {
+      "q": "The Yocto build for raspberrypi5 refuses the Wi-Fi and Bluetooth firmware. Who decides about `synaptics-killswitch`?",
+      "options": [
+        "Nobody: just add the flag, it is a formality of the layer and changes nothing",
+        "Whoever ships the drone, after reading the layer's IP compliance note",
+        "The Yocto Project, which accepts it for every user of Poky",
+        "Raspberry Pi, which accepts it in the firmware EEPROM"
+      ],
+      "answer": 1,
+      "explain": "meta-raspberrypi builds that firmware only if you accept the flag, and its IP compliance note explains the license risk. Accepting a license is a decision, not a build fix; a companion on UART and Ethernet does not need the firmware."
+    },
+    {
+      "q": "You want Raspberry Pi OS binaries and their security updates, but built from a description. Which tool fits?",
+      "options": [
+        "Buildroot with raspberrypi5_defconfig",
+        "rpi-image-gen",
+        "Yocto with meta-raspberrypi and Poky",
+        "`dd` from a reference card to every drone"
+      ],
+      "answer": 1,
+      "explain": "rpi-image-gen assembles the image from the same prebuilt packages as Raspberry Pi OS, from YAML layers. Buildroot and Yocto build from source, and copying a card is the hand-made problem the module starts from."
+    },
+    {
+      "q": "You boot the read-only Buildroot image and want to confirm the root is mounted `ro`. Which command works there?",
+      "options": [
+        "`findmnt /`",
+        "`grep ' / ' /proc/mounts`",
+        "`systemctl status -.mount`",
+        "`lsblk -f`"
+      ],
+      "answer": 1,
+      "explain": "The stock image uses BusyBox, which has no `findmnt` or `lsblk`, and BusyBox init has no systemd. `/proc/mounts` exists on every Linux system and lists `ro` or `rw` for each mount."
+    }
+  ]
+}

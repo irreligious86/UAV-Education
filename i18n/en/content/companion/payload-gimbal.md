@@ -38,6 +38,8 @@ The old protocol (`MOUNT_CONTROL`, `DO_MOUNT_CONTROL`) sent commands straight to
 
 The angle flags matter: yaw can be set "relative to the vehicle" (follow) or "relative to north" (lock). Orbiting an object needs lock or an ROI, otherwise the camera turns along with the vehicle.
 
+{{fw:ardupilot}}
+
 ### ArduPilot: `MNT1_*`
 | What | Parameter | Comment |
 |---|---|---|
@@ -63,6 +65,10 @@ Check: after a reboot there is no `PreArm: Mount: …`, and the stick of the cha
 
 A MAVLink gimbal must show up as a separate component (`MAV_COMP_ID_GIMBAL`, 154), visible in the GCS MAVLink inspector. No component, no control.
 
+{{/fw}}
+
+{{fw:px4}}
+
 ### PX4: `MNT_*`
 The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "angle → µs" arithmetic and the differences from 1.17 is in `px4-camera-gimbal`):
 
@@ -73,6 +79,8 @@ The order for PX4 1.18 (checked against v1.18.0; the full walkthrough with the "
 5. **Check.** `gimbal status`: the module is alive; `gimbal test pitch -45`: the gimbal tilts down by 45° (keep hands and cables out of the range of motion; for the AUX output in 1.18 only with `MNT_DO_STAB` ≠ 0, otherwise the angle from `gimbal test` does not reach the output). It does not tilt down to nadir: `MNT_MIN_PITCH` is above −90 (default −45; before 1.18 the same came from `MNT_RANGE_PITCH` = 90). The stick in rate mode creeps barely at all: in 1.18 the culprit is the `MNT_TAU` filter (0.3 s); for stick control set it to 0.
 
 {{diagram:gimbal-control-paths|In ArduPilot the gimbal listens to the transmitter right after boot (MNT1_DEFLT_MODE = 3), in PX4 the gimbal module is not even started by default (MNT_MODE_IN = −1), and a MAVLink gimbal without GIMBAL_DEVICE_INFORMATION gets setpoints with no address.}}
+
+{{/fw}}
 
 ### Camera: capture on command and by distance
 - ArduPilot: `CAM1_TYPE` is how the shutter is triggered: 1 Servo, 2 Relay, 4 through the mount driver (Siyi, Topotek, Viewpro, Xacti: the camera inside a "smart" gimbal), 5 MAVLink (`DO_DIGICAM_CONTROL`), 6 MAVLink Camera v2, 7 Scripting, 8 RunCam; details in `ap-payload`. `CAM1_TRIGG_DIST` or the mission command `DO_SET_CAM_TRIGG_DIST`: a shot every N meters. Every shot is logged (`CAM`) with its coordinates, which is the basis of georeferencing in mapping.
@@ -125,6 +133,9 @@ def look(pitch, yaw, lock_yaw=False):
 look(-90, 0)          # nadir
 look(-30, 45, True)   # 45° from north, held while the vehicle turns
 ```
+
+**How to run it.** This is a small Python program that talks MAVLink to the autopilot and turns the gimbal. Run ArduPilot SITL with the simulated gimbal from step 1 first; no real vehicle is needed. Save the block as `gimbal_look.py` in a folder of your own, install the library with `python3 -m pip install pymavlink` (if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`), open a second terminal in that folder and type `python3 gimbal_look.py`. The script listens on UDP port 14550, where SITL sends its telemetry; if a ground station already uses 14550, type `output add 127.0.0.1:14551` in the MAVProxy console and change 14550 to 14551 in the script. It waits for the first heartbeat, points the camera straight down, then 30° down and 45° from north with the yaw locked, and after each command prints the answer. A good answer looks like `COMMAND_ACK {command : 1000, result : 0, …}`: 1000 is `MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW`, and result 0 means ACCEPTED. `None` means no answer came within 3 s: check the port and that the gimbal from step 1 is set up.
+
 Check that `COMMAND_ACK` = ACCEPTED and the orientation in `GIMBAL_DEVICE_ATTITUDE_STATUS`. Turn the vehicle in yaw in both modes and describe the difference. On PX4, without a prior `MAV_CMD_DO_GIMBAL_MANAGER_CONFIGURE` (taking control with your sysid/compid) the answer will be `DENIED`: commands are accepted only from the source that has control (`px4-camera-gimbal`).
 
 ### Step 4. A mission with an ROI and capture

@@ -14,7 +14,7 @@ const BASE = process.argv[2] || "http://localhost:8765";
   const browser = await chromium.launch();
   const errors = [];
   let n = 0; const ok = (name) => console.log(`ok ${++n} - ${name}`);
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 860 }, acceptDownloads: true });
+  const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 390, height: 860 }, acceptDownloads: true });
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });

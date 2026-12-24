@@ -1,5 +1,8 @@
 # Lesson header images (trial, 7 December 2026)
 
+This file is the format and pipeline reference. Since 22 December 2026 new images are produced by local neural
+networks on the owner's machine; the rollout status is in `docs/PLAN.md`.
+
 Alex asked to try a lesson image instead of the drawn diagrams: "стилизовать каждый урок изображением из интернета
 согласно тематике урока", free licences only, the author named under the picture, a wide band at the top of the
 lesson. The lessons that carry it are listed under "Credits" below; Alex approves each one before the next is made. If it does not earn its place, the

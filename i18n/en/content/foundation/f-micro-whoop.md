@@ -230,6 +230,7 @@ PH2.0 new   (JST: 10 mOhm max/contact): 3.50 V at 4.75 A, 3.30 V at 7.12 A
 PH2.0 aged  (JST: 20 mOhm max/contact): 3.50 V at 3.84 A, 3.30 V at 5.76 A
 A30         (GNB: 1.6 mOhm/contact)   : 3.50 V at 5.93 A, 3.30 V at 8.90 A
 ```
+**What this block is.** The reference numbers for your hand calculation, not something to run: the script that printed them is not part of the course. The first line is the wire resistance from step 1. Each section that starts with `--- I =` is one current, with the sag inside the cell and the drop in the wire; under it there is one line per connector: the drop across the connector, the heat released in it and the voltage that reaches the board. The last section turns the question round: at what current the board sees 3.50 V and 3.30 V with each connector. A difference in the last digit is rounding.
 
 What follows from this. The cell makes the main contribution: 0.6 V out of 3.9 V at 10 A. But an aged PH2.0 adds another 0.40 V and dissipates 4 W in a contact the size of a match head. With the Betaflight defaults (warning 3.50 V, critical threshold 3.30 V) a whoop on such a connector will show LAND NOW at 5.8 A with a half-full cell. With an A30 the same threshold is reached at 8.9 A.
 
@@ -248,18 +249,19 @@ set dshot_bidir = ON
 set motor_poles = 9
 set motor_idle = 800
 set vbat_max_cell_voltage = 440
-set vbat_min_cell_voltage = 330
-set vbat_warning_cell_voltage = 350
+set vbat_min_cell_voltage = 350
+set vbat_warning_cell_voltage = 330
 set force_battery_cell_count = 2
 set pid_process_denom = 2
 profile 0
 set vbat_sag_compensation = 100
 set thrust_linear = 30
 ```
+**What this block is.** A text to read, not to paste into a board: it holds three deliberate errors. It looks like what the `diff` command prints in the configurator's CLI tab: one line per setting that differs from the defaults, in the form `set name = value`. The line that starts with `#` is a comment. `profile 0` switches to PID profile 0, and the two lines after it belong to that profile. The voltage values are in hundredths of a volt, so `350` is 3.50 V.
 
 Find three errors and for each one write down what the pilot will see. Answers:
 1. `motor_poles = 9`. In the designation 9N12P, nine is the stator teeth, and there are 12 magnets. Betaflight divides eRPM by the number of pole pairs, so the RPM is overstated by a factor of 12/9 = 1.33: at a real 30,000 RPM the notch will sit at 667 Hz instead of 500 Hz. Noise gets through, the motors heat up. It should be 12.
-2. `force_battery_cell_count = 2` on 1S. The thresholds are multiplied by 2: warning 7.00 V, critical 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.
+2. `force_battery_cell_count = 2` on 1S. The thresholds are multiplied by 2: critical 7.00 V, warning 6.60 V with a 4.35 V pack. The OSD shows a cell voltage of 2.17 V and a constant LAND NOW. It should be 1.
 3. The thresholds are swapped: the warning at 330 is below the critical at 350. By the logic of `battery.c` the WARNING state will occur only at 3.29 V, and CRITICAL right after it (the condition ≤ 3.49 V is already met). There is no early warning. It should be, for example, 340 and 320.
 
 The remaining lines are correct: DSHOT300 and `pid_process_denom = 2` are the mandatory combination for an F411 with bidir, and 440 is the right maximum for LiHV.
@@ -273,7 +275,10 @@ Props stay off until the last item.
 5. Check the link: `status` does not show `RXLOSS`. Props are still off: arm, switch off the radio and make sure that failsafe triggers: the motors stop within ~1.5 s and the OSD shows `FAILSAFE`/`RXLOSS` (`f-safety`, “Moving to real hardware”); if they spin longer than 3 s, disconnect the battery and do not fly.
 6. Props on, and the first flight in a room with no people or pets, in Angle mode, 30 seconds of hover at 0.5–1 m. Abort: disarm with the ARM switch on any oscillation, drift toward a wall or a person, or hair caught on a shaft.
 
-Criteria for hardware: the measured cell resistance is written down; the RPM in Motors matches KV × voltage in order of magnitude (the example from the theory: 28,000 KV at 3.8 V gives about 106,000 RPM with no load); the battery alarm does not appear on a fresh cell and does appear before landing.
+Criteria for hardware:
+- the measured cell resistance is written down
+- the RPM in Motors matches KV × voltage in order of magnitude (the example from the theory: 28,000 KV at 3.8 V gives about 106,000 RPM with no load)
+- the battery alarm does not appear on a fresh cell and does appear before landing
 
 Self-check: the lab is complete when (the calculation path): the drop across the connector and the voltage at the board have been calculated by hand for three connectors at 3.5 and 10 A and matched the script output in step 2 to within 0.01 V; the flight time for 5 A came out at 2.9 min; three errors were found in the `diff`, and the numerical consequence of each matched the answers in step 4: the notch at 667 Hz instead of 500 Hz; thresholds of 7.00 and 6.60 V with 2.17 V per cell in the OSD; WARNING only at 3.29 V. For hardware, additionally: items 2–5 are done, and the result of each is written in your aircraft log next to the criterion.
 

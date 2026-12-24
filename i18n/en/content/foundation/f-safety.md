@@ -145,7 +145,11 @@ The radius of the safe zone around the takeoff point and along the whole flight 
 The procedure at the site relies on voice and order, not on memory. Before arming, the pilot asks “Aircraft 1, arm?” and arms only after the reply “Clear to arm” (these are the team's radio exchange phrases from `ops-field`); without an observer, the pilot inspects the 360° zone themselves before arming. Batteries in the field lie in a fireproof box or bag, in the shade: in the sun a dark pack heats up, and a hot pack is not charged until it is back in the 10–45 °C window. Charging in the field is done only under supervision, on a non-flammable surface, never in a car with nobody in it. After a crash the order is: disarm with the switch (if the aircraft hasn't disarmed by itself), approach only after making sure the motors have stopped, disconnect the battery first, inspect the pack and send it into quarantine on a non-flammable surface for at least 15 minutes (`ops-maintenance`); a damaged pack is not charged and not put into another aircraft. The radio is switched off last: with the radio off and the battery connected, it is the failsafe that decides, not the pilot.
 
 ### Testing failsafe: four stages, in this order
-A failsafe test checks a chain of three links: the receiver really stops sending control when the link is gone, the flight controller notices it within the set time, and the chosen action is what this vehicle should do where it flies. Each stage below tests more of that chain, with more at stake, so a stage starts only after the previous one passed on this vehicle, with this firmware and this receiver configuration.
+A failsafe test checks a chain of three links:
+- the receiver really stops sending control when the link is gone
+- the flight controller notices it within the set time
+- the chosen action is what this vehicle should do where it flies
+Each stage below tests more of that chain, with more at stake, so a stage starts only after the previous one passed on this vehicle, with this firmware and this receiver configuration.
 
 1. **Configuration on paper.** Write down the action and why it fits (Betaflight `failsafe_procedure`, ArduPilot `FS_THR_ENABLE`, PX4 `NAV_RCL_ACT`) and what the receiver does on link loss: over CRSF an ELRS receiver stops sending frames; a PWM or SBUS output has to be set to “No Pulses”, never to “hold last values”. Pass: both are written in the vehicle log.
 2. **Simulator, where the firmware has one.** ArduPilot SITL: `SIM_RC_FAIL = 1` (no RC pulses) on the ground and in the air, as in Lab 1 below; `SIM_RC_FAIL = 2` (all channels neutral, throttle 950 µs) shows a receiver that keeps sending values. PX4 SITL: stop sending `MANUAL_CONTROL` from a joystick script in flight (`px4-setup-scratch`, step 6); `failure rc_signal off` is not implemented in SIH and PX4 1.18 rejects it. Betaflight has no simulator in this course, so it starts at stage 3. Pass: the action and its timing match what stage 1 says.
@@ -276,6 +280,8 @@ while time.time() < end:
 setp("SIM_RC_FAIL", 0); print(f"{T()} RC restored (SIM_RC_FAIL=0)"); drain(3, "   ")
 ```
 
+**How to run it and how to read it.** Save the block as `fs_bench.py` in any folder. It needs the pymavlink library: `python3 -m pip install pymavlink`; if pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`. It also needs a running ArduCopter SITL: `arducopter` in the command above is the `build/sitl/bin/arducopter` program that `ap-sitl` shows how to build; start it in one terminal and run the script in a second one. No real aircraft is involved. Run it only against SITL: never give it the address of a real flight controller, because it arms and takes off. The script connects and prints six parameters, arms on the ground and reads the motor PWM twice, silences the simulated receiver and prints what happens for 4 s, then restores it, takes off to 10 m in GUIDED, silences the receiver again and prints every mode change and message for 6 s. In the output a line that starts with `t=` gives the seconds since the script connected, and a line that starts with `+` gives the seconds since the receiver went silent. Your times can differ from the author's run below.
+
 Output of a run in the author's environment (ArduCopter 4.7.2 SITL, pymavlink 2.4.50):
 
 ```text
@@ -305,7 +311,11 @@ t=  58.0s     armed=True mode=RTL
 What this shows. A second after arming the PWM is ≈ 1020–1030 (depending on when during spool-up it is read; in this run 1026), and after two seconds 1100: the motors have spun up to `MOT_SPIN_ARM` = 0.1 with the throttle stick at zero, and with props on that is already cutting rotation. An RC loss on the ground produced “Radio Failsafe - Disarming” after about 1 s (`RC_FS_TIMEOUT`), and until the link returns arming is blocked (“PreArm: Radio failsafe on”). In the air RTL engaged after 0.99 s, and after the link returned (“Radio Failsafe Cleared”) the aircraft stayed in RTL: control comes back only by switching the mode.
 
 ### Step 2. Lab 2 (done): battery energy, transport, charging, prop energy
-The numbers in the theory were calculated with this script (Python 3, no libraries): Wh and the IATA category, the 1C current and the charging power, the prop's energy in the rod model, the temperature gate before charging.
+The numbers in the theory were calculated with this script (Python 3, no libraries):
+- Wh and the IATA category
+- the 1C current and the charging power
+- the prop's energy in the rod model
+- the temperature gate before charging
 
 ```python
 import math
@@ -329,6 +339,8 @@ for d_in, m_g, rpm in [(5, 4, 14000), (5, 4, 30000), (7, 9, 9000), (10, 18, 6000
 for t in (5, 25, 52):
     print(f"pack {t} C:", "charge" if 10 <= t <= 45 else "do not charge: wait/warm up to 10-45 C")
 ```
+
+**How to run it and how to read it.** Save the block as `safety_calc.py` and run `python3 safety_calc.py` (on Windows `py safety_calc.py`); only Python is needed. The script prints four groups in the order of the list above: for five packs the energy in Wh and the IATA passenger category; for two packs the 1C charge current and the charger power at 4.2 V per cell; for four props the tip speed and the kinetic energy; for three pack temperatures whether to charge. To check a pack of your own, add a tuple to `packs`, for example `("4S 1500 LiPo", 4, 1500, 3.7)`: the name, the cells in series, the capacity in mAh and the nominal volts per cell. The block below is the output you should get.
 
 ```text
 6S 1300 LiPo         28.9 Wh  <=100 Wh: carry-on, no approval needed
@@ -378,7 +390,14 @@ No aircraft needed, only the flag table and the rules of this module. First clos
 
 **2. Prop tip speed.** Using the formula from the section “The hazard in numbers” (tip speed = π · D · n, D in meters, n in revolutions per second; 5" = 0.127 m), calculate the speed in m/s and km/h: a 5" at 30,000 rpm (hard flight, full throttle) and a 7" at 12,000 rpm.
 
-**3. True or false.** (a) For a burning LiPo the best choice is a class D extinguisher. (b) A swollen pack is discharged in salt water. (c) After the flight the radio is switched off first. (d) A motor test with props on is acceptable at low throttle. (e) With the `ANGLE` flag, for flying in Acro you can set `small_angle = 180`. (f) If arming fails because of a flag, the check is disabled in the settings. (g) After a battery fire has been put out, it may be left unattended no sooner than an hour later.
+**3. True or false.**
+- (a) For a burning LiPo the best choice is a class D extinguisher.
+- (b) A swollen pack is discharged in salt water.
+- (c) After the flight the radio is switched off first.
+- (d) A motor test with props on is acceptable at low throttle.
+- (e) With the `ANGLE` flag, for flying in Acro you can set `small_angle = 180`.
+- (f) If arming fails because of a flag, the check is disabled in the settings.
+- (g) After a battery fire has been put out, it may be left unattended no sooner than an hour later.
 
 Self-check: the lab is done when:
 - the flags by row: (1) `MSP`; (2) `NOT_DISARMED` (alongside it `status` shows `ARM_SWITCH`; in the OSD first `RXLOSS`/`BOOTGRACE`, then `NOT_DISARMED`); (3) `ANGLE`; (4) `RXLOSS`; (5) `THROTTLE`; (6) `DSHOT_TELEM`; (7) `BOOTGRACE`; (8) `NOPREARM`; (9) `RUNAWAY`; (10) `REBOOT_REQD`; (11) `RESCUE_SW`; (12) `BOXFAILSAFE`; at least 10 of 12 correct from memory;

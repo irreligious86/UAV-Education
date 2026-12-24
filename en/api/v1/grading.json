@@ -228,6 +228,24 @@
       "lab": 4
     },
     {
+      "id": "link-elrs-start",
+      "quiz": true,
+      "tasks": 0,
+      "lab": 6,
+      "measure": {
+        "4": [
+          {
+            "key": "bench_rssi",
+            "label": "RSSI на столе, 1 м, минимальная мощность, 2.4 ГГц",
+            "unit": "дБм",
+            "min": -40,
+            "max": 0,
+            "source": "считает хорошим примерно от −40 дБм до −25 дБм"
+          }
+        ]
+      }
+    },
+    {
       "id": "link-elrs",
       "quiz": true,
       "tasks": 6,
@@ -250,6 +268,12 @@
           }
         ]
       }
+    },
+    {
+      "id": "tx-lua-firmware",
+      "quiz": true,
+      "tasks": 3,
+      "lab": 4
     },
     {
       "id": "link-vtx",
@@ -389,6 +413,12 @@
       "id": "rf-link-budget",
       "quiz": true,
       "tasks": 6,
+      "lab": 3
+    },
+    {
+      "id": "rf-link-quality",
+      "quiz": true,
+      "tasks": 0,
       "lab": 3
     },
     {
@@ -796,7 +826,7 @@
     {
       "id": "nav-rtk",
       "quiz": true,
-      "tasks": 4,
+      "tasks": 5,
       "lab": 4
     },
     {
@@ -838,7 +868,7 @@
     {
       "id": "ap-sitl",
       "quiz": true,
-      "tasks": 3,
+      "tasks": 4,
       "lab": 4
     },
     {
@@ -1136,6 +1166,24 @@
       "lab": 4
     },
     {
+      "id": "comp-resilient-linux",
+      "quiz": true,
+      "tasks": 3,
+      "lab": 4
+    },
+    {
+      "id": "comp-field-updates",
+      "quiz": true,
+      "tasks": 3,
+      "lab": 4
+    },
+    {
+      "id": "comp-own-distro",
+      "quiz": true,
+      "tasks": 2,
+      "lab": 4
+    },
+    {
       "id": "comp-jetson-nano",
       "quiz": true,
       "tasks": 3,
@@ -1236,6 +1284,12 @@
       "quiz": true,
       "tasks": 0,
       "lab": 3
+    },
+    {
+      "id": "per-yolo",
+      "quiz": true,
+      "tasks": 4,
+      "lab": 4
     },
     {
       "id": "per-edge-ml",
@@ -1522,7 +1576,7 @@
     {
       "id": "px4-logs",
       "quiz": true,
-      "tasks": 0,
+      "tasks": 2,
       "lab": 5
     },
     {

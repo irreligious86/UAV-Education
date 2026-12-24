@@ -102,7 +102,19 @@ FRD → FLU: (x, y, z) → (x, −y, −z). NED → ENU: (n, e, d) → (e, n, �
 > - **Safety:** no hardware, so no physical risk
 
 ### Step 1. The `rot.py` library
-Write 14 functions without libraries (only `math` and lists, or `numpy`): `dot`, `cross`, `norm`, `rot_x/rot_y/rot_z(angle)`, `euler_to_R(roll, pitch, yaw)`, `R_to_euler(R)`, `quat_mul(q1, q2)`, `quat_conj(q)`, `quat_to_R(q)`, `R_to_quat(R)`, `rotate_vec(q, v)`, `small_angle_update(q, omega, dt)`.
+Write 14 functions without libraries (only `math` and lists, or `numpy`):
+- `dot`
+- `cross`
+- `norm`
+- `rot_x/rot_y/rot_z(angle)`
+- `euler_to_R(roll, pitch, yaw)`
+- `R_to_euler(R)`
+- `quat_mul(q1, q2)`
+- `quat_conj(q)`
+- `quat_to_R(q)`
+- `R_to_quat(R)`
+- `rotate_vec(q, v)`
+- `small_angle_update(q, omega, dt)`
 
 ```python
 import numpy as np
@@ -121,6 +133,8 @@ for _ in range(1000):
     assert np.allclose(rot.rotate_vec(q, v), R @ v, atol=1e-9)
 print("rot.py: all checks passed")
 ```
+
+**How to run the check.** `rot.py` is your own file with the 14 functions; the block above is its test. Save the block as `test_rot.py` in the same folder as `rot.py`, because `import rot` looks for it there. The test compares your answers with SciPy's ready-made rotations, so install both libraries: `python3 -m pip install numpy scipy`. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. Run `python3 test_rot.py`. A good run prints a single line, `rot.py: all checks passed`. If an answer is wrong, Python stops with `AssertionError` and the line of the failed check, which tells you which function to fix: the matrix, the Euler angles back, the quaternion or `rotate_vec`.
 
 The test must pass a thousand times on random angles. If only `R_to_euler` fails as |θ| → 90°, that is not a bug but gimbal lock, and the test deliberately avoids it.
 

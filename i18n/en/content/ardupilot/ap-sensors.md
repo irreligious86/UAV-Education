@@ -75,7 +75,13 @@ B = M · ((B_raw + OFS) · SCALE) + MOT · k
 | 1 | throttle from 0 to 1 | mG at full throttle |
 | 2 | the current of the **first** battery monitor, A | mG/A |
 
-The compensation is added after the matrix. With `COMPASS_MOTCT = 2` the current is taken only from monitor 1 (`BATT_*`): if it has no current measurement, the correction is silently zero. For the second and third slot the parameters are the same with suffixes: `COMPASS_OFS2_*`, `DIA2`, `ODI2`, `SCALE2`, `MOT2`. There is also per-motor compensation, `COMPASS_PMOT_*`, for the first compass only; the module does not cover it.
+The compensation is added after the matrix. With `COMPASS_MOTCT = 2` the current is taken only from monitor 1 (`BATT_*`): if it has no current measurement, the correction is silently zero. For the second and third slot the parameters are the same with suffixes:
+- `COMPASS_OFS2_*`
+- `DIA2`
+- `ODI2`
+- `SCALE2`
+- `MOT2`
+There is also per-motor compensation, `COMPASS_PMOT_*`, for the first compass only; the module does not cover it.
 
 In the log the result is in the `MAG` message (the `I` field is the instance): `MagX/Y/Z` is the already corrected field, `OfsX/Y/Z` are the current offsets, `MOX/MOY/MOZ` is the motor correction at that moment, and `Health`.
 
@@ -326,6 +332,8 @@ COMPASS_OFFS_MAX,1800
 COMPASS_MOTCT,0
 ```
 
+**What this block is.** The compass parameters of this vehicle after the calibration, written as lines of an ArduPilot parameter file: the name, a comma, then the value; the line that starts with `#` is a comment. On a real vehicle you would find the same names in the full parameter list of the ground station (Mission Planner: Full Parameter List; QGroundControl: Parameters). The block is put together by hand: you read it and do not load it anywhere. `COMPASS_OFS_X/Y/Z` are the offsets the calibration found, `COMPASS_CAL_FIT` and `COMPASS_OFFS_MAX` are the limits you need for (a), (e) and (f), and `COMPASS_MOTCT` = 0 says that the current compensation is still off, which is what (b) asks you to change.
+
 The calibration report: the fitness of the first compass is 14.2, of the second (internal) one 27.5. The vehicle is secured, and these are the `MAG` readings of the first compass at different currents:
 
 | Current, A | MagX | MagY | MagZ |
@@ -336,9 +344,21 @@ The calibration report: the fitness of the first compass is 14.2, of the second 
 | 30 | 264 | −53 | 513 |
 | 40 | 282 | −59 | 544 |
 
-Find: (a) whether the calibration of both compasses passed on fitness; (b) the `COMPASS_MOT_X/Y/Z` vector and the `COMPASS_MOTCT` value; (c) the corrected field at 30 A after they are saved; (d) the interference percentage if the 40 A were reached at full throttle, and the conclusion; (e) whether arming passes on the offset length and on the field length; (f) what happens with the offset vector (640, −1310, 1150).
+Find:
+- (a) whether the calibration of both compasses passed on fitness
+- (b) the `COMPASS_MOT_X/Y/Z` vector and the `COMPASS_MOTCT` value
+- (c) the corrected field at 30 A after they are saved
+- (d) the interference percentage if the 40 A were reached at full throttle, and the conclusion
+- (e) whether arming passes on the offset length and on the field length
+- (f) what happens with the offset vector (640, −1310, 1150).
 
-Result. (a) The first is external in slot 1, threshold 16: 14.2 ≤ 16, accepted. The second has a threshold of 2 × 16 = 32: 27.5 ≤ 32, accepted. (b) ΔB at 40 A = (72, −24, 124); MOT = −ΔB / I = (**−1.8, 0.6, −3.1**) mG/A; `COMPASS_MOTCT = 2`. The 10, 20 and 30 A rows give the same vector. (c) (264, −53, 513) + (−1.8, 0.6, −3.1) × 30 = (**210, −35, 420**), the base field. (d) |MOT| = √(1.8² + 0.6² + 3.1²) = 3.635; 3.635 × 40 = 145.4 mG; 145.4 / 530 = **27.4 %** (the 40 A are at full throttle; if the same 40 A were reached at 75 % throttle, the procedure shows 27.4 / 0.75 = 36.6 %), which is under 30 and acceptable but close to the limit; at 36.6 % it is already the gray zone. (e) |OFS| = √(112² + 48² + 205²) = **238.5** < 1800; |B₀| = √(210² + 35² + 420²) = **470.9** mG, inside 185–875. (f) Each offset is below 1800, so the calibrator accepts it; the vector length is **1856.9** > 1800, so `PreArm: Compass offsets too high`.
+Result.
+- (a) The first is external in slot 1, threshold 16: 14.2 ≤ 16, accepted. The second has a threshold of 2 × 16 = 32: 27.5 ≤ 32, accepted.
+- (b) ΔB at 40 A = (72, −24, 124); MOT = −ΔB / I = (**−1.8, 0.6, −3.1**) mG/A; `COMPASS_MOTCT = 2`. The 10, 20 and 30 A rows give the same vector.
+- (c) (264, −53, 513) + (−1.8, 0.6, −3.1) × 30 = (**210, −35, 420**), the base field.
+- (d) |MOT| = √(1.8² + 0.6² + 3.1²) = 3.635; 3.635 × 40 = 145.4 mG; 145.4 / 530 = **27.4 %** (the 40 A are at full throttle; if the same 40 A were reached at 75 % throttle, the procedure shows 27.4 / 0.75 = 36.6 %), which is under 30 and acceptable but close to the limit; at 36.6 % it is already the gray zone.
+- (e) |OFS| = √(112² + 48² + 205²) = **238.5** < 1800; |B₀| = √(210² + 35² + 420²) = **470.9** mG, inside 185–875.
+- (f) Each offset is below 1800, so the calibrator accepts it; the vector length is **1856.9** > 1800, so `PreArm: Compass offsets too high`.
 
 ### Step 2. Large Vehicle MagCal by hand
 A heavy octocopter sits level, nose on a landmark with a true heading of ψ = 60°. The field model data for this point (given as inputs): F = 500 mG, declination D = +8°, inclination I = 66°. The compass is in the right orientation, the old offsets are zero, `DIA` = 1, `ODI` = 0; the measurement is (310, −95, 250). Find the offsets the command will save. Then repeat the calculation for an operator error: the magnetic heading of 52° was entered.
@@ -348,12 +368,24 @@ Result. N = 500 · cos 66° · cos 8° = 201.39; E = 500 · cos 66° · sin 8° 
 ### Step 3. Two sensors, a sum and the failsafe
 The same octocopter: two 6S batteries of 10 000 mAh in parallel, each with its own analog sensor; the avionics runs from a separate 3S. The layout: `BATT` is the sum, `BATT2` and `BATT3` are the sensors, `BATT4` is the avionics (type 3).
 
-(a) Both power batteries are connected on the bench, and the multimeter reads 24.36 V. The ground station shows 23.90 V for monitor 2 and 24.60 V for monitor 3; both have `VOLT_MULT = 11.0`. Find the new multipliers. (b) After a flight the flight controller counted 4150 mAh on monitor 2 and 4620 mAh on monitor 3; the charger put in 4480 and 4390 mAh; both have `AMP_PERVLT = 40`. Find the new values. (c) Which `BATT_SUM_MASK`, and what happens with a mask of 0? (d) The thresholds of the sum: `BATT_CAPACITY = 20000`, `BATT_LOW_MAH = 5000`, `BATT_CRT_MAH = 3000`, `BATT_LOW_VOLT = 21.6`, `BATT_CRT_VOLT = 21.0`, `BATT_LOW_TIMER = 10`, `BATT_FS_LOW_ACT = 2`, `BATT_FS_CRT_ACT = 1`, `BATT_FS_VOLTSRC = 0`. Decide four cases: 1) 21.9 V, 15 200 mAh consumed; 2) 21.4 V for 6 s, then 22.0 V; 3) 20.8 V for 12 s, 12 000 mAh consumed; 4) with `BATT_FS_VOLTSRC = 1`: 21.4 V, a current of 60 A, R = 0.012 Ω, held for 15 s. (e) 6000 mAh are consumed and the hover current is 54 A: in how many minutes does `BATT_LOW_MAH` trigger?
+- (a) Both power batteries are connected on the bench, and the multimeter reads 24.36 V. The ground station shows 23.90 V for monitor 2 and 24.60 V for monitor 3; both have `VOLT_MULT = 11.0`. Find the new multipliers.
+- (b) After a flight the flight controller counted 4150 mAh on monitor 2 and 4620 mAh on monitor 3; the charger put in 4480 and 4390 mAh; both have `AMP_PERVLT = 40`. Find the new values.
+- (c) Which `BATT_SUM_MASK`, and what happens with a mask of 0?
+- (d) The thresholds of the sum: `BATT_CAPACITY = 20000`, `BATT_LOW_MAH = 5000`, `BATT_CRT_MAH = 3000`, `BATT_LOW_VOLT = 21.6`, `BATT_CRT_VOLT = 21.0`, `BATT_LOW_TIMER = 10`, `BATT_FS_LOW_ACT = 2`, `BATT_FS_CRT_ACT = 1`, `BATT_FS_VOLTSRC = 0`. Decide four cases: 1) 21.9 V, 15 200 mAh consumed; 2) 21.4 V for 6 s, then 22.0 V; 3) 20.8 V for 12 s, 12 000 mAh consumed; 4) with `BATT_FS_VOLTSRC = 1`: 21.4 V, a current of 60 A, R = 0.012 Ω, held for 15 s.
+- (e) 6000 mAh are consumed and the hover current is 54 A: in how many minutes does `BATT_LOW_MAH` trigger?
 
-Result. (a) 11.0 × 24.36 / 23.90 = **11.21**; 11.0 × 24.36 / 24.60 = **10.89**. (b) 40 × 4480 / 4150 = **43.18**; 40 × 4390 / 4620 = **38.01**. (c) Monitors 2 and 3 are bits 1 and 2: 2 + 4 = **6**. With a mask of 0 the sum takes monitors 2, 3 and 4: the current does not change (the avionics has no current), but the voltage becomes the average of three: (24.36 + 24.36 + 11.9) / 3 = 20.2 V with 11.9 V on the avionics, which is below `BATT_LOW_VOLT` and `BATT_CRT_VOLT`: arming fails with `PreArm: Battery 1 low voltage failsafe` (before arming the thresholds are checked without the timer, and the low one is checked before the critical one). If you disable that check, a false critical failsafe follows 10 s after arming. (d) 1) the remaining 4800 < 5000, so low at once, RTL. 2) nothing: 6 s < 10 s, and the timer is reset. 3) below 21.0 for longer than 10 s, so critical, Land; the remaining 8000 does not reach the thresholds. 4) V_rest = 21.4 + 60 × 0.012 = 22.12 V > 21.6, so nothing. (e) To the threshold: (20000 − 5000) − 6000 = 9000 mAh; 9000 / 54 000 h = 0.1667 h = **10.0 min**.
+Result.
+- (a) 11.0 × 24.36 / 23.90 = **11.21**; 11.0 × 24.36 / 24.60 = **10.89**.
+- (b) 40 × 4480 / 4150 = **43.18**; 40 × 4390 / 4620 = **38.01**.
+- (c) Monitors 2 and 3 are bits 1 and 2: 2 + 4 = **6**. With a mask of 0 the sum takes monitors 2, 3 and 4: the current does not change (the avionics has no current), but the voltage becomes the average of three: (24.36 + 24.36 + 11.9) / 3 = 20.2 V with 11.9 V on the avionics, which is below `BATT_LOW_VOLT` and `BATT_CRT_VOLT`: arming fails with `PreArm: Battery 1 low voltage failsafe` (before arming the thresholds are checked without the timer, and the low one is checked before the critical one). If you disable that check, a false critical failsafe follows 10 s after arming.
+- (d) 1) the remaining 4800 < 5000, so low at once, RTL. 2) nothing: 6 s < 10 s, and the timer is reset. 3) below 21.0 for longer than 10 s, so critical, Land; the remaining 8000 does not reach the thresholds. 4) V_rest = 21.4 + 60 × 0.012 = 22.12 V > 21.6, so nothing.
+- (e) To the threshold: (20000 − 5000) − 6000 = 9000 mAh; 9000 / 54 000 h = 0.1667 h = **10.0 min**.
 
 ### Step 4. Choosing a method and three mistakes
-(a) Name the compass calibration method and the monitor layout for three vehicles: A is a 5″ quadcopter, the compass in the GPS module 3 cm above the battery, one battery, a current sensor on the board; B is a 25 kg octocopter, the compass on a 15 cm mast, two batteries with sensors and an avionics battery; C is a VTOL wing that takes two people to lift, the compass in a wingtip, a 6S power battery and a 3S avionics battery, an MS4525 tube.
+(a) Name the compass calibration method and the monitor layout for three vehicles:
+- A is a 5″ quadcopter, the compass in the GPS module 3 cm above the battery, one battery, a current sensor on the board
+- B is a 25 kg octocopter, the compass on a 15 cm mast, two batteries with sensors and an avionics battery
+- C is a VTOL wing that takes two people to lift, the compass in a wingtip, a 6S power battery and a 3S avionics battery, an MS4525 tube
 
 (b) Find the mistakes in the excerpt for vehicle B:
 
@@ -381,6 +413,8 @@ BATT4_SUM_MASK,0
 BATT4_CAPACITY,20000
 BATT4_LOW_MAH,5000
 ```
+
+**What this block is.** An excerpt from the parameter list of vehicle B in the same form: the name, a comma, then the value. It is put together by hand with mistakes planted on purpose, so you only read it. The `COMPASS_*` lines say which compasses are used and how motor interference is compensated, and the `BATT*` lines describe the four battery monitors with their voltage and capacity thresholds. Compare each line with the description of vehicle B in (a) and with the theory, write down what does not fit and why, then check yourself against the result below.
 
 Result. (a) A: rotation, then CompassMot or MagFit with current; `BATT_MONITOR = 4`. B: Large Vehicle MagCal with a manually set `COMPASS_ORIENT`, MagFit after the first flight; `BATT` is the sum with mask 6, `BATT2`, `BATT3` are the sensors, `BATT4` is the avionics, type 3. C: Large Vehicle MagCal (or rotation by two people), MagFit on a hover segment; `BATT` is the power battery, type 4, `BATT2` is the avionics, type 3; the tube zero under a cap, a leak check.
 

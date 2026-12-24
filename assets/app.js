@@ -11,13 +11,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   /* --- Firmware paths: independent, parallel progress ---------------------
    * Which path the student is "in" comes from ?path=<id> on the URL; it is
-   * remembered per browser so the next click keeps the same context.
+   * remembered per browser so the next click keeps the same context. Without
+   * ?path= the firmware chosen in settings comes before the remembered path
+   * (assets/fw-filter.js activePath).
    * «Продолжить» = first published step of that path not yet passed.      */
   var PATH_KEY = "uav-student:active-path";
   function activePath() {
-    var q = /[?&]path=([a-z0-9-]+)/.exec(location.search);
-    if (q) { try { localStorage.setItem(PATH_KEY, q[1]); } catch (e) { /* storage unavailable */ } return q[1]; }
-    try { return localStorage.getItem(PATH_KEY) || ""; } catch (e) { return ""; }
+    var q = /[?&]path=([a-z0-9-]+)/.exec(location.search), kept = "", F = window.UAVFw;
+    if (q) { try { localStorage.setItem(PATH_KEY, q[1]); } catch (e) { /* storage unavailable */ } }
+    else { try { kept = localStorage.getItem(PATH_KEY) || ""; } catch (e) { /* storage unavailable */ } }
+    return F ? F.activePath(q && q[1], F.chosen(), kept) : (q ? q[1] : kept);
   }
   function steps(attr) {
     // id|published|title (scripts/build_site.py path_steps_attr): every step of the path, so positions match the path page
@@ -73,6 +76,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
   }
 
+  // with a firmware chosen, a counter counts the lessons the lists show (assets/fw-filter.js); grades are not touched
+  // A firmware path counts all its own steps: the filter never hides anything on a path card or path page.
+  function shown(list, el) { return window.UAVFw && !el.hasAttribute("data-fw-all") ? window.UAVFw.visible(list) : list; }
+
   function render(G) {
     var grades = G.grades, caps = G.caps;
 
@@ -111,16 +118,16 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     }
 
     document.querySelectorAll("[data-progress-of]").forEach(function (bar) {
-      var list = ids(bar.getAttribute("data-progress-of"));
+      var list = shown(ids(bar.getAttribute("data-progress-of")), bar);
       var gg = window.UAVGrading.groupGrade(list, grades);
       bar.style.setProperty("--gc-value", gg.score + "%");
       bar.setAttribute("aria-valuenow", String(gg.score));
     });
 
     document.querySelectorAll("[data-progress-label]").forEach(function (label) {
-      var list = ids(label.getAttribute("data-progress-label"));
+      var all = ids(label.getAttribute("data-progress-label")), list = shown(all, label);
       var gg = window.UAVGrading.groupGrade(list, grades);
-      label.textContent = list.length ? T("зачтено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score : "";
+      label.textContent = list.length ? T("зачтено ") + gg.passed + T(" из ") + gg.total + T(" · балл ") + gg.score + (all.length > list.length ? T(" · скрыто ") + (all.length - list.length) : "") : "";
     });
 
     renderPaths(G);
@@ -256,19 +263,125 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   var READY_KEY = "uav-student:ready-only";
   function initReadyFilter() {
     var boxes = document.querySelectorAll("[data-ready-only]");
-    var on = false;
-    try { on = localStorage.getItem(READY_KEY) === "1"; } catch (e) { /* storage unavailable */ }
-    document.body.classList.toggle("ready-only", on);
+    var acc = window.UAVAccount;
+    function stored() { try { return localStorage.getItem(READY_KEY) === "1"; } catch (e) { return false; /* storage unavailable */ } }
+    // the superadmin's switch alone (Alex, 22 Dec): a flag left on a student's account from before hides nothing
+    function apply() { var s = acc && acc.state ? acc.state() : null; document.body.classList.toggle("ready-only", stored() && !!(s && s.isSuperadmin)); }
+    apply();
+    if (acc && acc.onChange) acc.onChange(apply);
     boxes.forEach(function (box) {
-      box.checked = on;
+      box.checked = stored();
       box.addEventListener("change", function () {
-        document.body.classList.toggle("ready-only", box.checked);
         try { localStorage.setItem(READY_KEY, box.checked ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+        apply();
       });
     });
   }
 
+  // screens under about 10 inches (Alex, 22 Dec): the site header scrolls away with the page; a translucent triangle at
+  // the top centre pins it to the top until the next scroll down. Scrolling up does not bring it. The query is the one in assets/site.css ("compact navigation").
+  var COMPACT = "not all and (min-width: 768px) and (min-height: 600px)";
+  function initNavAutoHide() {
+    var hdr = document.querySelector(".site-header");
+    if (!hdr || !window.matchMedia) return;
+    var mq = window.matchMedia(COMPACT), root = document.documentElement, last = window.scrollY;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "nav-reveal";
+    btn.setAttribute("aria-label", T("Показать меню")); btn.title = T("Показать меню");
+    btn.innerHTML = '<svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false"><path d="M1 1h22L12 11z"/></svg>';
+    document.body.appendChild(btn);
+    function measure() { root.style.setProperty("--hdr-h", hdr.offsetHeight + "px"); }
+    // the header scrolls with the page like any block (no animation, so it never lags behind or covers the lesson
+    // title, Alex 22 Dec); the triangle pins it to the top, scrolling down unpins it; near the top it is simply in place
+    function pin(on) { root.classList.toggle("nav-pin", !!on); if (on) measure(); away(); }   // a single jump (PageDown) gets one scroll event
+    function away() { root.classList.toggle("nav-away", mq.matches && window.scrollY > hdr.offsetTop + hdr.offsetHeight); }
+    measure(); away();
+    window.addEventListener("resize", function () { measure(); away(); });
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, down = y - last > 4;
+      if (Math.abs(y - last) > 4) last = y;
+      away();
+      if (!mq.matches) { pin(false); return; }
+      // an open menu (language, settings) or a field being used in the header keeps it pinned; a tapped summary
+      // or link keeps focus after its panel closes (Chrome Android), and that alone must not keep it
+      var a = document.activeElement, busy = hdr.contains(a) && a.matches && a.matches("select, input, textarea");
+      if (down && !hdr.querySelector("details[open]") && !busy) pin(false);
+    }, { passive: true });
+    btn.addEventListener("click", function () {
+      var kb = btn.matches(":focus-visible");   // keyboard, not a tap
+      pin(true);
+      if (kb) { var first = hdr.querySelector("a[href], button, summary, select"); if (first) first.focus(); }   // the triangle hides under focus
+    });
+    hdr.addEventListener("focusin", function (e) {
+      var nav = e.target.closest && e.target.closest(".gc-nav");   // the phone tab bar and the tablet rail stay on screen: focus there needs no header
+      if (nav && getComputedStyle(nav).position === "fixed") return;
+      if (root.classList.contains("nav-away")) pin(true);
+    });
+    if (mq.addEventListener) mq.addEventListener("change", function () { if (!mq.matches) pin(false); away(); });
+  }
+
+  // back to the top (Alex, 22 Dec): a button in the bottom right corner once the page has scrolled two thirds of a
+  // screen, a small one on phones (site.css); the glide comes from site.css scroll-behavior, so "reduce motion" jumps
+  function initToTop() {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "to-top"; btn.hidden = true;
+    btn.setAttribute("aria-label", T("Наверх")); btn.title = T("Наверх");
+    btn.innerHTML = '<svg class="lesson-bar__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
+    document.body.appendChild(btn);
+    function show() { btn.hidden = window.scrollY < window.innerHeight * 2 / 3; }
+    show();
+    window.addEventListener("scroll", show, { passive: true });
+    window.addEventListener("resize", show);
+    btn.addEventListener("click", function () {
+      window.scrollTo(0, 0);
+      var first = document.querySelector(".site-header a[href], .site-header button");   // keyboard users start at the top too
+      if (first && btn.matches(":focus-visible")) first.focus({ preventScroll: true });
+    });
+  }
+
+  // the copy button of a code block (scripts/content_pipeline.py code_block): the whole code, folded or not
+  function initCodeCopy() {
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { /* not allowed */ }
+      ta.remove(); return ok ? Promise.resolve() : Promise.reject(new Error("copy"));
+    }
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-code-copy]");
+      var code = btn && btn.parentElement.querySelector("pre code");
+      if (!code) return;
+      var text = code.textContent;
+      var done = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).catch(function () { return fallback(text); }) : fallback(text);
+      var label = T("Скопировать код");
+      done.then(function () {
+        btn.classList.add("is-done"); btn.setAttribute("aria-label", T("Скопировано")); btn.title = T("Скопировано");
+        setTimeout(function () { btn.classList.remove("is-done"); btn.setAttribute("aria-label", label); btn.title = label; }, 1500);
+      }, function () { /* nothing copied: the code is still there to select by hand */ });
+    });
+  }
+
+  // the folded lab (scripts/build_site.py): "2/4" in its summary once something is ticked; a link to a criterion opens it
+  function labCounts() {
+    document.querySelectorAll("details.lab").forEach(function (d) {
+      var all = d.querySelectorAll("input[data-check-id]"), n = 0, out = d.querySelector("[data-lab-count]");
+      all.forEach(function (b) { if (b.checked) n++; });
+      if (out) out.textContent = n ? n + "/" + all.length : "";
+    });
+  }
+  function openLabForHash() {
+    var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var d = t && t.closest && t.closest("details.lab");
+    if (d) d.open = true;
+  }
+
   function init() {
+    openLabForHash();
+    window.addEventListener("hashchange", openLabForHash);
+    initNavAutoHide();
+    initToTop();
+    initCodeCopy();
     initReadyFilter();
     initSettings();
     applyPathContext();
@@ -290,16 +403,121 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         boxes.forEach(function (box) {
           box.checked = checked.has(box.getAttribute("data-check-id"));
           box.addEventListener("change", function () {
+            labCounts();
             window.UAVProgress.setCheck(box.getAttribute("data-check-id"), box.checked).then(refresh);
           });
         });
+        labCounts();
       });
     }
 
     document.addEventListener("uav-quiz-result", refresh);
+    document.addEventListener("uav-fw", refresh);   // the firmware filter was applied again: the counters follow it
     refresh();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* --- diagrams: a closer look (Alex 23 Dec) ---------------------------------------------------------------
+ * A right click on a diagram (or its ⤢ button) opens it over the page at the full width of the window; a right click again,
+ * Esc or the button brings it back. On a phone two fingers spread on the diagram do the same, and pinched
+ * together they close it. The large copy scrolls in both directions. */
+(function () {
+  "use strict";
+  var T = window.T || function (s) { return s; };
+  var figures = document.querySelectorAll("figure.diagram");
+  if (!figures.length) return;
+  var box = null, lastFocus = null;
+
+  function close() {
+    if (!box) return;
+    box.remove(); box = null;
+    document.documentElement.classList.remove("diagram-zoomed");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function open(fig, at) {
+    var svg = fig.querySelector(".diagram__svg svg");
+    if (!svg || box) return;
+    var w = svg.getBoundingClientRect().width || 720;
+    lastFocus = document.activeElement;
+    box = document.createElement("div");
+    box.className = "diagram-zoom";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", T("Схема крупнее"));
+    var bar = document.createElement("p");
+    bar.className = "diagram-zoom__bar";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "gc-tag"; btn.textContent = "✕ " + T("Вернуть размер");
+    btn.addEventListener("click", close);
+    bar.append(btn, " ", T("Правый клик или Esc — вернуть. Тяни схему мышью, чтобы сдвинуть."));
+    var copy = svg.cloneNode(true);
+    copy.removeAttribute("style");
+    copy.setAttribute("width", Math.round(w));
+    copy.removeAttribute("height");
+    var pane = document.createElement("div");
+    pane.className = "diagram-zoom__pane";
+    pane.appendChild(copy);
+    box.append(bar, pane);
+    document.body.appendChild(box);
+    document.documentElement.classList.add("diagram-zoomed");
+    // keep the spot under the pointer in view
+    var r = svg.getBoundingClientRect(), fx = at ? (at.x - r.left) / r.width : .5, fy = at ? (at.y - r.top) / r.height : .5;
+    // the full width of the window (Alex 23 Dec: a fixed three times cut a wide diagram off at the right edge);
+    // a tall one then runs below the window and is dragged or scrolled
+    var k = Math.max(1, (pane.clientWidth - 32) / w);
+    copy.setAttribute("width", Math.round(w * k));
+    drag(pane);
+    pane.scrollLeft = Math.max(0, copy.getBoundingClientRect().width * fx - pane.clientWidth / 2);
+    pane.scrollTop = Math.max(0, copy.getBoundingClientRect().height * fy - pane.clientHeight / 2);
+    box.addEventListener("contextmenu", function (e) { e.preventDefault(); close(); });
+    pinch(box, function (k) { if (k < .75) close(); });
+    btn.focus();
+  }
+  // the left button held: the diagram moves under the pointer instead of selecting its text
+  function drag(pane) {
+    var from = null;
+    pane.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      from = { x: e.clientX, y: e.clientY, l: pane.scrollLeft, t: pane.scrollTop };
+      pane.classList.add("is-dragging");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!from) return;
+      pane.scrollLeft = from.l - (e.clientX - from.x);
+      pane.scrollTop = from.t - (e.clientY - from.y);
+    });
+    window.addEventListener("mouseup", function () { from = null; pane.classList.remove("is-dragging"); });
+  }
+  // two fingers: calls back with the ratio of their distance to the distance at the start
+  function pinch(el, cb) {
+    var start = 0;
+    function dist(e) { var a = e.touches[0], b = e.touches[1]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
+    el.addEventListener("touchstart", function (e) { start = e.touches.length === 2 ? dist(e) : 0; }, { passive: true });
+    el.addEventListener("touchmove", function (e) {
+      if (!start || e.touches.length !== 2) return;
+      e.preventDefault();   // the gesture is ours, not the browser's page zoom
+      cb(dist(e) / start, e);
+    }, { passive: false });
+    el.addEventListener("touchend", function () { start = 0; });
+  }
+
+  figures.forEach(function (fig) {
+    if (!fig.querySelector(".diagram__svg svg")) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "diagram__zoom";
+    b.title = T("Увеличить схему (правый клик по схеме)");
+    b.setAttribute("aria-label", b.title);
+    b.textContent = "⤢";
+    b.addEventListener("click", function () { open(fig); });
+    fig.appendChild(b);
+    fig.addEventListener("contextmenu", function (e) { e.preventDefault(); open(fig, { x: e.clientX, y: e.clientY }); });
+    pinch(fig, function (k, e) {
+      if (k > 1.3) { var a = e.touches[0], c = e.touches[1]; open(fig, { x: (a.clientX + c.clientX) / 2, y: (a.clientY + c.clientY) / 2 }); }
+    });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) { e.stopPropagation(); close(); } }, true);
 })();

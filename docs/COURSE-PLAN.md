@@ -1,6 +1,7 @@
 # Course Plan v3 — "From zero to a top UAV engineer"
 
-Status: adopted 2026-11-08; phases 1–7 completed 2026-11-08 (see git history). Supersedes the track list in ROADMAP.md.
+Status: adopted 2026-11-08; phases 1–7 completed 2026-11-08 (see git history). Supersedes the track list in the old roadmap (`archive/plans-2026-12/ROADMAP.md`).
+This is the course design of November 2026 (84 modules); the course has since grown to 191 lessons. What to do next: `docs/PLAN.md`.
 Inputs: two external reviews (`docs/reviews/`), owner requirements
 (independent parallel firmware paths, deeper grading, serious depth).
 
@@ -101,4 +102,4 @@ Sections: summary · theory · practice (ends with "Лабораторная") �
 | ✅ 6 Specialisation | per-camera, per-cv, per-visual-nav, per-tracking | Track 7 written |
 | ✅ 7 Depth pass | every pre-v3 module deepened: mechanisms, worked numbers, extended diagnostics, source re-verification | owner review |
 
-Later (unchanged from ROADMAP): PWA/offline, progress server, SITL labs with automatic log checks.
+Later (unchanged from the old roadmap): PWA/offline, progress server, SITL labs with automatic log checks.

@@ -33,7 +33,24 @@ A QuadPlane has two sets of modes: the Q modes, in which the vehicle is a copter
 ### Two groups of modes and the boundary between them
 Who flies the vehicle in each mode is covered in `ap-vtol-anatomy`; one consequence matters here. On a QuadPlane, flipping the mode switch does not change the "character" of the vehicle as it does on a copter; it selects **which half is responsible for lift**. In a Q mode the VTOL motors provide it at any speed. In a fixed-wing mode the wing does, and the VTOL motors run only when the wing lacks airspeed (a transition) or when something has gone wrong (Q-assist). In MANUAL, ACRO and TRAINING the VTOL motors of a 4+1 are always off: these modes have no safety net.
 
-The ArduPlane 4.7.2 mode numbers (`mode.h`) that you need for `FLTMODE1…6` and in the `MODE` log message: MANUAL 0, FBWA 5, FBWB 6, CRUISE 7, AUTO 10, RTL 11, LOITER 12, TAKEOFF 13, GUIDED 15, QSTABILIZE 17, QHOVER 18, QLOITER 19, QLAND 20, QRTL 21, QAUTOTUNE 22, QACRO 23, LOITER_ALT_QLAND 25.
+The ArduPlane 4.7.2 mode numbers (`mode.h`) that you need for `FLTMODE1…6` and in the `MODE` log message:
+- MANUAL 0
+- FBWA 5
+- FBWB 6
+- CRUISE 7
+- AUTO 10
+- RTL 11
+- LOITER 12
+- TAKEOFF 13
+- GUIDED 15
+- QSTABILIZE 17
+- QHOVER 18
+- QLOITER 19
+- QLAND 20
+- QRTL 21
+- QAUTOTUNE 22
+- QACRO 23
+- LOITER_ALT_QLAND 25
 
 ### The Q modes and their Copter counterparts
 | Q mode | ArduCopter counterpart | Throttle stick | Position | Arming in the mode | Notes |
@@ -201,14 +218,21 @@ All outputs below are real SITL runs of ArduPlane 4.7.2 (`./waf plane`, `ardupla
 
 ```python
     RC[2] = 2000
-    mode('FBWA')
-    t_start = S['t']; lat0, lon0 = S['lat'], S['lon']
-    wait_until(lambda: False, 25, sample=0.5)
-    print('         FBWA forward transition window: %.1f s' % (S['t'] - t_start))
+    mode("FBWA")
+    t_start = S["t"]
+    wait_until(lambda: False, 25, sample_every=1.0)
+    print("         FBWA forward transition window: %.1f s" % (S["t"] - t_start))
     RC[2] = 1000
-    mode('CRUISE')
-    wait_until(lambda: False, 40, sample=1.0)
+    mode("CRUISE")
+    wait_until(lambda: False, 40, sample_every=1.0)
 ```
+
+**How to reproduce it.** The whole script is `examples/ap-vtol-modes/vtol_lab.py` in the course repository; the block above is a piece of its `transitions` scenario (steps 1–3). It needs pymavlink (`python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`) and your ArduPilot checkout with ArduPlane SITL built: `./waf configure --board sitl && ./waf plane` in its root, as in `ap-sitl`. In the folder that holds `examples/`: `mkdir run-vtol && cd run-vtol`, then `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. Run `vtol_lab.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off. The last word picks the step:
+- `transitions` (steps 1–3)
+- `mission` (step 4)
+- `arspd-fail` and `arspd-control` (step 5, the main run and the control run)
+- `rtl` (step 6)
+Each run starts its own SITL, takes 1–3 minutes and prints lines like the ones below; the times and the last digits differ from run to run, the thresholds and the checks against the formulas do not. `~/ardupilot` is the path to your checkout. You can also see the same events by flying by hand: from the root of your ArduPilot checkout run `Tools/autotest/sim_vehicle.py -v ArduPlane -f quadplane --speedup 4 --console --map` (it builds ArduPlane if needed and loads `quadplane.parm`). In the MAVProxy console, once the GPS and EKF messages say the vehicle is ready, `mode qloiter`, `arm throttle` and `rc 3 1800` climb, and `rc 3 1500` holds at about 60 m. Then `rc 3 2000` and `mode fbwa` start the step 1 transition, and `rc 3 1000` with `mode cruise` gives step 2. The console prints the `Transition …` messages as they come. For step 5, `param set SIM_ARSPD_FAIL 3` and `param set Q_TRANS_FAIL 8` (set `SIM_ARSPD_FAIL` back to 0 afterwards); for step 6, `param set Q_RTL_MODE 1`, then `mode rtl` far from home. After the flight, `mavlogdump.py --types QTUN,CTUN logs/<newest>.BIN` prints the `QTUN.Trn` and airspeed records.
 
 ### Step 1. Forward transition in FBWA
 A hover in QLOITER at 62 m, throttle stick to maximum, mode FBWA:
@@ -340,7 +364,10 @@ Hardware criteria: the transition completed (`Trn = 2`) no later than `Q_TRANS_F
 
 Self-check: the lab is done when (SITL) for step 1 you have identified the threshold 18.3 m/s and the reason it is "not 13", the time 4.2 + 5.0 = 9.2 s and the distance 159 ± 10 m; for step 2 you have explained the cycle and stated the rule `Q_ASSIST_SPEED` < `AIRSPEED_MIN`; for step 3 you have written down the altitude gain 19.5 ± 1 m and the braking distance 91 ± 5 m; for step 4 the airbrake formula gave 130.6 m against 130 in the log, and the POSITION1 threshold is 18 m/s; for step 5 you have named the time 8 s and the action QLAND per `Q_TRANS_FAIL_ACT` = 0; for step 6, 158.8 m. For hardware, use the criteria of the subsection above.
 
-**Reference for the self-check.** A correct analysis: the transition in SITL completes at max(`AIRSPEED_MIN`, `Q_ASSIST_SPEED`) = 18 m/s; `Q_TRANSITION_MS` is the time after the threshold, not a timeout; airbrake is V²/(2·`Q_TRANS_DECEL`) + 2V. Typical wrong results: (1) "the transition takes 5 s": the AIRSPEED_WAIT phase (4.2 s) is forgotten, the full time is 9.2 s; (2) an airbrake distance of 92 m: the 2V = 38.4 m allowance is forgotten; (3) "QLOITER decelerates at `Q_TRANS_DECEL`": with the switch, the deceleration is set by `Q_BACKTRANS_MS` and `Q_A_ANGLE_MAX`, while `Q_TRANS_DECEL` is the planned one in a mission and in QRTL.
+**Reference for the self-check.** A correct analysis: the transition in SITL completes at max(`AIRSPEED_MIN`, `Q_ASSIST_SPEED`) = 18 m/s; `Q_TRANSITION_MS` is the time after the threshold, not a timeout; airbrake is V²/(2·`Q_TRANS_DECEL`) + 2V. Typical wrong results:
+1. "the transition takes 5 s": the AIRSPEED_WAIT phase (4.2 s) is forgotten, the full time is 9.2 s
+2. an airbrake distance of 92 m: the 2V = 38.4 m allowance is forgotten
+3. "QLOITER decelerates at `Q_TRANS_DECEL`": with the switch, the deceleration is set by `Q_BACKTRANS_MS` and `Q_A_ANGLE_MAX`, while `Q_TRANS_DECEL` is the planned one in a mission and in QRTL.
 
 ## diagnostics
 - **Symptom:** after switching to FBWA the VTOL motors do not shut down and "Transition airspeed reached" does not appear

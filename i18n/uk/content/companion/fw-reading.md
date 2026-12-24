@@ -20,7 +20,7 @@ related:
 next:
   - eng-ci-configs
 source: i18n/en/content/companion/fw-reading.md
-source_hash: 60ba3f5a3da6
+source_hash: c707bc5dcc97
 ---
 
 ## summary
@@ -61,7 +61,10 @@ source_hash: 60ba3f5a3da6
 
 ### Мінімальний патч і SITL
 Betaflight: `make SITL` збирає прошивку під Linux (`obj/main/betaflight_SITL.elf`), з'єднується із симулятором (RealFlight/gazebo через UDP) або просто дає під'єднатися конфігуратором через TCP: зміни в логіці CLI/параметрів перевіряються без заліза; для PID-логіки — юніт-тести в `src/test/unit/` (`make test` — gtest), наприклад `pid_unittest.cc`.
-ArduPilot: `Tools/autotest/sim_vehicle.py -v ArduCopter --console --map` збирає й запускає SITL; патч → перезбирання → політ у SITL → лог; автотести `Tools/autotest/arducopter.py` (`./Tools/autotest/autotest.py build.Copter test.Copter.<Test>`).
+ArduPilot:
+- `Tools/autotest/sim_vehicle.py -v ArduCopter --console --map` збирає й запускає SITL
+- патч → перезбирання → політ у SITL → лог
+- автотести `Tools/autotest/arducopter.py` (`./Tools/autotest/autotest.py build.Copter test.Copter.<Test>`)
 
 Мінімальна зміна для лабораторної (безпечна, перевірювана): додати GCS-повідомлення/поле логу (ArduPilot `gcs().send_text(MAV_SEVERITY_INFO, ...)` за подією; Betaflight — новий режим `DEBUG_` зі своїм значенням) або змінити обмеження/типове значення параметра й побачити ефект у SITL.
 

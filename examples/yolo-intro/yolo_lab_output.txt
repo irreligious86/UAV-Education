@@ -1,0 +1,44 @@
+== 1. Labels: pixels -> YOLO format, and the checks Ultralytics runs ==
+image 1920x1080 px, classes: 0 person, 1 car
+  box (860, 440, 1060, 640) class 0 -> '0 0.500000 0.500000 0.104167 0.185185'
+  box (100, 100, 148, 124) class 1 -> '1 0.064583 0.103704 0.025000 0.022222'
+a broken label file (nc = 2):
+  | 0 0.500000 0.500000 0.104167 0.185185
+  | 0 960 540 200 200
+  | 2 0.3 0.4 0.05 0.05
+  | 1 0.2 0.2 0.1
+  | 0 0.500000 0.500000 0.104167 0.185185
+every problem in it (this script, for teaching):
+  -> row 2: non-normalized or out of bounds coordinates (max 960)
+  -> row 3: label class 2 exceeds dataset class count 2
+  -> row 4: labels require 5 columns, 4 columns detected
+  -> 1 duplicate labels removed
+what Ultralytics prints: the first failure skips the whole image
+  -> ignoring corrupt image/label: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (5,) + inhomogeneous part.
+the same file without the 4-column row:
+  -> ignoring corrupt image/label: non-normalized or out of bounds coordinates [960. 540. 200. 200.]
+a valid file with one row repeated:
+  -> 1 duplicate labels removed
+an empty file -> empty file: the image counts as background (allowed)
+
+== 2. IoU, precision/recall and AP on 4 held-out frames ==
+labels: 7 people; predictions: 10 boxes
+IoU of the first prediction with its label: 0.841
+conf >= 0.25: TP 6, FP 3, FN 1 -> precision 0.667, recall 0.857
+conf >= 0.5: TP 5, FP 1, FN 2 -> precision 0.833, recall 0.714
+AP per IoU threshold: 0.50:0.916, 0.55:0.756, 0.60:0.756, 0.65:0.450, 0.70:0.450, 0.75:0.391, 0.80:0.218, 0.85:0.037, 0.90:0.000, 0.95:0.000
+mAP50 = 0.916, mAP50-95 = 0.398
+
+== 3. How many pixels an object gets, and what tiling buys ==
+altitude  30 m, HFOV 82 deg: frame covers   52.2 m,  2.72 cm/px; person 0.5 m =  18.4 px native,  6.1 px at imgsz 640; car 4.5 m = 165.7 px native,  55.2 px at 640
+altitude  60 m, HFOV 82 deg: frame covers  104.3 m,  5.43 cm/px; person 0.5 m =   9.2 px native,  3.1 px at imgsz 640; car 4.5 m =  82.8 px native,  27.6 px at 640
+altitude 120 m, HFOV 82 deg: frame covers  208.6 m, 10.87 cm/px; person 0.5 m =   4.6 px native,  1.5 px at imgsz 640; car 4.5 m =  41.4 px native,  13.8 px at 640
+tile=640, tile_overlap=0.2 on 1920x1080: 8 windows, x starts [0, 512, 1024, 1280], y starts [0, 440]
+tile=1024, tile_overlap=0.2 on 1920x1080: 6 windows, x starts [0, 819, 896], y starts [0, 56]
+
+== 4. Why the split goes by flight, not by frame ==
+2400 frames from 6 flights
+random 80/20 by frame: 480 val frames, val flights also in train: 6 of 6
+  val frames whose neighbour frame (1/30 s apart) is in train: 462 (96%)
+split by flight (val = flight5, flight6): 480 val frames (20%), shared flights 0
+

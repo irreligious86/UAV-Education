@@ -37,7 +37,8 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
   };
   const openLesson = async (p) => {
     await p.goto(`${BASE}/m/${MOD}.html`, { waitUntil: "networkidle" });
-    await p.waitForSelector(`[data-rec-for="${LAB(0)}"]`);
+    await p.waitForSelector(`[data-rec-for="${LAB(0)}"]`, { state: "attached" });
+    await p.click("details.lab > summary");   // the lab is folded by default
   };
   const record = async (p, i, text) => {
     const box = `[data-rec-for="${LAB(i)}"]`;
@@ -50,7 +51,7 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
 
   // ------------------------------------------------------------------ part 1: accounts off
   for (const width of [1280, 400]) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width, height: 900 }, acceptDownloads: true });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });
@@ -125,7 +126,8 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
     // a criterion with a measure spec (data/curriculum.json lab.measure): values outside the limits are kept but fail
     await p.goto(`${BASE}/m/f-motors-esc.html`, { waitUntil: "networkidle" });
     const mbox = '[data-rec-for="f-motors-esc:lab:3"]';
-    await p.waitForSelector(mbox);
+    await p.waitForSelector(mbox, { state: "attached" });
+    await p.click("details.lab > summary");
     await p.click(`${mbox} [data-rec-open]`);
     assert.match(await p.textContent(`${mbox} .lab-rec__field`), /\(0 … 1\)/, "the form shows the limits");
     await p.fill(`${mbox} input[data-rec-key="dshot_err"]`, "2.5");
@@ -144,7 +146,7 @@ const OLD_DOC = { done: [], checks: [LAB(0), LAB(1), LAB(2), LAB(3)], quiz: { [M
 
   // ------------------------------------------------------------------ part 2: signed in
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 1280, height: 900 } });
     await ctx.addInitScript(FAKE);
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/index.html`, { waitUntil: "networkidle" });

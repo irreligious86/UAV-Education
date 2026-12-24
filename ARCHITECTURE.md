@@ -1,25 +1,86 @@
 # Architecture
 
-UAV Student is a **modular monolith on static hosting**: one build, one deploy (GitHub Pages),
-but strict internal boundaries so that the data layer can move to our own server without
-touching pages. This document describes the layers, the contracts between them, and the
-migration path.
+UAV Education is a **modular monolith on static hosting**: one build, one deploy, strict internal
+boundaries. The site is static HTML committed to `main`; the VPS (`learn.voron-cloud.uk`) serves it
+together with a small accounts backend (`docs/DEPLOY-VPS.md`), and the GitHub Pages copy only forwards
+visitors there. This document is the **single source of truth for the repository layout**: which
+directories are sources, which are generated, what builds what, and the contracts between the layers.
+Other files (`README.md`, `CONTRIBUTING.md`, `archive/`, `content/README.md`)
+point here instead of repeating the tree.
 
-## Layers
+## Repository layout
 
 ```
-content/           authored data: Markdown modules, quiz banks (JSON), hand-written pages
-data/              structure: content-manifest.json (articles by stack), curriculum.json
-                   (tracks, prerequisites, labs, capstones), glossary.json
-scripts/           build: validate_content.py -> build_site.py -> check_links.py
-lib/ground-control-ui/   design system, git submodule pinned to a release tag (never main)
-assets/            site-specific CSS + JS: layout, progress store, quiz, search
---- generated (committed, served as-is) ---
-index.html         course map
-m/<id>.html        one page per module       cap/<id>.html   capstone pages
-ref/               reference by stack        pages/          glossary, fails, checklists…
-quiz/<id>.json     quiz banks (copied)       api/v1/*.json   static API
+Sources (edited by hand)
+  content/                 Russian build source (decision D3: the build source has not moved yet)
+    <section>/<id>.md        lessons; sections: foundation, math, estimation, electronics, design, link,
+                             betaflight, inav, ardupilot, px4, companion, ros2, tools
+    quiz/<id>.json           quiz banks (docs/QUIZZES.md)
+    tasks/<id>.json          numeric task banks (docs/TASKS.md)
+    pages/<name>.html        hand-written pages: checklists, compare, prerequisites, resources, setup-cards
+    notes/                   empty placeholders (.gitkeep) for secondary-source notes; not built
+    README.md, article-template.md   authoring rules and the lesson template
+  i18n/                    translations and languages (docs/I18N.md)
+    languages.json           site languages; the first is the source, built at the root
+    <lang>/content/...       translated lessons, quizzes, task banks, pages (same paths as content/)
+    <lang>/{ui,data,diagrams}.json, <lang>/terms.md   interface strings, data and diagram texts, term list
+  data/                    course structure: curriculum.json (tracks, paths, prerequisites, labs, capstones),
+                           content-manifest.json (lessons by stack), glossary.json, formulas.json, projects.json,
+                           qualifications.json, competencies.json, en-style-baseline.json (check_en_style),
+                           references.json (empty, unused by the build)
+  assets/                  site CSS/JS: site.css, app.js, progress-store.js, grading.js, account.js, user-data.js,
+                           uav-quiz.js, uav-tasks.js, search.js, nav.js (quick jump, lesson bar), offline.js, *-page.js, widgets/*.js,
+                           course-3d.js + course-3d.css (3D course structure, pages/course-3d.html; loaded by that page only),
+                           vendor/supabase/, img/lessons/ (lesson header masks, docs/LESSON-IMAGES.md),
+                           backend-config.js (public anon key only)
+  scripts/                 build and checks (publish.py runs them in order); scripts/diagrams/ = diagram sources
+  lib/ground-control-ui/   design system, git submodule pinned to a release tag (never main)
+  curriculum/curriculum.css, curriculum/growth.html, curriculum/growth.css   maintainer pages' hand-written parts
+  examples/                lab starters, graders and the capstone templates (examples/README.md)
+  tools/                   vps/ (deploy, backend, upkeep), lua/ (EdgeTX test harness), img/ (lesson images),
+                           shorts/ (renderers of the short videos)
+  supabase/                migrations/ (database schema, append only), tests/ (access-rule tests, PostgreSQL)
+  tests/                   py/ (pytest), js/ (node --test), e2e/ (browser tests), fixtures/, sitl/ (field scripts)
+  docs/                    plans, audit (docs/audit/), reviews, daily notes, reports; see CONTRIBUTING.md
+  .github/                 workflows/ (CI) and ISSUE_TEMPLATE/
+  archive/                 first-stage leftovers: stubs/*.md (old file names), references.json (archive/README.md)
+  root files               README.md, CONTRIBUTING.md, ARCHITECTURE.md, ROADMAP.md (pointer to docs/PLAN.md),
+                           LICENSE, AI-ARTICLE-PROMPT.txt, publish.sh / publish.bat, .nojekyll
+
+Generated (committed, served as-is, never edited by hand)
+  index.html               course map                     m/<id>.html       one page per module
+  ref/                     reference by stack             pages/<name>.html built and hand-written pages
+  cap/<id>.html            capstone pages                 path/<id>.html    firmware paths
+  projects/                project catalogue              quiz/<id>.json    quiz banks (localized copy)
+  tasks/<id>.json          task variants                  api/v1/*.json     static API (see Contracts)
+  en/, uk/                 the same tree per language (dir from i18n/languages.json)
+  ua/                      redirect pages from the former Ukrainian URL directory (oldDirs)
+  sw.js, manifest.webmanifest   offline worker and web manifest
+  assets/diagrams/         SVG diagrams, assets/diagrams/<lang>/ per language
+  assets/i18n/<lang>.js    interface catalogs for the browser
+  curriculum/curriculum.html    maintainer overview of the course
+  docs/activity/           course growth data from git history (scripts/build_activity.py; read by Grafana)
+  i18n/.build-keys.json, i18n/.diagram-keys.json   key lists for i18n tools (git-ignored)
 ```
+
+### What builds what
+
+`python scripts/publish.py` runs every step below in order and stops at the first failure:
+
+| Step | Reads | Writes |
+|---|---|---|
+| `scripts/diagrams/build_diagrams.py` | `scripts/diagrams/s*.py`, `i18n/<lang>/diagrams.json` | `assets/diagrams/` (only the ids it owns; hand-drawn SVGs may also live there) |
+| `validate_content.py`, `check_diagrams.py` | `content/`, `data/`, `assets/diagrams/` | nothing (checks) |
+| `build_site.py` | `content/`, `i18n/`, `data/`, `assets/img/lessons/` | `index.html`, `m/`, `ref/`, `pages/`, `cap/`, `path/`, `projects/`, `quiz/`, `tasks/`, `api/v1/`, `en/`, `uk/`, `ua/`, `assets/i18n/`, `sw.js`, `manifest.webmanifest` |
+| `build_curriculum_page.py` | `data/`, `content/`, `docs/`, `examples/` | `curriculum/curriculum.html` |
+| `check_i18n.py`, `check_en_style.py`, `check_links.py`, `check_rendering.py`, `check_js.py`, `check_contrast.py`, `check_labs.py`, `check_measure.py`, `check_qualifications.py`, `check_competencies.py`, `audit_status.py` | sources and the built site | nothing (checks) |
+| `build_activity.py` | git history | `docs/activity/` (needs the full history; a shallow clone rewrites it with one commit, so do not commit it from one) |
+
+CI (`.github/workflows/ci.yml`, workflow `content-ci`) rebuilds and fails when any generated path
+except `docs/activity/` differs from what was committed; it also runs `tests/`, the `examples/`
+self-tests and `supabase/tests`. Other workflows: `promote.yml` (moves the `production` branch, which
+the VPS deploys, to a `main` commit whose `content-ci` passed), `links.yml` (weekly external links),
+`field-sitl.yml` (`tests/sitl` against ArduCopter SITL), `ros2-image.yml` (`examples/ros2-docker`).
 
 Rules:
 
@@ -39,10 +100,13 @@ Rules:
 | File | Shape | Future server endpoint |
 |---|---|---|
 | `curriculum.json` | groups → modules (id, title, level, hours, status, prerequisites, objectives, lab, url) | `GET /api/v1/curriculum` |
-| `search.json` | documents (id, type, title, url, group, level, summary, headings, text, tags) | `GET /api/v1/search?q=` (server-side ranking) |
-| `quiz/<id>.json` | module, pass, questions[{q, options, answer, explain}] | `GET /api/v1/quiz/<id>` — note: a server should strip `answer` and grade server-side |
+| `search.json` | documents (id, type, title, url, group, level, summary, headings, text, tags; a module also has `section`, the key the firmware filter `assets/fw-filter.js` reads) | `GET /api/v1/search?q=` (server-side ranking) |
+| `quiz/<id>.json` (site root, not under `api/v1/`) | module, pass, questions[{q, options, answer, explain}] | `GET /api/v1/quiz/<id>` — note: a server should strip `answer` and grade server-side |
+| `grading.json`, `headings.json`, `qualifications.json`, `competencies.json` | grading inputs per module; lesson heading ids and names; qualification and competency data for their pages | none planned |
+| `nav.json` | `[url, title, track or section, section key]` (the key is `""` for a path; read by the firmware filter `assets/fw-filter.js`) of every path and published lesson, for the quick jump (`assets/nav.js`) | none planned |
 
-These files are produced by `scripts/build_site.py` and define the JSON a server must return.
+These files are produced by `scripts/build_site.py` (once per language: `en/api/v1/`, `uk/api/v1/`) and define
+the JSON a server must return.
 Pages read them with plain `fetch()`; the base path is `document.body.dataset.base`.
 
 ### ProgressStore (`assets/progress-store.js`)
@@ -54,6 +118,10 @@ getChecks(prefix)       -> Promise<Set<checkId>>     checkId = "<moduleId>:<kind
 setCheck(id, bool)      -> Promise<void>
 getQuiz(moduleId)       -> Promise<{correct,total,ts}|null>
 setQuiz(moduleId, res)  -> Promise<void>
+
+Proposed, not implemented (docs/proposals/interactivity.md, idea 1 "spaced review"):
+getReview()             -> Promise<{"<moduleId>:<index>": {box, due, fp, ts}}>   ts per entry: later sync merges entry by entry
+setReview(key, state)   -> Promise<void>     state null deletes the entry
 ```
 
 Today: `LocalProgressStore` (localStorage, one browser). Later: `ApiProgressStore` with the
@@ -73,7 +141,13 @@ Pure functions, no DOM, same inputs a server would have:
 
 `pages/progress.html` is the student transcript and the shape of a future mentor view. Export/import of the raw store JSON lets a student carry progress between devices or send it to a mentor before a server exists.
 
-## Migration to our own server (when the time comes)
+## Migration to our own server
+
+Status (December 2026): the accounts backend runs on the VPS: a self-hosted Supabase core (PostgreSQL,
+GoTrue, PostgREST) with the schema and access rules in `supabase/migrations/` (`docs/DEPLOY-VPS.md`,
+`docs/MULTIUSER-PLAN.md`). `assets/account.js` pushes the localStorage progress to the signed-in user's
+row and merges on login; exams are graded by database functions. `ApiProgressStore` was not needed.
+The plan below is the original one and is kept for its reasoning.
 
 1. **Keep the static site.** Host it from the same server (nginx) or keep GitHub Pages; the
    API moves, the pages don't.
@@ -92,15 +166,17 @@ Each step is independent and reversible. None requires changing content or the b
 ## What is deliberately *not* here
 
 - No framework, no bundler. The site is HTML + CSS + small scripts, same policy as Ground Control.
-- No database in the repo. Student state lives in the browser until a server exists.
+- No database contents in the repo: only the schema (`supabase/migrations/`) and its tests. Student state
+  lives in the browser and, for signed-in users, in the VPS database.
 - No analytics. If ever added, it goes through the same API boundary, not into pages.
 
 ## Offline (PWA)
 
 `scripts/build_site.py` emits `sw.js` (service worker) and `manifest.webmanifest`. The worker precaches
-every generated page, API/quiz JSON, `assets/` and the pinned Ground Control dist (~4 MB) under a cache
+the source-language pages, API/quiz/task JSON, `assets/` (lesson header images excluded), the pinned Ground
+Control dist and the visitor's language tree (`sw.js?lang=<code>`) under a cache
 named by a SHA-1 of their contents, so a publish that changes anything yields a new cache and the old one
 is deleted on activate. Fetch strategy: same-origin → cache first with background refresh (stale-while-
 revalidate), falling back to `index.html` when offline; cross-origin requests are left to the network.
 Query strings (`?path=`) are ignored for cache matching. Progress remains in localStorage, so quizzes and
-labs work offline; the future progress server will sync when back online (see ProgressStore).
+labs work offline; for signed-in users `assets/account.js` syncs with the server when back online.

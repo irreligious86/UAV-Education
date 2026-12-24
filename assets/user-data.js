@@ -116,13 +116,20 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     return { items: items, last: items.length ? items[0].id : undefined };
   }
 
+  // theme ids retired on 2026-12-22 and the mode each one became (scripts/build_site.py THEME_ALIASES, kept equal
+  // by tests/py/test_themes.py): an account that still stores an old id gets the new theme, not the default
+  var THEME_ALIAS = { "dracula": "neural", "catppuccin-mocha": "neural", "nord": "cryo", "one-dark": "cryo", "tokyo-night": "blue-horizon", "github-dark": "blue-horizon", "solarized-dark": "pcb", "github-light": "daylight" };
+
   // settings as the server stores them: known keys only, right types
   function cleanSettings(s) {
     var o = {};
     s = isRow(s) ? s : {};
     ["readyOnly", "resumeOnOpen", "notesPanel"].forEach(function (k) { if (typeof s[k] === "boolean") o[k] = s[k]; });
     if (typeof s.firmwarePath === "string" && /^[a-z0-9-]{0,64}$/.test(s.firmwarePath)) o.firmwarePath = s.firmwarePath;
-    if (typeof s.theme === "string" && /^[a-z0-9-]{1,32}$/.test(s.theme)) o.theme = s.theme;
+    if (typeof s.theme === "string" && /^[a-z0-9-]{1,32}$/.test(s.theme)) o.theme = THEME_ALIAS[s.theme] || s.theme;
+    // the soft look was a separate "skin" for a few hours (supabase/migrations/0017): it is a theme now
+    if (s.skin === "soft-light" || s.skin === "soft-dark") o.theme = s.skin;
+    if (typeof s.lessonTips === "boolean") o.lessonTips = s.lessonTips;
     return o;
   }
 
@@ -260,17 +267,20 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function applySettings(s) {
     var cur = get(SETTINGS, {});
     if (!isRow(cur)) cur = {};
-    ["resumeOnOpen", "notesPanel", "firmwarePath", "theme"].forEach(function (k) { if (k in s) cur[k] = s[k]; else delete cur[k]; });
+    ["resumeOnOpen", "notesPanel", "firmwarePath", "theme", "lessonTips"].forEach(function (k) { if (k in s) cur[k] = s[k]; else delete cur[k]; });
     put(SETTINGS, cur);
     var ready = !!s.readyOnly;
     try { localStorage.setItem(READY, ready ? "1" : "0"); } catch (e) { /* storage off */ }
-    document.body.classList.toggle("ready-only", ready);
+    var sa = A() && A().state ? A().state() : null;
+    document.body.classList.toggle("ready-only", ready && !!(sa && sa.isSuperadmin));   // the superadmin's switch alone (assets/app.js initReadyFilter)
     document.querySelectorAll("[data-ready-only]").forEach(function (b) { b.checked = ready; });
     document.querySelectorAll("[data-setting]").forEach(function (el) {
       var k = el.getAttribute("data-setting");
       if (el.type === "checkbox") el.checked = !!s[k]; else el.value = s[k] != null ? s[k] : "";
     });
     if (s.theme && document.querySelector('[data-setting="theme"] option[value="' + s.theme + '"]')) document.documentElement.setAttribute("data-theme", s.theme);
+    var tips = document.querySelector("[data-lesson-tips]");
+    if (tips) tips.checked = s.lessonTips !== false;
     emit("settings");
   }
 
@@ -395,7 +405,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // settings controls (account page, ready-only filter anywhere): mark dirty, push; a guest's change makes them a guest's
   document.addEventListener("change", function (e) {
     var t = e.target;
-    if (!t || !t.matches || !t.matches("[data-setting], [data-ready-only]")) return;
+    if (!t || !t.matches || !t.matches("[data-setting], [data-ready-only], [data-lesson-tips], [data-fw-toggle]")) return;
     setMeta("settings", { dirty: true, at: Date.now() });
     put(SETTINGS_OWNER, me() || "");
     // the page has already changed (theme, filter); the account is told at once, not after the 1.5 s batch
@@ -416,7 +426,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   // plain-text export of every note (progress page): lesson, section, text
   function exportNotes(titleOf) {
-    var out = [T("Конспекты UAV Student · {d}", { d: new Date().toISOString().slice(0, 10) }), ""];
+    var out = [T("Конспекты UAV Education · {d}", { d: new Date().toISOString().slice(0, 10) }), ""];
     notes.list().sort(function (x, y) { return (x.m + "#" + x.a).localeCompare(y.m + "#" + y.a); }).forEach(function (r) {
       out.push("### " + ((titleOf && titleOf(r.m)) || r.title || r.m) + (r.a ? " · " + (r.label || r.a) : ""));
       out.push(r.body, "");

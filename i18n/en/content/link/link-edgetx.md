@@ -45,7 +45,13 @@ There are two interfaces, and their menus are named differently:
 | Wide monochrome | 212×64 | FrSky X9D+ 2019, X9E | `bw212x64.zip` | FrSky legacy |
 | Color touchscreen | 480×272 and larger | RadioMaster TX16S / TX16S MK3 / TX15; Jumper T15, T16, T18; Flysky EL18, PL18 | `c480x272.zip`, `c480x320.zip`, `c320x480.zip` | widgets, maps, Yaapu, many models of different types |
 
-Which radio to buy first (the question asked most often on forums): EdgeTX, a built-in ExpressLRS 2.4 GHz module, Hall-effect gimbals, an external module bay (in case you ever need 900 MHz, Crossfire or multiprotocol) and USB-C with joystick mode for the simulator. The form factor is chosen by grip: "gamepad" style (Pocket, Zorro, T-Pro) for thumbers, full-size (Boxer, TX16S) for pinchers. A color screen does not affect control. A price guideline as of November 2026 (not checked against price lists, changes fast): compact monochrome $60–100, full-size monochrome $100–160, color $200–350. Radio classes with prices and the order for buying the whole kit are in `f-starter-kit`.
+Which radio to buy first (the question asked most often on forums):
+- EdgeTX
+- a built-in ExpressLRS 2.4 GHz module
+- Hall-effect gimbals
+- an external module bay (in case you ever need 900 MHz, Crossfire or multiprotocol)
+- USB-C with joystick mode for the simulator
+The form factor is chosen by grip: "gamepad" style (Pocket, Zorro, T-Pro) for thumbers, full-size (Boxer, TX16S) for pinchers. A color screen does not affect control. A price guideline as of November 2026 (not checked against price lists, changes fast): compact monochrome $60–100, full-size monochrome $100–160, color $200–350. Radio classes with prices and the order for buying the whole kit are in `f-starter-kit`.
 
 ### Firmware, bootloader and SD card
 A radio consists of three parts, and their versions must match: the **bootloader**, the **firmware** and the **SD card contents** (scripts, themes, widgets; sounds are a separate archive per language). An SD card version mismatch is the most common cause of "after the update the sounds and scripts disappeared".
@@ -116,7 +122,12 @@ This is a minimal 8-channel layout: CH8 = AUX4, and in general AUXn = CH(n + 4).
 
 **Power-up warnings.** `Throttle state` triggers if the throttle is more than 1.6 % above the bottom stop (16 units out of 1024), `Switch positions` if a switch is not in its stored position (a new model checks all switches, in the "up" position). While a warning is on screen the radio waits; do not disable them "because they get in the way", set the right positions instead.
 
-**Failsafe.** The `Failsafe mode` item (`Not set` / `Hold` / `Custom` / `No pulses` / `Receiver`) exists only for protocols where the receiver executes it on the radio's command: FrSky D16 and ACCESS, R9M, Flysky AFHDS, some multiprotocol-module protocols. CRSF (ELRS, Crossfire), Ghost, SBUS and PPM have no such item: on link loss the receiver stops outputting frames, and the flight controller decides what to do (`link-elrs`, the section on receiver failsafe, and `bf-failsafe`).
+**Failsafe.** The `Failsafe mode` item (`Not set` / `Hold` / `Custom` / `No pulses` / `Receiver`) exists only for protocols where the receiver executes it on the radio's command:
+- FrSky D16 and ACCESS
+- R9M
+- Flysky AFHDS
+- some multiprotocol-module protocols
+CRSF (ELRS, Crossfire), Ghost, SBUS and PPM have no such item: on link loss the receiver stops outputting frames, and the flight controller decides what to do (`link-elrs`, the section on receiver failsafe, and `bf-failsafe`).
 
 ### Reference: what a quadcopter model uses
 | Item | Screen | New model default | Range | For a quadcopter |
@@ -189,11 +200,13 @@ Built-in alarms (the `Rqly` section of the Telemetry page for CRSF): `Low alarm`
 | `/SCRIPTS/FUNCTIONS` | background scripts | the `Lua Script` special function |
 | `/SCRIPTS/MIXES` | mix scripts | Model → Mixer Scripts; do not use for the main channels: a killed script disables its mix line |
 
-- **ExpressLRS Lua** (`elrs.lua`): module and receiver setup: packet rate, telemetry ratio, power, binding, Wi-Fi. One file for all ELRS versions; `C` in the corner means the receiver is connected.
+- **ExpressLRS Lua** (`elrs.lua`): module and receiver setup: packet rate, telemetry ratio, power, binding, Wi-Fi. Since ExpressLRS/Lua v1.1.0 there are two packages: the new one for EdgeTX 2.12.1+ and ELRS 3.5.4+, and the legacy single-file `elrs.lua` for older radios; `C` in the corner means the receiver is connected.
 - **Betaflight Lua** (`bf.lua` + the `/SCRIPTS/BF` folder): PID, rates, VTX from the radio. It works through MSP packed into telemetry frames, so it needs: telemetry enabled in Betaflight, an ELRS telemetry ratio other than `Off`, EdgeTX 2.4.0+. The Betaflight project recommends 400k for CRSF; at higher speeds the script usually works too, but if you get link errors, start with 400k. With sparse telemetry (1:64 and slower) the pages load slowly; set the ratio to 1:8 or faster while tuning.
 - **Yaapu Telemetry**: a screen and widget for ArduPilot (horizon, mode, messages) over CRSF or FrSky passthrough; it is configured on the ArduPilot side and only mentioned here.
 
 {{lesson:tx-lua-widgets|Your own Lua telemetry widget for a color radio: the lifecycle, CRSF sensors, debugging in the simulator and a ready LinkBox with a test harness.}}
+
+{{lesson:tx-lua-firmware|What each flight firmware offers on the radio: Betaflight TX Lua, INAV Lua Telemetry, Yaapu for ArduPilot, the standard sensors for PX4, and the FMcall flight-mode decoder.}}
 
 ### External modules, CRSF speed, multiprotocol
 - **Bays.** JR (full-size: TX16S, Boxer), Nano / Lite (compact: Zorro, Pocket, X-Lite; the mechanics differ between manufacturers, so check the compatibility of the specific pair). The module is powered by the radio: a 1 W ELRS module noticeably shortens run time.
@@ -261,8 +274,12 @@ CH8 SC up, weight 80                   -80.0   -819  1091   337   1091.5
 CH8 SC down, weight 80                  80.0    819  1909  1647   1910.0
 expo 40: 25 % -> 15.6 | 50 % -> 35.1 | 75 % -> 61.9 | 100 % -> 100.0
 ```
+**What this block is.** A reference table, not something to type or run: the script that printed it is not part of the course, and you do not need it. Do the calculation by hand with the three formulas, then find your row and compare. The columns, left to right: `%` is the channel value after expo, weight and offset; `int.` is the same value in EdgeTX internal units, where ±100 % is ±1024; `us` is the pulse width in microseconds; `CRSF` is the number that goes to the receiver over CRSF; `BF, us` is what Betaflight computes back from it, and the Receiver tab shows its integer part. The last line gives the expo 40 curve at four stick positions. A difference of 1 unit from your result is normal: for 50 % stick with expo 40 the formula gives 35.0 %, and the radio's integer arithmetic gives 35.1 %.
 
-Answer three questions in writing. (a) By how many degrees per second does the roll command change at 50 % stick if Betaflight has linear rates with a 670 deg/s maximum and someone set expo 40 in the radio? Answer: 335 → 235 deg/s, and the configurator does not show it. (b) What is dangerous about the "weight 50 + offset 50" line on CH5? Answer: "off" = 992, and ELRS treats anything strictly above 992 as armed, a margin of zero units. (c) Do 1091 and 1909 µs (weight 80 on CH8) fall into the mode ranges 900–1300 and 1700–2100? Yes, with a margin of 209 µs to the inner bounds 1300 and 1700 and 191 µs to the outer bounds 900 and 2100: weight 80 is acceptable for a switch, but it gains nothing.
+Answer three questions in writing.
+- (a) By how many degrees per second does the roll command change at 50 % stick if Betaflight has linear rates with a 670 deg/s maximum and someone set expo 40 in the radio? Answer: 335 → 235 deg/s, and the configurator does not show it.
+- (b) What is dangerous about the "weight 50 + offset 50" line on CH5? Answer: "off" = 992, and ELRS treats anything strictly above 992 as armed, a margin of zero units.
+- (c) Do 1091 and 1909 µs (weight 80 on CH8) fall into the mode ranges 900–1300 and 1700–2100? Yes, with a margin of 209 µs to the inner bounds 1300 and 1700 and 191 µs to the outer bounds 900 and 2100: weight 80 is acceptable for a switch, but it gains nothing.
 
 ### Step 3. Three logical switches
 Design the alarms and write them as a table: function, V1, V2, AND switch, Delay, and the related Special function. A sample with the threshold calculation:
@@ -278,9 +295,24 @@ The calculation: `L02`: 6 cells × 3.5 V = 21.0 V; the 2 s delay filters out sag
 Recompute the table for your own aircraft (cell count, capacity, link mode) and add a fourth Special functions line: `SD Logs` at a 1.0 s interval on `SA↓`.
 
 ### Moving to real hardware
-Props stay off for every check below; record the log on the bench, or on a normal flight only after the failsafe test has passed. Create the model on the radio, run `Discover new` with the aircraft powered, open the Receiver tab in Betaflight Configurator and compare: center 1499–1500, endpoints 988–989 and 2012, AETR order, CH5 jumping between the extreme values. Check arm and disarm with the switch, turn the radio off and make sure the flight controller went into failsafe (`bf-failsafe`). Record a log (`SD Logs`), open the CSV in Companion or a spreadsheet and find the `RQly`, `RxBt`, `CH5(us)` columns. Criteria: the stick values (CH1–CH4) match the calculation within ±2 µs; in the Hybrid and Wide switch modes (`link-elrs`) the receiver outputs switch channels as 1000 / 1500 / 2000 µs (arm 1000 / 2000), which is ELRS packing, not a model error; the `L02` alarm fires when a battery discharged to the threshold is connected, or with a temporarily raised threshold; the log has all three sensors.
+Props stay off for every check below; record the log on the bench, or on a normal flight only after the failsafe test has passed. Create the model on the radio, run `Discover new` with the aircraft powered, open the Receiver tab in Betaflight Configurator and compare:
+- center 1499–1500
+- endpoints 988–989 and 2012
+- AETR order
+- CH5 jumping between the extreme values
+Check arm and disarm with the switch, turn the radio off and make sure the flight controller went into failsafe (`bf-failsafe`). Record a log (`SD Logs`), open the CSV in Companion or a spreadsheet and find the `RQly`, `RxBt`, `CH5(us)` columns.
+Criteria:
+- the stick values (CH1–CH4) match the calculation within ±2 µs
+- in the Hybrid and Wide switch modes (`link-elrs`) the receiver outputs switch channels as 1000 / 1500 / 2000 µs (arm 1000 / 2000), which is ELRS packing, not a model error
+- the `L02` alarm fires when a battery discharged to the threshold is connected, or with a temporarily raised threshold
+- the log has all three sensors
 
-Self-check: the lab is done when four conditions hold. (1) The three model tables are filled in and match the expected result of step 1 (Inputs 100 / 0 / `OFF`, Mixes weight 100 and offset 0, Outputs at the defaults), and every difference has its reason written down. (2) The values in µs and CRSF units have been computed by hand for all positions from step 2 and agree with the table within 1 unit, and your answers to questions (a)–(c) match the ones given: 335 → 235 deg/s, a margin of 0 units, a margin of 209 µs to the inner bounds 1300/1700 (191 µs to the outer bounds 900/2100). (3) The three logical switches have been recomputed for your aircraft: the `L02` threshold equals the cell count × 3.5 V, the `L03` threshold is 80 % of battery capacity, and for each delay you wrote down what it filters out. (4) For the hardware path, your records contain a screenshot of the Receiver tab and a CSV log with `RQly`, `RxBt` and `CH5(us)`, and they pass the criteria from the "Moving to real hardware" section. Items 1–3 are the calculation path; item 4 applies only if you have a radio and an aircraft.
+Self-check: the lab is done when four conditions hold.
+1. The three model tables are filled in and match the expected result of step 1 (Inputs 100 / 0 / `OFF`, Mixes weight 100 and offset 0, Outputs at the defaults), and every difference has its reason written down.
+2. The values in µs and CRSF units have been computed by hand for all positions from step 2 and agree with the table within 1 unit, and your answers to questions (a)–(c) match the ones given: 335 → 235 deg/s, a margin of 0 units, a margin of 209 µs to the inner bounds 1300/1700 (191 µs to the outer bounds 900/2100).
+3. The three logical switches have been recomputed for your aircraft: the `L02` threshold equals the cell count × 3.5 V, the `L03` threshold is 80 % of battery capacity, and for each delay you wrote down what it filters out.
+4. For the hardware path, your records contain a screenshot of the Receiver tab and a CSV log with `RQly`, `RxBt` and `CH5(us)`, and they pass the criteria from the "Moving to real hardware" section.
+Items 1–3 are the calculation path; item 4 applies only if you have a radio and an aircraft.
 
 **Reference answer for self-check.** A correct step 3 table for your own aircraft differs from the sample only in the V2 numbers (cells × 3.5 V and 0.8 × capacity; in the sample, 21.0 V and 1040 mAh): `AND` is the arm switch, `L01` and `L02` have a delay and `L03` has zero. Two common mistakes: `L02` has no delay, so the alarm shouts at every acceleration; the `L02` threshold is written in units other than those the flight controller sends `RxBt` in (the whole battery, or the per-cell average with `report_cell_voltage = ON`), so the alarm sounds all the time or never. The third is expecting `L01` to announce a complete link loss: without telemetry it is false, and the loss is announced by the built-in "telemetry lost".
 

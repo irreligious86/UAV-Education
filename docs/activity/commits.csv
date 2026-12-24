@@ -1,4 +1,159 @@
 date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-23T22:37:55+02:00,cfcd79be,i18n,,Merge pull request #183 from irreligious86/claude/course-3d-upgrade,0,0,0,0,0,0,0,
+2026-12-23T22:25:05+02:00,119119ce,i18n,,Merge pull request #182 from irreligious86/claude/diagram-zoom,0,0,0,0,0,0,0,
+2026-12-23T22:14:14+02:00,f783a334,i18n,,Merge pull request #181 from irreligious86/claude/width-home,0,0,0,0,0,0,0,
+2026-12-23T22:04:51+02:00,a3367d65,i18n,,Merge pull request #180 from irreligious86/claude/fw-apply-button,0,0,0,0,0,0,0,
+2026-12-23T21:54:01+02:00,91e65968,i18n,,Merge pull request #179 from irreligious86/claude/about-structure,0,0,0,0,0,0,0,
+2026-12-23T21:42:55+02:00,0e15d77b,i18n,,Merge pull request #178 from irreligious86/claude/about-structure,0,0,0,0,0,0,0,
+2026-12-23T21:20:09+02:00,ae9503b1,i18n,,Merge pull request #177 from irreligious86/claude/fw-foreign-grey,0,0,0,0,0,0,0,
+2026-12-23T21:10:48+02:00,1d8341ec,i18n,,Merge pull request #176 from irreligious86/claude/fw-choice,0,0,0,0,0,0,0,
+2026-12-23T20:53:00+02:00,16b2ffec,i18n,,Merge pull request #174 from irreligious86/claude/nav-fails-search,0,0,0,0,0,0,0,
+2026-12-23T20:46:47+02:00,0083b2aa,deepen,betaflight,Merge pull request #168 from irreligious86/claude/project-thread-67syau,11,0,83,36,0,0,0,ap-notify ap-osd-video ap-outputs ap-setup-plane bf-arming-safety bf-hd-osd-video bf-intro bf-led-buzzer bf-motor-balance bf-servos-pwm bf-tuning-method
+2026-12-23T20:37:22+02:00,f060d5af,fix,tools,Merge pull request #162 from irreligious86/claude/project-thread-icmkwt,3,0,6,3,0,0,0,ctl-guidance ctl-signals ctl-sysid
+2026-12-23T20:24:18+02:00,6ab9b37e,infra,,Merge pull request #173 from irreligious86/claude/glossary-even-cards,0,0,0,0,0,0,0,
+2026-12-23T20:11:38+02:00,0a3ec62d,i18n,,Merge pull request #172 from irreligious86/claude/soft-theme-paddings,0,0,0,0,0,0,0,
+2026-12-23T15:37:50+02:00,ed38d123,fix,companion,Merge pull request #151 from irreligious86/claude/explain-eng-ci-configs,1,0,38,28,0,0,0,eng-ci-configs
+2026-12-23T15:27:20+02:00,5e5ff803,deepen,estimation,Merge pull request #167 from irreligious86/claude/project-thread-ppv1js,27,0,459,98,0,0,0,ctl-sysid ctl-theory data-python est-alt-sources est-attitude est-gnss est-kalman est-sensors link-edgetx link-elrs link-elrs-start link-protocols link-vtx math-linalg-rot math-prob-est nav-indoor nav-resilience nav-rtk ros2-app-arch ros2-ardupilot ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview tx-lua-firmware tx-lua-widgets
+2026-12-23T15:15:35+02:00,de9d2216,fix,inav,Merge pull request #152 from irreligious86/claude/explain-inav-setup-scratch,1,0,13,1,0,0,0,inav-setup-scratch
+2026-12-23T15:04:42+02:00,57e24943,deepen,betaflight,Merge pull request #166 from irreligious86/claude/project-thread-67syau,21,0,354,68,0,0,0,bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-intro bf-led-buzzer bf-modes-osd bf-motor-balance bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch
+2026-12-23T14:55:32+02:00,bc0ee821,fix,inav,Merge pull request #154 from irreligious86/claude/explain-inav-mixer-vtol,1,0,7,1,0,0,0,inav-mixer-vtol
+2026-12-23T14:44:23+02:00,45a0f835,deepen,companion,Merge pull request #165 from irreligious86/claude/project-thread-08dgea,46,0,806,155,0,0,0,comp-esp32 comp-field-updates comp-jetson-nano comp-mavlink comp-own-distro diag-troubleshooting emb-basics emb-protocols eng-career eng-docs eng-method-101 eng-systems f-components-choice f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc fw-reading mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-vtrn per-camera per-fpv-footage per-landing per-mapping per-visual-nav per-yolo px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-logs px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol
+2026-12-23T14:35:12+02:00,c698b557,fix,inav,Merge pull request #153 from irreligious86/claude/explain-inav-setup-wing,1,0,9,1,0,0,0,inav-setup-wing
+2026-12-23T13:10:44+02:00,de2551e6,deepen,electronics,Merge pull request #163 from irreligious86/claude/project-thread-ppv1js,17,0,281,57,0,0,0,aero-stability aero-wing des-sizing des-thrust-stand el-battery-packs el-bench-power el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring rf-antennas rf-link-budget rf-link-quality
+2026-12-23T13:01:57+02:00,a2a8ac5a,deepen,ardupilot,Merge pull request #164 from irreligious86/claude/project-thread-67syau,13,0,462,92,0,0,0,ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-notify ap-osd-video ap-outputs ap-payload
+2026-12-23T12:52:53+02:00,a28b921e,deepen,inav,Merge pull request #160 from irreligious86/claude/project-thread-08dgea,13,0,416,72,0,0,0,inav-adjustments inav-blackbox inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-osd-hd inav-sensors-extra inav-telemetry-gcs inav-wing
+2026-12-23T12:44:10+02:00,89fa78b7,deepen,ardupilot,Merge pull request #159 from irreligious86/claude/project-thread-67syau,12,0,285,57,0,0,0,ap-plane-tuning ap-quadplane ap-quick-calib ap-quick-prearm ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-sitl ap-tuning ap-vtol-anatomy ap-vtol-modes
+2026-12-23T12:35:04+02:00,5c564b32,deepen,foundation,Merge pull request #161 from irreligious86/claude/project-thread-ppv1js,11,0,204,44,0,0,0,f-physics f-power f-regulations f-remote-id-security f-safety f-starter-kit ops-applications ops-case-studies ops-field ops-pilot-training ops-weather
+2026-12-23T12:14:07+02:00,5b40c163,fix,ardupilot,Merge pull request #150 from irreligious86/claude/explain-ap-lua,1,0,7,1,0,0,0,ap-lua
+2026-12-23T12:04:44+02:00,d988c09f,fix,inav,Merge pull request #149 from irreligious86/claude/explain-inav-gps,1,0,3,1,0,0,0,inav-gps
+2026-12-23T11:55:21+02:00,efb37058,fix,inav,Merge pull request #148 from irreligious86/claude/explain-inav-blackbox,1,0,5,2,0,0,0,inav-blackbox
+2026-12-23T11:46:25+02:00,b3966495,fix,betaflight,Merge pull request #155 from irreligious86/feat/eng-ci-samples,1,0,16,16,0,0,0,bf-cli-automation
+2026-12-23T11:35:29+02:00,1e990d96,fix,electronics,Merge pull request #145 from irreligious86/claude/project-thread-61leod,1,0,3,1,0,0,0,el-power-design
+2026-12-23T11:26:27+02:00,a45124b7,fix,electronics,Merge pull request #147 from irreligious86/claude/explain-el-emi,1,0,3,1,0,0,0,el-emi
+2026-12-23T11:06:19+02:00,3c6fff3b,fix,electronics,Merge pull request #146 from irreligious86/claude/explain-el-measure,1,0,3,1,0,0,0,el-measure
+2026-12-23T10:37:31+02:00,e4e17959,fix,betaflight,Merge pull request #140 from irreligious86/feat/bf-servo-lab,1,0,33,21,0,0,0,bf-servos-pwm
+2026-12-23T10:24:36+02:00,a584974c,fix,betaflight,Merge pull request #138 from irreligious86/feat/bf-osd-lab,1,0,13,3,0,0,0,bf-modes-osd
+2026-12-23T10:15:10+02:00,a5b700b5,deepen,betaflight,Merge pull request #135 from irreligious86/feat/bf-adj-lab,1,0,51,28,0,0,0,bf-adjustments
+2026-12-23T10:05:03+02:00,55beb03d,i18n,,Merge pull request #132 from irreligious86/feat/lab-files-zip,0,0,0,0,0,0,0,
+2026-12-23T09:51:35+02:00,a2399595,i18n,,Merge pull request #144 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-23T09:41:26+02:00,7a0436c3,fix,inav,Merge pull request #143 from irreligious86/claude/project-thread-61leod,3,0,16,3,0,0,0,inav-geozones-landing inav-mc-tuning payload-gimbal
+2026-12-23T09:28:46+02:00,aa281564,deepen,betaflight,Merge pull request #142 from irreligious86/claude/project-thread-npe86j,1,0,41,36,0,0,0,bf-led-buzzer
+2026-12-23T09:18:34+02:00,d39bef60,infra,,Merge pull request #141 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-23T09:09:18+02:00,55a736df,fix,inav,Merge pull request #139 from irreligious86/claude/project-thread-61leod,3,0,19,3,0,0,0,inav-adjustments inav-ipf inav-led-pinio-beeper
+2026-12-23T09:00:53+02:00,088ac930,fix,betaflight,Merge pull request #136 from irreligious86/claude/project-thread-npe86j,1,0,30,9,0,0,0,bf-custom
+2026-12-23T08:49:19+02:00,874e1373,i18n,,Merge pull request #134 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-23T08:39:20+02:00,e099a1c2,fix,inav,Merge pull request #137 from irreligious86/claude/project-thread-61leod,3,0,17,3,0,0,0,inav-cli-backup inav-osd-hd inav-telemetry-gcs
+2026-12-23T08:28:55+02:00,19d0fdaf,fix,companion,Merge pull request #133 from irreligious86/claude/project-thread-61leod,3,0,9,3,0,0,0,el-peripherals emb-basics emb-protocols
+2026-12-23T08:15:04+02:00,5f03f096,fix,ardupilot,Merge pull request #131 from irreligious86/feat/vtol-lab,1,0,8,8,0,0,0,ap-vtol-modes
+2026-12-23T08:04:09+02:00,08bde6d9,fix,betaflight,Merge pull request #130 from irreligious86/audit/explain-19,1,0,3,1,0,0,0,bf-hd-osd-video
+2026-12-23T07:52:10+02:00,a2f3a0fa,fix,companion,Merge pull request #116 from irreligious86/audit/explain-6,2,0,9,3,0,0,0,mav-protocol mav-sdk
+2026-12-23T07:34:57+02:00,8fc0779c,fix,ros2,Merge pull request #111 from irreligious86/audit/explain-3,3,0,31,3,0,0,0,des-thrust-stand px4-companion-jetson ros2-from-ros1
+2026-12-23T07:24:13+02:00,f3d90035,fix,companion,Merge pull request #129 from irreligious86/feat/echo-lua,1,0,4,2,0,0,0,comp-esp32
+2026-12-23T07:24:05+02:00,c6a1740b,fix,,Merge pull request #115 from irreligious86/fix/fake-vehicle-seq,0,0,0,0,0,0,0,
+2026-12-23T07:01:29+02:00,ba5cc15b,fix,foundation,Merge pull request #128 from irreligious86/audit/explain-18,3,0,31,3,0,0,0,inav-missions mav-services ops-maintenance
+2026-12-23T06:44:09+02:00,a5732105,fix,math,Merge pull request #127 from irreligious86/audit/explain-17,3,0,9,3,0,0,0,math-linalg-rot math-ode-dyn math-prob-est
+2026-12-23T06:29:06+02:00,dca76b69,fix,px4,Merge pull request #126 from irreligious86/audit/explain-16,3,0,11,3,0,0,0,ap-missions px4-logs tools-gazebo
+2026-12-23T06:05:25+02:00,7f3f2de5,fix,companion,Merge pull request #125 from irreligious86/audit/explain-15,3,0,9,3,0,0,0,per-cv per-edge-ml per-landing
+2026-12-23T05:43:32+02:00,d40001ac,fix,companion,Merge pull request #124 from irreligious86/audit/explain-14,3,0,9,3,0,0,0,ops-weather per-geometry per-tracking
+2026-12-23T05:27:59+02:00,72ff92ad,fix,ardupilot,Merge pull request #123 from irreligious86/audit/explain-13,3,0,8,4,0,0,0,ap-ahrs-choice ap-vtol-modes bf-features-tour
+2026-12-23T05:03:00+02:00,e607f0ab,fix,companion,Merge pull request #122 from irreligious86/audit/explain-12,3,0,10,4,0,0,0,ap-ahrs-choice per-vision-pipeline tools-overview
+2026-12-23T04:48:27+02:00,fb87fd32,fix,companion,Merge pull request #121 from irreligious86/audit/explain-11,3,0,22,4,0,0,0,nav-vtrn per-vision-pipeline per-visual-nav
+2026-12-23T03:55:53+02:00,8e1f934e,fix,estimation,Merge pull request #120 from irreligious86/audit/explain-10,3,0,27,4,0,0,0,nav-indoor nav-rtk ros2-nav
+2026-12-23T03:41:08+02:00,d1a6cc87,fix,estimation,Merge pull request #119 from irreligious86/audit/explain-9,2,0,23,2,0,0,0,comp-esp32 nav-rtk
+2026-12-23T03:19:40+02:00,fc362dd1,fix,companion,Merge pull request #118 from irreligious86/audit/explain-8,2,0,10,4,0,0,0,mav-component px4-ros2
+2026-12-23T03:11:02+02:00,25e94231,fix,ros2,Merge pull request #117 from irreligious86/audit/explain-7,2,0,12,2,0,0,0,ros2-ardupilot ros2-px4
+2026-12-23T02:43:31+02:00,885e1dd6,fix,estimation,Merge pull request #114 from irreligious86/audit/explain-venv,4,0,11,11,0,0,0,bf-gps-setup comp-mavlink ctl-allocation est-gnss
+2026-12-23T02:34:24+02:00,e31a19eb,fix,estimation,Merge pull request #113 from irreligious86/audit/explain-5,3,0,17,3,0,0,0,bf-cli-automation est-kalman ros2-app-arch
+2026-12-23T02:24:31+02:00,7775b090,fix,companion,Merge pull request #112 from irreligious86/audit/explain-4,3,0,27,3,0,0,0,comp-jetson-nano per-camera per-yolo
+2026-12-23T02:13:11+02:00,a1f5cbed,fix,betaflight,Merge pull request #109 from irreligious86/audit/explain-1,3,0,35,5,0,0,0,bf-tuning-method ctl-allocation data-python
+2026-12-23T01:46:37+02:00,701e4b45,fix,estimation,Merge pull request #110 from irreligious86/audit/explain-2,3,0,28,3,0,0,0,bf-gps-setup comp-mavlink est-gnss
+2026-12-23T01:16:46+02:00,d99fe73a,i18n,,Merge pull request #108 from irreligious86/ui/code-folded,0,0,0,0,0,0,0,
+2026-12-23T00:52:58+02:00,5da72b4e,i18n,,Merge pull request #107 from irreligious86/i18n/default-en,0,0,0,0,0,0,0,
+2026-12-23T00:04:01+02:00,d518893f,fix,,Merge pull request #106 from irreligious86/fix/small-batch,0,0,0,0,0,0,0,
+2026-12-22T23:34:03+02:00,175f0581,infra,,Merge pull request #103 from irreligious86/ui/tabbar,0,0,0,0,0,0,0,
+2026-12-22T23:25:26+02:00,099a6f4f,infra,,Merge pull request #104 from irreligious86/ui/lab-collapsed,0,0,0,0,0,0,0,
+2026-12-22T23:08:38+02:00,6f3e92dd,fix,,Merge pull request #105 from irreligious86/fix/header-scroll,0,0,0,0,0,0,0,
+2026-12-22T22:52:07+02:00,17c66dc6,infra,,Merge pull request #102 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-22T22:35:18+02:00,68511a07,i18n,,Merge pull request #101 from irreligious86/ui/no-readiness,0,0,0,0,0,0,0,
+2026-12-22T22:19:38+02:00,919353c7,i18n,,Merge pull request #100 from irreligious86/ui/compact-nav,0,0,0,0,0,0,0,
+2026-12-22T22:07:16+02:00,e62b8e3c,infra,,Merge pull request #97 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-22T21:58:10+02:00,89d91373,infra,,Merge pull request #99 from irreligious86/ui/depth,0,0,0,0,0,0,0,
+2026-12-22T21:53:08+02:00,77d2b97e,i18n,,Merge pull request #98 from irreligious86/theme/soft-in-themes,0,0,0,0,0,0,0,
+2026-12-22T21:33:02+02:00,ed12c9fe,infra,,Merge pull request #95 from irreligious86/feat/settings-sync,0,0,0,0,0,0,0,
+2026-12-22T21:32:27+02:00,1b05cbc3,i18n,,Merge pull request #94 from irreligious86/feat/lesson-refs,0,0,0,0,0,0,0,
+2026-12-22T21:18:28+02:00,2e3c4c02,i18n,,Merge pull request #96 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-22T21:08:24+02:00,f61a5054,i18n,,Merge pull request #93 from irreligious86/skin/soft,0,0,0,0,0,0,0,
+2026-12-22T20:53:28+02:00,ab6401ab,i18n,,Merge pull request #92 from irreligious86/fix/lesson-bar-icons,0,0,0,0,0,0,0,
+2026-12-22T19:47:03+02:00,3179a705,i18n,,Merge pull request #90 from irreligious86/redesign/sci-fi-hud,0,0,0,0,0,0,0,
+2026-12-22T19:31:38+02:00,7f600b6a,fix,electronics,Merge pull request #89 from irreligious86/claude/project-thread-a8t16d,2,0,14,2,0,0,0,el-dronecan link-telemetry-radios
+2026-12-22T19:03:36+02:00,efa2f9aa,deepen,estimation,Merge pull request #88 from irreligious86/feat/firmware-filter-layer2,8,0,64,8,0,0,0,est-alt-sources nav-indoor nav-rtk payload-gimbal per-depth-avoid per-landing ros2-nav tx-lua-firmware
+2026-12-22T18:38:27+02:00,f147bac4,i18n,,Merge pull request #87 from irreligious86/feat/firmware-path-filter,0,0,0,0,0,0,0,
+2026-12-22T16:08:14+02:00,6e7d4eb0,infra,,Merge pull request #86 from irreligious86/docs/plan-2026-12-22,0,0,0,0,0,0,0,
+2026-12-22T15:48:48+02:00,d9fcbbd4,i18n,,Merge pull request #85 from irreligious86/redesign/ui-identity,0,0,0,0,0,0,0,
+2026-12-22T15:14:40+02:00,b67b1f11,i18n,,Merge pull request #84 from irreligious86/audit/batch-2026-12-22g,0,0,0,0,0,0,0,
+2026-12-22T13:47:06+02:00,6948d80b,fix,,Merge pull request #83 from irreligious86/audit/batch-2026-12-22e,0,0,0,0,0,0,0,
+2026-12-22T13:30:06+02:00,01c17e70,fix,,Merge pull request #82 from irreligious86/audit/batch-2026-12-22d,0,0,0,0,0,0,0,
+2026-12-22T13:16:30+02:00,afa1068d,fix,,Merge pull request #81 from irreligious86/audit/batch-2026-12-22c,0,0,0,0,0,0,0,
+2026-12-22T11:12:12+02:00,cb3ba5bf,fix,,Merge pull request #80 from irreligious86/audit/batch-2026-12-22b,0,0,0,0,0,0,0,
+2026-12-22T10:56:44+02:00,6b2cd49c,fix,betaflight,Merge pull request #79 from irreligious86/audit/a232-site-radius,3,0,9,9,0,0,0,bf-arming-safety bf-features-tour bf-setup-scratch
+2026-12-22T08:44:15+02:00,d040d017,fix,link,Merge pull request #78 from irreligious86/audit/batch-2026-12-22,1,0,3,3,0,0,0,link-elrs-start
+2026-12-22T08:09:58+02:00,14c9f0bb,fix,estimation,Merge pull request #77 from irreligious86/audit/est-sensors,1,0,2,2,0,0,0,est-sensors
+2026-12-22T07:21:15+02:00,f92643f9,fix,foundation,Merge pull request #76 from irreligious86/audit/diag-logs,1,0,6,4,0,0,0,diag-logs
+2026-12-22T07:13:17+02:00,7a13913d,fix,,Merge pull request #75 from irreligious86/audit/rf-link-budget,0,0,0,0,0,0,0,
+2026-12-21T23:51:28+02:00,a0b284a3,fix,,Merge pull request #74 from irreligious86/audit/f-micro-whoop,0,0,0,0,0,0,0,
+2026-12-21T23:43:28+02:00,8e412b5c,fix,,Merge pull request #73 from irreligious86/audit/f-starter-kit,0,0,0,0,0,0,0,
+2026-12-21T22:29:12+02:00,e8b25a61,fix,electronics,Merge pull request #72 from irreligious86/audit/rf-antennas,1,0,2,2,0,0,0,rf-antennas
+2026-12-21T22:20:33+02:00,55a66837,fix,,Merge pull request #71 from irreligious86/audit/el-redundancy,0,0,0,0,0,0,0,
+2026-12-21T22:12:42+02:00,c6341ff4,fix,,Merge pull request #69 from irreligious86/audit/el-measure,0,0,0,0,0,0,0,
+2026-12-21T22:04:32+02:00,fd6d0490,fix,electronics,Merge pull request #70 from irreligious86/audit/el-emi,1,0,4,4,0,0,0,el-emi
+2026-12-21T21:34:58+02:00,236fc6b0,fix,electronics,Merge pull request #68 from irreligious86/audit/el-wiring,1,0,2,2,0,0,0,el-wiring
+2026-12-21T21:27:38+02:00,759d4761,fix,foundation,Merge pull request #67 from irreligious86/claude/project-thread-9soi0p,2,0,15,3,0,0,0,f-power ops-weather
+2026-12-21T20:20:28+02:00,ff9c1db1,fix,electronics,Merge pull request #66 from irreligious86/audit/el-bench-power,1,0,1,1,0,0,0,el-bench-power
+2026-12-21T19:42:14+02:00,a056eff2,fix,betaflight,Merge pull request #65 from irreligious86/audit/bf-arming-safety,1,0,3,3,0,0,0,bf-arming-safety
+2026-12-21T19:34:34+02:00,3456b4ce,fix,,Merge pull request #64 from irreligious86/audit/px4-safety-return,0,0,0,0,0,0,0,
+2026-12-21T15:01:47+02:00,1bea2103,fix,,Merge pull request #63 from irreligious86/audit/ap-safety-fs,0,0,0,0,0,0,0,
+2026-12-21T14:53:34+02:00,291de1f0,fix,betaflight,Merge pull request #62 from irreligious86/audit/bf-failsafe,1,0,1,2,0,0,0,bf-failsafe
+2026-12-21T11:56:20+02:00,0a87f26f,fix,electronics,Merge pull request #60 from irreligious86/audit/el-battery-packs,1,0,7,6,0,0,0,el-battery-packs
+2026-12-21T11:45:25+02:00,3327ad3a,fix,electronics,Merge pull request #61 from irreligious86/audit/el-power-design,1,0,6,6,0,0,0,el-power-design
+2026-12-20T21:50:38+02:00,fa75378a,new,companion,Merge pull request #59 from irreligious86/claude/project-thread-ayrspj-own-distro,2,1,199,2,0,0,0,comp-field-updates comp-own-distro
+2026-12-20T21:50:05+02:00,4da717e3,new,companion,Merge pull request #58 from irreligious86/claude/project-thread-ayrspj,2,1,214,2,0,0,0,comp-field-updates comp-resilient-linux
+2026-12-20T21:02:17+02:00,46eadbc0,new,companion,Merge pull request #57 from irreligious86/claude/project-thread-ayrspj,1,1,246,0,0,0,0,comp-resilient-linux
+2026-12-20T20:10:16+02:00,973e30f8,infra,,Merge pull request #56 from irreligious86/claude/project-thread-ayrspj,0,0,0,0,0,0,0,
+2026-12-19T01:37:14+02:00,d12fbe97,fix,electronics,Merge pull request #55 from irreligious86/claude/project-thread-au6w2s,1,0,3,3,0,0,0,el-emi
+2026-12-18T19:05:55+02:00,931e416d,fix,betaflight,Merge pull request #54 from irreligious86/claude/project-thread-au6w2s,2,0,6,5,0,0,0,bf-setup-scratch el-power-design
+2026-12-17T23:57:32+00:00,5e80013b,infra,,Plan: record the 17 Dec merge run (24 PRs on main),0,0,0,0,0,0,0,
+2026-12-18T01:48:49+02:00,ca3d8a0d,deepen,companion,Merge pull request #44 from irreligious86/schematics-s3,2,0,41,5,0,0,0,el-kicad eng-docs
+2026-12-18T01:34:51+02:00,859c3af4,new,electronics,Merge pull request #53 from irreligious86/link-rf-quality,1,1,260,0,0,0,0,rf-link-quality
+2026-12-18T01:28:03+02:00,b2094530,infra,,Merge pull request #45 from irreligious86/stubs-cleanup,0,0,0,0,0,0,0,
+2026-12-18T01:18:51+02:00,d7725729,fix,betaflight,Merge pull request #50 from irreligious86/a214-bf-gps-wait,1,0,2,2,0,0,0,bf-gps-setup
+2026-12-18T01:10:16+02:00,7422038e,new,link,Merge pull request #49 from irreligious86/tx-lua-firmware,3,1,463,3,0,0,0,link-edgetx tx-lua-firmware tx-lua-widgets
+2026-12-18T00:56:30+02:00,dc964ede,new,link,Merge pull request #48 from irreligious86/elrs-start,1,1,252,0,0,0,0,link-elrs-start
+2026-12-18T00:42:07+02:00,a42cdb8a,new,companion,Merge pull request #47 from irreligious86/yolo-intro,1,1,275,0,0,0,0,per-yolo
+2026-12-18T00:29:18+02:00,192c3309,fix,foundation,Merge pull request #40 from irreligious86/slot26-dead-links,13,0,30,30,0,0,0,bf-intro bf-setup-scratch comp-intro des-sizing el-power-design eng-systems est-gnss f-mechanics f-power f-regulations link-vtx ops-weather per-camera
+2026-12-18T00:14:23+02:00,180193ff,infra,,Merge pull request #43 from irreligious86/proposal-interactivity,0,0,0,0,0,0,0,
+2026-12-18T00:00:42+02:00,bc3246a0,deepen,estimation,Merge pull request #42 from irreligious86/nav-accuracy-78-81,4,0,346,33,0,0,0,ap-ekf est-gnss nav-resilience nav-rtk
+2026-12-17T23:52:02+02:00,c4d66754,i18n,,Merge pull request #41 from irreligious86/px4-logs-task-bank,0,0,0,0,0,0,0,
+2026-12-17T23:38:31+02:00,b407ddfe,deepen,foundation,Merge pull request #35 from irreligious86/slot-73-74-sitl-bench,2,0,52,11,0,0,0,ap-sitl diag-troubleshooting
+2026-12-17T23:27:19+02:00,134643f0,i18n,,Merge pull request #52 from irreligious86/online-tools-mobile-fix,0,0,0,0,0,0,0,
+2026-12-17T23:10:48+02:00,40ee01e0,infra,,Merge pull request #34 from irreligious86/docs-structure-95,0,0,0,0,0,0,0,
+2026-12-17T23:03:18+02:00,0d54b158,fix,,Merge pull request #33 from irreligious86/el-audit-66,0,0,0,0,0,0,0,
+2026-12-17T22:49:36+02:00,2ce508a2,fix,foundation,Merge pull request #38 from irreligious86/diag-logs-abort-rule,1,0,2,2,0,0,0,diag-logs
+2026-12-17T22:41:28+02:00,0d2aa44f,new,electronics,Merge pull request #37 from irreligious86/el-bench-power-68-69-72,3,1,494,7,0,0,0,el-bench-power el-measure el-power-design
+2026-12-17T22:28:35+02:00,a62a9e87,fix,px4,Merge pull request #36 from irreligious86/audit-sample-20,16,0,100,98,0,0,0,ap-notify ap-plane-tuning ap-setup-plane bf-hd-osd-video bf-ports ctl-theory data-python emb-protocols inav-mixer-vtol ops-pilot-training px4-architecture px4-hardware-peripherals px4-intro px4-outputs-servos ros2-app-arch ros2-from-ros1
+2026-12-17T22:14:39+02:00,d8e3d382,i18n,,Merge pull request #46 from irreligious86/online-tools-bonus,0,0,0,0,0,0,0,
+2026-12-17T21:01:16+02:00,541febcb,infra,,Merge pull request #30 from irreligious86/platform-earned-badges,0,0,0,0,0,0,0,
+2026-12-17T20:46:55+02:00,0f2507ed,i18n,,Merge pull request #28 from irreligious86/platform-progress-backup,0,0,0,0,0,0,0,
+2026-12-17T20:35:25+02:00,1e5fa752,i18n,,Merge pull request #27 from irreligious86/platform-topic-navigation,0,0,0,0,0,0,0,
+2026-12-17T20:21:54+02:00,9b5c0e13,i18n,,Merge pull request #26 from irreligious86/platform-guest-issue-link,0,0,0,0,0,0,0,
+2026-12-17T20:07:33+02:00,fd8664e9,i18n,,Merge pull request #25 from irreligious86/platform-firmware-badges,0,0,0,0,0,0,0,
+2026-12-17T17:33:11+00:00,8525662e,fix,,"Plan: row 5 is on audit-sample-20, row 6 waits for row 1 (same el-* lessons)",0,0,0,0,0,0,0,
+2026-12-17T17:32:05+00:00,435b978c,infra,,"Plan: D3c on main (#29, #31, #32 merged); rows 1-4 and 1a to their threads; slot 70 gets the figures to verify",0,0,0,0,0,0,0,
+2026-12-17T19:24:14+02:00,eea9e562,i18n,,Merge pull request #32 from irreligious86/english-bank-hashes,0,0,0,0,0,0,0,
+2026-12-17T19:05:58+02:00,b44f334c,deepen,companion,Merge pull request #31 from irreligious86/english-source-hashes,183,0,366,0,0,0,0,aero-stability aero-wing ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-notify ap-osd-video ap-outputs ap-payload ap-plane-tuning ap-quadplane ap-quick-calib ap-quick-firmware ap-quick-prearm ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-sitl ap-tuning ap-vtol-anatomy ap-vtol-modes bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-modes-osd bf-motor-balance bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch bf-tuning-method comp-esp32 comp-intro comp-jetson-nano comp-mavlink comp-raspberry ctl-allocation ctl-guidance ctl-signals ctl-sysid ctl-theory data-python des-sizing des-thrust-stand diag-logs diag-troubleshooting el-battery-packs el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring emb-basics emb-protocols eng-career eng-ci-configs eng-docs eng-method-101 eng-systems est-alt-sources est-attitude est-gnss est-kalman est-sensors f-aero-props f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc f-physics f-power f-regulations f-remote-id-security f-safety f-starter-kit fw-reading inav-adjustments inav-blackbox inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-missions inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing inav-telemetry-gcs inav-wing link-digital-video link-edgetx link-elrs link-protocols link-telemetry-radios link-vtx math-linalg-rot math-ode-dyn math-prob-est mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-indoor nav-resilience nav-rtk nav-terrain nav-vtrn ops-applications ops-case-studies ops-field ops-maintenance ops-pilot-training ops-weather payload-gimbal per-camera per-cv per-depth-avoid per-edge-ml per-fpv-footage per-geometry per-landing per-mapping per-tracking per-vision-pipeline per-visual-nav px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-intro px4-logs px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol rf-antennas rf-link-budget ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview tx-lua-widgets
+2026-12-17T18:09:09+02:00,830753fb,fix,inav,Merge pull request #29 from irreligious86/fix-inav-rth-abort,1,0,1,1,0,0,0,inav-blackbox
+2026-12-17T15:53:02+00:00,80b688c2,fix,,"Audit: cold-reader task sample (stage 3), findings A-170…A-176",0,0,0,0,0,0,0,
+2026-12-17T15:43:24+00:00,80a31104,infra,,Plan: queue checked against open PRs; cadence 18–24 Dec per Alex's 17 Dec message,0,0,0,0,0,0,0,
+2026-12-17T15:07:51+00:00,1a7e218a,fix,,"Plan: economy cadence for 18–24 Dec (two steps a day, audit every other night)",0,0,0,0,0,0,0,
 2026-12-16T14:23:57+02:00,853e0a72,infra,,Merge pull request #24 from irreligious86/plans-stage0,0,0,0,0,0,0,0,
 2026-12-16T14:17:20+02:00,5bd65111,fix,foundation,Merge pull request #23 from irreligious86/lab-safety-new-lessons,2,0,2,2,0,0,0,diag-logs inav-blackbox
 2026-12-16T14:10:48+02:00,7c284e5a,fix,,Merge pull request #22 from irreligious86/fix-i18n-extract,0,0,0,0,0,0,0,

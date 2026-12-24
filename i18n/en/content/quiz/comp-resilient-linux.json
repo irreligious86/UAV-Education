@@ -1,0 +1,94 @@
+{
+  "module": "comp-resilient-linux",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "Every time you restart the detector service by hand, the logger restarts with it. Which line in the logger unit causes this?",
+      "options": [
+        "`Requires=uav-detector.service`",
+        "`Wants=uav-detector.service`",
+        "`After=uav-detector.service`",
+        "`Restart=always` with `RestartSec=2`"
+      ],
+      "answer": 0,
+      "explain": "With `Requires=`, an explicit stop or restart of the listed unit stops or restarts this one too. An optional part is pulled in with `Wants=`, whose failure has no effect; `After=` only orders the start, and `Restart=` is about the unit's own process."
+    },
+    {
+      "q": "Where does `StartLimitAction=reboot` belong on a companion in flight?",
+      "options": [
+        "On the detector, so a crashing model gets a clean start every time it fails",
+        "On every unit, so any failure resets the stack",
+        "Only on the part without which the companion is useless anyway",
+        "On the spool, so the data drive is remounted"
+      ],
+      "answer": 2,
+      "explain": "Rebooting the computer because an optional part crash-loops takes the router, the logger and the link down with it. Keep reboot actions for the core part and report the rest with `OnFailure=`."
+    },
+    {
+      "q": "A spool numbers its records 1, 2, 3… and restarts the counter from the last record found on disk. After a power cut the ground silently drops some new records. Why?",
+      "options": [
+        "The CRC of the first record after the cut is always wrong",
+        "Records lost before the fsync get their numbers reused, and the ground already has them",
+        "The ground's dedup set is cleared at every reconnect, so it forgets what it has already seen",
+        "ext4 reorders records on disk after a power cut"
+      ],
+      "answer": 1,
+      "explain": "Records written after the last `fsync` are lost, but the ground may have received them. The counter then gives those numbers to new data, and the ground drops them as duplicates. A boot counter saved at every start makes the identity (boot, seq) unique."
+    },
+    {
+      "q": "A state file must hold either the old or the new content after a power cut. Which sequence gives that?",
+      "options": [
+        "Open it with `O_TRUNC`, write, `fsync`",
+        "Write, `close`, rely on the ext4 journal",
+        "Write a temp file, `fsync`, `rename` over the old one, `fsync` the directory",
+        "Append the new state to the same file and call `fsync` on it once a minute from a timer"
+      ],
+      "answer": 2,
+      "explain": "Truncating and rewriting in place can leave an empty or half-written file. `rename` replaces the target atomically, the `fsync` before it makes the data durable, and the `fsync` on the directory makes the rename itself durable."
+    },
+    {
+      "q": "The data drive is in `/etc/fstab` as `LABEL=UAVDATA /data ext4 defaults,noatime 0 2`. The stick falls out. What happens at the next boot?",
+      "options": [
+        "The boot waits for the device and can stop in the emergency shell",
+        "The boot continues normally, and only the services that need /data fail to start",
+        "systemd mounts a tmpfs on /data instead",
+        "The overlay takes over /data automatically"
+      ],
+      "answer": 0,
+      "explain": "Without `nofail` the mount is required by `local-fs.target`, so the boot waits for the device and fails without it. With `nofail,x-systemd.device-timeout=5s` the boot continues, and `RequiresMountsFor=/data` makes only the spool depend on it."
+    },
+    {
+      "q": "`systemd-analyze time` reports 11 s, but the GCS sees the companion's first heartbeat 35 s after power-on. What explains most of the gap?",
+      "options": [
+        "`systemd-analyze` counts in CPU time, not wall-clock time",
+        "The heartbeat is sent only once a minute",
+        "The line stops when services are spawned, and the firmware before the kernel is not in it",
+        "The GCS buffers MAVLink for 20 s before showing it"
+      ],
+      "answer": 2,
+      "explain": "The manual says the measurement ends when all services have been spawned, not when they finished initializing, and on a Raspberry Pi the boot ROM, bootloader and firmware time is not reported. Measure from power to the first useful output and look for the wait with `critical-chain`."
+    },
+    {
+      "q": "With `RuntimeWatchdogSec=10s`, what does systemd do?",
+      "options": [
+        "Restarts any service silent for 10 s",
+        "Pings /dev/watchdog0 at least every 5 s, so a hang reboots the computer",
+        "Reboots the computer every 10 s unless a service sends WATCHDOG=1",
+        "Sends a MAVLink heartbeat to the FC every 10 s"
+      ],
+      "answer": 1,
+      "explain": "systemd programs the hardware timer to reboot the system if it is not contacted within the timeout and contacts it at least once per half of it. Per-service hangs are `WatchdogSec=` with `WATCHDOG=1`, a different level of the chain."
+    },
+    {
+      "q": "After `echo c | sudo tee /proc/sysrq-trigger` on a Pi with `RuntimeWatchdogSec=10s`, it reboots after 1 s instead of about 10 s. What does that tell you?",
+      "options": [
+        "The hardware watchdog maximum is 1 s on this board",
+        "The kernel's own panic timeout rebooted it, not the watchdog",
+        "sysrq is disabled in `kernel.sysrq`, so the command did nothing at all",
+        "systemd restarted the kernel as a service"
+      ],
+      "answer": 1,
+      "explain": "A crashed kernel does not ping the timer, so the watchdog would fire after about the timeout. A much faster reboot comes from `kernel.panic`; set it to 0 for the test to see the watchdog alone. Writing to /proc/sysrq-trigger works for root whatever `kernel.sysrq` says."
+    }
+  ]
+}

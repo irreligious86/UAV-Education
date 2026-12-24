@@ -55,7 +55,7 @@ related:
 next:
   - bf-ports
 source: i18n/en/content/betaflight/bf-intro.md
-source_hash: c461c6bc2eb9
+source_hash: d2cf5be94524
 ---
 
 ## summary
@@ -201,7 +201,34 @@ Betaflight — форк **Cleanflight** (наследник Baseflight / STM32-�
 | компас IST8310, адрес I2C 0x0C | 0x0E | компас «пропал» после обновления — `set mag_i2c_address = 12` | 2025.12 |
 | Betaflight Configurator 10.10 | Betaflight App 2025.12 | веб-приложение и PWA; версия совпадает с прошивкой | 2025.12 |
 
-Не затронуто и переносится как есть: `aux`, `adjrange` (номера функций 0–30), `rxrange`, `map`, `vtxtable`, `led`, `color`, `mode_color`, рейты (`rates_type`, `*_rc_rate`, `*_srate`, `*_expo`), фильтры (`gyro_lpf*`, `dterm_lpf*`, `rpm_filter_*`, `dyn_notch_*` кроме верхней границы числа notch), `failsafe_delay`, `failsafe_procedure`, `failsafe_throttle`, `vbat_*`, `ibata_*`. Отличия 2026.6 в курсе не разбираются, кроме тех, о которые спотыкаются: ELRS 4 для SPI-приёмников, исправленный диапазон гироскопа IIM-42652 (по примечаниям к выпуску 2026.6 после обновления PID фактически удваиваются) и заметки «в 2026.6» в таблице выше (по исходнику тега 2026.6.2). `diff all` из 2025.12 загрузится в 2026.6 не целиком: на удалённые имена `set` отвечает `INVALID NAME` (`cli/cli.c`). Удалены 15 переменных: `gps_rescue_velocity_p/i/d`, `gps_rescue_max_angle`, `gps_rescue_roll_mix`, `gps_rescue_pitch_cutoff`, `gps_rescue_imu_yaw_gain`, `gps_rescue_use_mag`, `gps_rescue_disarm_threshold`, `pos_hold_without_mag`, `abs_control_gain/limit/error_limit/cutoff`, `transient_throttle_limit`. Новый флаг арма `AUTOPILOT_SW` сдвигает `ARM_SWITCH` на бит 29 (`bf-arming-safety`).
+Не затронуто и переносится как есть:
+- `aux`
+- `adjrange` (номера функций 0–30)
+- `rxrange`
+- `map`
+- `vtxtable`
+- `led`
+- `color`
+- `mode_color`
+- рейты (`rates_type`, `*_rc_rate`, `*_srate`, `*_expo`)
+- фильтры (`gyro_lpf*`, `dterm_lpf*`, `rpm_filter_*`, `dyn_notch_*` кроме верхней границы числа notch)
+- `failsafe_delay`
+- `failsafe_procedure`
+- `failsafe_throttle`
+- `vbat_*`
+- `ibata_*`
+Отличия 2026.6 в курсе не разбираются, кроме тех, о которые спотыкаются: ELRS 4 для SPI-приёмников, исправленный диапазон гироскопа IIM-42652 (по примечаниям к выпуску 2026.6 после обновления PID фактически удваиваются) и заметки «в 2026.6» в таблице выше (по исходнику тега 2026.6.2). `diff all` из 2025.12 загрузится в 2026.6 не целиком: на удалённые имена `set` отвечает `INVALID NAME` (`cli/cli.c`). Удалены 15 переменных:
+- `gps_rescue_velocity_p/i/d`
+- `gps_rescue_max_angle`
+- `gps_rescue_roll_mix`
+- `gps_rescue_pitch_cutoff`
+- `gps_rescue_imu_yaw_gain`
+- `gps_rescue_use_mag`
+- `gps_rescue_disarm_threshold`
+- `pos_hold_without_mag`
+- `abs_control_gain/limit/error_limit/cutoff`
+- `transient_throttle_limit`
+Новый флаг арма `AUTOPILOT_SW` сдвигает `ARM_SWITCH` на бит 29 (`bf-arming-safety`).
 
 {{diagram:bf-migrate-line-tree|Строку старого diff all переносят только если имя, смысл и единицы те же; опасны строки с прежним именем и новым смыслом — они принимаются молча.}}
 
@@ -251,6 +278,7 @@ Betaflight — форк **Cleanflight** (наследник Baseflight / STM32-�
 ```text
 diff all
 ```
+**Куда это вводить.** В строку ввода внизу вкладки CLI; потом нажми Enter. Команда ничего не меняет на плате: она только печатает. Окно заполняется текстом: заголовок с версией прошивки и названием платы, потом строки команд вида `set …`, по одной на каждую настройку, которая отличается от умолчаний. **Save to File** записывает этот текст в обычный файл `.txt` на твоём компьютере; впиши в имя файла название аппарата и дату и сохрани файл. Как восстановить настройки из такого файла, разобрано в `bf-cli`.
 
 `diff all` сохраняет только **отличия от умолчания** — удобно для восстановления. `dump all` — для глубокой диагностики; **между мажорными версиями** для переноса конфига не рекомендуется.
 
@@ -319,7 +347,12 @@ diff all
 - **OSD** — напряжение, таймер, режим (если используешь видеолинк).
 
 ### Шаг 12. Упражнение без железа: перенос `diff` с 4.5.3 на 2025.12
-Плата не нужна — только таблица «Переход 4.5.3 → 2025.12» из теории. Ниже 13 строк из бэкапа аппарата на 4.5.3 (учебный пример, собран вручную). Для каждой строки запиши одно из четырёх решений и, где нужно, новую строку для 2025.12: **как есть**; **переименовать**; **пересчитать**; **не переносить** (с причиной). Затем посчитай, сколько строк при вставке блока целиком дали бы `INVALID NAME` и сколько молча получили бы другой смысл.
+Плата не нужна — только таблица «Переход 4.5.3 → 2025.12» из теории. Ниже 13 строк из бэкапа аппарата на 4.5.3 (учебный пример, собран вручную). Для каждой строки запиши одно из четырёх решений и, где нужно, новую строку для 2025.12:
+- **как есть**
+- **переименовать**
+- **пересчитать**
+- **не переносить** (с причиной)
+Затем посчитай, сколько строк при вставке блока целиком дали бы `INVALID NAME` и сколько молча получили бы другой смысл.
 
 | № | Строка из `diff all` на 4.5.3 |
 |---|---|
@@ -363,7 +396,11 @@ diff all
 | 12 | как есть | `set failsafe_delay = 10` |
 | 13 | не переносить: параметр удалён | — |
 
-Частые неверные ответы: строка 1 оставлена как есть — тогда базовый D станет 44 вместо 33, и это главная ловушка перехода; строка 6 перенесена числом 50 — посадка по failsafe длилась бы 50 с вместо 5; строка 3 отнесена к `INVALID NAME` — имя `iterm_windup` существует, поэтому CLI примет её молча; строка 11 записана как `serial UART2 …` — номера портов считаются с нуля, 2 — это UART3.
+Частые неверные ответы:
+- строка 1 оставлена как есть — тогда базовый D станет 44 вместо 33, и это главная ловушка перехода
+- строка 6 перенесена числом 50 — посадка по failsafe длилась бы 50 с вместо 5
+- строка 3 отнесена к `INVALID NAME` — имя `iterm_windup` существует, поэтому CLI примет её молча
+- строка 11 записана как `serial UART2 …` — номера портов считаются с нуля, 2 — это UART3
 
 ## diagnostics
 - **Симптом:** Конфигуратор не видит контроллер, порт не появляется
@@ -407,7 +444,7 @@ diff all
 - Betaflight Configurator — GitHub Releases | https://github.com/betaflight/betaflight-configurator/releases | primary | A
 - Betaflight FAQ — How to Start | https://www.betaflight.com/docs/wiki/guides/current/FAQ | primary | A
 - Betaflight Advanced Guide — iFlight | https://help.iflight-rc.eu/en-US/betaflight-advanced-guide-951396 | secondary | B
-- GPS Rescue 4.5 — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/gps-rescue-v4-5 | primary | A
+- GPS Rescue (4.4 and later) — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/GPS-Rescue | primary | A
 - Betaflight — Arming sequence and safety (arming flags) | https://www.betaflight.com/docs/wiki/guides/current/Arming-Sequence-And-Safety | secondary | B
 - Joshua Bardwell — Betaflight Setup Tutorial | https://www.youtube.com/watch?v=xSzO6HP6yzs | secondary | B
 

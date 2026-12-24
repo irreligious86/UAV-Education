@@ -22,7 +22,7 @@ related:
   - bf-modes-osd
 next: []
 source: i18n/en/content/link/link-vtx.md
-source_hash: 705d037b208d
+source_hash: fa8a8f183d5c
 ---
 
 ## summary
@@ -42,8 +42,15 @@ vtxtable powerlevels 3
 vtxtable powervalues 14 20 26
 vtxtable powerlabels 25 100 400
 ```
+**Що це за блок.** Скорочений приклад, щоб прочитати синтаксис, а не таблиця для вставлення: він оголошує 5 бендів, але показує лише 2 рядки `band`. Кожен рядок — команда CLI Betaflight; повна таблиця вводиться у вкладці CLI в Betaflight Configurator, із `save` наприкінці, або завантажується на вкладці Video Transmitter. Перші два рядки задають розмір таблиці: скільки бендів і скільки каналів у кожному. Кожен рядок `band` заповнює один бенд, його поля перелічено нижче. Останні три рядки описують потужність: скільки рівнів, яке значення йде у VTX для кожного рівня і який підпис для нього показує OSD.
 
-Поля рядка band: номер, ім'я, літера, режим, вісім частот. Частота `0` блокує канал.
+Поля рядка band:
+- номер
+- ім'я
+- літера
+- режим
+- вісім частот
+Частота `0` блокує канал.
 
 ### FACTORY проти CUSTOM
 - FACTORY: Betaflight надсилає VTX номер бенду й каналу, VTX використовує свою вбудовану таблицю. Частоти в таблиці FC потрібні лише для відображення — тому вони мусять збігатися з реальною таблицею VTX.
@@ -76,7 +83,10 @@ vtxtable powerlabels 25 100 400
 - **SmartAudio** (TBS, версії 1/2/2.1): один провід TX-пін FC → VTX, 4800 бод, інверсія не потрібна, але частині VTX потрібна підтяжка (Betaflight завжди надсилає 2 стоп-біти); версії ламають сумісність — у CLI `vtx_info` показує, що VTX відповів.
 - **IRC Tramp**: теж один провід, свої команди, завжди CUSTOM-частоти.
 - **MSP** (цифрові системи через MSP DisplayPort): VTX-налаштування йдуть тим самим UART, що й OSD; таблиця будується за тим, що повідомляє air unit.
-Перевірка: CLI `get vtx` → `vtx_band/channel/power/freq`; `vtx_info` → що повідомив пристрій; `vtxtable` → таблиця.
+Перевірка:
+- CLI `get vtx` → `vtx_band/channel/power/freq`
+- `vtx_info` → що повідомив пристрій
+- `vtxtable` → таблиця
 
 ### VTX в INAV 9.1: що інакше, ніж вище
 Усе сказане про `vtxtable` до INAV не стосується: такої команди в INAV немає, бенди (1 A, 2 B, 3 E, 4 F, 5 Race) і канали 1–8 зашито в прошивку (`settings.yaml`, `drivers/vtx_common.h` 9.1.0). Правило переходу «хочу N мВт» → налаштування:
@@ -130,6 +140,7 @@ set vtx_power = 1
 set vtx_low_power_disarm = ON
 save
 ```
+**Куди це вводити.** У вкладку CLI в Betaflight Configurator, польотник підключено по USB; по одному рядку, після кожного Enter. `get vtx` нічого не змінює: він друкує всі налаштування, в імені яких є `vtx`, та їхні поточні значення, тож спочатку запиши їх. Числа в рядках `set` — це позиції у твоїй `vtxtable`, а не мегагерци й не мілівати: бенд 4, канал 1 і рівень потужності 1 тут — приклад, а ти вводиш бенд і канал, які знайшов у кроці 1. `save` зберігає значення й перезавантажує польотник. Новий канал доходить до VTX, лише коли VTX має живлення: якщо для цього треба підключити акумулятор, спочатку зніми пропелери й виконай пункт 0 кроку 1 (антена прикручена, pit mode або мінімальна потужність); результат перевіряється в кроці 3 за OSD або окулярами.
 
 `ON` у прикладі — для польотів групою; одному на полі — `UNTIL_FIRST_ARM` (правило в теорії). Відеоприймач (окуляри, наземка) перемкни на ту саму частоту. Для цифрових систем (Walksnail, DJI, HDZero) канал змінюється в їхньому меню, логіка вибору та сама.
 
@@ -180,7 +191,7 @@ save
 
 ## references
 - VTX — Betaflight Development Docs | https://betaflight.com/docs/wiki/guides/current/VTX | primary | A
-- VTX Tables — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/vtx-tables | primary | A
+- VTX Tables — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/VTX | primary | A
 - How to Setup VTX Table in Betaflight — Oscar Liang | https://oscarliang.com/smartaudio-tramp-vtx-control-vtxtables/ | secondary | B
 - 5.8GHz FPV Channels & Frequency Chart (IMD: 2 × f1 − f2, example F2/F4/F6) — Oscar Liang | https://oscarliang.com/fpv-channels/ | secondary | B
 

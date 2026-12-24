@@ -1,10 +1,10 @@
 # Черновики контента
 
-Имена файлов = **`id` статьи** в `index.html` и в **`data/content-manifest.json`** (см. `PROJECT-DIRECTIVES.md`, §6).
+Имена файлов = **`id` статьи** в **`data/content-manifest.json`** (страница модуля — `m/<id>.html`). Что где лежит в репозитории — **`ARCHITECTURE.md`**.
 
 **Шаблон нового модуля:** **`article-template.md`** в этой папке.
 
-Подкаталоги: `betaflight/`, `inav/`, `ardupilot/`, `px4/`, `companion/`, `tools/`.  
+Подкаталоги: по одному на раздел курса (`content/<раздел>/<id>.md`), плюс `quiz/`, `tasks/`, `pages/`, `notes/`; полный список — `ARCHITECTURE.md`.  
 Обзоры secondary (Oscar Liang, Bardwell и т.д.) — в теле статьи в секции **`notes`** или в HTML как `.article-notes` (не копировать чужие тексты).
 
 ## Пайплайн (этап 12)
@@ -18,9 +18,9 @@
 7. Только проверка — `python scripts/validate_content.py`. То же самое выполняет CI на каждый push.
 
 
-**Важно:** `index.html`, `m/`, `ref/`, `pages/`, `api/` генерируются целиком — руками их не правят. Ручные страницы (чек-листы, сравнение, ресурсы) живут в `content/pages/*.html`; глоссарий — `data/glossary.json` (у каждого модуля минимум один термин — валидатор проверяет); журнал фейлов собирается из секций `## diagnostics` автоматически.
+**Важно:** сайт (`index.html`, `m/`, `ref/`, `pages/`, `api/`, `en/`, `uk/` и другие каталоги из списка генерируемых в `ARCHITECTURE.md`) генерируется целиком — руками его не правят. Ручные страницы (чек-листы, сравнение, ресурсы) живут в `content/pages/*.html`; глоссарий — `data/glossary.json` (у каждого модуля минимум один термин — валидатор проверяет); журнал фейлов собирается из секций `## diagnostics` автоматически.
 
-Строка в Changelog — **`PROJECT-DIRECTIVES.md`**.
+Строка в Changelog больше не ведётся: `PROJECT-DIRECTIVES.md` в архиве (`archive/plans-2026-12/`), история — в git.
 
 ## Tables
 

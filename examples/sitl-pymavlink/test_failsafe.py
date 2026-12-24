@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """RC-failsafe test for ArduPilot SITL: exit 0 if the vehicle switches to RTL/LAND within 5 s
-of simulated RC loss, exit 1 otherwise. Intended for CI."""
+of simulated RC loss, exit 1 otherwise. Intended for CI.
+SITL only: never point this script at a real flight controller, it arms and takes off by itself."""
 import argparse, sys, time
 from pymavlink import mavutil
 

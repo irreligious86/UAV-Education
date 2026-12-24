@@ -102,10 +102,27 @@ Configurator 10.10 also **hides tabs** based on the option list: GPS, LED Strip,
 {{lesson:bf-cli|How to save `diff all`, read `dump` and automate CLI checks — covered there in detail.}}
 
 ### What is not in the build is not anywhere
-The main risk of a custom build is that the errors are silent. A `USE_*` flag removes code entirely: settings, CLI commands, OSD elements, modes. The firmware still boots and flies; the feature is simply not there. The most insidious part is the value tables: the protocol names in `serialrx_provider` and `motor_pwm_protocol` are the same for all builds. So `set serialrx_provider = CRSF` and `set motor_pwm_protocol = DSHOT600` are accepted without an error even in a build without CRSF or DShot, while the receiver and the motors stay silent, and that looks like a wiring fault (`bf-ports`). What disappears completely is the subsystem's settings (`dshot_bidir`, `gps_*`) and commands (`servo`, `smix`, `led`, `gpspassthrough`). If the build does not fit, the GNU ld linker reports that the `FLASH1` region overflowed by N bytes; the usage of each region is printed by `-Wl,--print-memory-usage` (`Makefile:295`).
+The main risk of a custom build is that the errors are silent. A `USE_*` flag removes code entirely:
+- settings
+- CLI commands
+- OSD elements
+- modes
+The firmware still boots and flies; the feature is simply not there. The most insidious part is the value tables: the protocol names in `serialrx_provider` and `motor_pwm_protocol` are the same for all builds. So `set serialrx_provider = CRSF` and `set motor_pwm_protocol = DSHOT600` are accepted without an error even in a build without CRSF or DShot, while the receiver and the motors stay silent, and that looks like a wiring fault (`bf-ports`). What disappears completely is the subsystem's settings (`dshot_bidir`, `gps_*`) and commands (`servo`, `smix`, `led`, `gpspassthrough`). If the build does not fit, the GNU ld linker reports that the `FLASH1` region overflowed by N bytes; the usage of each region is printed by `-Wl,--print-memory-usage` (`Makefile:295`).
 
 ### Restoring the config after changing the build
-`diff all` is structured like this (`cli.c:6197–6376`): the version line, `batch start`, `defaults nosave` (a reset to defaults), then `board_name`, `manufacturer_id`, `resource`, `feature`, `serial`, `set` lines by section, the profiles and `save` at the end. While a batch is running, **any** error marks the whole batch. A line with a nonexistent setting gives `INVALID NAME`, a missing command gives `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Then the `save` at the end saves nothing and prints:
+`diff all` is structured like this (`cli.c:6197–6376`):
+1. the version line
+2. `batch start`
+3. `defaults nosave` (a reset to defaults)
+4. then `board_name`
+5. `manufacturer_id`
+6. `resource`
+7. `feature`
+8. `serial`
+9. `set` lines by section
+10. the profiles
+11. `save` at the end
+While a batch is running, **any** error marks the whole batch. A line with a nonexistent setting gives `INVALID NAME`, a missing command gives `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`. Then the `save` at the end saves nothing and prints:
 
 - `###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING###`
 - `###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###`
@@ -175,7 +192,7 @@ The checklist goes into the aircraft log together with the commit hash and the `
 ## practice
 > **Lab card**
 > - **Goal:** predict which lines of an old `diff all` a reduced build accepts and whether the config is saved, calculate the flash budget and confirm on hardware that the disabled subsystem is gone
-> - **Equipment and software:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, the `bf-custom.lab.py` lab (the `cli.c` 4.5.3 logic); your board on the bench, git
+> - **Equipment and software:** Betaflight Cloud Build (Firmware Flasher), ArduPilot `waf`, the script `examples/bf-custom/lab.py` (the `cli.c` 4.5.3 logic) and the Betaflight 4.5.3 source; your board on the bench, git
 > - **Input data:** ten lines of an old 4.5.3 `diff all` for an F405 (with GPS, a strip, DShot) and a build without `GPS`, `LED_STRIP` and `SERVOS`; `FLASH1` sizes: 480 KB on the F411, 992 KB on the F405
 > - **Steps:** 1: exercise without hardware (moving a `diff all`); 2: flash budget calculation; 3 on hardware: two builds on the board on the bench, propellers off
 > - **Expected result:** a prediction for every line; the flash fill calculation; the sizes of the two builds; `version`/`status` output with the BUILD KEY; proof the subsystem is gone; the build configuration in git
@@ -203,18 +220,50 @@ ls build/MatekF405-Wing/bin/             # arduplane.apj / .bin / .hex
 Disabling a feature: add a line of the form `define AP_<FEATURE>_ENABLED 0` to the board's `hwdef.dat` (or to a separate extra hwdef file), rebuild, and check the size in the build output. For a first attempt the Custom Firmware Builder on the website is easier.
 
 ### Step 1. An exercise without hardware: moving a `diff all` into another build
-The situation. An F405 had a 4.5.3 cloud build with GPS, an LED strip, DShot and analog OSD. The GPS was removed, the strip and the servos too, and new firmware was built without `GPS`, `LED_STRIP` and `SERVOS`. The old `diff all` is pasted into the new build; among other things it has these lines: `feature GPS`, `feature LED_STRIP`, `led 0 0,0::C:0`, `set serialrx_provider = CRSF`, `set motor_pwm_protocol = DSHOT600`, `set dshot_bidir = ON`, `set gps_provider = UBLOX`, `set gps_rescue_min_sats = 7`, `set ledstrip_profile = STATUS`, `set osd_vbat_pos = 2401`, and `save` at the end.
+The situation. An F405 had a 4.5.3 cloud build with GPS, an LED strip, DShot and analog OSD. The GPS was removed, the strip and the servos too, and new firmware was built without `GPS`, `LED_STRIP` and `SERVOS`. The old `diff all` is pasted into the new build; among other things it has these lines:
+- `feature GPS`
+- `feature LED_STRIP`
+- `led 0 0,0::C:0`
+- `set serialrx_provider = CRSF`
+- `set motor_pwm_protocol = DSHOT600`
+- `set dshot_bidir = ON`
+- `set gps_provider = UBLOX`
+- `set gps_rescue_min_sats = 7`
+- `set ledstrip_profile = STATUS`
+- `set osd_vbat_pos = 2401`
+- `save` at the end
 
-Predict for every line: accepted, `unavailable`, `INVALID NAME` or `UNKNOWN COMMAND`, and whether the config will be saved. Then check against the lab: `bf-custom.lab.py` repeats the `cliGet`/`cliSet`/`cliFeature`/batch logic from `cli.c` of 4.5.3. The script output for the new build:
+Predict for every line: accepted, `unavailable`, `INVALID NAME` or `UNKNOWN COMMAND`, and whether the config will be saved. Then check your prediction with the script.
 
-- `feature GPS` → `unavailable` (no error), `feature LED_STRIP` → `Enabled LED_STRIP` (silently, although there is no strip code);
-- `led …` → `###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###`;
-- `gps_provider`, `gps_rescue_min_sats`, `ledstrip_profile` → `###ERROR IN set: INVALID NAME: …###`;
-- `serialrx_provider`, `motor_pwm_protocol`, `dshot_bidir`, `osd_vbat_pos` → `… set to …`;
-- the result: 6 errors (four in the lines and two in the `save` reply), saved: `False`; after a second manual `save`, `True`.
+**How to repeat it.** The script is in the course repository: `examples/bf-custom/lab.py`. It is a Python program that plays your lines through the rules of `cli.c` 4.5.3. It does not guess what the build contains: it reads the command table, the settings and their value lists from the Betaflight 4.5.3 source, drops what the preprocessor drops in a build without `GPS`, `LED_STRIP` and `SERVOS`, and answers every line the way the CLI would. You need only Python 3 (nothing to install) and the source of the same version: `git clone --depth 1 --branch 4.5.3 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5.3` (about 170 MB, nothing to build). From the folder that holds `examples/`, run `python3 -I examples/bf-custom/lab.py ~/src/betaflight-4.5.3`. With no other arguments the script takes the ten lines above in the frame `diff all` gives them: `batch start` first, `save` at the end, and one more `save` that you type by hand. Section 1 of the output:
+
+```text
+== 1. old diff into a build without GPS, LED_STRIP, SERVOS
+   also off with them: GPS_LAP_TIMER, GPS_NMEA, GPS_PLUS_CODES, GPS_RESCUE, GPS_UBLOX, LED_STRIP_STATUS_MODE
+batch start                        -> Command batch started
+feature GPS                        -> unavailable
+feature LED_STRIP                  -> Enabled LED_STRIP
+led 0 0,0::C:0                     -> ###ERROR IN input: UNKNOWN COMMAND, TRY 'HELP'###   [command not in this build]
+set serialrx_provider = CRSF       -> serialrx_provider set to CRSF
+set motor_pwm_protocol = DSHOT600  -> motor_pwm_protocol set to DSHOT600
+set dshot_bidir = ON               -> dshot_bidir set to ON
+set gps_provider = UBLOX           -> ###ERROR IN set: INVALID NAME: gps_provider = UBLOX###   [not in this build]
+set gps_rescue_min_sats = 7        -> ###ERROR IN set: INVALID NAME: gps_rescue_min_sats = 7###   [not in this build]
+set ledstrip_profile = STATUS      -> ###ERROR IN set: INVALID NAME: ledstrip_profile = STATUS###   [not in this build]
+set osd_vbat_pos = 2401            -> osd_vbat_pos set to 2401
+save                               -> ###ERROR IN save: ERRORS WERE DETECTED - PLEASE REVIEW BEFORE CONTINUING###
+                                      ###ERROR IN save: PLEASE FIX ERRORS THEN 'SAVE'###
+                                      saved: False
+save                               -> # saving
+                                      Rebooting
+                                      saved: True
+errors: 6, applied in memory: 5 lines
+```
+
+How to read it. On the left is your line, on the right the CLI's answer; in square brackets the script says why a line failed. The second line of the output lists the options that went together with the removed ones: without `GPS` there is no `GPS_RESCUE`, without `LED_STRIP` there is no `LED_STRIP_STATUS_MODE`, and that is exactly what the `led` command needs. `feature GPS` answers `unavailable` without an error, while `feature LED_STRIP` is enabled silently although the build has no strip code: `cliFeature` in 4.5.3 checks only GPS and RANGEFINDER. The `led` command, the GPS settings and `ledstrip_profile` are gone from the build, and every such line sets the batch error flag. So the first `save` refuses with two more errors (6 in total): `saved: False`; the five accepted lines are applied in memory all the same, and the second `save` writes them: `saved: True`. Next, compare the output with your prediction. For your own build, run the script with `--without` and its options (`--without GPS OSD_SD`) and `--diff` with a file of your lines.
 
 ### Step 2. The flash budget
-The same lab calculates the room for the main code (the `FLASH1` region): 480 KB on the F411, 992 KB on the F405. A 450 KB firmware on an F411 takes 93.8 % of `FLASH1` with 30 KB free: it passes the course guideline (a margin ≥ 5 %, 24 KB). 470 KB is 97.9 % with 10 KB free: it builds, but the guideline is not met. 490 KB does not fit: the linker will report a `FLASH1` overflow of 10 KB. Start removing with what is not on board: the second OSD type, extra receiver and telemetry protocols.
+Section 2 of the same output is the room for the main code (the `FLASH1` region); the script reads its size from the linker scripts `src/link/stm32_flash_f411.ld` and `stm32_flash_f405.ld`: 480 KB on the F411, 992 KB on the F405. A 450 KB firmware on an F411 takes 93.8 % of `FLASH1` with 30 KB free: it passes the course guideline (a margin ≥ 5 %, 24 KB). 470 KB is 97.9 % with 10 KB free: it builds, but the guideline is not met. 490 KB does not fit: the linker will report a `FLASH1` overflow of 10 KB. Start removing with what is not on board: the second OSD type, extra receiver and telemetry protocols.
 
 ### Step 3. A lab on hardware
 Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps; only the CLI and the tabs are checked.
