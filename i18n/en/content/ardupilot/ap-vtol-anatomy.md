@@ -212,6 +212,8 @@ Start SITL and read the parameters (through MAVProxy `param show`, a ground stat
   Q_M_THST_HOVER   0.35
 ```
 
+**What this block is.** Lines picked from the parameter list of the running simulator, not commands to type. To get them yourself, start `sim_vehicle.py -v ArduPlane -f quadplane` as in `ap-sitl` and wait for the MAVProxy prompt (the mode name, `MANUAL>`). There `param show Q_ENABLE` prints one parameter, and `param show SERVO*_FUNCTION` prints the function of every output at once. The left column is the parameter name, the right one its value.
+
 `quadplane.parm` does not set a single `SERVOn_FUNCTION`, yet outputs 5–8 have 33–36 (Motor1–Motor4): `setup_default_channels(4)` assigned them for the Quad frame. Output 3 is the cruise throttle (70), and it belongs to the plane half. Note for yourself which outputs of your aircraft were free (function 0) before `Q_ENABLE`: that is exactly where the motors will land.
 
 Notice the pair `AIRSPEED_MIN = 13` and `Q_ASSIST_SPEED = 18`: in SITL assistance comes on above the minimum airspeed. That is a deliberate setting of the test aircraft, but on your aircraft it would mean that the transition completes not at 13 but at 18 m/s, which you can see in the practice of `ap-vtol-modes`.
@@ -226,6 +228,8 @@ names = [n for g in d.values() for n in g]
 for pre in ("Q_A_", "Q_P_", "Q_M_", "Q_TILT_", "Q_TAILSIT_", "Q_ASSIST_", "RLL_RATE_", "TECS_"):
     print(pre, sum(n.startswith(pre) for n in names))
 ```
+
+**How to run it.** Save the block as `prefix_count.py` in a folder of your own, for example `uav-labs`; only Python 3 is needed. The file it reads is the list of all ArduPlane 4.7.2 parameters with their descriptions, in JSON form. Make it yourself from the ArduPilot source you downloaded in `ap-sitl`. In the ArduPilot folder type `git checkout Plane-4.7.2`, then `python3 Tools/autotest/param_metadata/param_parse.py --vehicle ArduPlane --format json`: it writes `apm.pdef.json` there, and nothing has to be built. Afterwards `git checkout Copter-4.7.3` returns you to the version from `ap-sitl`. If Python answers `No module named 'lxml'`, install that library first: `python3 -m pip install lxml`. Copy the file next to the script as `plane-4.7.2.pdef.json` and type `python3 prefix_count.py plane-4.7.2.pdef.json` (on Windows, `py` in place of `python3`). The short script prints eight lines, each a prefix and the number of parameters that start with it; the first line and the example names in the block below come from the full version.
 
 ```text
 all parameters: 5722, Q_*: 231
@@ -266,6 +270,8 @@ RTL_AUTOLAND,1
 Q_RTL_MODE,1
 SCHED_LOOP_RATE,300
 ```
+
+**What this block is.** Eight lines of a parameter file in the form `NAME,VALUE`, the form in which a ground station saves parameters to a file (in Mission Planner, the “Save to file” button of the full parameter list). The fragment was put together by hand for this exercise: read it on paper, and do not load it into an aircraft or into SITL.
 
 Find the three entries that will keep the aircraft from arming or make it dangerous on the bench, and the one that will simply not be applied.
 
