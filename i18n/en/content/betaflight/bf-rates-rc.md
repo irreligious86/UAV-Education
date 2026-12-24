@@ -288,7 +288,7 @@ The settings from the 4.3 Tuning Notes: for 500 Hz `feedforward_smooth_factor` 6
 > - **Safety:** props off until item 4; a `rxrange` stop outside 885…2115 means failsafe after 300 ms, so set the radio limits back to 100 %; for the flight, a field with a 50 × 50 m margin and nobody inside, ACRO, from 5 m up; switch profiles in level flight; abort (switch back to position 1) if the aircraft does not hold level, LQ is below 70 % or a flip does not exit level
 
 ### Step 1. A port of the formulas and a rate converter
-The rate functions are ported from `fc/rc.c` 4.5 line by line; the formula did not change in 2025.12 (the diff of the `apply*Rates()` functions between 4.5.3 and 2025.12.5 is empty). The converter keeps the center (the slope at zero) and the maximum of the target Actual profile. It finds the remaining shape parameter (expo for Betaflight and Quick) by a search over 0…100, minimizing the RMS difference over 101 stick points. The values are rounded to integers, as the firmware stores them. The full script is 189 lines; the core is below:
+The rate functions are ported from `fc/rc.c` 4.5 line by line; the formula did not change in 2025.12 (the diff of the `apply*Rates()` functions between 4.5.3 and 2025.12.5 is empty). The converter keeps the center (the slope at zero) and the maximum of the target Actual profile. It finds the remaining shape parameter (expo for Betaflight and Quick) by a search over 0…100, minimizing the RMS difference over 101 stick points. The values are rounded to integers, as the firmware stores them. The full script is `examples/bf-rates-rc/rates_lab.py`; the core is below:
 
 ```python
 def bf_rates(x, rc_rate, srate, expo):            # applyBetaflightRates
@@ -329,7 +329,9 @@ def quick_rates(x, rc_rate, srate, expo, rc_expo=False):   # applyQuickRates
 
 **How to use this block.** It is a part of the script, so on its own it prints nothing: these are three functions, one for each rate model. `x` is the stick position from −1 to 1, the next three numbers are the settings of the profile, and the result is the rotation rate in deg/s. To try them, save the block as `rates_core.py` in any folder, add the line `print(actual_rates(0.5, 20, 67, 54))` at the end, with no spaces in front, and type `python3 rates_core.py` in a terminal in that folder (on Windows, `py rates_core.py`). Only Python 3 is needed. It prints about 158, the same as the `0.50` row of the `ACTUAL` column below. `bf_rates(0.5, 101, 70, 1)` and `quick_rates(0.5, 100, 67, 0)` both give about 154, the two columns next to it.
 
-The output of `python3 rates_lab.py`:
+**How to run the whole script.** `examples/bf-rates-rc/rates_lab.py` is in the course files (this lesson's “Lab files” button, or a `git clone` of the course) and does steps 1–3. It needs only Python 3: no packages, no flight controller. Open a terminal in the course folder, the one that holds `examples/`, and type the command from the next line (on Windows, `py` instead of `python3`). It takes a second, prints the three blocks below one after another and saves nothing. The result is the same on every computer, so if a line differs from the lesson, the file was changed.
+
+The output of `python3 examples/bf-rates-rc/rates_lab.py`:
 ```
 == default 4.5 profile: ACTUAL 7/67/0 ==
 centre 71 deg/s, max 670 deg/s, 50% stick 185 deg/s
@@ -375,24 +377,24 @@ The stick goes sharply from center to stop (the setpoint 0 → 670 °/s) at the 
 ```
 == RC smoothing (rc_smoothing_auto_factor = 30), step 0 -> 670 deg/s, PID loop 8 kHz ==
 link        rx_Hz  cutoff_Hz  t50_ms  t90_ms  | OFF: t50  ripple ON  ripple OFF
-CRSF 50        50        18    22.0    34.1  |     10.0      1.36      161.0
+CRSF 50        50        18    22.0    34.1  |     10.0      1.35      160.0
 ELRS 150      150        56     7.2    11.2  |      3.4      1.37       54.0
-ELRS 250      250        93     4.2     6.8  |      2.0      1.36       33.0
-ELRS 500      500       187     2.1     3.5  |      1.0      1.33       17.0
-ELRS F1000   1000       375     1.0     1.8  |      0.5      1.29        9.0
+ELRS 250      250        93     4.2     6.8  |      2.0      1.34       32.0
+ELRS 500      500       187     2.1     3.5  |      1.0      1.30       16.0
+ELRS F1000   1000       375     1.0     1.8  |      0.5      1.24        8.0
 
 auto_factor sweep at ELRS 250 Hz:
-factor   0: cutoff 375 Hz, t50   2.5 ms, t90   3.3 ms, ripple 4.13
-factor  10: cutoff 187 Hz, t50   3.1 ms, t90   4.5 ms, ripple 2.28
-factor  30: cutoff  93 Hz, t50   4.2 ms, t90   6.8 ms, ripple 1.36
-factor  60: cutoff  53 Hz, t50   6.1 ms, t90  10.2 ms, ripple 1.10
+factor   0: cutoff 375 Hz, t50   2.5 ms, t90   3.2 ms, ripple 4.00
+factor  10: cutoff 187 Hz, t50   3.1 ms, t90   4.5 ms, ripple 2.21
+factor  30: cutoff  93 Hz, t50   4.2 ms, t90   6.8 ms, ripple 1.34
+factor  60: cutoff  53 Hz, t50   6.1 ms, t90  10.2 ms, ripple 1.09
 factor  90: cutoff  37 Hz, t50   7.9 ms, t90  13.9 ms, ripple 1.04
 factor 120: cutoff  28 Hz, t50   9.8 ms, t90  17.6 ms, ripple 1.02
 ```
 
 **How to read it.** In the first table each row is one link. `cutoff_Hz` is the filter setting that the auto mode chooses, `t50_ms` and `t90_ms` are the times after which the setpoint has covered 50 % and 90 % of the step (the delay you feel), and `ripple` is the stepping, where 1 is ideal. To the right of the bar are the same numbers with smoothing switched off. The second list keeps the link and changes only `rc_smoothing_auto_factor`: going down the list, the ripple falls and the delay grows.
 
-The auto mode keeps the stepping constant (≈ 1.3–1.4 at factor 30) and makes the delay proportional to the packet period: going from 50 to 500 Hz cuts the time to 50 % from 22 to 2.1 ms. Without smoothing the delay is half as long, but the setpoint derivative is 9–161 times the norm, which sends impulses into D and FF. Factor 120 at 250 Hz gives 9.8 ms: that is the price of “cinematic” smoothness.
+The auto mode keeps the stepping constant (≈ 1.2–1.4 at factor 30) and makes the delay proportional to the packet period: going from 50 to 500 Hz cuts the time to 50 % from 22 to 2.1 ms. Without smoothing the delay is half as long, but the setpoint derivative is 8–160 times the norm, which sends impulses into D and FF. Factor 120 at 250 Hz gives 9.8 ms: that is the price of “cinematic” smoothness.
 
 {{diagram:chart-bf-rc-smoothing-step|Auto smoothing with factor 30 (a cutoff of 0.375·f_rx) leaves the delay proportional to the packet period: to 50 % of the step in 22 ms at 50 Hz, 7.2 ms at 150 Hz, 2.1 ms at 500 Hz and 1.0 ms at F1000. An unsmoothed step at 50 Hz arrives earlier, but all at once.}}
 
@@ -427,7 +429,7 @@ CLIP : 50% / 80% / 80%
 The same slow movement (half travel in 0.5 s) leaves 27 % of FF on F1000 and 100 % at 50 Hz. A high rate with the default jitter 7 makes smooth movements “softer”, and that is not a tuning mistake. The throttle curve confirms the theory for 4.5: `thr_mid` 40 without expo would give a straight line, while with expo 50 the 40 % point became fixed (1400), and the throttle around it flattened.
 
 ### Step 4. Feedforward 4.5.3 in Python and `debug_mode = FEEDFORWARD`
-The script `ff_lab.py` (228 lines) ports `applyActualRates` and `calculateFeedforward()` from `fc/rc.c` 4.5.3 line by line, with the coefficients from `pid_init.c:414–424`. The simplifications:
+The script `examples/bf-rates-rc/ff_lab.py` ports `applyActualRates` and `calculateFeedforward()` from `fc/rc.c` 4.5.3 line by line, with the coefficients from `pid_init.c:414–424`. The simplifications:
 - one axis (roll)
 - `rcCommand` is a smooth ramp (real CRSF is quantized in steps of ≈ 0.62 µs)
 - the RC smoothing PT3 at the output is not modeled
@@ -468,9 +470,9 @@ def step(self, rc_command, setpoint, deflection_abs, interval_us):
     return ff
 ```
 
-**What this block is.** The heart of the script, to be read and not run: it is one method cut out of a class, so without the rest Python gives an error. It is called once for every packet from the receiver. From top to bottom it measures how fast the setpoint changes, handles packets that repeat the previous one, smooths the speed, adds boost, and at the end applies averaging, jitter reduction and the limit near the maximum rate. If you do not program, skip it: the output below and its analysis are enough to do the step.
+**What this block is.** The heart of the script, to be read and not run: it is one method cut out of a class, so without the rest Python gives an error. The whole class is in `examples/bf-rates-rc/ff_lab.py`, in the same folder as the script of step 1. It is called once for every packet from the receiver. From top to bottom it measures how fast the setpoint changes, handles packets that repeat the previous one, smooths the speed, adds boost, and at the end applies averaging, jitter reduction and the limit near the maximum rate. If you do not program, skip it: the output below and its analysis are enough to do the step.
 
-The output of `python3 ff_lab.py`. Sections 1 (the Actual table) and 5 (the smoothing τ) are omitted, and their numbers are given in the theory; in section 4 the lines for 52–60 ms, where all FF values are 0, are omitted:
+The output of `python3 examples/bf-rates-rc/ff_lab.py`, started the same way as the script of step 1. Sections 1 (the Actual table) and 5 (the smoothing τ) are omitted, and their numbers are given in the theory; in section 4 the lines for 52–60 ms, where all FF values are 0, are omitted:
 ```
 == 2. jitter attenuator (4.5.3), stick ramp 1500 rcCommand/s, read at x = 0.5 ==
 Kf = 0.013754 * f_roll/100 = 0.01650 (f_roll = 120)
@@ -511,9 +513,9 @@ jitter factor sweep at 500 Hz (delta 3.0/packet):
     40       670              0     40500           0       11250  [6700, 2925, 4050, 0]   [100, 670, 670, 0]
     44       670              0     29250           0           0  [6700, 2925, 2925, 0]   [100, 670, 670, 0]
     48       670              0         0           0           0  [6700, 0, 0, 0]         [0, 670, 670, 0]
-  lim90_b15: peak FF_raw  29430, FF at setpoint 670 =    0, F_term peak 485.7
-  lim0_b15 : peak FF_raw  40500, FF at setpoint 670 = 29250, F_term peak 668.4
-  lim90_b0 : peak FF_raw  20700, FF at setpoint 670 =    0, F_term peak 341.6
+  lim90_b15: peak FF_raw  29430, FF one packet after the stop =     0, F_term peak 485.7
+  lim0_b15 : peak FF_raw  40500, FF one packet after the stop = 29250, F_term peak 668.4
+  lim90_b0 : peak FF_raw  20700, FF one packet after the stop =     0, F_term peak 341.6
 
 == 6. RX-rate estimator 4.5.3 (rc.c:370-452), telemetry slot every 8th packet ==
    50 Hz: first cutoff  15 Hz at   1040 ms, within 1 Hz of final 18 Hz at   1680 ms after power-up
