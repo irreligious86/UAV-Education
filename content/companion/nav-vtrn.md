@@ -22,7 +22,7 @@ related:
 next:
   - per-mapping
 source: i18n/en/content/companion/nav-vtrn.md
-source_hash: 3137be0b8dc2
+source_hash: 1e32d68c59d9
 ---
 
 ## summary
@@ -71,7 +71,7 @@ VIO (per-visual-nav) берёт масштаб из акселерометра, 
 | Вычислитель | в стенде на x86: VO 13 мс, привязка 22–107 мс, вся карта 248 мс | привязка в отдельном потоке, учёт задержки |
 
 ### Как привязка входит в автопилот
-**ArduPilot, путь 1 — `GPS_INPUT` (#232).** Companion притворяется приёмником: `GPS2_TYPE = 14` (MAVLink), `gps_id = 1`. Поля: `lat/lon` (degE7), `fix_type` 3, `hdop`, `satellites_visible`, `vn/ve`, `horiz_accuracy`, `speed_accuracy`; ненужное отключается в `ignore_flags`. По исходникам 4.6.3:
+**ArduPilot, путь 1 — `GPS_INPUT` (#232).** Companion притворяется приёмником: `GPS2_TYPE = 14` (MAVLink), `gps_id = 1`. Поля: `lat/lon` (degE7), `fix_type` 3, `hdop`, `satellites_visible`, `vn/ve`, `horiz_accuracy`, `speed_accuracy`; ненужное отключается в `ignore_flags`. По исходникам 4.7.3 (так же, как в 4.6.3, на которой записана лабораторная):
 - `horiz_accuracy` становится шумом измерения EKF3, ограниченным снизу `EK3_POSNE_M_NSE` (0.5 м) и сверху 100 м — честная σ реально меняет вес привязки;
 - приёмник «здоров» при среднем интервале < 215 мс: **слать нужно ≥ 5 Гц**, иначе `PreArm: GPS 2: not healthy`;
 - арминг требует 3D fix от каждого настроенного приёмника и расхождения между ними < 50 м;
