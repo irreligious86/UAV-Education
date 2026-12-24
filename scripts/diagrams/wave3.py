@@ -166,7 +166,7 @@ def build(D: dict) -> None:
     # ------------------------------------------------------------ bf-rpm-filter
     rpm = lin(2000, 12000)
     D["chart-rpm-harmonics"] = chart(
-        "viking10: гармоники моторов против нижней границы RPM-фильтра",
+        "Viking C: гармоники моторов против нижней границы RPM-фильтра",
         [dict(name="1×", xs=rpm, ys=[r / 60 for r in rpm], cls="a"),
          dict(name="2×", xs=rpm, ys=[2 * r / 60 for r in rpm], cls="a", dash=True),
          dict(name="3×", xs=rpm, ys=[3 * r / 60 for r in rpm], cls="m", dash=True)],
