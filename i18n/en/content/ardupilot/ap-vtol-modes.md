@@ -227,7 +227,7 @@ All outputs below are real SITL runs of ArduPlane 4.7.2 (`./waf plane`, `ardupla
     wait_until(lambda: False, 40, sample_every=1.0)
 ```
 
-**How to reproduce it.** The whole script is `examples/ap-vtol-modes/vtol_lab.py` in the course repository; the block above is a piece of its `transitions` scenario (steps 1–3). It needs pymavlink (`python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`) and your ArduPilot checkout with ArduPlane SITL built: `./waf configure --board sitl && ./waf plane` in its root, as in `ap-sitl`. In the folder that holds `examples/`: `mkdir run-vtol && cd run-vtol`, then `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. The last word picks the step:
+**How to reproduce it.** The whole script is `examples/ap-vtol-modes/vtol_lab.py` in the course repository; the block above is a piece of its `transitions` scenario (steps 1–3). It needs pymavlink (`python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`) and your ArduPilot checkout with ArduPlane SITL built: `./waf configure --board sitl && ./waf plane` in its root, as in `ap-sitl`. In the folder that holds `examples/`: `mkdir run-vtol && cd run-vtol`, then `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. Run `vtol_lab.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off. The last word picks the step:
 - `transitions` (steps 1–3)
 - `mission` (step 4)
 - `arspd-fail` and `arspd-control` (step 5, the main run and the control run)

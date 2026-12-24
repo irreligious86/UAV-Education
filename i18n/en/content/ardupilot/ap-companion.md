@@ -165,6 +165,8 @@ for _ in range(50):                          # 10 s at 5 Hz: forward 1 m/s in bo
     time.sleep(0.2)
 # stop sending -> after GUID_TIMEOUT (3 s default) the copter stops and hovers
 ```
+
+Run this example only against SITL: never give it the address of a real flight controller, because it arms and takes off.
 The full starter project (a square, a failsafe test, CI) is `examples/sitl-pymavlink` in the course repository. `GUID_TIMEOUT` = 3.0 s by default (range 0.1–5); the `GUID_OPTIONS` bits: 0 allows arming from the transmitter in GUIDED, 2 ignores pilot yaw, 6 uses waypoint navigation for position targets, 7 allows weathervaning.
 
 ### Worked example: "the vehicle does not move on a velocity command"
