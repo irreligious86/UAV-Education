@@ -19,7 +19,7 @@ related:
 next:
   - ros2-px4
 source: i18n/en/content/ros2/ros2-basics.md
-source_hash: 459bd46ae7a0
+source_hash: 544e9096a450
 ---
 
 ## summary
@@ -90,6 +90,8 @@ ros2 doctor --report | head -20
 
 ### Крок 2. Граф вручну
 У двох терміналах `ros2 run demo_nodes_py talker` і `listener`; подивись `ros2 node list`, `ros2 topic info -v /chatter`, `ros2 topic hz`. Потім опублікуй у топік з BEST_EFFORT (`ros2 topic pub --qos-reliability best_effort ...`) і підпишись RELIABLE (`ros2 topic echo --qos-reliability reliable ...`) — зв'язку немає. Зміни підписника на best_effort — зв'язок з'явився. Запиши вивід `topic info -v` в обох випадках.
+
+**Як отримати два термінали в одному контейнері.** Образ із кроку 1 зібрано на наборі ROS 2 `ros-base`, а пакета `demo_nodes_py` у цьому наборі немає. Встанови його в оболонці контейнера: `apt-get update && apt-get install -y ros-jazzy-demo-nodes-py`. Потім запусти там `ros2 run demo_nodes_py talker`: він друкує по рядку щосекунди й займає цей термінал до Ctrl+C. Для другого термінала відкрий ще один термінал на своєму комп'ютері, виконай `docker ps`, знайди ім'я контейнера в стовпці `NAMES` і увійди в той самий контейнер командою `docker exec -it <name> bash`, де `<name>` — це ім'я; ця оболонка теж знає команду `ros2`. Запусти в ній `ros2 run demo_nodes_py listener`: він повторює рядки talker, і це показує, що дві програми з'єднані. Третій термінал для `ros2 node list` та інших команд, які лише дивляться, відкрий так само. Коли вийдеш із першої оболонки через `exit`, контейнер видалиться разом із пакетом, тож наступного разу встанови його знову.
 
 ### Крок 3. Логер телеметрії
 Запусти PX4 SITL (`docker compose --profile px4 up`) або ArduPilot SITL з DDS. Запусти `ros2 run uav_ros2_labs telemetry_logger --ros-args -p source:=px4`. Прочитай код: QoS підписки, таймер запису незалежно від частоти повідомлень, перетворення NED→ENU для PX4 (і його відсутність для AP_DDS — він уже в ENU). Зміни QoS підписки на RELIABLE і переконайся, що CSV перестав поповнюватися.
