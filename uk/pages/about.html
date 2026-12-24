@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk" data-theme="dark" data-lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Про курс — UAV Education</title>
+  <meta name="description" content="Інженерний курс з БпЛА: від фізики польоту до власних прошивок і бортових комп&#x27;ютерів.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UAV Education">
+  <meta property="og:title" content="Про курс — UAV Education">
+  <meta property="og:description" content="Інженерний курс з БпЛА: від фізики польоту до власних прошивок і бортових комп&#x27;ютерів.">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#0b0f14">
+  <script>/* GitHub Pages copy -> https://learn.voron-cloud.uk (docs/DEPLOY-VPS.md) */(function(){try{if(location.hostname!=='irreligious86.github.io')return;var to='https://learn.voron-cloud.uk'+location.pathname.replace(/^\/UAV-Education/,'')+location.search,h=location.hash,skip=["uav-student:owner","uav-student:settings-owner","uav-student:sync-pending","uav-student:userdata-sync","uav-student:resumed"],d={},n=0;if(!localStorage.getItem('uav-moved')){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^uav-/.test(k)&&skip.indexOf(k)<0&&k.indexOf('exam-draft')<0){d[k]=localStorage.getItem(k);n++}}if(n){var p=btoa(unescape(encodeURIComponent(JSON.stringify(d))));if(p.length<1500000)h='#uav-import='+p}localStorage.setItem('uav-moved','1')}location.replace(to+h)}catch(e){}})();(function(){try{var m=/^#uav-import=(.+)$/.exec(location.hash);if(!m)return;var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));Object.keys(d).forEach(function(k){if(/^uav-/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])});history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
+  <script>/* colour theme before first paint (account settings, assets/account-page.js) */(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,ok={"dark":"#0b0f0c","blue-horizon":"#070d16","pcb":"#07140f","amber-crt":"#0d0a05","neural":"#0d0a17","cryo":"#0e1318","night-ops":"#080000","daylight":"#ffffff","contrast":"#000000","soft-light":"#f2f3f7","soft-dark":"#0f1115"},was={"dracula":"neural","catppuccin-mocha":"neural","nord":"cryo","one-dark":"cryo","tokyo-night":"blue-horizon","github-dark":"blue-horizon","solarized-dark":"pcb","github-light":"daylight"};if(/^soft-(light|dark)$/.test(s.skin)){t=s.theme=s.skin;delete s.skin;localStorage.setItem('uav-student:settings',JSON.stringify(s))}if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script><script>/* guest or signed in, before first paint (assets/account.js keeps it current) */(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>
+  <link rel="alternate" hreflang="ru" href="../../pages/about.html">
+  <link rel="alternate" hreflang="uk" href="../../uk/pages/about.html">
+  <link rel="alternate" hreflang="en" href="../../en/pages/about.html">
+  <link rel="alternate" hreflang="x-default" href="../../en/pages/about.html">
+  <script>/* go to the visitor's chosen language before anything paints (assets/i18n.js) */(function(){try{var c=localStorage.getItem('uav-lang'),h=document.documentElement.getAttribute('data-lang');if(/[?&]lang=keep\b/.test(location.search))return;if(!c&&h==='ru'&&!/\bbot\b|bot\/|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)){c='en';var u=navigator.userAgent,w=navigator.languages||[navigator.language||''];if(/FBAN\/|FBAV\/|FB_IAB\/|Instagram /.test(u)){var a=/FBLC\/([a-z]{2})_/.exec(u)||/Instagram [^(]*\([^)]*?; ([a-z]{2})_[A-Z]{2};/.exec(u);w=a?[a[1]]:[]}for(var i=0;i<w.length;i++){var m=/^(en|uk|ru)\b/i.exec(w[i]||'');if(m){c=m[1].toLowerCase();break}}}if(!c||c===h)return;var l=document.querySelector('link[rel=alternate][hreflang="'+c+'"]');if(l)location.replace(l.href+location.search+location.hash)}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../lib/ground-control-ui/dist/ground-control.css">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../lib/ground-control-ui/dist/ground-control.js" defer></script>
+  <script src="../../assets/i18n/uk.js"></script>
+  <script src="../../assets/i18n.js"></script>
+  <script src="../../assets/progress-store.js" defer></script>
+  <script src="../../assets/backend-config.js" defer></script>
+  <script src="../../assets/account.js" defer></script>
+  <script src="../../assets/grading.js" defer></script>
+  <script src="../../assets/fw-filter.js" defer></script>
+  <script src="../../assets/app.js" defer></script>
+  <script src="../../assets/lesson-ref.js" defer></script>
+  <script src="../../assets/uav-quiz.js" defer></script>
+  <script src="../../assets/uav-tasks.js" defer></script>
+  <script src="../../assets/offline.js" defer></script>
+  <script src="../../assets/history.js" defer></script>
+  <script src="../../assets/user-data.js" defer></script>
+  <script src="../../assets/notes.js" defer></script>
+  <script src="../../assets/nav.js" defer></script>
+</head>
+<body class="gc-root page-wide" data-base="../" data-root="../../">
+  <header class="site-header">
+    <div class="gc-container site-header__inner">
+      <a class="site-brand" href="../pages/about.html" title="Про курс"><svg class="site-brand__mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><circle cx="5.5" cy="5.5" r="3.2"/><circle cx="18.5" cy="5.5" r="3.2"/><circle cx="5.5" cy="18.5" r="3.2"/><circle cx="18.5" cy="18.5" r="3.2"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/></svg><span class="site-brand__name">UAV Education</span></a>
+      <nav class="gc-nav" aria-label="Розділи сайту">
+        <a href="../index.html" data-nav="course">Курс</a>
+        <a href="../ref/index.html" data-nav="ref">Довідник</a>
+        <a href="../pages/glossary.html" data-nav="glossary">Глосарій</a>
+        <a href="../pages/fails.html" data-nav="fails">Фейли</a>
+        <a href="../pages/search.html" data-nav="search">Пошук</a>
+      </nav>
+      <button type="button" class="quick-open" data-quick-open hidden aria-label="Перейти до уроку за назвою" title="Перейти до уроку за назвою (клавіша /)"><span aria-hidden="true">⌕</span><span class="quick-open__label">Перейти до уроку</span><kbd aria-hidden="true">/</kbd></button>
+      <label class="site-lang"><span class="visually-hidden">Мова</span><select data-lang-select aria-label="Мова"><option value="en" lang="en">EN · English</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
+      <details class="lang-switch site-settings"><summary class="gc-tag" data-state="ok" aria-label="Налаштування" title="Налаштування"><span aria-hidden="true">⚙</span></summary>
+        <div class="site-settings__panel">
+          <label class="site-settings__row site-settings__lang"><span class="gc-label gc-muted">Мова</span><select data-lang-select><option value="en" lang="en">EN · English</option><option value="uk" lang="uk" selected>UK · Українська</option><option value="ru" lang="ru">RU · Русский</option></select></label>
+          <label class="site-settings__row"><span class="gc-label gc-muted">Оформлення</span><select data-setting="theme"><option value="dark">Штатний — зелений, типовий</option><option value="blue-horizon">Висотний — синьо-блакитний</option><option value="pcb">Плата — паяльна маска і мідь</option><option value="amber-crt">Бурштиновий термінал</option><option value="neural">Нейроядро — фіолетовий</option><option value="cryo">Кріорежим — холодна сталь</option><option value="night-ops">Нічний виліт — червоне підсвічування</option><option value="daylight">Денний — світле креслення</option><option value="contrast">Високий контраст</option><option value="soft-light">М&#x27;який — світлий</option><option value="soft-dark">М&#x27;який — темний</option></select></label>
+          <fieldset class="site-settings__fw"><legend class="gc-label gc-muted">Мої прошивки</legend><label class="acc-check"><input type="checkbox" data-fw-toggle="betaflight" checked> Betaflight</label><label class="acc-check"><input type="checkbox" data-fw-toggle="inav" checked> INAV</label><label class="acc-check"><input type="checkbox" data-fw-toggle="ardupilot" checked> ArduPilot</label><label class="acc-check"><input type="checkbox" data-fw-toggle="px4" checked> PX4</label>
+            <p class="gc-muted site-settings__note">Уроки знятих прошивок прибираються зі сторінок. Спільні уроки лишаються завжди.</p>
+            <p class="site-settings__apply"><button type="button" class="gc-tag" data-state="ok" data-fw-apply disabled>Застосувати</button> <span class="gc-muted" data-fw-apply-note aria-live="polite"></span></p></fieldset>
+          <label class="acc-check"><input type="checkbox" data-lesson-tips checked> Показувати підказки до посилань на уроки</label>
+          <label class="acc-check"><input type="checkbox" data-setting="resumeOnOpen"> Відкривати курс одразу на уроці, де я зупинився</label>
+          <label class="acc-check user-only"><input type="checkbox" data-setting="notesPanel"> Відкривати панель конспекту на сторінці уроку</label>
+          <p class="gc-muted site-settings__note guest-only">Ти без акаунта: налаштування й мова зберігаються лише в цьому браузері. Увійди в кабінет — і вони будуть з тобою на будь-якому пристрої.</p>
+          <p class="gc-muted site-settings__note user-only-note" data-setting-saved aria-live="polite">Налаштування й мова зберігаються у твоєму акаунті й застосовуються на будь-якому пристрої після входу.</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="gc-container site-main">
+    <p class="gc-breadcrumb"><a href="../index.html">Курс</a><span>Про курс</span></p>
+    <h1 class="gc-display">Про курс</h1>
+    <p class="module-lead">Від «чому він літає» до налаштування за логами, автономних місій і власного коду на борту.</p>
+    <p><a class="gc-tag" data-state="ok" href="../index.html">Відкрити карту курсу →</a></p>
+    <h2 class="gc-title section-title">Як влаштований курс</h2>
+    <figure class="cmap" aria-label="Як влаштований курс">
+      <div class="cmap__row">
+        <p class="cmap__label"><b>1</b> Основа — потрібна всім</p>
+        <a class="gc-card cmap__node cmap__node--base" href="../index.html#track-foundation"><strong>Фундамент</strong>
+          <span>Розуміти, чому дрон літає, з чого складається і як не нашкодити собі, ще до першої прошивки.</span> <span class="cmap__meta">L1 · 16 модулів</span></a>
+      </div>
+      <div class="cmap__row cmap__row--fork">
+        <p class="cmap__label"><b>2</b> Далі — одним із двох способів</p>
+        <div class="cmap__fork">
+          <section class="cmap__way"><h3>За прошивкою</h3>
+            <p>Обираєш свою прошивку й ідеш кроками до результату: апарат налаштований і літає.</p>
+            <div class="cmap__fws"><a class="gc-card cmap__node cmap__node--fw" href="../path/betaflight.html" data-section="betaflight" data-fw="betaflight"><strong>Betaflight</strong> <span>FPV-квадрокоптер: від збирання до налаштування за логами</span> <span class="cmap__meta">63 кроків</span></a><a class="gc-card cmap__node cmap__node--fw" href="../path/inav.html" data-section="inav" data-fw="inav"><strong>INAV</strong> <span>GPS-навігація, крила й місії на простому автопілоті</span> <span class="cmap__meta">38 кроків</span></a><a class="gc-card cmap__node cmap__node--fw" href="../path/ardupilot.html" data-section="ardupilot" data-fw="ardupilot"><strong>ArduPilot</strong> <span>Автономність: SITL, місії, EKF, важкі платформи, VTOL</span> <span class="cmap__meta">96 кроків</span></a><a class="gc-card cmap__node cmap__node--fw" href="../path/px4.html" data-section="px4" data-fw="px4"><strong>PX4</strong> <span>Дослідницький стек: архітектура, ROS 2, companion</span> <span class="cmap__meta">56 кроків</span></a></div></section>
+          <p class="cmap__or" aria-hidden="true">або</p>
+          <section class="cmap__way"><h3>За навичками</h3>
+            <p>Ідеш треками поспіль, усі прошивки впереміш: щоб розуміти, а не лише налаштовувати.</p>
+            <ol class="cmap__steps"><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-operator"><b>02</b> <strong>Оператор</strong> <span class="cmap__meta">L1</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-electronics"><b>03</b> <strong>Електроніка та радіо</strong> <span class="cmap__meta">L2</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-designer"><b>04</b> <strong>Конструктор</strong> <span class="cmap__meta">L2–L3</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-integrator"><b>05</b> <strong>Інтегратор</strong> <span class="cmap__meta">L2</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-estimation"><b>06</b> <strong>Оцінювання стану та навігація</strong> <span class="cmap__meta">L3</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-autonomy"><b>07</b> <strong>Автономність</strong> <span class="cmap__meta">L2–L3</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-engineer"><b>08</b> <strong>Інженер: код на борту</strong> <span class="cmap__meta">L3–L4</span></a></li><li><a class="gc-card cmap__node cmap__node--step" href="../index.html#track-perception"><b>09</b> <strong>Сприйняття та інтелект</strong> <span class="cmap__meta">L4</span></a></li></ol></section>
+        </div>
+        <p class="cmap__note">Уроки ті самі: пройдений зараховується і в шляху, і в треку.</p>
+      </div>
+      <div class="cmap__row">
+        <p class="cmap__label"><b>3</b> Закріпи практикою</p>
+        <div class="cmap__ends">
+          <a class="gc-card cmap__node" href="../projects/index.html"><strong>Проєкти</strong> <span class="cmap__meta">12 програмних проєктів</span></a>
+          <a class="gc-card cmap__node" href="../index.html#tracks"><strong>Підсумкові проєкти треків</strong> <span class="cmap__meta">12</span></a>
+          <a class="gc-card cmap__node" href="../pages/qualification.html"><strong>Практична кваліфікація</strong> <span class="cmap__meta">залік на практиці</span></a>
+        </div>
+      </div>
+    </figure>
+    <div class="gc-prose module-body about">
+      <h2>Як навчатися</h2>
+      <p>Курс розрахований на самостійне проходження: наставника й перевіряльника немає, увесь процес відбувається на цих сторінках. Цикл одного модуля: теорія → практика по кроках → самоперевірка за критеріями наприкінці практики (число, лог або тест, який ти отримуєш сам) → квіз → розрахункові задачі → чек-лист. Модуль позначаєш пройденим ти сам, коли критерії зійшлися, а квіз і задачі складено. Підсумковий проєкт шляху перевіряєш за його критеріями готовності, автотестами та рубрикою самооцінки.</p>
+      <p>Шляхи за прошивками незалежні: можна йти кількома паралельно у своєму темпі — у кожного свій прогрес і своя кнопка «Продовжити». Спільні модулі зараховуються в усіх шляхах одразу.</p>
+      <h2>Свої прошивки</h2>
+      <p>У налаштуваннях (значок ⚙ угорі праворуч) познач прошивки, які вивчаєш. Уроки решти прошивок приберуться зі сторінок, спільні уроки залишаться. Урок, що стосується двох прошивок, лишається, поки позначено хоча б одну з них.</p>
+      <h2>Що де лежить</h2>
+      <ul><li><a href="../index.html">Курс</a> — карта: шляхи за прошивками, треки за навичками й твій прогрес.</li><li><a href="../ref/index.html">Довідник</a> — ті самі уроки, розкладені за прошивками й стеками, плюс чек-листи, формули й картки налаштування.</li><li><a href="glossary.html">Глосарій</a> — терміни з короткими визначеннями й посиланням на урок, де термін розібрано.</li><li><a href="fails.html">Журнал фейлів</a> — симптом → причина → виправлення: шукати, коли щось пішло не так.</li><li><a href="search.html">Пошук</a> — по всьому тексту уроків: параметр, термін або симптом своїми словами.</li><li><a href="account.html">Кабінет</a> — прогрес, закладки, конспекти й іспити; з акаунтом вони є на будь-якому пристрої.</li></ul>
+    </div>
+  </main>
+  <footer class="gc-container site-footer gc-muted">
+    <p>Відкритий курс · <a href="https://github.com/irreligious86/UAV-Education">проєкт на GitHub</a><span data-staff-only hidden> · <a href="https://github.com/irreligious86/UAV-Education/blob/main/ROADMAP.md">план розвитку</a> · <a href="../../curriculum/curriculum.html">для розробника</a> · <a href="../../curriculum/growth.html">зростання курсу</a></span> · © 2026 <a href="https://github.com/irreligious86">irreligious86</a> · CC BY-NC-SA 4.0</p>
+  </footer>
+</body>
+</html>

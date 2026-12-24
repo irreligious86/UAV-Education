@@ -25,7 +25,7 @@ related:
 next:
   - ap-safety-fs
 source: i18n/en/content/ardupilot/ap-osd-video.md
-source_hash: 00a652a21ff0
+source_hash: 83e64a3b572a
 ---
 
 ## summary
@@ -296,7 +296,7 @@ OSD2_TXT_RES,1
 Результат — помилок рівно три.
 1. `SERIAL2_PROTOCOL = 33` за `OSD_TYPE = 5`: бекенд DisplayPort шукає порт із протоколом 42, не знаходить і не запускається (у Messages — `MSP DisplayPort uart not available`); потрібно 42.
 2. `OSD1_TXT_RES = 2`: HDZero розуміє лише 0 і 1; потрібно 1.
-3. `OSD_ARM_SCR = 2` за `OSD2_ENABLE = 0`: вимкнений екран під час арму не покажеться; потрібно `OSD2_ENABLE = 1`
+3. `OSD_ARM_SCR = 2` за `OSD2_ENABLE = 0`: вимкнений екран під час арму не покажеться; потрібно `OSD2_ENABLE = 1`.
 Решта рядків правильні: `OSD_CHAN = 0` допустимий, екран арму працює і без тумблера.
 
 ### Крок 5. Потужність VTX
