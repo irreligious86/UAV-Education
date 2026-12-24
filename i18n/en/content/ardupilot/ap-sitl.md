@@ -24,7 +24,21 @@ SITL (Software In The Loop) is the real ArduPilot firmware running on a computer
 ### How SITL works
 The firmware is built for Linux and exchanges "sensor readings" and "motor commands" with a physics simulator. Everything else is real: the same parameters, modes, EKF, failsafes, and logs. So whatever you debug in SITL carries over to hardware almost unchanged. Almost, because the simulation has ideal vibration, an ideal link, and an honest GPS unless you degrade them yourself.
 
-Technically SITL is a single process: the `build/sitl/bin/arducopter` binary (built with `./waf configure --board sitl && ./waf copter`) contains both the firmware and a built-in vehicle model selected with `--model`. The model and the firmware step on a shared clock (lockstep): the model computes physics at `SIM_RATE_HZ` (1200 Hz by default on SITL, `libraries/SITL/SITL.cpp:47`), and the firmware runs its main loop at `SCHED_LOOP_RATE` (400 Hz on Copter) on the same simulated clock: roughly three physics steps per firmware loop. The firmware reads the model's "sensors" and outputs PWM to the motors, and the model turns the PWM into thrust. Hence the key property: time in SITL is **simulated**. You can speed it up, and then a minute of flight passes in 6 seconds, but only if the computer can keep up.
+Technically SITL is a single process: the `build/sitl/bin/arducopter` binary contains both the firmware and a built-in vehicle model selected with `--model`. The firmware reads the model's "sensors" and outputs PWM to the motors, and the model turns the PWM into thrust.
+
+The model and the firmware step on a shared clock (lockstep). Hence the key property: time in SITL is **simulated**. You can speed it up, and then a minute of flight passes in 6 seconds, but only if the computer can keep up.
+
+In numbers: the model computes physics at `SIM_RATE_HZ` (1200 Hz by default on SITL, `libraries/SITL/SITL.cpp:47`), and the firmware runs its main loop at `SCHED_LOOP_RATE` (400 Hz on Copter) on the same simulated clock: roughly three physics steps per firmware loop.
+
+### sim_vehicle.py and MAVProxy
+The `sim_vehicle.py` script builds the firmware and starts it together with MAVProxy, a console ground station. The key flags:
+
+- `-v ArduCopter` or `-v ArduPlane`: the vehicle type;
+- `-f octa-quad`, `-f quad`, `-f quadplane`: the frame model in the simulator (`-f quad`, and a start without `-f`, is a Quad Plus, `FRAME_TYPE = 0`; a Quad X is `-f X`);
+- `--console --map`: the console and map windows;
+- `-w`: reset the parameters to defaults (useful when experiments have gone astray).
+
+You connect a ground station (QGroundControl, Mission Planner) to the MAVProxy output over UDP; it usually finds it by itself.
 
 ### Starting it: sim_vehicle.py or the binary directly
 `sim_vehicle.py` is a Python wrapper: it builds the firmware, picks the parameter files for the frame, and starts the binary and MAVProxy. For the `-f octa-quad` frame it passes `--defaults copter.parm,copter-octaquad.parm` to the binary (the frame table is `Tools/autotest/pysim/vehicleinfo.py`), for `-f hexa` it passes `copter.parm,copter-hexa.parm`, and for `+`/`quad` only `copter.parm`. The default start location is the CMAC airfield in Canberra: `SIM_OPOS_LAT/LNG/ALT` = −35.363261, 149.165230, 584 m, the same as the `CMAC` line in `Tools/autotest/locations.txt` (`-35.363261,149.165230,584,353`: latitude, longitude, altitude above mean sea level in meters, heading in degrees). For a different location use `-L <name>` from the same file, or `--home lat,lon,alt,hdg` with the binary.
@@ -56,16 +70,6 @@ The firmware's serial ports are TCP sockets in SITL (`libraries/AP_HAL_SITL/SITL
 
 ### Time and speedup
 `--speedup N` writes the `SIM_SPEEDUP` parameter (1 by default). In the practice run at `--speedup 10`, 101 s of simulated time passed in 10.1 s of real time, exactly 10×. The rule for scripts: measure every interval and timeout in firmware time (`time_boot_ms` in `SYSTEM_TIME` and `GLOBAL_POSITION_INT`), not in the computer's `time.time()`. A "wait 20 s" scenario written as `time.sleep(20)` waits 200 simulated seconds at a 10× speedup. If the computer cannot keep up, the real speedup is lower than the one requested, which is why it is worth measuring, as in step 5.
-
-### sim_vehicle.py and MAVProxy
-The `sim_vehicle.py` script builds the firmware and starts it together with MAVProxy, a console ground station. The key flags:
-
-- `-v ArduCopter` or `-v ArduPlane`: the vehicle type;
-- `-f octa-quad`, `-f quad`, `-f quadplane`: the frame model in the simulator (`-f quad`, and a start without `-f`, is a Quad Plus, `FRAME_TYPE = 0`; a Quad X is `-f X`);
-- `--console --map`: the console and map windows;
-- `-w`: reset the parameters to defaults (useful when experiments have gone astray).
-
-You connect a ground station (QGroundControl, Mission Planner) to the MAVProxy output over UDP; it usually finds it by itself.
 
 ### Scenario versus route
 The main architectural decision in a training project (a course guideline): the route and the scenario live separately.
@@ -183,7 +187,11 @@ Tools/environment_install/install-prereqs-ubuntu.sh -y
 
 **Where to type this and what it does.** In a terminal of Ubuntu or of WSL on Windows, line by line, starting in your home folder (`cd ~`). The first line downloads the ArduPilot source code with everything it depends on, so it needs a good connection and a few gigabytes of disk. The second enters the new folder. The third is ArduPilot's own installer: it asks for your password and installs the compiler, the Python libraries, pymavlink and MAVProxy. The last line makes this terminal re-read its settings, so that it finds the `sim_vehicle.py` command.
 
+**What you should get.** Installation takes 10–30 minutes. After it, the `sim_vehicle.py` command must be found in a new terminal. If it is not, `~/.profile` has not been re-read.
+
 A clone is on the `master` branch by default, which is development for the next release, and parameter names there may already differ from the course. To make the simulator match the modules, switch to the stable tag: `git checkout Copter-4.7.3`, then `git submodule update --init --recursive`. The outputs below were captured on `Copter-4.7.2`; nothing changes for these steps in 4.7.3 (the differences between releases are in `ap-intro`).
+
+You do not need to build anything by hand yet: in step 2 `sim_vehicle.py` builds the firmware itself. Without it, the SITL binary is built with `./waf configure --board sitl && ./waf copter`; step 5 starts that binary directly.
 
 ### Step 2. First start
 ```
@@ -204,8 +212,16 @@ takeoff 10
 
 The drone takes off to 10 m. `mode rtl` brings it home.
 
+**What you should get and what to record.** The first build takes several minutes; later starts take seconds. In the console you can see the GPS get a fix and the EKF start using GPS, and after that arming succeeds. Arming before that moment is rejected with a `PreArm` message, which is normal.
+
+`takeoff 10` takes the vehicle up to 10 m. After `mode rtl` directly above the takeoff point it does **not** climb to `RTL_ALT_M` (before Copter 4.7, `RTL_ALT` in cm; 15 m by default) but lands from 10 m: with d = 0 the RTL cone keeps the current altitude (see the theory).
+
+To see the climb, first fly about 40 m away (in GUIDED with "Fly To Here" in the GCS or with the `SET_POSITION_TARGET_LOCAL_NED` message, as in step 5), then `mode rtl`: the vehicle climbs to 15 m and only then flies home. Record the time to climb 10 m and the altitude in both cases: this is how you check that the parameters work the way you think they do.
+
 ### Step 3. Control from a script (pymavlink)
-SITL opens additional TCP ports for external clients. An example of a takeoff from a script:
+SITL opens additional TCP ports for external clients: a port is the number of a "door" through which a program connects to the simulator.
+
+**What this file is.** Below is an example of a takeoff from a script: a small Python program that does what you typed by hand in step 2. It connects to the running SITL, switches to GUIDED, arms, takes off to 10 m and prints how long the climb to 9.5 m took.
 
 ```python
 from pymavlink import mavutil
@@ -253,6 +269,8 @@ connected to system 1
 alt 9.5 m after 6.6 s (sim time)
 ```
 
+**What you should get.** SITL ports: 5760 is SERIAL0, which MAVProxy holds; 5762 and 5763 are SERIAL1 and SERIAL2 for your own clients. The script reaches 9.5 m and prints the climb time on the firmware clock (6.6 s in the run), the first metric of a scenario. On Copter the streams on SERIAL1 are off by default (`MAV2_POSITION = 0`; before 4.7, `SR1_POSITION`), so the script first requests `GLOBAL_POSITION_INT` with `MAV_CMD_SET_MESSAGE_INTERVAL`; without that, `recv_match` waits forever. Arming is retried in a loop: until the EKF is using GPS, the pre-arm checks reject it, and `motors_armed_wait()` without a retry would hang forever.
+
 ### Step 4. Project structure
 ```
 ardupilot-lab/
@@ -265,8 +283,29 @@ ardupilot-lab/
 
 **What this block is.** A plan of folders, not commands: you make them yourself, and the files inside are the ones you write in the lab. In a terminal: `mkdir -p ardupilot-lab/sitl/lib ardupilot-lab/sitl/routes ardupilot-lab/sitl/scenarios`. `run_sitl.sh` is a text file with the start command of step 2, so that you do not have to remember it; run it with `bash run_sitl.sh`.
 
+**What goes where.** The route is data, the scenario is code. An example route, `routes/square_20m.csv`, with `north_m,east_m,alt_m` lines relative to the takeoff point:
+
+```text
+20,0,10
+20,20,10
+0,20,10
+0,0,10
+```
+
+**What this block is.** The whole content of a data file: create `square_20m.csv` in the `routes` folder of step 4 with a text editor and put these four lines in it. Each line is one point: metres to the north, metres to the east, altitude in metres. Together they make a square with a side of 20 m at an altitude of 10 m, and the last line is above the takeoff point.
+
+The scenario reads the file, converts the offsets into GUIDED targets, and waits for arrival within a 1 m radius. A second route is the same format with different numbers.
+
 ### Step 5. Parameter layers, speedup, wind, and RC loss in one script
-This step was run on ArduCopter 4.7.2 (the binary built from the `Copter-4.7.2` tag, pymavlink 2.4.50) without MAVProxy: the script starts SITL itself, connects to SERIAL0 (5760), and performs five checks. The `lab.parm` layer sets `RTL_ALT_M 20` on top of `copter.parm`; the speedup is measured from `time_boot_ms`; an 8 m/s wind from the north is switched on in flight; RTL is tested twice, directly above home and 40 m away from it, the second time through a simulated loss of the transmitter with `SIM_RC_FAIL = 1`. Run it with `mkdir run && cd run && python3 ../sitl_lab.py ~/ardupilot`; the run takes about 1.5 min of real time. Run `sitl_lab.py` only against SITL: never point it at a real flight controller, because it arms and takes off.
+**What this file is.** `sitl_lab.py` is a Python program that needs no MAVProxy: the script starts SITL itself, connects to SERIAL0 (5760), and performs five checks. Each one answers its own question:
+
+1. Parameter layers: the `lab.parm` layer sets `RTL_ALT_M 20` on top of `copter.parm`. Did your layer override the default?
+2. Speedup: it is measured from `time_boot_ms`. Does the computer keep up with the speedup you asked for?
+3. Wind: 8 m/s from the north, switched on in flight. How far does the vehicle tilt to hold its position?
+4. RTL directly above home (case A in the output). Does the vehicle climb to `RTL_ALT_M` when it is already above home?
+5. RTL 40 m away from home (case B), through a simulated loss of the transmitter with `SIM_RC_FAIL = 1`. How soon after RC is lost does RTL engage, and how high does the vehicle climb?
+
+Run it with `mkdir run && cd run && python3 ../sitl_lab.py ~/ardupilot`; the run takes about 1.5 min of real time. Run `sitl_lab.py` only against SITL: never point it at a real flight controller, because it arms and takes off.
 
 ```python
 """SITL lab: layered defaults, speedup, wind and RC-loss injection (ArduCopter 4.7.2, no MAVProxy).
@@ -375,7 +414,9 @@ A: RTL straight above home -> max alt 10.0 m
 B: 40.7 m north, SIM_RC_FAIL=1 -> RTL after 1.1 s, max alt 20.0 m
 ```
 
-What to read in the output. `RTL_ALT_M = 20` means the `lab.parm` layer overrode the 15 m default; `FS_THR_ENABLE = 1` and `RC_FS_TIMEOUT = 1` came from the code and `copter.parm`. The 10.0× speedup matched the requested one, so the machine keeps up. The 8 m/s wind tilted the vehicle by 6.5° on average against 0.3° in calm air: that is what holding position against wind looks like. Case A: an RTL directly above home climbed no higher than 10.0 m, which is the cone and not an error. Case B: 1.1 s after RC was lost (the `RC_FS_TIMEOUT` timeout = 1 s) RTL engaged, and the vehicle climbed to 20.0 m before returning.
+**How to read it.** `RTL_ALT_M = 20` means the `lab.parm` layer overrode the 15 m default; `FS_THR_ENABLE = 1` and `RC_FS_TIMEOUT = 1` came from the code and `copter.parm`. The 10.0× speedup matched the requested one, so the machine keeps up. The 8 m/s wind tilted the vehicle by 6.5° on average against 0.3° in calm air: that is what holding position against wind looks like. Case A: an RTL directly above home climbed no higher than 10.0 m, which is the cone and not an error. Case B: 1.1 s after RC was lost (the `RC_FS_TIMEOUT` timeout = 1 s) RTL engaged, and the vehicle climbed to 20.0 m before returning.
+
+This step was run on ArduCopter 4.7.2 (the binary built from the `Copter-4.7.2` tag, pymavlink 2.4.50).
 
 ### Step 6. One quantity in SITL and on the bench: the RC-loss failsafe time
 The table in "What SITL proves, and what needs a bench, real sensors or a flight" says that a failsafe which passed in SITL counts as tested only after the bench. This step turns that into one number measured twice: the time from the loss of the transmitter signal to the "Radio Failsafe" message. We chose it because the bench half needs no props and, in its first variant, no arming (a course choice).
@@ -390,26 +431,10 @@ The table in "What SITL proves, and what needs a bench, real sensors or a flight
 How to read the difference. **Bench up to 0.5 s above SITL** (a course guideline): accept it. SITL has no receiver: on the bench the receiver first has to notice that the link is gone before it stops sending frames, the message has to reach the GCS screen, and the camera frame adds its own step. The receiver's share depends on the receiver and its packet rate and is not measured in this course. **Bench below `RC_FS_TIMEOUT` by more than 0.1 s** (a course guideline: two video frames plus margin): on the timeout path the bench can never be faster than `RC_FS_TIMEOUT`, so the receiver did not go silent but sent a low throttle; Copter then declares the failsafe after three (nearly) consecutive frames below `FS_THR_VALUE` (975 µs by default), not after the timeout (`set_throttle_and_failsafe()` in `radio.cpp`). That also works, but it is another branch than the one `SIM_RC_FAIL = 1` tested; its SITL counterpart is `SIM_RC_FAIL = 2` (all channels neutral, throttle 950 µs, so it needs `FS_THR_VALUE` above 950; the default is 975). An SBUS receiver that raises its failsafe flag, or sends any of channels 1 to 4 at or below 875 µs, counts as silent: ArduPilot does not count such frames as input, so the timeout path runs, unless bit 2 of `RC_OPTIONS` (ignore the receiver's failsafe bits) is set (`AP_RCProtocol_Backend.cpp`, `AP_RCProtocol_SBUS.cpp`). **Bench more than 0.5 s above SITL but within 3 s**: find the cause before you accept the number: compare the parameters on the vehicle with the SITL ones first, then read your receiver's manual on its link-loss behaviour. A check that separates the parts: repeat variant 1 with `RC_FS_TIMEOUT = 2`; the median should grow by about 1.0 s, and whatever stays the same is the receiver and the measurement. If the median does not grow, the failsafe came by the low-throttle path. Set the parameter back afterwards. Write the row into the test log of the vehicle, with the firmware version and the receiver model.
 
 ### What you should get and what to record
-- **Step 1.** Installation takes 10–30 minutes. After it, the `sim_vehicle.py` command must be found in a new terminal. If it is not, `~/.profile` has not been re-read.
-- **Step 2.** The first build takes several minutes; later starts take seconds. In the console you can see the GPS get a fix and the EKF start using GPS, and after that arming succeeds. Arming before that moment is rejected with a `PreArm` message, which is normal. `takeoff 10` takes the vehicle up to 10 m. After `mode rtl` directly above the takeoff point it does **not** climb to `RTL_ALT_M` (before Copter 4.7, `RTL_ALT` in cm; 15 m by default) but lands from 10 m: with d = 0 the RTL cone keeps the current altitude (see the theory). To see the climb, first fly about 40 m away (in GUIDED with "Fly To Here" in the GCS or with the `SET_POSITION_TARGET_LOCAL_NED` message, as in step 5), then `mode rtl`: the vehicle climbs to 15 m and only then flies home. Record the time to climb 10 m and the altitude in both cases: this is how you check that the parameters work the way you think they do.
-- **Step 3.** SITL ports: 5760 is SERIAL0, which MAVProxy holds; 5762 and 5763 are SERIAL1 and SERIAL2 for your own clients. The script reaches 9.5 m and prints the climb time on the firmware clock (6.6 s in the run), the first metric of a scenario. On Copter the streams on SERIAL1 are off by default (`MAV2_POSITION = 0`; before 4.7, `SR1_POSITION`), so the script first requests `GLOBAL_POSITION_INT` with `MAV_CMD_SET_MESSAGE_INTERVAL`; without that, `recv_match` waits forever. Arming is retried in a loop: until the EKF is using GPS, the pre-arm checks reject it, and `motors_armed_wait()` without a retry would hang forever.
-- **Step 4.** The route is data, the scenario is code. An example route, `routes/square_20m.csv`, with `north_m,east_m,alt_m` lines relative to the takeoff point:
-
-```text
-20,0,10
-20,20,10
-0,20,10
-0,0,10
-```
-
-**What this block is.** The whole content of a data file: create `square_20m.csv` in the `routes` folder of step 4 with a text editor and put these four lines in it. Each line is one point: metres to the north, metres to the east, altitude in metres. Together they make a square with a side of 20 m at an altitude of 10 m, and the last line is above the takeoff point.
-
-The scenario reads the file, converts the offsets into GUIDED targets, and waits for arrival within a 1 m radius. A second route is the same format with different numbers.
-
 - **Step 6.** SITL gives about 1 s (1.1 s in step 5 case B, 0.99 s in the air case of `f-safety` lab 1): `RC_FS_TIMEOUT` and nothing else. The bench gives that plus the receiver and the measurement. A bench time more than 0.1 s below `RC_FS_TIMEOUT` means the receiver uses the low-throttle branch; no failsafe within 3 s means stop. Without hardware the bench cell stays "not done" until you have it, and the lab still counts as passed for SITL.
 
 ### Lab
-Write a "takeoff → circuit → landing" scenario so that the coordinates are in `routes/` and the scenario just refers to a route. Run it on two different routes without editing the scenario code.
+Steps 1–6 are the guided part; this is your own task. Write a "takeoff → circuit → landing" scenario so that the coordinates are in `routes/` and the scenario just refers to a route. Run it on two different routes without editing the scenario code.
 
 Self-check: the lab is done when `run_sitl.sh` brings up SITL with the right frame and the ground station connects with no manual commands, in step 2 `takeoff 10` gave 10 m, `mode rtl` above home landed the vehicle from 10 m with no climb and 40 m from home it landed after a climb to `RTL_ALT_M` (15 m by default) with the times and altitudes recorded, your step 5 prints a speedup of 10× ± 1 (if it is lower, the machine cannot keep up, which is not a script error), an average tilt in the 8 m/s wind within 5–8° against less than 1° in calm air, case A no higher than 10.5 m, and case B 20 ± 0.5 m with RTL 1–1.5 s after `SIM_RC_FAIL = 1`, the step 3 script reaches 9.5 m by itself and prints a climb time of 5–9 s on the firmware clock (6.6 s in the run), for step 6 the row SITL / bench / difference / cause is filled in with the bench median of five runs, and the difference is at most 0.5 s or has a named cause (without hardware the bench cell says "not done", which does not block the lab), the routes are in `routes/` in the `north_m,east_m,alt_m` format, and the "takeoff → circuit → landing" scenario flew two different routes without a single edit to the scenario code, arriving within a 1 m radius of every point, with the time for each recorded.
 
