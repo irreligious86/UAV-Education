@@ -92,7 +92,11 @@ The mission ends with `NAV_LAND` and an approach into the wind. The key paramete
 Without a lidar the height comes from the barometer, and an error of several meters is normal: a rangefinder for landing (`RNGFND_LANDING = 1`) turns a lottery into a repeatable procedure. Fly the first approaches with an abort (go-around) at a safe altitude.
 
 ### PX4: the same stages
-Roll and pitch: `FW_RR_*`, `FW_PR_*`, and the fixed-wing autotune; TECS: `FW_T_*` (`FW_T_CLMB_MAX`, `FW_T_SINK_MIN`, `FW_T_SINK_MAX`, and others); navigation: NPFG (`NPFG_PERIOD`, `NPFG_DAMPING`), the same idea as L1; landing: `FW_LND_*`. The parameter set depends on the version, so check the Fixed-wing tuning guide for your version.
+- Roll and pitch: `FW_RR_*`, `FW_PR_*`, and the fixed-wing autotune
+- TECS: `FW_T_*` (`FW_T_CLMB_MAX`, `FW_T_SINK_MIN`, `FW_T_SINK_MAX`, and others)
+- navigation: NPFG (`NPFG_PERIOD`, `NPFG_DAMPING`), the same idea as L1
+- landing: `FW_LND_*`
+The parameter set depends on the version, so check the Fixed-wing tuning guide for your version.
 
 ### Place in the system
 

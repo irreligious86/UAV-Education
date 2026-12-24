@@ -16,7 +16,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/ardupilot/ap-missions.md
-source_hash: bdda4a877a06
+source_hash: 555182a43bc7
 ---
 
 ## summary
@@ -94,7 +94,15 @@ t ≈ d / v + v / a + a / J,
 GCS зберігають місію в текстовий файл формату `QGC WPL 110`: по рядку на команду — номер, прапорець поточної, frame, код команди, чотири параметри, широта, довгота, висота, прапорець автопродовження. Такий файл зручно зберігати в git поруч із параметрами.
 
 ### Команди, які варто знати напам'ять
-NAV: `NAV_WAYPOINT` (p1 — затримка в точці, с), `NAV_TAKEOFF` (alt), `NAV_LAND`, `NAV_RETURN_TO_LAUNCH`, `NAV_LOITER_TIME/TURNS/UNLIM`, `NAV_SPLINE_WAYPOINT` (сплайн), `NAV_DELAY`; DO: `DO_SET_SERVO`, `DO_SET_RELAY`, `DO_DIGICAM_CONTROL`, `DO_SET_CAM_TRIGG_DIST` (зйомка через кожні N м — основа фотограмметрії), `DO_CHANGE_SPEED`, `DO_SET_ROI` (націлити гімбал/ніс), `DO_JUMP` (цикл, з лічильником), `DO_LAND_START` (точка входу посадкової послідовності для failsafe), `DO_SET_HOME`; CONDITION: `CONDITION_DELAY`, `CONDITION_DISTANCE`, `CONDITION_YAW`. Параметри виконання: `WP_SPD` (м/с горизонталь, типово 10), `WP_SPD_UP/DN` (2.5 і 1.5 м/с), `WP_RADIUS_M` (радіус захоплення, 2 м), `WP_ACC` (2.5 м/с²) (до 4.7 — `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` у см/с, см і см/с²), `WP_YAW_BEHAVIOR` (ніс за курсом/ні), `MIS_RESTART` (0 — продовжити з останньої команди при вході в Auto, 1 — з початку), `MIS_OPTIONS` (біт 0 — стирати місію при перезавантаженні; біт 1 — враховувати відстань до посадки у failsafe АКБ (лише Plane); біт 2 — продовжувати після посадки), `RTL_*` для кінця місії.
+- NAV: `NAV_WAYPOINT` (p1 — затримка в точці, с), `NAV_TAKEOFF` (alt), `NAV_LAND`, `NAV_RETURN_TO_LAUNCH`, `NAV_LOITER_TIME/TURNS/UNLIM`, `NAV_SPLINE_WAYPOINT` (сплайн), `NAV_DELAY`
+- DO: `DO_SET_SERVO`, `DO_SET_RELAY`, `DO_DIGICAM_CONTROL`, `DO_SET_CAM_TRIGG_DIST` (зйомка через кожні N м — основа фотограмметрії), `DO_CHANGE_SPEED`, `DO_SET_ROI` (націлити гімбал/ніс), `DO_JUMP` (цикл, з лічильником), `DO_LAND_START` (точка входу посадкової послідовності для failsafe), `DO_SET_HOME`
+- CONDITION: `CONDITION_DELAY`, `CONDITION_DISTANCE`, `CONDITION_YAW`
+Параметри виконання:
+- `WP_SPD` (м/с горизонталь, типово 10), `WP_SPD_UP/DN` (2.5 і 1.5 м/с), `WP_RADIUS_M` (радіус захоплення, 2 м), `WP_ACC` (2.5 м/с²) (до 4.7 — `WPNAV_SPEED`, `WPNAV_SPEED_UP/DN`, `WPNAV_RADIUS`, `WPNAV_ACCEL` у см/с, см і см/с²)
+- `WP_YAW_BEHAVIOR` (ніс за курсом/ні)
+- `MIS_RESTART` (0 — продовжити з останньої команди при вході в Auto, 1 — з початку)
+- `MIS_OPTIONS` (біт 0 — стирати місію при перезавантаженні; біт 1 — враховувати відстань до посадки у failsafe АКБ (лише Plane); біт 2 — продовжувати після посадки)
+- `RTL_*` для кінця місії
 
 ### Висоти: три системи й одна помилка
 Відносна (над домом, `MAV_FRAME_GLOBAL_RELATIVE_ALT`, типово), абсолютна (над рівнем моря — помилка при іншому місці зльоту), terrain (над рельєфом за даними SRTM з GCS або далекоміра, `TERRAIN_ENABLE`, frame «Terrain» у точок і `WP_RFND_USE`/`RTL_ALT_TYPE`). Класична аварія: місія з абсолютними висотами, складена для іншого майданчика на 300 м вище — апарат намагається піти під землю або в небо. Правило (орієнтир курсу): відносні висоти, перевірка в GCS профілем висот над рельєфом.

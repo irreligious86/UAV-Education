@@ -44,7 +44,22 @@ A QuadPlane exists only in ArduPlane: there is no separate "VTOL firmware". Whil
 
 The numbers are how many parameters have that prefix in the ArduPlane 4.7.2 definitions and in ArduCopter 4.7.2 SITL (the count is step 2 of the practice; the ArduCopter definitions themselves list a few more, `MOT_` 25 and `ATC_` 66, because of helicopter and other frame-specific entries). The matches 61 = 61 and 32 = 32 are no accident: it is the same code with a `Q_` prefix. So everything you know about copter tuning from `ap-tuning` carries over to QuadPlane hover one to one, allowing for the names.
 
-The plane half does not go anywhere: `RLL_RATE_*`, `PTCH_RATE_*`, `RLL2SRV_*`/`PTCH2SRV_*` (the fixed-wing angle and rate loops), `TECS_*` (height and speed through throttle and pitch), `NAVL1_*` (track; ArduPlane 4.7 has only L1, and NPFG belongs to PX4), `AIRSPEED_*`, and `ARSPD_*`. Shared by both halves: state estimation (AHRS and EKF), GPS, the barometer, the battery monitor, the receiver, `SERVOn_FUNCTION`, the mission, logging, and the failsafe framework.
+The plane half does not go anywhere:
+- `RLL_RATE_*`, `PTCH_RATE_*`, `RLL2SRV_*`/`PTCH2SRV_*` (the fixed-wing angle and rate loops)
+- `TECS_*` (height and speed through throttle and pitch)
+- `NAVL1_*` (track; ArduPlane 4.7 has only L1, and NPFG belongs to PX4)
+- `AIRSPEED_*`
+- `ARSPD_*`
+Shared by both halves:
+- state estimation (AHRS and EKF)
+- GPS
+- the barometer
+- the battery monitor
+- the receiver
+- `SERVOn_FUNCTION`
+- the mission
+- logging
+- the failsafe framework
 
 Who is in control at any moment is decided by the mode (`QuadPlane::update()`):
 
@@ -116,7 +131,32 @@ The names `AIRSPEED_MIN` and `AIRSPEED_CRUISE` apply from 4.5; in older QuadPlan
 **The first-enable trap.** With `Q_FRAME_CLASS = 1` (Quad, the default) `setup()` assigns Motor1…Motor4 to outputs 5…8, but only where `SERVOn_FUNCTION = 0` and only if that function is not yet on any output (`SRV_Channels::set_aux_channel_default()`). If output 5 has a servo whose function was never set, after the reboot the servo receives a motor signal. It is the same class of error as in the HeeWing case in `ap-quadplane`: the "output → device" map comes first, then `Q_ENABLE`.
 
 ### Frame: class and type
-`Q_FRAME_CLASS` (default 1): 1 Quad, 2 Hexa, 3 Octa, 4 OctaQuad, 5 Y6, 7 Tri (tilt tricopter), 10 Single/Dual (tailsitter), 14 Deca, 15 and 17 a matrix from Lua. The value 12, DodecaHexa, is in the parameter's value list, but `QuadPlane::setup()` in 4.7.2 does not support it: you get the configuration error "Unsupported Q_FRAME_CLASS 12". `Q_FRAME_TYPE` (default 1): 0 Plus, 1 X, 2 V, 3 H, 4 V-Tail, 5 A-Tail, 10–11 Y6, 12 BetaFlightX, 13 DJIX, 14 ClockwiseX, 15 I, 16–17 NYT, 18 BetaFlightXReversed, 19 Y4. The meaning is the same as for a copter's `FRAME_CLASS`/`FRAME_TYPE`: motor order and rotation. A 4+1 is a Quad X plus a separate cruise motor on the Throttle output (70); a tilt-rotor adds `Q_TILT_*`, a tailsitter adds `Q_TAILSIT_*`. Choosing the layout is covered in `ap-quadplane`.
+`Q_FRAME_CLASS` (default 1):
+- 1 Quad
+- 2 Hexa
+- 3 Octa
+- 4 OctaQuad
+- 5 Y6
+- 7 Tri (tilt tricopter)
+- 10 Single/Dual (tailsitter)
+- 14 Deca
+- 15 and 17 a matrix from Lua
+The value 12, DodecaHexa, is in the parameter's value list, but `QuadPlane::setup()` in 4.7.2 does not support it: you get the configuration error "Unsupported Q_FRAME_CLASS 12". `Q_FRAME_TYPE` (default 1):
+- 0 Plus
+- 1 X
+- 2 V
+- 3 H
+- 4 V-Tail
+- 5 A-Tail
+- 10–11 Y6
+- 12 BetaFlightX
+- 13 DJIX
+- 14 ClockwiseX
+- 15 I
+- 16–17 NYT
+- 18 BetaFlightXReversed
+- 19 Y4
+The meaning is the same as for a copter's `FRAME_CLASS`/`FRAME_TYPE`: motor order and rotation. A 4+1 is a Quad X plus a separate cruise motor on the Throttle output (70); a tilt-rotor adds `Q_TILT_*`, a tailsitter adds `Q_TAILSIT_*`. Choosing the layout is covered in `ap-quadplane`.
 
 ### What is tuned like a copter and what like a plane
 The two halves are tuned with different tools and in different modes:
