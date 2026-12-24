@@ -274,6 +274,7 @@ CH8 SC up, weight 80                   -80.0   -819  1091   337   1091.5
 CH8 SC down, weight 80                  80.0    819  1909  1647   1910.0
 expo 40: 25 % -> 15.6 | 50 % -> 35.1 | 75 % -> 61.9 | 100 % -> 100.0
 ```
+**What this block is.** A reference table, not something to type or run: the script that printed it is not part of the course, and you do not need it. Do the calculation by hand with the three formulas, then find your row and compare. The columns, left to right: `%` is the channel value after expo, weight and offset; `int.` is the same value in EdgeTX internal units, where ±100 % is ±1024; `us` is the pulse width in microseconds; `CRSF` is the number that goes to the receiver over CRSF; `BF, us` is what Betaflight computes back from it, and the Receiver tab shows its integer part. The last line gives the expo 40 curve at four stick positions. A difference of 1 unit from your result is normal: for 50 % stick with expo 40 the formula gives 35.0 %, and the radio's integer arithmetic gives 35.1 %.
 
 Answer three questions in writing.
 - (a) By how many degrees per second does the roll command change at 50 % stick if Betaflight has linear rates with a 670 deg/s maximum and someone set expo 40 in the radio? Answer: 335 → 235 deg/s, and the configurator does not show it.

@@ -25,7 +25,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-docs.md
-source_hash: 45d556341286
+source_hash: 5b68129cc2ce
 ---
 
 ## summary
@@ -222,6 +222,7 @@ FL-01 — отказ строки `F-07`, на которую ссылается
 FL-04,2026-12-07,field,pilot,"OSD showed 0 % battery for 3 s after a full-throttle punch-out",5,,new,,,cause-found
 FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V with the VTX at full power",7,"VTX peak current above the 5 V converter rating",new,"VTX moved to the 12 V branch",T-13,verified
 ```
+**Куда это вводить.** Не в терминал: это две строки таблицы CSV. Сначала скопируй папку из корня репозитория курса: `cp -r examples/capstone ~/lab-docs`. Открой `fault-log.csv` в копии текстовым редактором вроде VS Code или Notepad++, а не Excel, который может переписать кавычки и даты, и вставь две строки в конец, каждую на своей строке. Ячейки идут по заголовку в первой строке файла: `id`, `date`, `stage`, `found_by`, `symptom`, `severity`, `root_cause`, `fmea`, `action`, `test`, `status`; две запятые подряд значат пустую ячейку. `check_package.py` лежит в той же папке, и ему нужен только Python 3, без пакетов. Открой терминал в этой папке (`cd ~/lab-docs`) и выполни команду ниже; в Windows вводи `py` вместо `python3` и путь к своей папке вместо `~/lab-docs`. Пока две строки не добавлены, скрипт печатает `0 problem(s)`.
 
 Запусти `python3 check_package.py ~/lab-docs` и найди обе ошибки сам, прежде чем читать вывод. Потом исправь их честно, а не так, чтобы скрипт замолчал: у FL-04 причины нет — значит, статус `open`; у FL-05 теста T-13 ещё не было — значит, статус `fixed`, пока T-13 не прогнан и не записан в `tests.csv` с результатом. Запусти скрипт снова.
 
@@ -249,6 +250,7 @@ FL-05,2026-12-07,bench,T-06,"5 V rail at 4.80 V with the VTX at full power",7,"V
   fault FL-05: verified by T-13, which is not in tests.csv
 /home/you/lab-docs: 2 problem(s)
 ```
+**Что это за блок.** То, что скрипт печатает на две строки из шага 2, — для сравнения с твоим запуском. Каждая строка с отступом — одна проблема: в какой она записи и что в ней не сходится. Последняя строка называет проверенную папку и число проблем; `/home/you/lab-docs` — пример, у тебя будет свой путь. Код возврата — число, которое программа отдаёт терминалу, когда заканчивает работу: здесь 0 значит, что проблем нет, а 1 — что они есть. В Linux или macOS его печатает `echo $?` сразу после запуска.
 
 После правки скрипт печатает `0 problem(s)` и возвращает код 0.
 

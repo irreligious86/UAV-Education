@@ -40,6 +40,7 @@ vtxtable powerlevels 3
 vtxtable powervalues 14 20 26
 vtxtable powerlabels 25 100 400
 ```
+**What this block is.** An abridged example for reading the syntax, not a table to paste: it declares 5 bands but shows only 2 of the `band` lines. Every line is a Betaflight CLI command; a complete table is entered in the CLI tab of Betaflight Configurator, with `save` at the end, or loaded on the Video Transmitter tab. The first two lines set the size of the table: how many bands, and how many channels in each. Each `band` line fills one band, with the fields listed below. The last three lines describe power: how many levels there are, the value sent to the VTX for each level, and the label the OSD shows for it.
 
 Fields of a band line:
 - number
@@ -137,6 +138,7 @@ set vtx_power = 1
 set vtx_low_power_disarm = ON
 save
 ```
+**Where to type this.** In the CLI tab of Betaflight Configurator, with the flight controller connected by USB; one line at a time, Enter after each. `get vtx` changes nothing: it prints every setting with `vtx` in its name and its current value, so write them down first. The numbers in the `set` lines are positions in your `vtxtable`, not megahertz or milliwatts: band 4, channel 1 and power level 1 are an example, and you enter the band and channel you found in step 1. `save` stores the values and reboots the flight controller. The new channel reaches the VTX only when the VTX has power: if that means connecting the battery, take the props off first and follow item 0 of step 1 (antenna on, pit mode or the lowest power); step 3 checks the result in the OSD or the goggles.
 
 `ON` in the example is for group flying; when flying alone, use `UNTIL_FIRST_ARM` (the rule is in the theory). Switch the video receiver (goggles, ground station) to the same frequency. For digital systems (Walksnail, DJI, HDZero) the channel is changed in their menu; the selection logic is the same.
 
