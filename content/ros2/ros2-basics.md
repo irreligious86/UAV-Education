@@ -19,7 +19,7 @@ related:
 next:
   - ros2-px4
 source: i18n/en/content/ros2/ros2-basics.md
-source_hash: 459bd46ae7a0
+source_hash: 544e9096a450
 ---
 
 ## summary
@@ -90,6 +90,8 @@ ros2 doctor --report | head -20
 
 ### Шаг 2. Граф руками
 В двух терминалах `ros2 run demo_nodes_py talker` и `listener`; посмотрите `ros2 node list`, `ros2 topic info -v /chatter`, `ros2 topic hz`. Затем опубликуйте в топик с BEST_EFFORT (`ros2 topic pub --qos-reliability best_effort ...`) и подпишитесь RELIABLE (`ros2 topic echo --qos-reliability reliable ...`) — связи нет. Поменяйте подписчика на best_effort — появилась. Запишите вывод `topic info -v` в обоих случаях.
+
+**Как получить два терминала в одном контейнере.** Образ из шага 1 собран на наборе ROS 2 `ros-base`, а пакета `demo_nodes_py` в этом наборе нет. Установи его в оболочке контейнера: `apt-get update && apt-get install -y ros-jazzy-demo-nodes-py`. Потом запусти там `ros2 run demo_nodes_py talker`: он печатает по строке в секунду и занимает этот терминал до Ctrl+C. Для второго терминала открой ещё один терминал на своём компьютере, выполни `docker ps`, найди имя контейнера в столбце `NAMES` и войди в тот же контейнер командой `docker exec -it <name> bash`, где `<name>` — это имя; эта оболочка тоже знает команду `ros2`. Запусти в ней `ros2 run demo_nodes_py listener`: он повторяет строки talker, и это показывает, что две программы связаны. Третий терминал для `ros2 node list` и других команд, которые только смотрят, открой так же. Когда выйдешь из первой оболочки через `exit`, контейнер удалится вместе с пакетом, так что в следующий раз установи его снова.
 
 ### Шаг 3. Логгер телеметрии
 Запустите PX4 SITL (`docker compose --profile px4 up`) или ArduPilot SITL с DDS. Запустите `ros2 run uav_ros2_labs telemetry_logger --ros-args -p source:=px4`. Прочитайте код: QoS подписки, таймер записи независимо от частоты сообщений, конвертация NED→ENU для PX4 (и её отсутствие для AP_DDS — он уже в ENU). Поменяйте QoS подписки на RELIABLE и убедитесь, что CSV перестал пополняться.

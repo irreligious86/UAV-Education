@@ -96,6 +96,8 @@ time make 2>&1 | tee build.log
 ls -lh output/images/sdcard.img output/images/rootfs.ext4
 ```
 
+**Where to type this.** In a terminal on the Linux PC, as an ordinary user without `sudo`, one line at a time, in a folder on a disk with tens of GB free. Line 1 downloads the release archive; line 2 unpacks it and enters the new folder. Line 3 loads the ready-made set of options for the Pi 5 and saves it in the file `.config`. Line 4 builds everything from source and takes a long time: `tee` shows the output on the screen and saves a copy in `build.log`, and `time` prints the build time at the very end (the `real` line; it is only on the screen, not in `build.log`). Line 5 shows the results: `sdcard.img` is the image of the whole card, and `rootfs.ext4` is only the root file system. If `ls` shows `rootfs.ext4` as a link with an arrow, `ls -lhL output/images/rootfs.ext4` prints the size of the file it points to. If the build stops with an error, look for the first `Error` line near the end of `build.log`: it names the package that failed. These commands write nothing to the SD card yet; that is step 2.
+
 Write down the build time and both sizes. The first build downloads every source and the toolchain; a second `make` with nothing changed is much faster, because only the final steps that assemble the images run again.
 
 ### Step 2. Boot and measure
@@ -136,6 +138,8 @@ EOF
 time bitbake core-image-minimal
 ```
 
+**Where to type this.** In a terminal on the Linux PC, as an ordinary user without `sudo`; first install the host packages that the Yocto documentation lists for your distribution. The four `git clone` lines download BitBake, the program that runs the build, and three sets of recipes that Yocto calls layers. The line that starts with a dot prepares this terminal for the build, creates the `build` folder and moves you into it; in every new terminal repeat it from `~/yocto` before you call `bitbake`. `bitbake-layers add-layer` connects the layers to the build. The lines from `cat` to the lone `EOF` are one command, so paste them together: it adds the four settings between them to the end of `conf/local.conf`. Run it once, because a second run adds them again. The last line builds the image.
+
 Before the build, read `meta-raspberrypi/docs/ipcompliance.md` and decide about the `synaptics-killswitch` flag (theory). The image is a `.wic.bz2` with a `.bmap` in `tmp/deploy/images/raspberrypi5/`; write it with `bmaptool copy <image>.wic.bz2 /dev/sdX` after the same `lsblk` check. A second `bitbake core-image-minimal` with nothing changed finishes in a fraction of the first build's time: that is the shared state cache.
 
 **rpi-image-gen, on a Raspberry Pi with 64-bit Raspberry Pi OS:**
@@ -146,6 +150,8 @@ cd rpi-image-gen
 sudo ./install_deps.sh
 ./rpi-image-gen build -c ./config/trixie-minbase.yaml
 ```
+
+**Where to type this.** In a terminal on the Raspberry Pi itself, one line at a time. Line 1 downloads the tool, and line 2 enters its folder. Line 3 installs the packages the tool depends on, so it needs `sudo`. Line 4 builds the image as an ordinary user, without `sudo`; the file after `-c` is the description of the image in YAML format, and you can open it in a text editor to see what goes into the image. The result is a file in the `work` folder: the card the Pi is running from is not replaced, and you write the new image to the spare card yourself.
 
 The image is in `./work/image-deb13-arm64-min/deb13-arm64-min.img`; the project notes that this image has login passwords disabled.
 
