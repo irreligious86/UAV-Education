@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ap-vtol-modes lab: transitions, Q-assist, back transition, a VTOL mission, a failed airspeed sensor
 and RTL with Q_RTL_MODE = 1, in ArduPlane quadplane SITL with no MAVProxy and no ground station.
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 
 Usage: python3 vtol_lab.py ~/ardupilot <scenario>      (run from an empty folder)
 Scenarios: transitions (steps 1-3), mission (step 4), arspd-fail (step 5), arspd-control (step 5,
