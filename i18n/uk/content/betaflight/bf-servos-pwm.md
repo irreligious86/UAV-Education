@@ -25,7 +25,7 @@ related:
 next:
   - payload-gimbal
 source: i18n/en/content/betaflight/bf-servos-pwm.md
-source_hash: 15528c04ac0e
+source_hash: 78b36b346ca9
 ---
 
 ## summary
@@ -141,7 +141,12 @@ DShot буває двох видів. **Timer + DMA**: кожен моторни
 
 Правило «один таймер — один протокол» спільне для всіх трьох (в ArduPilot — групи виходів, див. модуль про QuadPlane). Літакові серви INAV — модуль про налаштування крила, підвіси ArduPilot — модуль про корисне навантаження.
 
-**Відмінності від 4.5:** імена, типові значення й діапазони `servo_*`, команди `smix` і `servo` та формули `servos.c` однакові. У 2025.12 додано: читання `SERVO5_PIN`…`SERVO8_PIN` з конфігу плати в `pgResetFn_servoConfig()` (у 4.5 типово призначалися лише чотири), пакет WING (вмикає SERVOS), запис серв у Blackbox (`servo[0..7]`, `blackbox_disable_servos`) і послідовний підвіс `gimbal_*` (функція порту GIMBAL, опція GIMBAL). Останній серв не стосується.
+**Відмінності від 4.5:** імена, типові значення й діапазони `servo_*`, команди `smix` і `servo` та формули `servos.c` однакові. У 2025.12 додано:
+- читання `SERVO5_PIN`…`SERVO8_PIN` з конфігу плати в `pgResetFn_servoConfig()` (у 4.5 типово призначалися лише чотири)
+- пакет WING (вмикає SERVOS)
+- запис серв у Blackbox (`servo[0..7]`, `blackbox_disable_servos`)
+- послідовний підвіс `gimbal_*` (функція порту GIMBAL, опція GIMBAL)
+Останній серв не стосується.
 
 ### Місце в системі
 

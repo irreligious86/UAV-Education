@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay targets.csv (vision pipeline output) into ArduCopter SITL: GUIDED velocity follow with
 watchdog/timeout interlocks, then FOLLOW mode fed with GLOBAL_POSITION_INT from a fake "target" sysid.
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 
 SITL (instance 4, ArduCopter 4.6.3 built as in module ap-sitl; $AP is the ardupilot checkout):
     mkdir sitl4 && cd sitl4 && $AP/build/sitl/bin/arducopter -w -S --model + -I 4 --speedup 1 \

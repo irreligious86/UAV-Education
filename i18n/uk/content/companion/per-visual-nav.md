@@ -20,7 +20,7 @@ related:
 next:
   - per-tracking
 source: i18n/en/content/companion/per-visual-nav.md
-source_hash: 84b6f54f11a0
+source_hash: 70e8fdd6f713
 ---
 
 ## summary
@@ -178,7 +178,7 @@ while queue and queue[0][0] <= t_boot:          # deliver lagged samples (FC tim
     m.mav.vision_position_estimate_send(t_us, n, e, d, r, p, y, [float("nan")] + [0.0] * 20, 0)
 ```
 
-**Як запустити.** Усе запускається з `examples/sitl-nav-labs`, з ArduCopter SITL, зібраним з тегу `Copter-4.7.2` як у `ap-sitl`, і встановленим pymavlink (`python3 -m pip install pymavlink`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Спершу `export ARDUPILOT=~/ardupilot` (твоя копія), інакше `run_lab.sh` одразу зупиняється; якщо `HOME_LOC` або `LAB_TIMEOUT` лишилися від `nav-indoor`, зроби їм `unset`. По прогону на відмову, як у README теки:
+**Як запустити.** Усе запускається з `examples/sitl-nav-labs`, з ArduCopter SITL, зібраним з тегу `Copter-4.7.2` як у `ap-sitl`, і встановленим pymavlink (`python3 -m pip install pymavlink`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Спершу `export ARDUPILOT=~/ardupilot` (твоя копія), інакше `run_lab.sh` одразу зупиняється; якщо `HOME_LOC` або `LAB_TIMEOUT` лишилися від `nav-indoor`, зроби їм `unset`. Запускай `vio_fault_feed.py` лише із SITL: ніколи не давай йому адресу реального польотного контролера, бо він армить і злітає. По прогону на відмову, як у README теки:
 
 ```bash
 ./run_lab.sh freeze extnav.parm "" vio_fault_feed.py --fault freeze --fault-at 10 --fault-len 20                  # step 3

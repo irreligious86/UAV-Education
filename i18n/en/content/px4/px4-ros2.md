@@ -18,21 +18,32 @@ next:
 ---
 
 ## summary
-PX4 can expose uORB topics directly in ROS 2: the uXRCE-DDS client on the flight controller and the agent on the companion computer carry messages both ways. ROS nodes get attitude, position and commands without a MAVLink wrapper. This module shows how the bridge works inside (where topic names with the `_vN` suffix come from, rates and QoS, how timestamps are translated), how to bring it up in SITL and on board, what `px4_msgs` is, how offboard control works (`OffboardControlMode` + `TrajectorySetpoint` + `VehicleCommand`), and the exact rule by which PX4 drops you out of Offboard when you go quiet. Lab: a script reads `dds_topics.yaml` and the PX4 1.17.0 message definitions, prints the topic names, rate caps and UART load, and computes when Offboard is lost; then your own offboard node in SITL.
+Your program on the companion computer wants to know where the drone is and which way it points, and it wants to command the drone itself. PX4 has a bridge to ROS 2 for that: the flight controller and the companion computer pass messages to each other. After this lesson you can bring that bridge up in the simulator and write a program that holds the drone at a height of 3 m. You need to know the basics of ROS 2 and the PX4 position controller: the cards for both lessons are below this paragraph. The lab steps need no drone: a calculation script (Python 3 and internet are enough), then the simulator; real hardware is a separate section at the end.
+
+{{lesson:ros2-basics|Nodes, topics and QoS in ROS 2 are explained there; this lesson uses all three from its first paragraph.}}
+
+{{lesson:px4-control|The PX4 control cascade is explained there; its position controller receives the setpoints your node sends in this lesson.}}
 
 ## theory
 ### The uXRCE-DDS bridge
+The flight controller running PX4 and the companion computer running ROS 2 are two computers, and each has its own message system. Inside PX4 the modules exchange data over **uORB**, the internal publish-subscribe message bus. ROS 2 nodes on the companion computer talk over **DDS**. In both systems data travels as **topics**: a topic is a stream of messages of one type that has publishers and subscribers. For a ROS 2 node to receive a uORB topic, a translator in two halves is needed between the two systems: one runs in the firmware, the other on the companion computer. This bridge is called uXRCE-DDS.
 - The **client** `uxrce_dds_client` in PX4 publishes and subscribes to a limited set of uORB topics (listed in `dds_topics.yaml`).
 - The **agent** `MicroXRCEAgent` on a companion computer or PC receives them over UDP or serial and exposes them in DDS, which means in ROS 2.
-- On the ROS 2 side the messages come from the `px4_msgs` package; **the `px4_msgs` branch must match the PX4 version** (`release/1.17` for 1.17), or the definitions will not match. Since 1.16 messages are versioned: the topic of a message with a version above 0 gets a `_vN` suffix. In 1.17.0 these are the outgoing `vehicle_status_v1`, `vehicle_local_position_v1`, `battery_status_v1`, `home_position_v1`, `airspeed_validated_v1`, `arming_check_request_v1` and the incoming `vehicle_attitude_setpoint_v1`, `arming_check_reply_v1`; in 1.16 only `vehicle_status_v1`, and 1.15 has no suffixes. For mismatched versions there is the Message Translation Node (experimental since 1.16).
+- On the ROS 2 side the messages come from the `px4_msgs` package; **the `px4_msgs` branch must match the PX4 version** (`release/1.17` for 1.17), or the definitions will not match.
+
+Since 1.16 messages are versioned: the topic of a message with a version above 0 gets a `_vN` suffix. For mismatched versions there is the Message Translation Node (experimental since 1.16).
 
 Topics appear in ROS 2 as `/fmu/out/*` (from PX4) and `/fmu/in/*` (to PX4). The client builds the name: the string from `dds_topics.yaml` plus `_vN` if the `.msg` sets `MESSAGE_VERSION` = N > 0 (`generate_topic_name()` in `src/modules/uxrce_dds_client/utilities.hpp`). So `VehicleLocalPosition.msg` (version 1) gives `/fmu/out/vehicle_local_position_v1`, and `TrajectorySetpoint.msg` (version 0) gives `/fmu/in/trajectory_setpoint` with no suffix. If a topic is not in `dds_topics.yaml`, it is not in ROS 2 either, however hard you look: 1.17.0 has 27 outgoing and 38 incoming topics, and `vehicle_angular_velocity`, for example, is commented out. To add a topic you edit `dds_topics.yaml` and rebuild the firmware; there is no parameter for it.
 
 {{diagram:px4-dds-topic-naming|The _v1 suffix depends on the message version, not on the direction: the old name without the suffix goes silent after upgrading to 1.17.}}
 
-The version changes with an incompatible field change, and the next release may bump it. In PX4 1.18.0 (released November 24, 2026, UTC) `VehicleStatus` became version 4 and the topic is `/fmu/out/vehicle_status_v4`; `vehicle_command_ack` got the `_v1` suffix, the `vehicle_attitude` cap dropped from 100 to 50 Hz, and `arming_check_request_v1` lost its 5 Hz cap (with no `rate_limit` it now runs at the default interval of 4 ms, up to 250 Hz); new outgoing topics were added (`vtx`, `input_rc`, `config_overrides_confirm_v1` and others), and the step 1 output for v1.18.0 gives the full list (checked with the lab below on the v1.17.0 and v1.18.0 tags). The lesson: do not type the topic name into a node by hand; build it from the message class's `MESSAGE_VERSION` constant, so updating `px4_msgs` together with the firmware changes the name by itself.
+The version changes with an incompatible field change, and the next release may bump it. In PX4 1.18.0 `VehicleStatus` became version 4 and the topic is `/fmu/out/vehicle_status_v4`. The lesson: do not type the topic name into a node by hand; build it from the message class's `MESSAGE_VERSION` constant, so updating `px4_msgs` together with the firmware changes the name by itself. Which topics carry the suffix in each version, and what else changed in 1.18.0, is collected in the reference at the end of the theory.
 
-Inside, the client works like this (read from the `uxrce_dds_client` code, v1.17.0). On start it creates a session with the agent (key `UXRCE_DDS_KEY`, domain `UXRCE_DDS_DOM_ID`), then a DataWriter for each `publications` entry and a DataReader for each `subscriptions` entry. The client checks the link with pings: if the traffic in either direction is zero, it pings the agent once a second and after three missed replies (~3 s) tears down the session and creates it again (`checkConnectivity()`). `UXRCE_DDS_TX_TO` (3 s) drops the session if the client itself has sent nothing for that many seconds, `UXRCE_DDS_RX_TO` (default −1, disabled) if it has received nothing. So after an agent restart the client usually restores the session by itself, without rebooting the flight controller (read from the code, not tested on a bench); if `/fmu/in/*` topics do not get through after a restart, enable `UXRCE_DDS_RX_TO`. The client sends every topic in `publications` whether or not anyone in ROS 2 subscribes to it: the link load is set by the list in the firmware, not by your nodes.
+Inside, the client works like this (read from the `uxrce_dds_client` code, v1.17.0). On start it creates a session with the agent (key `UXRCE_DDS_KEY`, domain `UXRCE_DDS_DOM_ID`), then a DataWriter for each `publications` entry and a DataReader for each `subscriptions` entry.
+
+The client checks the link with pings: if the traffic in either direction is zero, it pings the agent once a second and after three missed replies (~3 s) tears down the session and creates it again (`checkConnectivity()`). `UXRCE_DDS_TX_TO` (3 s) drops the session if the client itself has sent nothing for that many seconds, `UXRCE_DDS_RX_TO` (default −1, disabled) if it has received nothing. So after an agent restart the client usually restores the session by itself, without rebooting the flight controller (read from the code, not tested on a bench); if `/fmu/in/*` topics do not get through after a restart, enable `UXRCE_DDS_RX_TO`.
+
+The client sends every topic in `publications` whether or not anyone in ROS 2 subscribes to it: the link load is set by the list in the firmware, not by your nodes.
 
 ### Rates, QoS and bandwidth
 The `rate_limit` field in `dds_topics.yaml` caps the rate of each outgoing topic: the client calls `orb_set_interval()` with a period of 1000/`rate_limit` ms, truncated to whole milliseconds, and 10 ms without `rate_limit` (`UXRCE_DEFAULT_POLL_INTERVAL_MS`). So a topic without `rate_limit` goes out **no faster than 100 Hz**, even if uORB publishes it at 250 Hz, and the stock `dds_topics.yaml` of 1.17.0 has no values above 100, so every outgoing topic is capped at 100 Hz (your own `rate_limit: 200.` in a custom build would raise the cap):
@@ -42,17 +53,29 @@ The `rate_limit` field in `dds_topics.yaml` caps the rate of each outgoing topic
 - `battery_status_v1` up to 1 Hz
 The real rate can be lower than the cap if the PX4 module publishes less often. In 1.18.0 the default interval is 4 ms (250 Hz), the period is rounded to the nearest millisecond, and `rate_limit: 0` (or `unlimited`) removes the cap (`generate_dds_topics.py`, `dds_topics.h.em`, v1.18.0).
 
+**QoS** (Quality of Service) in ROS 2 is the set of delivery settings that every publisher and subscriber has: reliability, queue depth, durability. A publisher and a subscriber with incompatible QoS do not connect, and there is no error: the subscriber receives nothing.
+
 QoS is hard-coded in the client: outgoing DataWriters are BEST_EFFORT, TRANSIENT_LOCAL, KEEP_LAST; incoming DataReaders are BEST_EFFORT, VOLATILE, KEEP_LAST. The DDS compatibility rules turn this into a simple rule: **a ROS 2 subscriber to `/fmu/out/*` must be BEST_EFFORT** (a RELIABLE subscriber is incompatible with a best-effort writer: the topic shows in `ros2 topic list`, but no data arrives), while a publisher to `/fmu/in/*` can be either. The ready-made profile is `qos_profile_sensor_data`.
 
-Bandwidth is the main limit on a UART. An 8N1 byte takes 10 bits, so 921600 baud is 92160 bytes/s. A message's CDR size is computed field by field, with each field aligned to its own size (the same walk as in `Tools/msg/templates/ucdr/msg.h.em`):
+Bandwidth is the main limit on a UART. An 8N1 byte takes 10 bits, so 921600 baud is 92160 bytes/s.
+
+A message's size once it is packed for the wire (the CDR format) is computed field by field, with each field aligned to its own size (the same walk as in `Tools/msg/templates/ucdr/msg.h.em`):
 - `VehicleOdometry` is 114 bytes
 - `VehicleLocalPosition` 216
 - `TrajectorySetpoint` 64
 - `OffboardControlMode` 15
-On serial, each sample adds a submessage header and a WRITE_DATA header (4 + 4 bytes, padded to 4), and each serial message adds the XRCE header (4 bytes: PX4's session 0x81 carries no client key) and the framing (0x7E flag, addresses, length, CRC: 7 bytes), shared by the samples sent together: at most ~23 bytes per sample if every sample went alone, a pessimistic course estimate from the client source. If all 27 outgoing topics of 1.17.0 ran at their caps, that would be up to 107 495 bytes/s (upper bound), more than 921600 baud can carry. In practice some topics publish below their cap (`vehicle_command_ack` only on a command), but the margin is thin: `uxrce_dds_client status` shows the actual traffic (the `Payload tx` and `Payload rx` lines, in B/s). `Payload tx` counts only the CDR data, without the headers (up to ~23 bytes per sample) (`num_payload_sent += topic_size` in `dds_topics.h.em`): with every topic at its cap it would show ~78 900 bytes/s while up to ~107 500 go over the wire. So keep `Payload tx` below ~50 % of the chosen baud rate in bytes/s (a course guideline: with headers that is about 70 % of the line; at 921600, below ~46 000 bytes/s). Fixes: 1.5–3 Mbaud (the client accepts `-b` up to 3000000), Ethernet where available, or a trimmed `dds_topics.yaml` in your own build.
+On serial, each sample adds a submessage header and a WRITE_DATA header (4 + 4 bytes, padded to 4), and each serial message adds the XRCE header (4 bytes: PX4's session 0x81 carries no client key) and the framing (0x7E flag, addresses, length, CRC: 7 bytes), shared by the samples sent together. That is at most ~23 bytes per sample if every sample went alone (a pessimistic course estimate from the client source).
+
+If all 27 outgoing topics of 1.17.0 ran at their caps, that would be up to 107 495 bytes/s (upper bound), more than 921600 baud can carry. In practice some topics publish below their cap (`vehicle_command_ack` only on a command), but the margin is thin: `uxrce_dds_client status` shows the actual traffic (the `Payload tx` and `Payload rx` lines, in B/s). `Payload tx` counts only the CDR data, without the headers (up to ~23 bytes per sample) (`num_payload_sent += topic_size` in `dds_topics.h.em`): with every topic at its cap it would show ~78 900 bytes/s while up to ~107 500 go over the wire.
+
+So keep `Payload tx` below ~50 % of the chosen baud rate in bytes/s (a course guideline: with headers that is about 70 % of the line; at 921600, below ~46 000 bytes/s). Fixes: 1.5–3 Mbaud (the client accepts `-b` up to 3000000), Ethernet where available, or a trimmed `dds_topics.yaml` in your own build.
 
 ### Timestamps and timesync
-The agent and PX4 have different clocks: Linux counts time from the epoch or from system start, PX4 from flight controller power-on. With `UXRCE_DDS_SYNCT = 1` (the default) the client measures the offset between them and translates the `timestamp` and `timestamp_sample` fields of every message: it adds the offset on the way out and subtracts it on the way in. For incoming messages the serialization template (`Tools/msg/templates/ucdr/msg.h.em`) has two rules: `timestamp = 0` is replaced by the arrival time (`hrt_absolute_time()`), and a timestamp "from the future" is clamped to the current PX4 time. A timestamp from the past is not corrected, and that is the trap. A node that takes its time from a clock running a second and a half behind (simulation time with `use_sim_time`, a wrong offset, timesync disabled) sends an `OffboardControlMode` that PX4 already sees as stale: Offboard is unavailable even though the stream runs at 10 Hz. To check, run `ros2 topic echo --once /fmu/out/timesync_status` and look for `timesync converged: true` in `uxrce_dds_client status`. The reliable option for your own nodes is to stamp with the node's clock after timesync has converged, or to send 0 and let PX4 stamp it.
+The agent and PX4 have different clocks: Linux counts time from the epoch or from system start, PX4 from flight controller power-on. With `UXRCE_DDS_SYNCT = 1` (the default) the client measures the offset between them and translates the `timestamp` and `timestamp_sample` fields of every message: it adds the offset on the way out and subtracts it on the way in.
+
+For incoming messages the serialization template (`Tools/msg/templates/ucdr/msg.h.em`) has two rules: `timestamp = 0` is replaced by the arrival time (`hrt_absolute_time()`), and a timestamp "from the future" is clamped to the current PX4 time. A timestamp from the past is not corrected, and that is the trap. A node that takes its time from a clock running a second and a half behind (simulation time with `use_sim_time`, a wrong offset, timesync disabled) sends an `OffboardControlMode` that PX4 already sees as stale: Offboard is unavailable even though the stream runs at 10 Hz.
+
+To check, run `ros2 topic echo --once /fmu/out/timesync_status` and look for `timesync converged: true` in `uxrce_dds_client status`. The reliable option for your own nodes is to stamp with the node's clock after timesync has converged, or to send 0 and let PX4 stamp it.
 
 ### Offboard: three messages
 1. **`OffboardControlMode`** tells PX4 *what* you control (position, velocity, acceleration, attitude, body rates, thrust and torque, direct actuators). It must stream **before** switching to Offboard and the whole time in it; the exit rule is below.
@@ -61,8 +84,20 @@ The agent and PX4 have different clocks: Linux counts time from the epoch or fro
 
 Same philosophy as GUIDED in ArduPilot: the companion streams advice, the autopilot watches the timeout and the pilot can always take over.
 
+### Coordinate frames: the main source of errors
+PX4 works in NED (north-east-down) and FRD (forward-right-down); ROS 2 (REP-103) in ENU and FLU. `TrajectorySetpoint.position = [x, y, z]` is NED: z = −10 means 10 m up. The conversions are (x, y, z) → (y, x, −z) for ENU→NED, (x, y, z) → (x, −y, −z) for FLU→FRD, and yaw_NED = π/2 − yaw_ENU for heading (ENU measures heading from east counterclockwise, NED from north clockwise). The `px4_ros_com` package has conversion utilities; MAVROS does it for you. A sign error in z is the classic "the vehicle flew into the ground on takeoff in the simulator".
+
+{{lesson:math-linalg-rot|If you do the ENU↔NED conversion and the heading quaternions yourself rather than with a utility, the rotation math is worked through there without sign errors.}}
+
 ### What exactly PX4 checks, and what happens when the link breaks
-The documentation states the rule as "PX4 exits Offboard if the `OffboardControlMode` rate drops below about 2 Hz". The code is more precise (`HealthAndArmingChecks/checks/offboardCheck.cpp`, v1.17.0): the Offboard signal counts as available if the last message has at least one flag set **and** its `timestamp` is younger than `COM_OF_LOSS_T` (1.0 s by default). On top of that there are estimator conditions: the `position` flag needs a valid local position, `velocity` a valid velocity, `acceleration` (and since 1.18.0 also `attitude`) a valid attitude. Three conclusions follow from the code. First: the exit time is the timestamp of the last message plus `COM_OF_LOSS_T`; a 10 Hz node stopped at 5.0 s last sent at 4.9 s, and PX4 leaves Offboard at 5.9 s. Second: "2 Hz" is a margin, not a threshold: at 2 Hz one missed message gives a gap of exactly 1.0 s, and with delivery latency the signal is already lost. Third: a node that stalls for 1.2 s (heavy inference in the same process) drops out of Offboard at any rate, so keep the publishing timer in a separate thread or process.
+The documentation states the rule as "PX4 exits Offboard if the `OffboardControlMode` rate drops below about 2 Hz".
+
+The code is more precise (`HealthAndArmingChecks/checks/offboardCheck.cpp`, v1.17.0): the Offboard signal counts as available if the last message has at least one flag set **and** its `timestamp` is younger than `COM_OF_LOSS_T` (1.0 s by default). On top of that there are estimator conditions: the `position` flag needs a valid local position, `velocity` a valid velocity, `acceleration` (and since 1.18.0 also `attitude`) a valid attitude.
+
+Three conclusions follow from the code:
+1. The exit time is the timestamp of the last message plus `COM_OF_LOSS_T`; a 10 Hz node stopped at 5.0 s last sent at 4.9 s, and PX4 leaves Offboard at 5.9 s.
+2. "2 Hz" is a margin, not a threshold: at 2 Hz one missed message gives a gap of exactly 1.0 s, and with delivery latency the signal is already lost.
+3. A node that stalls for 1.2 s (heavy inference in the same process) drops out of Offboard at any rate, so keep the publishing timer in a separate thread or process.
 
 What happens next is set by `COM_OBL_RC_ACT`: 0 Position (the default), 1 Altitude, 2 Stabilized (Manual before 1.16), 3 Return, 4 Land, 5 Hold, 6 Terminate, 7 Disarm. The switch is done by `checkModeFallback()` in `failsafe.cpp`. In 1.17, if Position, Altitude or Stabilized is selected and there is no manual control at that moment, PX4 executes the RC loss action `NAV_RCL_ACT` (default 2, Return; 1.15 and 1.16 had no such check; 1.18 does the same, and with the new `NAV_RCL_ACT` = 7 "Hold mode (no failsafe)" it takes Hold instead of the manual mode, `failsafe.h`, v1.18.0). For a vehicle without a radio, controlled only by the companion, it makes sense to set `COM_OBL_RC_ACT` = 4 (Land) or 3 (Return) right away: in 1.17 without manual control PX4 replaces Position with `NAV_RCL_ACT` anyway, but in 1.16 and earlier, and in 1.17 with a live radio and no pilot, Position means hovering in place until the battery runs out.
 
@@ -76,38 +111,15 @@ Two neighboring protections get confused with this one. `NAV_DLL_ACT` (GCS link 
 MAVLink through MAVSDK is simpler for simple jobs and needs no ROS. uXRCE-DDS is for when you need the ROS ecosystem (navigation, vision, planning), low latency and access to internal topics. The price is the tie to the firmware version: MAVLink messages stay stable for years, while `px4_msgs` changes with every release.
 
 ### Setting up the bridge on a real vehicle
-PX4: `UXRCE_DDS_CFG` = TELEM2 (value 102), `SER_TEL2_BAUD` = 921600 (also the TELEM2 default); on the companion: `MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600` (Jetson; the port name depends on the board and JetPack, `ttyTHS0` or `ttyTHS1`, checked with a loopback in px4-companion-jetson) or `udp4 -p 8888` for SITL/Wi-Fi/Ethernet. Use an agent from the v2.x branches: the PX4 1.17 documentation gives v2.4.3 for Jazzy and v2.4.2 for Humble and Foxy, and v3.x does not work with the stock PX4 client (1.18 can be built for it with `UXRCE_DDS_CLIENT_USE_DDS_V3`). For Ethernet, `UXRCE_DDS_CFG` = 1000, the agent address is `UXRCE_DDS_AG_IP` as an int32 (192.168.1.2 → −1062731518), the port is `UXRCE_DDS_PRT` (8888). Check: `ros2 topic list | grep fmu`, `ros2 topic hz /fmu/out/vehicle_odometry` (expect up to 100 Hz). If there are no topics: the port is taken by MAVLink (`MAV_1_CONFIG` on the same TELEM2 is a conflict), the baud rate, `uxrce_dds_client status` in the PX4 console.
+PX4: `UXRCE_DDS_CFG` = TELEM2 (value 102), `SER_TEL2_BAUD` = 921600 (also the TELEM2 default); on the companion: `MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600` (Jetson; the port name depends on the board and JetPack, `ttyTHS0` or `ttyTHS1`, checked with a loopback in px4-companion-jetson) or `udp4 -p 8888` for SITL/Wi-Fi/Ethernet.
+
+Use an agent from the v2.x branches: the PX4 1.17 documentation gives v2.4.3 for Jazzy and v2.4.2 for Humble and Foxy, and v3.x does not work with the stock PX4 client (1.18 can be built for it with `UXRCE_DDS_CLIENT_USE_DDS_V3`).
+
+For Ethernet, `UXRCE_DDS_CFG` = 1000, the agent address is `UXRCE_DDS_AG_IP` as an int32 (192.168.1.2 → −1062731518), the port is `UXRCE_DDS_PRT` (8888).
+
+Check: `ros2 topic list | grep fmu`, `ros2 topic hz /fmu/out/vehicle_odometry` (expect up to 100 Hz). If there are no topics: the port is taken by MAVLink (`MAV_1_CONFIG` on the same TELEM2 is a conflict), the baud rate, `uxrce_dds_client status` in the PX4 console.
 
 Three more parameters solve "topics not visible" on systems with several participants. `UXRCE_DDS_DOM_ID` must match the nodes' `ROS_DOMAIN_ID` (in SITL the `rcS` script copies `ROS_DOMAIN_ID` from the environment itself). `UXRCE_DDS_NS_IDX` = N (since 1.17) adds a namespace: topics become `/uav_N/fmu/...`. With several flight controllers on one agent, each needs its own `UXRCE_DDS_KEY` (the session key, default 1), or the sessions push each other out.
-
-### Reference: parameters and interfaces (PX4 1.17.0)
-| Parameter / interface | Default | Values, unit | What it does |
-|---|---|---|---|
-| `UXRCE_DDS_CFG` | 0 (disabled) | 101 TELEM1, 102 TELEM2, 1000 Ethernet… | client port |
-| `SER_TEL2_BAUD` | 921600 | baud | TELEM2 baud rate |
-| `UXRCE_DDS_DOM_ID` | 0 | integer | DDS domain = `ROS_DOMAIN_ID` |
-| `UXRCE_DDS_KEY` | 1 | ≠ 0, unique | session key on the agent |
-| `UXRCE_DDS_PRT` | 8888 | 0–65535 | agent UDP port (Ethernet) |
-| `UXRCE_DDS_AG_IP` | 2130706433 (127.0.0.1) | int32 | agent IP (Ethernet) |
-| `UXRCE_DDS_PTCFG` | 0 | 0 Default, 1 Localhost-only, 2 Custom participant | participant on the agent |
-| `UXRCE_DDS_SYNCT` | 1 | 0/1 | timestamp translation |
-| `UXRCE_DDS_SYNCC` | 0 | 0/1 | set the PX4 system clock from the agent |
-| `UXRCE_DDS_TX_TO` / `RX_TO` | 3 / −1 | s (< 1 disables) | drop the session if the client has sent / received nothing for that many seconds; a lost agent is caught by 3 missed pings |
-| `UXRCE_DDS_NS_IDX` | −1 | −1…9999 (since 1.17) | `uav_N` namespace |
-| `UXRCE_DDS_FLCTRL` | — | 0/1 | hardware flow control; **1.18.0 only** |
-| `COM_OF_LOSS_T` | 1.0 | 0–60 s | Offboard signal timeout |
-| `COM_OBL_RC_ACT` | 0 (Position) | 0–7 | action on Offboard loss |
-| `NAV_RCL_ACT` | 2 (Return) | 1–7 (7 since 1.18) | RC loss; since 1.17 also the substitute for 0–2 above |
-| `NAV_DLL_ACT` / `COM_DL_LOSS_T` | 0 / 10 | action / s | GCS (MAVLink) loss |
-| `COM_RCL_EXCEPT`, `COM_DLL_EXCEPT` | 0 | bit 2 = Offboard | failsafe exceptions; bit 1 is every auto mode in 1.18 (Hold in 1.17) |
-| `rate_limit` in `dds_topics.yaml` | none → 10 ms (100 Hz) | Hz | rate cap of an outgoing topic; ≤ 100 in stock |
-| `MicroXRCEAgent serial --dev <port> -b <baud>` / `udp4 -p 8888` | — | agent v2.4.x | the companion side |
-| `uxrce_dds_client status` | — | PX4 console | link, `Payload tx/rx`, timesync |
-
-### Coordinate frames: the main source of errors
-PX4 works in NED (north-east-down) and FRD (forward-right-down); ROS 2 (REP-103) in ENU and FLU. `TrajectorySetpoint.position = [x, y, z]` is NED: z = −10 means 10 m up. The conversions are (x, y, z) → (y, x, −z) for ENU→NED, (x, y, z) → (x, −y, −z) for FLU→FRD, and yaw_NED = π/2 − yaw_ENU for heading (ENU measures heading from east counterclockwise, NED from north clockwise). The `px4_ros_com` package has conversion utilities; MAVROS does it for you. A sign error in z is the classic "the vehicle flew into the ground on takeoff in the simulator".
-
-{{lesson:math-linalg-rot|If you do the ENU↔NED conversion and the heading quaternions yourself rather than with a utility, the rotation math is worked through there without sign errors.}}
 
 ### A minimal offboard node (Python, rclpy)
 ```python
@@ -144,9 +156,49 @@ class Offboard(Node):
 
 rclpy.init(); rclpy.spin(Offboard())
 ```
+As printed, run this node only against SITL: never start it while the uXRCE-DDS agent is connected to a real flight controller, because it switches to Offboard, arms and takes off.
+
 The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T` = 1 s timeout and the `COM_OBL_RC_ACT` action) are mandatory here too. The `timestamp` here comes from the node's clock; that works as long as timesync has converged and the node is not on simulation time (see the timestamps section above).
 
 {{diagram:px4-offboard-seq|Offboard from ROS 2: OffboardControlMode and TrajectorySetpoint stream before the mode switch, then the mode and arm commands; on a link break, the failsafe.}}
+
+### Reference: topics by PX4 version
+Which topics carry the `_vN` suffix depends on the PX4 version:
+- in 1.17.0 these are the outgoing `vehicle_status_v1`, `vehicle_local_position_v1`, `battery_status_v1`, `home_position_v1`, `airspeed_validated_v1`, `arming_check_request_v1` and the incoming `vehicle_attitude_setpoint_v1`, `arming_check_reply_v1`
+- in 1.16 only `vehicle_status_v1`
+- 1.15 has no suffixes
+
+What changed in PX4 1.18.0 (released November 24, 2026, UTC):
+- `VehicleStatus` became version 4 and the topic is `/fmu/out/vehicle_status_v4`
+- `vehicle_command_ack` got the `_v1` suffix
+- the `vehicle_attitude` cap dropped from 100 to 50 Hz
+- `arming_check_request_v1` lost its 5 Hz cap (with no `rate_limit` it now runs at the default interval of 4 ms, up to 250 Hz)
+- new outgoing topics were added (`vtx`, `input_rc`, `config_overrides_confirm_v1` and others), and the step 1 output for v1.18.0 gives the full list
+Checked with the lab below on the v1.17.0 and v1.18.0 tags.
+
+### Reference: parameters and interfaces (PX4 1.17.0)
+| Parameter / interface | Default | Values, unit | What it does |
+|---|---|---|---|
+| `UXRCE_DDS_CFG` | 0 (disabled) | 101 TELEM1, 102 TELEM2, 1000 Ethernet… | client port |
+| `SER_TEL2_BAUD` | 921600 | baud | TELEM2 baud rate |
+| `UXRCE_DDS_DOM_ID` | 0 | integer | DDS domain = `ROS_DOMAIN_ID` |
+| `UXRCE_DDS_KEY` | 1 | ≠ 0, unique | session key on the agent |
+| `UXRCE_DDS_PRT` | 8888 | 0–65535 | agent UDP port (Ethernet) |
+| `UXRCE_DDS_AG_IP` | 2130706433 (127.0.0.1) | int32 | agent IP (Ethernet) |
+| `UXRCE_DDS_PTCFG` | 0 | 0 Default, 1 Localhost-only, 2 Custom participant | participant on the agent |
+| `UXRCE_DDS_SYNCT` | 1 | 0/1 | timestamp translation |
+| `UXRCE_DDS_SYNCC` | 0 | 0/1 | set the PX4 system clock from the agent |
+| `UXRCE_DDS_TX_TO` / `RX_TO` | 3 / −1 | s (< 1 disables) | drop the session if the client has sent / received nothing for that many seconds; a lost agent is caught by 3 missed pings |
+| `UXRCE_DDS_NS_IDX` | −1 | −1…9999 (since 1.17) | `uav_N` namespace |
+| `UXRCE_DDS_FLCTRL` | — | 0/1 | hardware flow control; **1.18.0 only** |
+| `COM_OF_LOSS_T` | 1.0 | 0–60 s | Offboard signal timeout |
+| `COM_OBL_RC_ACT` | 0 (Position) | 0–7 | action on Offboard loss |
+| `NAV_RCL_ACT` | 2 (Return) | 1–7 (7 since 1.18) | RC loss; since 1.17 also the substitute for 0–2 above |
+| `NAV_DLL_ACT` / `COM_DL_LOSS_T` | 0 / 10 | action / s | GCS (MAVLink) loss |
+| `COM_RCL_EXCEPT`, `COM_DLL_EXCEPT` | 0 | bit 2 = Offboard | failsafe exceptions; bit 1 is every auto mode in 1.18 (Hold in 1.17) |
+| `rate_limit` in `dds_topics.yaml` | none → 10 ms (100 Hz) | Hz | rate cap of an outgoing topic; ≤ 100 in stock |
+| `MicroXRCEAgent serial --dev <port> -b <baud>` / `udp4 -p 8888` | — | agent v2.4.x | the companion side |
+| `uxrce_dds_client status` | — | PX4 console | link, `Payload tx/rx`, timesync |
 
 ### Place in the system
 
@@ -166,7 +218,12 @@ The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T`
 > - **Safety:** bench: props off, Offboard unarmed; for flight, a 2 m hover, nobody within 15 m (30 m for 7″ and larger), geofence 30 m / 10 m with Return, `COM_OBL_RC_ACT` checked, mode-switch abort tested before takeoff; course node with `-p field:=true`, not the circle node, started after the pilot's takeoff in Position; abort on a height error over 0.5 m, a mode change nobody commanded or `timesync converged: false`
 
 ### Step 1. The bridge on paper: names, rates, load, timeout
-This step runs on any computer with Python 3 and internet access, with no ROS and no simulator. The script downloads `dds_topics.yaml` and the `.msg` files it needs for the chosen PX4 tag from GitHub, builds the ROS names with suffixes, computes the CDR message sizes with the same field walk as the PX4 generator, the rate cap from `rate_limit` and the UART load, and then the moment the Offboard signal is lost under the `offboardCheck.cpp` rule. Save it as `px4_dds_lab.py`:
+This step runs on any computer with Python 3 and internet access, with no ROS and no simulator. Below is the script `px4_dds_lab.py`. It does four things:
+1. downloads `dds_topics.yaml` and the `.msg` files it needs for the chosen PX4 tag from GitHub
+2. builds the ROS names with suffixes
+3. computes the CDR message sizes with the same field walk as the PX4 generator, the rate cap from `rate_limit` and the UART load
+4. computes the moment the Offboard signal is lost under the `offboardCheck.cpp` rule
+Save it under that name:
 ```python
 import math, re, sys, urllib.request
 
@@ -256,9 +313,15 @@ out 27, in 38; all /fmu/out at caps: 107495 B/s vs 92160 B/s on UART 921600
  2 Hz, stop  5.0 s, stamp shift +0.0 s -> signal lost at 5.5 s
 10 Hz, stop 99.0 s, stamp shift -1.5 s -> never available
 ```
-Read the output as a map of the bridge. The first seven lines are exactly the names to subscribe to in 1.17.0; `vehicle_local_position` has the suffix, `vehicle_odometry` does not. The total line shows that all outgoing topics at their caps do not fit into 921600 baud: 107 495 versus 92 160 bytes/s, or 117 % (~78 900 bytes/s of it is CDR data, which is what `Payload tx` shows); on a real vehicle watch `Payload tx`. The last three lines are the Offboard exit rule: last message plus 1 s, and "never available" with timestamps from the past. Then run `python3 px4_dds_lab.py v1.18.0`: the output shows `/fmu/out/vehicle_status_v4` instead of `_v1` and `/fmu/out/vehicle_command_ack_v1`, and the total grows to 117 077 bytes/s (31 outgoing topics); that is what a firmware upgrade looks like to a node with hard-coded names. The script applies the 1.17 rate rule (10 ms default, truncation); with the 1.18.0 rule (4 ms default, rounding) the same 31 topics at their caps come to 198 077 bytes/s.
+Read the output as a map of the bridge:
+- The first seven lines are exactly the names to subscribe to in 1.17.0; `vehicle_local_position` has the suffix, `vehicle_odometry` does not.
+- The total line shows that all outgoing topics at their caps do not fit into 921600 baud: 107 495 versus 92 160 bytes/s, or 117 % (~78 900 bytes/s of it is CDR data, which is what `Payload tx` shows); on a real vehicle watch `Payload tx`.
+- The last three lines are the Offboard exit rule: last message plus 1 s, and "never available" with timestamps from the past.
+
+Then run `python3 px4_dds_lab.py v1.18.0`: the output shows `/fmu/out/vehicle_status_v4` instead of `_v1` and `/fmu/out/vehicle_command_ack_v1`, and the total grows to 117 077 bytes/s (31 outgoing topics); that is what a firmware upgrade looks like to a node with hard-coded names. The script applies the 1.17 rate rule (10 ms default, truncation); with the 1.18.0 rule (4 ms default, rounding) the same 31 topics at their caps come to 198 077 bytes/s.
 
 ### Step 2. The ROS 2 environment (on your machine)
+**Not run by the course.** Steps 2–5 and their criteria come from the PX4 documentation and the v1.17.0 code; the course itself has not run them (the authors' server has no ROS 2 and no space for a SITL build). If something goes differently for you, check it against the PX4 documentation in the references (ROS 2 User Guide, ROS 2 Offboard Control Example).
 ```
 # ROS 2 Humble (Ubuntu 22.04, recommended by the PX4 v1.17 docs) or Jazzy (Ubuntu 24.04), sourced
 mkdir -p ~/ws_px4/src && cd ~/ws_px4/src
@@ -269,13 +332,20 @@ cd .. && colcon build && source install/setup.bash
 
 **What these commands do.** They make a ROS 2 workspace in `~/ws_px4`: `px4_msgs` holds the PX4 message types and `px4_ros_com` the examples, the offboard one of step 4 included; `colcon build` compiles both. In every new terminal, source ROS 2 first (`source /opt/ros/humble/setup.bash`, or `jazzy`) and then `~/ws_px4/install/setup.bash`, otherwise `ros2` does not know the PX4 messages.
 
-Agent: `MicroXRCEAgent udp4 -p 8888` (built from source on the v2.4.3 branch for Jazzy or v2.4.2 for Humble, or the snap from the `--edge` channel; the stable snap, according to the PX4 documentation, fails when creating topics). Steps 2–5 were not run on the course authors' server (no ROS 2 and no space for a SITL build); the criteria below come from the documentation and the v1.17.0 code.
+Agent: `MicroXRCEAgent udp4 -p 8888` (built from source on the v2.4.3 branch for Jazzy or v2.4.2 for Humble, or the snap from the `--edge` channel; the stable snap, according to the PX4 documentation, fails when creating topics).
 
 ### Step 3. SITL with the client
-`make px4_sitl gz_x500`: in SITL the uXRCE-DDS client starts on its own (`uxrce_dds_client start -t udp -p 8888` in `rcS`) and looks for the agent on 8888. Check: `ros2 topic list` shows `/fmu/out/vehicle_attitude` and others; `ros2 topic echo /fmu/out/vehicle_local_position_v1` (`/fmu/out/vehicle_local_position` without the suffix before 1.17). In the PX4 console, `uxrce_dds_client status` shows `Running, connected`, `timesync converged: true` and `Payload tx` in B/s: compare it with the step 1 total without headers (~78 900 bytes/s if every topic runs at its cap).
+You need three terminals here:
+1. Terminal 1, the agent: `MicroXRCEAgent udp4 -p 8888` (step 2 says where to get it).
+2. Terminal 2, the simulator: `make px4_sitl gz_x500` in the PX4 source folder. In SITL the uXRCE-DDS client starts on its own (`uxrce_dds_client start -t udp -p 8888` in `rcS`) and looks for the agent on 8888.
+3. Terminal 3, ROS 2 (sourced as described in step 2). Check: `ros2 topic list` shows `/fmu/out/vehicle_attitude` and others; `ros2 topic echo /fmu/out/vehicle_local_position_v1` (`/fmu/out/vehicle_local_position` without the suffix before 1.17).
+
+{{lesson:px4-intro|Step 1 of that lab shows how to download the PX4 source and start this simulator for the first time. Its command uses the tag v1.18.0, while this lab takes `px4_msgs` from `release/1.17`: either clone the tag v1.17.0 instead, or in Step 2 take the `px4_msgs` branch that matches your PX4 version. The two must match.}}
+
+In the PX4 console (in SITL that is terminal 2, where the simulator runs), `uxrce_dds_client status` shows `Running, connected`, `timesync converged: true` and `Payload tx` in B/s: compare it with the step 1 total without headers (~78 900 bytes/s if every topic runs at its cap).
 
 ### Step 4. The offboard example
-Run the example from `px4_ros_com` (offboard control): the node sends `OffboardControlMode` + `TrajectorySetpoint` for 10 cycles, then switches the mode and arms through `VehicleCommand`, and after that holds a point at 5 m. Start it with `ros2 run px4_ros_com offboard_control` in a sourced terminal while SITL and the agent are running. Read the code: the order "stream first, then the mode" is the key.
+Run the example from `px4_ros_com` (offboard control): the node sends `OffboardControlMode` + `TrajectorySetpoint` for 10 cycles, then switches the mode and arms through `VehicleCommand`, and after that holds a point at 5 m. Start it with `ros2 run px4_ros_com offboard_control` in a sourced terminal while SITL and the agent are running. Run it only against SITL: it arms and takes off by itself. Read the code: the order "stream first, then the mode" is the key.
 
 ### Step 5. Your own node
 Write a Python node (`rclpy`) that holds the quadcopter at 3 m and every 10 s moves the target around a circle of radius 5 m. Check: stop the node, and after ~1 s (`COM_OF_LOSS_T`, 1 s by default) PX4 exits Offboard (in SITL it switches per `COM_OBL_RC_ACT`; without a radio, since 1.17, per `NAV_RCL_ACT`).
@@ -326,7 +396,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-**How to run it.** Save the skeleton as `circle_node.py`, finish it, and run `python3 circle_node.py` in a sourced terminal while SITL and the agent are running: an `rclpy` node runs as an ordinary script and needs no package. `Ctrl+C` stops it, which is also the loss test. PX4 SITL writes the `.ulg` logs under `build/px4_sitl_default/rootfs/log/` in its source folder.
+**How to run it.** Save the skeleton as `circle_node.py`, finish it, and run `python3 circle_node.py` in a sourced terminal while SITL and the agent are running: an `rclpy` node runs as an ordinary script and needs no package. `Ctrl+C` stops it, which is also the loss test. PX4 SITL writes the `.ulg` logs under `build/px4_sitl_default/rootfs/log/` in its source folder. As printed, run `circle_node.py` only against SITL: it switches to Offboard, arms and flies by itself; what changes before hardware is in "Moving to real hardware" below.
 
 What to check in the log: in the `.ulg`, `trajectory_setpoint` steps every 10 s, `vehicle_local_position` catches up within 2–4 s with no more than 0.5 m of overshoot (a course guideline); on `Ctrl+C` of the node, the mode changes `COM_OF_LOSS_T` after the last `offboard_control_mode` timestamp (a gap of 1.0 ± 0.1 s in the log with SITL in real time; with `PX4_SIM_SPEED_FACTOR` ≠ 1, `rcS` multiplies the timeout by that factor).
 

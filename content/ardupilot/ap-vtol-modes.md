@@ -25,7 +25,7 @@ related:
 next:
   - ap-tuning
 source: i18n/en/content/ardupilot/ap-vtol-modes.md
-source_hash: edc030578d17
+source_hash: 0e90b4901278
 ---
 
 ## summary
@@ -229,7 +229,7 @@ QRTL сам по себе: если подъёмные моторы уже ра�
     wait_until(lambda: False, 40, sample_every=1.0)
 ```
 
-**Как повторить.** Весь скрипт лежит в репозитории курса, `examples/ap-vtol-modes/vtol_lab.py`; блок выше — кусок его сценария `transitions` (шаги 1–3). Нужен pymavlink (`python3 -m pip install pymavlink`; если pip отвечает `externally-managed-environment`, сначала сделай виртуальное окружение, как в `tools-overview`) и твой checkout ArduPilot с собранным ArduPlane SITL: `./waf configure --board sitl && ./waf plane` в его корне, как в `ap-sitl`. В папке, где лежит `examples/`: `mkdir run-vtol && cd run-vtol`, затем `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. Последнее слово выбирает шаг:
+**Как повторить.** Весь скрипт лежит в репозитории курса, `examples/ap-vtol-modes/vtol_lab.py`; блок выше — кусок его сценария `transitions` (шаги 1–3). Нужен pymavlink (`python3 -m pip install pymavlink`; если pip отвечает `externally-managed-environment`, сначала сделай виртуальное окружение, как в `tools-overview`) и твой checkout ArduPilot с собранным ArduPlane SITL: `./waf configure --board sitl && ./waf plane` в его корне, как в `ap-sitl`. В папке, где лежит `examples/`: `mkdir run-vtol && cd run-vtol`, затем `python3 ../examples/ap-vtol-modes/vtol_lab.py ~/ardupilot transitions`. Запускай `vtol_lab.py` только с SITL: никогда не давай ему адрес реального полётного контроллера, потому что он армит и взлетает. Последнее слово выбирает шаг:
 - `transitions` (шаги 1–3)
 - `mission` (шаг 4)
 - `arspd-fail` и `arspd-control` (шаг 5, основной и контрольный прогон)

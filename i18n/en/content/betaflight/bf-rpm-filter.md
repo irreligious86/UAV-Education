@@ -147,6 +147,8 @@ set motor_poles = 14
 save
 ```
 
+**Where to type this.** In the CLI tab of Betaflight Configurator (Betaflight App for 2025.12), with the props off, the battery connected as above and the flight controller connected by USB: type or paste the lines into the field at the bottom of the tab and press Enter. Each `set` line changes one setting, and the CLI answers with the new value; `save` writes the settings to the board and reboots it, and the program then reconnects by itself. `dshot_bidir = ON` makes the ESCs report the motor speed back over the signal wire, and `motor_poles` is the number of magnets on the motor bell: 14 on most motors for 5–10″ props, but count the magnets of your own.
+
 After the reboot, be sure to re-read the values. Betaflight may silently correct an incompatible combination (for example, the DShot protocol on a particular board):
 
 ```
@@ -154,6 +156,8 @@ get dshot_bidir
 get motor_pwm_protocol
 status
 ```
+
+**Where to type this.** In the same CLI tab, once the board is connected again. `get` with a name prints the current value of every setting whose name contains it, together with the allowed values. `dshot_bidir` must still read `ON`, and `motor_pwm_protocol` must be a DShot protocol, for example `DSHOT300` or `DSHOT600`; if either of them changed, the firmware did not accept the combination. `status` prints the general state of the board: the CPU load, the loop rate and the `Arming disable flags` line. After that, type `dshot_telemetry_info` in the same tab.
 
 The `dshot_telemetry_info` command should show telemetry for all the motors with almost zero errors (`status` does not print it).
 
@@ -170,6 +174,8 @@ get rpm_filter
 set rpm_filter_min_hz = 50
 save
 ```
+
+**Where to type this.** In the same CLI tab, with the props off again after the flight. `get rpm_filter` prints every setting with `rpm_filter` in its name (the harmonics, the weights, the Q, the lower limit, the fade range and the low-pass of the RPM signal) with its current value; copy the answer into your notes before you change anything. In the `set` line, 50 is the value from the case in the theory: put your own number there, and step 5 shows how to choose it. `save` writes it to the board and reboots it.
 
 For a 5" the default is usually enough; for 7–10" check it explicitly, because the limit easily ends up above the RPM.
 
@@ -203,6 +209,8 @@ for w in (1.0, 0.8, 0.5):
     depth = "unlimited" if w == 1 else f"{20 * math.log10(1 - w):.1f} dB"
     print(f"rpm_filter_weights {int(w*100)}: depth at the notch center {depth}")
 ```
+
+**How to run it.** Create a folder of your own, for example `uav-labs`, and save the block there as `rpm_weights.py` in a plain-text editor such as VS Code or Notepad++, not Word. Open a terminal in that folder and type `python3 rpm_weights.py` (on Windows, `py rpm_weights.py`); only Python 3 is needed. The first line of the output converts a raw eRPM value from a log into hertz. The next three give, for each PID loop rate, the highest frequency a notch may have and how many notches are retuned per loop. The eight `min_hz` lines are the main result: for each motor speed they give the weight of the notch on the 1st, 2nd and 3rd harmonic, where 0.0 means that the notch is switched off and 1.0 that it works at full depth. The last three lines show how `rpm_filter_weights` limits the depth of a notch. Your output must match the block below line for line. For your own aircraft, change the speeds in `for rpm in (3000, 4500, 6000, 9000)` and the limits in `for min_hz in (100, 50)`; the fade range is `fade=50` in the line that starts with `def weight`.
 
 The output (Python 3, an actual run):
 

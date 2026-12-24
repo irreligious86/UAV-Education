@@ -23,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: i18n/en/content/estimation/nav-indoor.md
-source_hash: 13550b33c1de
+source_hash: 204bca171596
 ---
 
 ## summary
@@ -156,7 +156,7 @@ ARMING_CHECK 1         FS_EKF_ACTION 1
 
 Скрипт `examples/sitl-nav-labs/extnav_feed.py` (pymavlink, 185 строк; там же `indoor.parm`, `analyze.py`, `timeline.py`, `truth_at.py` и команды запуска в README) играет роль mocap-моста: читает `SIM_STATE` на 50 Гц (поля `lat_int/lon_int`: float-поля теряют около метра), переводит в NED от первой точки, добавляет гауссов шум 2 см, держит выборку в очереди `--lag` мс по часам полётника и шлёт `VISION_POSITION_ESTIMATE` на 30 Гц с `covariance[0] = NaN`. Дальше автомат: `SET_GPS_GLOBAL_ORIGIN` → 25 с ожидания → Loiter, арм → Guided, взлёт на 2 м → висение 15 с → квадрат 4 × 4 м на 1.5 м/с → Loiter 10 с → Land. Нужен `MAVLINK20=1`: `covariance` и `reset_counter` — поля-расширения MAVLink 2. `analyze.py` читает `.BIN` через `pymavlink.DFReader` и сравнивает `XKF1.PN/PE` с истиной `SIM.Lat/Lng`.
 
-**Как запустить пять шагов.** Нужны ArduCopter SITL, собранный с тега `Copter-4.6.3` как в `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) и папка `examples/sitl-nav-labs` из репозитория курса; команды запускай из этой папки. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. `run_lab.sh` запускает тот же `arducopter` с `copter.parm` плюс `indoor.parm` (экземпляром 3, TCP 5790, и передаёт этот порт скрипту), гоняет `extnav_feed.py` и останавливает SITL, когда скрипт закончил; `MAVLINK20=1` скрипт ставит сам. По прогону на шаг, как в README папки:
+**Как запустить пять шагов.** Нужны ArduCopter SITL, собранный с тега `Copter-4.6.3` как в `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) и папка `examples/sitl-nav-labs` из репозитория курса; команды запускай из этой папки. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. `run_lab.sh` запускает тот же `arducopter` с `copter.parm` плюс `indoor.parm` (экземпляром 3, TCP 5790, и передаёт этот порт скрипту), гоняет `extnav_feed.py` и останавливает SITL, когда скрипт закончил; `MAVLINK20=1` скрипт ставит сам. Запускай `extnav_feed.py` только с SITL: никогда не давай ему адрес реального полётного контроллера, потому что он армит и взлетает. По прогону на шаг, как в README папки:
 
 ```bash
 export ARDUPILOT=~/ardupilot          # checkout at Copter-4.6.3 with build/sitl/bin/arducopter

@@ -137,6 +137,7 @@ set serialrx_inverted = OFF
 set serialrx_halfduplex = OFF
 save
 ```
+**Where to type this.** In the CLI tab of Betaflight Configurator, with the flight controller connected by USB and the props off; type or paste one line at a time and press Enter after each. `get serialrx` changes nothing: it prints every setting with `serialrx` in its name and its current value, so copy that output into your notes first; it is the "before" record the lab asks for. The three `set` lines write new values, and the CLI answers each with the new value. `save` stores them and reboots the flight controller, so the Configurator disconnects for a few seconds; reconnect and run `get serialrx` again for the "after" record. Nothing is stored until `save`: if you leave the tab without it, the old values stay.
 
 ### Step 2. Connecting SBUS
 1. On F4, only on a UART with a hardware inverter (the SBUS pad, per the board's schematic) or with a receiver that can output a non-inverted signal.

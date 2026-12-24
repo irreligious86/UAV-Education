@@ -139,6 +139,8 @@ set dyn_notch_count = 2
 set dyn_notch_q = 300
 save
 ```
+**Where to type this.** In the CLI tab of Betaflight Configurator, with the flight controller connected over USB and the props off: paste the lines and press Enter; `save` writes them and reboots the board. These are the starting values for the whole lab: `dshot_bidir` and `motor_poles` give the firmware the motor RPM, the two `simplified_…_filter` switches with multiplier 100 put the gyro and D-term filters at their default strength, and `dyn_notch_count` with `dyn_notch_q` set the dynamic notch. `motor_poles = 14` is an example: enter the number of magnets of your own motors (step 0). After the reboot open the CLI tab again and read the values back with `get dshot_bidir`, `get simplified` and `get dyn_notch`; `diff all` is no good for this check, because it hides values that equal the defaults.
+
 The log: 30 s of hover + slow passes + 3–4 sharp stick inputs with a stop + a smooth throttle sweep 20→100%. Fly in an open area with nobody within 30 m, at least 15 m up for sharp inputs, punch-outs and drops. Raising the filter multipliers (less filtering) is how motors get burned: after every change, make a 30 s first flight and touch the motors. Land and disarm, and go back to the last working setting, if you hear oscillation, a motor stutters (desync), or a motor is too hot to hold a finger on for 5 s after landing.
 
 ### Step 2. Reading the spectrum

@@ -126,12 +126,18 @@ git clone --branch v1.15.4 --recursive https://github.com/PX4/PX4-Autopilot.git
 cd PX4-Autopilot && bash ./Tools/setup/ubuntu.sh --no-nuttx
 HEADLESS=1 make px4_sitl sihsim_quadx
 ```
+
+**Where to type this and what it does.** In a Linux terminal (Ubuntu or WSL on Windows), line by line, starting in your home folder (`cd ~`). The first line downloads the PX4 source code of one release with everything it depends on: a few gigabytes. For the release this course targets, put `v1.18.0` in place of `v1.15.4`, as said above. The second enters the new folder and runs PX4's own installer, which asks for your password; `--no-nuttx` leaves out the compiler for real boards, because only the simulator is needed here. The third builds the simulator and starts it: `sihsim_quadx` is the quadcopter model, and `HEADLESS=1` means that no 3D window opens. The first build is long, later starts are quick: then type only `cd ~/PX4-Autopilot` and the third line. Ctrl+C stops the simulator.
+
 ```
 INFO  [init] found model autostart file as SYS_AUTOSTART=10040
 INFO  [simulator_sih] Simulation loop with 250 Hz (4000 us sim time interval)
 INFO  [logger] Opened full log file: ./log/2026-11-10/20_22_32.ulg
 pxh> INFO  [commander] Ready for takeoff!
 ```
+
+**How to read it.** These are four of the many lines the simulator prints when it starts; the date in the log name will be yours. `SYS_AUTOSTART=10040` is the number of the loaded airframe. `Ready for takeoff!` means that the checks passed: nothing is flying yet. `pxh>` is the prompt of PX4's own console, and in the blocks below you type only what stands after `pxh>`; the other lines are the answer.
+
 QGC connects by itself over UDP 14550. All the commands below are typed in `pxh>` or in QGC → Analyze Tools → MAVLink Console.
 
 ### Step 2. Airframe and geometry (2)
@@ -140,6 +146,9 @@ The airframe is set by `SYS_AUTOSTART`: 10040 is SIH Quad X, 4001 is gz_x500, an
 pxh> param show CA_ROTOR0_KM
 x   CA_ROTOR0_KM [132,252] : 0.0500
 ```
+
+**How to read it.** The value is the number after the colon; the two numbers in brackets are internal indexes of PX4, and you can ignore them. PX4 counts rotors from zero, so `CA_ROTOR0` is motor 1 in the table below. `KM` is the direction of spin: plus is counterclockwise, minus is clockwise. Type `param show CA_ROTOR*` to print all rotors at once, and compare `PX`, `PY` and `KM` of each with the table.
+
 | Motor | `PX` | `PY` | `KM` | Where and which way |
 |---|---|---|---|---|
 | 1 | 1 | 1 | 0.05 | front right, CCW |
@@ -158,6 +167,9 @@ pxh> actuator_test set -m 3 -v 0.15 -t 3
 pxh> listener actuator_outputs -n 1
     output: [900.00000, 900.00000, 1150.00000, 900.00000, ...]
 ```
+
+**How to repeat it.** In the first command `-m 3` is the motor number, `-v 0.15` is 15 % of full throttle and `-t 3` is the duration in seconds. Type the second command while the motor is still being driven: it prints one message with the current outputs. Three seconds are short by hand, so use `-t 15` in the first command. Repeat with `-m 1`, `-m 2` and `-m 4`. In the simulator nothing spins. On a real aircraft the same command does spin the motor, so type it there only with the props off.
+
 Only output 3 spins: 900 µs is disarmed, 1000 + 0.15 × 1000 = 1150 µs. In QGC this is Actuators → Enable sliders. Write down the table "slider → which motor → which way it spins". SITL checks only the number; the direction is checked on the bench.
 
 ### Step 5. Modes and arming (11; steps 8–10 are hardware only)
@@ -165,6 +177,9 @@ Only output 3 spins: 900 µs is disarmed, 1000 + 0.15 × 1000 = 1150 µs. In QGC
 pxh> commander check
 INFO  [commander] Preflight check: OK
 ```
+
+**How to read it.** `commander check` runs the same checks that PX4 makes before arming and does not start the motors. `OK` means that the vehicle would arm. Otherwise the console prints the reasons instead: read them and remove them one by one, then type the command again.
+
 In QGC → Flight Modes: the `RC_MAP_FLTMODE` channel, the `COM_FLTMODE1…6` slots (0 Manual, 1 Altitude, 2 Position, 4 Hold, 5 Return, 8 Stabilized; 1.17 added 16, Altitude Cruise). The arm switch is `RC_MAP_ARM_SW`, `COM_ARM_SWISBTN` = 0 (switch) or 1 (button). Kill is `RC_MAP_KILL_SW`. Without a takeoff PX4 disarms by itself after `COM_DISARM_PRFLT` = 10 s.
 
 ### Step 6. Failsafe with failure injection (12, 14)
@@ -173,6 +188,9 @@ Injection works with `SYS_FAILURE_EN` = 1 (the default in SITL). `failure rc_sig
 pxh> failure rc_signal off
 ERROR [failure] Timeout waiting for ack
 ```
+
+**How to read it.** The error is the expected answer here, not a mistake of yours: the command exists, but nothing in the simulator carries it out for the RC signal. Type it once to see the refusal, and go on.
+
 So I did the RC loss honestly: a pymavlink script (`udpin:0.0.0.0:14550`) sends `MANUAL_CONTROL` at 20 Hz like a joystick, takeoff, Position, and after 25 s the sending stops. The real log:
 ```
 [  38.0 s] >>> joystick (manual control) stopped
@@ -183,6 +201,9 @@ WARN  [failsafe] Failsafe activated: entering Hold for 5 seconds
 INFO  [navigator] RTL: start return at 35 m (3 m above destination)
 INFO  [commander] Disarmed by landing
 ```
+
+**How to read it.** You read this log, you do not type it; the script that made it is not part of the lesson. In the lines with brackets the number is the script's time in seconds, `mode` is the flight mode and `armed` is whether the motors are on. The last three lines are PX4's own messages about the same events. Subtract the times: 1.4 s after the joystick stops the mode is Hold, 5.1 s later it is Return, and 10.1 s after that the vehicle has landed and disarmed. The paragraph below names the parameter behind each interval.
+
 The chain: 0.5 s of `COM_RC_LOSS_T` (plus the detector delay) → Hold for `COM_FAIL_ACT_T` = 5 s → `NAV_RCL_ACT` = 2 (Return) → landing → disarm on landing (`COM_DISARM_LAND` = 2 s). The vehicle was 3 m from home, so RTL did not climb to `RTL_RETURN_ALT`. In 1.18 the multirotor `NAV_ACC_RAD` = 10 m (2 m in 1.15–1.17), and closer than 10 m to home the return altitude is computed as 2·d (`px4-safety-return`): the number in the `RTL: start return` line will be different.
 
 Battery: `failure battery off` substitutes a voltage of 3.6 V/cell (14.4 V). With the 1.15 defaults (`BAT_CRIT_THR` 0.07), in a hover only LOW arrives: the `BAT1_V_LOAD_DROP` load compensation adds 0.49 × 0.1 = 0.049 V, and the remaining charge is (3.649 − 3.6)/0.45 = 0.109. 1.17 and 1.18 have no such parameter (the correction is `R · I` from the current), and SITL sets `COM_LOW_BAT_ACT` = 3 by itself, so the levels and times on 1.17 and 1.18 will differ; the log below was captured on v1.15.4. In 1.18 value 3 also enables the return on remaining flight time, but in SITL `BAT1_CAPACITY` = −1 (checked with `param show` on v1.18.0), there is no time estimate, and it does not trigger. For the test I set `COM_LOW_BAT_ACT 3`, `BAT_CRIT_THR 0.12`, `BAT_LOW_THR 0.20`:
@@ -195,6 +216,9 @@ Battery: `failure battery off` substitutes a voltage of 3.6 V/cell (14.4 V). Wit
 [  60.0 s] vehicle_status: nav_state=AUTO_LAND armed; battery 14.40000 V warning=3
 [  62.5 s] vehicle_status: nav_state=POSCTL disarmed; battery 14.40000 V warning=3
 ```
+
+**How to read it and how to repeat it.** The number in brackets is the time in seconds and `nav_state` is the flight mode. `warning` is the battery level as PX4 sees it: 1 is low, 2 is critical, 3 is emergency. So the low level only warns, the critical one gives Hold and 5 s later Return, and the emergency one gives Land. To repeat it, set the three parameters named above with `param set NAME VALUE` at the `pxh>` prompt (look at the old values first with `param show NAME`), take off with `commander takeoff` (QGC must be running, as in step 1) and in the hover type `failure battery off`. After the landing type `failure battery ok`, otherwise the simulated battery stays empty for the next flights. These thresholds are only for the test: put the old values back too.
+
 The conclusion: check the thresholds on the real voltage under load, not from a table.
 
 ### Step 7. Hover, autotune, log and backup (15–17)
@@ -221,6 +245,9 @@ param set-default COM_LOW_BAT_ACT 3
 param set-default MC_ROLLRATE_P 0.1564
 # Make sure to add all params from the current airframe (ID=10040) as well
 ```
+
+**How to read it.** You type only the first line; PX4 answers with the parameters whose values differ from the airframe's own. Here they are the two battery settings of step 6 and a gain that autotune changed; your list will differ. The lines are written the way airframe files are, so do not type them back into the console. Copy them into a text file: that is a short record of what you changed. To restore a vehicle, use the `.params` file from QGC.
+
 The SITL log is in `build/px4_sitl_default/rootfs/log/<date>/`; from hardware, QGC → Analyze Tools → Log Download, then upload it to review.px4.io.
 
 ### Moving to real hardware

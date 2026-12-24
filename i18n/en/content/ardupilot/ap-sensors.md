@@ -332,6 +332,8 @@ COMPASS_OFFS_MAX,1800
 COMPASS_MOTCT,0
 ```
 
+**What this block is.** The compass parameters of this vehicle after the calibration, written as lines of an ArduPilot parameter file: the name, a comma, then the value; the line that starts with `#` is a comment. On a real vehicle you would find the same names in the full parameter list of the ground station (Mission Planner: Full Parameter List; QGroundControl: Parameters). The block is put together by hand: you read it and do not load it anywhere. `COMPASS_OFS_X/Y/Z` are the offsets the calibration found, `COMPASS_CAL_FIT` and `COMPASS_OFFS_MAX` are the limits you need for (a), (e) and (f), and `COMPASS_MOTCT` = 0 says that the current compensation is still off, which is what (b) asks you to change.
+
 The calibration report: the fitness of the first compass is 14.2, of the second (internal) one 27.5. The vehicle is secured, and these are the `MAG` readings of the first compass at different currents:
 
 | Current, A | MagX | MagY | MagZ |
@@ -380,7 +382,10 @@ Result.
 - (e) To the threshold: (20000 − 5000) − 6000 = 9000 mAh; 9000 / 54 000 h = 0.1667 h = **10.0 min**.
 
 ### Step 4. Choosing a method and three mistakes
-(a) Name the compass calibration method and the monitor layout for three vehicles: A is a 5″ quadcopter, the compass in the GPS module 3 cm above the battery, one battery, a current sensor on the board; B is a 25 kg octocopter, the compass on a 15 cm mast, two batteries with sensors and an avionics battery; C is a VTOL wing that takes two people to lift, the compass in a wingtip, a 6S power battery and a 3S avionics battery, an MS4525 tube.
+(a) Name the compass calibration method and the monitor layout for three vehicles:
+- A is a 5″ quadcopter, the compass in the GPS module 3 cm above the battery, one battery, a current sensor on the board
+- B is a 25 kg octocopter, the compass on a 15 cm mast, two batteries with sensors and an avionics battery
+- C is a VTOL wing that takes two people to lift, the compass in a wingtip, a 6S power battery and a 3S avionics battery, an MS4525 tube
 
 (b) Find the mistakes in the excerpt for vehicle B:
 
@@ -408,6 +413,8 @@ BATT4_SUM_MASK,0
 BATT4_CAPACITY,20000
 BATT4_LOW_MAH,5000
 ```
+
+**What this block is.** An excerpt from the parameter list of vehicle B in the same form: the name, a comma, then the value. It is put together by hand with mistakes planted on purpose, so you only read it. The `COMPASS_*` lines say which compasses are used and how motor interference is compensated, and the `BATT*` lines describe the four battery monitors with their voltage and capacity thresholds. Compare each line with the description of vehicle B in (a) and with the theory, write down what does not fit and why, then check yourself against the result below.
 
 Result. (a) A: rotation, then CompassMot or MagFit with current; `BATT_MONITOR = 4`. B: Large Vehicle MagCal with a manually set `COMPASS_ORIENT`, MagFit after the first flight; `BATT` is the sum with mask 6, `BATT2`, `BATT3` are the sensors, `BATT4` is the avionics, type 3. C: Large Vehicle MagCal (or rotation by two people), MagFit on a hover segment; `BATT` is the power battery, type 4, `BATT2` is the avionics, type 3; the tube zero under a cap, a leak check.
 

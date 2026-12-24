@@ -17,7 +17,7 @@ related:
 next:
   - ap-ahrs-choice
 source: i18n/en/content/ardupilot/ap-ekf.md
-source_hash: e3773e854929
+source_hash: 991a57f6b0c6
 ---
 
 ## summary
@@ -142,6 +142,8 @@ python3 drift_check.py $RUN_ROOT/learn/logs/00000001.BIN --t0-param SIM_ACC1_BIA
 python3 drift_check.py $RUN_ROOT/learn/logs/00000001.BIN --acc 0.1 --gyr-dps 0.1
 python3 drift_check.py $RUN_ROOT/mag45/logs/00000001.BIN --loiter
 ```
+
+**Как запустить.** Запускай всё из папки `examples/sitl-nav-labs` репозитория курса, в терминале Linux (Ubuntu или WSL), с ArduCopter SITL, собранным из тега `Copter-4.7.3`, как в `ap-sitl`, и с установленным pymavlink (`python3 -m pip install pymavlink`). Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, потом `source .venv/bin/activate`, и установи снова. Строка `export` сообщает `run_lab.sh`, где лежит твоя копия ArduPilot (без `ARDUPILOT` он сразу останавливается), где держать папки прогонов и сколько секунд может идти один прогон. Каждая строка `./run_lab.sh` запускает свой SITL, прогоняет на нём `sensor_err_lab.py` и останавливает его. Этот скрипт армит и взлетает, поэтому запускай его только так, на симуляторе, и никогда на настоящем аппарате. Первое слово после `run_lab.sh` — это имя прогона и его папки. `INSTANCE` даёт каждому прогону свой TCP-порт, а `&` в конце отправляет прогон в фон, так что пять симуляторов летят одновременно; `wait` держит терминал, пока все они не закончат, а это несколько минут реального времени. Строки с `drift_check.py` потом читают логи, которые прогоны оставили в `$RUN_ROOT/<run>/logs/`, и печатают таблицы вроде той, что ниже. Числа немного гуляют от прогона к прогону, так что сравнивай свои с критериями зачёта, а не цифра в цифру.
 
 Прогон с акселерометром в том виде, как его печатает скрипт (теоретические столбцы считает сам скрипт):
 

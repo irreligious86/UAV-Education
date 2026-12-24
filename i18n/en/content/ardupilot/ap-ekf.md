@@ -141,6 +141,8 @@ python3 drift_check.py $RUN_ROOT/learn/logs/00000001.BIN --acc 0.1 --gyr-dps 0.1
 python3 drift_check.py $RUN_ROOT/mag45/logs/00000001.BIN --loiter
 ```
 
+**How to run it.** Run everything from `examples/sitl-nav-labs` of the course repository, in a Linux terminal (Ubuntu or WSL), with ArduCopter SITL built from the `Copter-4.7.3` tag as in `ap-sitl` and pymavlink installed (`python3 -m pip install pymavlink`). If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. The `export` line tells `run_lab.sh` where your ArduPilot checkout is (without `ARDUPILOT` it stops at once), where to keep the run folders, and how many seconds one run may take. Each `./run_lab.sh` line starts its own SITL, runs `sensor_err_lab.py` against it and stops it. That script arms and takes off, so run it only this way, against the simulator, and never against a real aircraft. The first word after `run_lab.sh` is the name of the run and of its folder. `INSTANCE` gives every run its own TCP port, and the `&` at the end sends the run to the background, so the five simulators fly at the same time; `wait` holds the terminal until all of them have finished, which takes a few minutes of real time. The `drift_check.py` lines then read the logs that the runs left in `$RUN_ROOT/<run>/logs/` and print tables like the one below. The numbers move a little between runs, so compare yours with the pass criteria, not digit by digit.
+
 The accelerometer run, as printed (the theory columns are computed by the script):
 
 ```

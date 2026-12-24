@@ -401,6 +401,8 @@ SERVO10_FUNCTION,-1
 CAM1_FEEDBAK_PIN,59
 ```
 
+**What this block is.** The answer to (a) written as lines of an ArduPilot parameter file: the name, a comma, then the value; the line that starts with `#` is a comment. It is put together by hand as a reference: compare it with your own plan line by line, and do not load it into a flight controller. Read it in groups: `SERVO7_FUNCTION` with the `GRIP_*` lines is the gripper, `SERVO8_FUNCTION` with `MNT1_TYPE` is the gimbal pitch servo, `SERVO9_FUNCTION,-1` with the `RELAY1_*` lines and `CAM1_TYPE` turns output 9 into the camera relay pin, and `SERVO10_FUNCTION,-1` with `CAM1_FEEDBAK_PIN` turns output 10 into the shutter feedback input. The pin numbers 58 and 59 follow from the rule 49 + n in the task.
+
 (b) The default is 16383 − 15 = **16368**, outputs 5–14. The bits of outputs 7 (64) and 8 (128) are set: the gripper and the gimbal move while the safety is on. Outputs 9 and 10 are GPIO pins, which the switch does not affect: the camera relay fires too. The gimbal only is **128**; nothing on PWM is **0**.
 
 (c) One of the correct sequences:
@@ -455,6 +457,8 @@ SERVO7_FUNCTION,28
 RC7_OPTION,19
 FS_OPTIONS,16
 ```
+
+**What this block is.** The parameter list of the vehicle from step 3 in the same file form: the name, a comma, then the value. It is put together by hand with mistakes planted on purpose: you read it and do not load it anywhere. It has three groups and one separate line: the `MNT1_*`, `RC6_OPTION` and `SERVO8_*` lines are the gimbal; the `CAM1_*`, `SERVO9_FUNCTION`, `RELAY1_*`, `SERVO10_FUNCTION` and `RC8_OPTION` lines are the camera trigger with its feedback; the `GRIP_*`, `SERVO7_FUNCTION` and `RC7_OPTION` lines are the gripper; the last line, `FS_OPTIONS`, is the failsafe options mask, where bit 5 releases the gripper on a failsafe. Check each group against the description above and the theory, write down the lines that make the system work differently from the plan, then compare with the result below.
 
 Result: there are exactly three mistakes.
 1. `RELAY1_FUNCTION,1`: the camera driver looks for a relay with function 4 and does not find one; the pin does not change, but the trigger counts as done and a record is logged for every "picture". It must be 4.
