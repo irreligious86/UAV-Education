@@ -100,6 +100,8 @@ Verification: in hover with a full payload the magnitude of the `MAG` field chan
 sim_vehicle.py -v ArduCopter -f octa-quad --console --map
 ```
 
+**Where to type this.** In a terminal on the computer where ArduPilot SITL is installed, from the `ardupilot` source folder (the setup is covered in `ap-sitl`). Nothing is connected to a real vehicle: the command builds and starts a simulated copter on your computer. `-v ArduCopter` picks the firmware, `-f octa-quad` picks a frame with eight motors in four coaxial pairs, the same class as this build, `--console` opens the MAVProxy console window and `--map` opens the map. When the prompt shows a mode name such as `STABILIZE>`, the simulator is waiting for your commands.
+
 Practice takeoff, LOITER, RTL, and a motor failure before you touch the hardware.
 
 ### Step 2. Configuring the real frame
