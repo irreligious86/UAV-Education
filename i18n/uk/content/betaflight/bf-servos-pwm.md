@@ -25,7 +25,7 @@ related:
 next:
   - payload-gimbal
 source: i18n/en/content/betaflight/bf-servos-pwm.md
-source_hash: 78b36b346ca9
+source_hash: 1d5a931c2b84
 ---
 
 ## summary
@@ -63,7 +63,7 @@ DShot буває двох видів. **Timer + DMA**: кожен моторни
 - `dma show` — зайняті потоки DMA, `dma pin <pin> <opt>` — змінити потік.
 - Нумерація: `resource SERVO` і `resource MOTOR` рахують **з 1**, а `servo`, `smix` і вкладка Servos — **з 0**. `resource SERVO 1` = серва 0 на вкладці.
 - `resource SERVO 2 B10`, коли B10 тримає `MOTOR 7`, лише друкує `NOTE: B10 already assigned to MOTOR 7.` і не відв'язує мотор. Звільняй явно: `resource MOTOR 7 NONE`.
-- `servoDevInit()` бере `SERVO 1, 2, 3…` по порядку й зупиняється на першому порожньому. `SERVO 1 NONE` + `SERVO 2 B10` = жодної серви.
+- `servoDevInit()` бере `SERVO 1, 2, 3…` по порядку. Що він робить із порожнім, залежить від версії. У 4.5, а у 2025.12 на платах AT32 і APM32, він на ньому зупиняється: `SERVO 1 NONE` + `SERVO 2 B10` = жодної серви. У 2025.12 на STM32 він пропускає порожній і йде далі: SERVO 2 працює, але отримує, як і раніше, другий вихід зі списку нижче, а не перший. Призначай із SERVO 1 підряд, і всюди буде однаково.
 
 {{diagram:bf-servo-timer-map|На SpeedyBee F405 V4 мотори M1–M4 цілком займають TIM4 і TIM3, тому серва йде на TIM2 (пад M7) і TIM12 (S9), а TIM12 треба звільнити від CAMERA_CONTROL.}}
 
@@ -81,6 +81,7 @@ DShot буває двох видів. **Timer + DMA**: кожен моторни
 Серви вмикаються, якщо їх потребує міксер (`TRI`, `FLYING_WING`, `AIRPLANE`, `CUSTOMAIRPLANE`, `CUSTOMTRI`, `GIMBAL`…) або ввімкнено `feature SERVO_TILT` / `feature CHANNEL_FORWARDING`. Порядок фізичних виходів задає `writeServos()` (вивід моделі, крок 3):
 - спершу серви міксера (для `CUSTOMAIRPLANE`: SERVO 1 ← servo[2] FLAPS, SERVO 2 ← servo[3] FLAPPERON_1, … SERVO 6 ← servo[7] THROTTLE);
 - потім дві серви підвісу (servo[0] — тангаж, servo[1] — крен), якщо SERVO_TILT;
+- потім серви, у яких задано канал `forward` і які ще не виведено, за порядком номерів;
 - потім AUX-канали, якщо CHANNEL_FORWARDING.
 
 **`smix` на квадрику не робить нічого.** `servoTable()` викликає `servoMixer()` лише для літакових та інших «серво»-міксерів. Власні правила `smix` вантажаться лише для `CUSTOMAIRPLANE` і `CUSTOMTRI` (`servoConfigureOutput()`). У `QUADX` підвіс працює за окремою формулою SERVO_TILT.
@@ -143,6 +144,7 @@ DShot буває двох видів. **Timer + DMA**: кожен моторни
 
 **Відмінності від 4.5:** імена, типові значення й діапазони `servo_*`, команди `smix` і `servo` та формули `servos.c` однакові. У 2025.12 додано:
 - читання `SERVO5_PIN`…`SERVO8_PIN` з конфігу плати в `pgResetFn_servoConfig()` (у 4.5 типово призначалися лише чотири)
+- на STM32 — пропуск порожнього `SERVO n` замість зупинки на ньому (`servoDevInit()`)
 - пакет WING (вмикає SERVOS)
 - запис серв у Blackbox (`servo[0..7]`, `blackbox_disable_servos`)
 - послідовний підвіс `gimbal_*` (функція порту GIMBAL, опція GIMBAL)
@@ -224,6 +226,8 @@ servoDevInit(): outputs are taken in order until the first empty SERVO resource
   SERVO 1 NONE, SERVO 2 B10              -> active: none
   SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
 ```
+
+Останні три рядки — поведінка 4.5. Betaflight 2025.12 на STM32 порожній SERVO пропускає: у першому випадку працював би SERVO 2 на B10, у другому — SERVO 1 і SERVO 3.
 
 Висновок: для підвісу з двох серв найкращі пади — S9 (TIM12, після відв'язування камери) і M7 (TIM2). M7 надійніший за M5: TIM2 не чіпає ні DShot на TIM3/TIM4, ні bitbang, якщо його хтось увімкне пізніше. Готовий конфіг (відповідь на часте питання «як перенести серву на вільний пад, не зламавши DShot»):
 
@@ -323,7 +327,7 @@ speed 10, PID 8000 Hz: 0 -> 500 (1500 -> 2000 us) in 50 loops =    6.2 ms
   - Можлива причина: Cloud Build без опції SERVOS (`USE_SERVOS` лише у класичному (не хмарному) блоці `common_pre.h`).
   - Що зробити: перезібрати з SERVOS, відновити `diff all`.
 - **Симптом:** серва не ворушиться, `resource` має правильний вигляд
-  - Можлива причина: `SERVO 1` порожній (servoDevInit зупиняється на першому порожньому), не ввімкнено фічу або міксер без серв, пін іще тримає `MOTOR n`.
+  - Можлива причина: `SERVO 1` порожній (4.5, а також 2025.12 на AT32/APM32 зупиняються на першому порожньому), не ввімкнено фічу або міксер без серв, пін іще тримає `MOTOR n`.
   - Що зробити: `resource show` — власником піна має бути SERVO; призначати з SERVO 1 підряд; `resource MOTOR n NONE`; `feature SERVO_TILT` або `CHANNEL_FORWARDING`.
 - **Симптом:** після перенесення серви два мотори не крутяться або смикаються
   - Можлива причина: пад серви на каналі моторного таймера — `servoDevInit()` переписав базу часу DShot.
@@ -363,6 +367,7 @@ speed 10, PID 8000 Hz: 0 -> 500 (1500 -> 2000 us) in 50 loops =    6.2 ms
 - servos.c — Betaflight 4.5-maintenance (servoTable, servoMixer, writeServos) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/servos.c | primary | A
 - servos.h — servoIndex_e, input sources, defaults, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/servos.h | primary | A
 - pwm_output.c — servoDevInit, pwmOutConfig, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/drivers/stm32/pwm_output.c | primary | A
+- pwm_output_hw.c — servoDevInit на STM32, Betaflight 2025.12.5 | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/platform/STM32/pwm_output_hw.c | primary | A
 - timer_common.c — timerAllocate, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/drivers/timer_common.c | primary | A
 - timer_stm32f4xx.c — fullTimerHardware and timerClock for F4 | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/drivers/stm32/timer_stm32f4xx.c | primary | A
 - cli.c — servo, smix, resource, timer, dma commands, Betaflight 4.5-maintenance | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/cli/cli.c | primary | A
