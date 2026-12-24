@@ -18,7 +18,7 @@ related:
 next:
   - math-ode-dyn
 source: i18n/en/content/math/math-linalg-rot.md
-source_hash: 3e921aa032f6
+source_hash: 1c5bb9cfe430
 ---
 
 ## summary
@@ -104,7 +104,19 @@ ArduPilot хранит ориентацию в EKF как кватернион (
 > - **Безопасность:** работа без железа — рисков нет
 
 ### Шаг 1. Библиотека `rot.py`
-Напишите без библиотек (только `math` и списки или `numpy`) 14 функций: `dot`, `cross`, `norm`, `rot_x/rot_y/rot_z(angle)`, `euler_to_R(roll, pitch, yaw)`, `R_to_euler(R)`, `quat_mul(q1, q2)`, `quat_conj(q)`, `quat_to_R(q)`, `R_to_quat(R)`, `rotate_vec(q, v)`, `small_angle_update(q, omega, dt)`.
+Напишите без библиотек (только `math` и списки или `numpy`) 14 функций:
+- `dot`
+- `cross`
+- `norm`
+- `rot_x/rot_y/rot_z(angle)`
+- `euler_to_R(roll, pitch, yaw)`
+- `R_to_euler(R)`
+- `quat_mul(q1, q2)`
+- `quat_conj(q)`
+- `quat_to_R(q)`
+- `R_to_quat(R)`
+- `rotate_vec(q, v)`
+- `small_angle_update(q, omega, dt)`
 
 ```python
 import numpy as np
@@ -123,6 +135,8 @@ for _ in range(1000):
     assert np.allclose(rot.rotate_vec(q, v), R @ v, atol=1e-9)
 print("rot.py: all checks passed")
 ```
+
+**Как запустить проверку.** `rot.py` — ваш собственный файл с 14 функциями, а блок выше — его тест. Сохраните блок как `test_rot.py` в той же папке, что и `rot.py`: `import rot` ищет его там. Тест сверяет ваши ответы с готовыми поворотами SciPy, поэтому поставьте обе библиотеки: `python3 -m pip install numpy scipy`. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделайте виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставьте снова. Запустите `python3 test_rot.py`. Удачный прогон печатает одну строку `rot.py: all checks passed`. Если ответ неверен, Python останавливается с `AssertionError` и строкой проваленной проверки; по ней видно, какую функцию чинить: матрицу, обратный пересчёт в углы Эйлера, кватернион или `rotate_vec`.
 
 Тест должен проходить тысячу раз на случайных углах. Если проваливается только `R_to_euler` при |θ| → 90° — это не ошибка, это gimbal lock, и тест его обходит намеренно.
 

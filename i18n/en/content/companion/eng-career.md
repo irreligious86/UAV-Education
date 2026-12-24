@@ -26,7 +26,11 @@ The course teaches UAV engineering, but until now it left the question "what job
 
 ## theory
 ### How to read the industry: a role is a set of verifiable skills
-Job ads give the same work different names, so in this module a role is described not by its title but by what the person does and how they prove it. The twelve roles below cover almost everything you meet around small UAVs, from pilot to safety engineer. The further from flying, the less a pilot certificate matters and the more the artifacts do: code, logs, calculations, documents.
+Job ads give the same work different names, so in this module a role is described not by its title but by what the person does and how they prove it. The twelve roles below cover almost everything you meet around small UAVs, from pilot to safety engineer. The further from flying, the less a pilot certificate matters and the more the artifacts do:
+- code
+- logs
+- calculations
+- documents
 
 A pilot certificate (Part 107, A2 CofC, Flyer ID) is permission to fly, not a profession. When money is involved, the customer pays for a result in their niche: an inspection report with georeferenced findings, an orthomosaic with measured accuracy, a tuned vehicle with an analyzed log. So the answer to "should I become a pilot" is: yes, if the permission comes with data-processing skill in a specific niche (mapping, thermal inspection, agriculture, filming). On its own, the certificate is an entry ticket.
 
@@ -160,7 +164,19 @@ The rule for rating a skill: 1 means all its modules are mastered (quiz ≥ 80 %
 
 Modules not on the role's skill list do not count toward coverage, even if completed. The gaps are the uncompleted modules on the list; the sum of their hours from the course program divided by your hours per week (rounded up) is the number of weeks to close the gaps. The prerequisites of the gap modules are not included; add their hours separately.
 
-Worked example (a script in the module's scratchpad, output below). Role: embedded / firmware, entry level. Mastered: `tools-overview`, `eng-method-101`, `bf-failsafe`, `bf-pid`, `bf-blackbox`, `bf-filters`, `ctl-signals`, `data-python`, `emb-basics`, `comp-esp32`, `el-peripherals`, `comp-mavlink`.
+Worked example (a script in the module's scratchpad, output below). Role: embedded / firmware, entry level. Mastered:
+- `tools-overview`
+- `eng-method-101`
+- `bf-failsafe`
+- `bf-pid`
+- `bf-blackbox`
+- `bf-filters`
+- `ctl-signals`
+- `data-python`
+- `emb-basics`
+- `comp-esp32`
+- `el-peripherals`
+- `comp-mavlink`
 
 ```
 C/C++ on MCUs: interrupts, timers, DMA   emb-basics                   1/1 -> 1
@@ -179,6 +195,7 @@ weighted coverage = 50 %
 gaps: emb-protocols(3 h), fw-reading(4 h), ap-sitl(3 h), mav-protocol(4 h), mav-component(5 h), ctl-theory(4 h), ap-safety-fs(3 h), ap-logs(3 h), eng-ci-configs(3 h) total 32 h
 weeks at 6 h/week = ceil(32/6) = 6
 ```
+**What this block is.** The printout of the worked example, not something to run: the script that made it is not part of the course, and the lab is done by hand in a table. Each of the first 10 lines is one skill: its name, the modules that cover it, how many of them are mastered out of how many, and after the arrow the rating by the rule above. The `N=10` line counts the skills by rating: 3 full, 4 partial, 3 zero. `binary coverage` is the strict coverage from the formula above, 3/10; `weighted coverage` is (3 + 0.5 × 4)/10. The `gaps` line lists every module of the list that is not mastered, with its hours from the course program, and their sum; the last line divides the sum by the hours per week and rounds up. Build the same table for your own role and count the same numbers.
 
 The example's result: strict coverage 30 %, weighted 50 %, gaps of 32 h by the program, which at 6 h per week is 6 weeks (without prerequisites: for `ap-safety-fs`, for example, those are `ap-lua` and `ap-missions`).
 
@@ -188,7 +205,10 @@ For your role, choose three pieces from the "Course work → roles" table and fo
 ### Step 4. A certificate in your country
 From the certificate table, write down the document you need for the work you want to do and the exact steps, with a link to the regulator's page and the date you checked it. If your country is not in the table, fill in the same template from `f-regulations`. An example for Czechia and work in A2: pilot registration at `dron.caa.gov.cz` → the A1/A3 test (40 questions, ≥ 75 %, 60 min) → self-practical training under A3 conditions and the declaration → the application and the A2 test through "Profil pilota" → valid for 5 years, renewal no earlier than 180 days before expiry.
 
-Self-check: the lab is done when (1) the role has 8–12 skills, each tied to existing modules, and both percentages can be recomputed from the table by hand; for the worked example you get exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h per week; (2) the portfolio plan has three pieces, and for each all five kinds of evidence are named as specific files: config, log, README with the result in numbers, video, FMEA rows; (3) for your country, the document, the steps in order with a link to the official page, and the date of the check are written down; whatever is not on the official page (for example, a fee) is marked "not stated" rather than taken from a blog.
+Self-check: the lab is done when
+1. the role has 8–12 skills, each tied to existing modules, and both percentages can be recomputed from the table by hand; for the worked example you get exactly 30 % and 50 %, gaps of 32 h and 6 weeks at 6 h per week
+2. the portfolio plan has three pieces, and for each all five kinds of evidence are named as specific files: config, log, README with the result in numbers, video, FMEA rows
+3. for your country, the document, the steps in order with a link to the official page, and the date of the check are written down; whatever is not on the official page (for example, a fee) is marked "not stated" rather than taken from a blog.
 
 **Reference answer for self-check.** The correct calculation for the example: 3 skills rated 1, 4 rated 0.5, 3 rated 0 → 3/10 = 30 % and (3 + 2)/10 = 50 %. Common mistake #1: counting by modules instead of skills, which gives 8 of 17 modules = 47 %; that makes the role look half covered, although only three skills are fully covered. Common mistake #2: counting a partial skill as whole, which gives 70 %, and the gaps in `ap-safety-fs`, `ctl-theory` and `ap-logs` disappear from the plan. Common mistake #3: including completed modules that are not on the role's list (`tools-overview`, `comp-mavlink`), so coverage grows without any new skills. In the portfolio plan, the mistake is a piece without a log or a config: it cannot be reproduced, and the "Systems thinking" criterion is not met.
 

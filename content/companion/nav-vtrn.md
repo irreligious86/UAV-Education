@@ -22,7 +22,7 @@ related:
 next:
   - per-mapping
 source: i18n/en/content/companion/nav-vtrn.md
-source_hash: 8566881ae651
+source_hash: 3137be0b8dc2
 ---
 
 ## summary
@@ -113,6 +113,8 @@ map feature database (ORB): 51411 features, 1.6 MB, built in 0.3 s
 VO: 459 steps, inliers median 151, 12.9 ms/step on this machine; failures 34
 ```
 
+**Как запустить.** Код лежит в `examples/nav-vtrn/` репозитория курса; запускай его из этой папки. Нужны `numpy`, `opencv-python-headless` и для шага 5 `pymavlink`: `python3 -m pip install numpy opencv-python-headless pymavlink`. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделай в этой папке виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставь снова. `python3 vtrn_lab.py` строит карту, пролетает маршрут и печатает таблицы шагов 1–4; заодно пишет `out/series.json` и, если стоит matplotlib, картинку `out/lab.png` (`--out` выбирает другую папку). Остальные строки таблицы шага 2 — та же команда с `--agl-bias 5` (5 м на 100 м AGL, то есть +5 %) или `--yaw-from vo`, а строка AKAZE шага 3 — `--detector akaze`. Карта и маршрут строятся с фиксированным seed (`--seed 1`), поэтому твои ошибки должны быть близки к таблицам; время в мс зависит от компьютера, а другая версия OpenCV может немного сдвинуть счётчики.
+
 ### Шаг 2. Одометрия и её дрейф
 Кадр–кадр: ORB (1500 точек), ratio 0.8, подобие с RANSAC; сдвиг центра кадра в пикселях умножается на AGL/f и поворачивается по курсу:
 
@@ -189,6 +191,8 @@ $ python3 sitl_vtrn.py tcp:127.0.0.1:5790
     [   65 s] vision: AGL 40 m >= 40 m: TRACKING, start from the take-off point, sigma 15 m
 ```
 
+**Как запустить.** Шаги 5 и 6 — один прогон SITL, и `run_sitl.sh` в той же папке запускает обе половины: `export ARDUPILOT=~/ardupilot`, затем `./run_sitl.sh sitl_out.txt`. Он запускает SITL (экземпляр 3, TCP 5790) в подпапке `sitl-run/`, гоняет против него `sitl_vtrn.py` и пишет всё, что печатает узел, в `sitl_out.txt`, так что следи за ним через `tail -f sitl_out.txt` во втором терминале; флаги вроде `--lake` или `--no-map-yaw` из шага 7 ставятся после имени файла. Полёт идёт несколько минут реального времени. `sitl_vtrn.py` импортирует `vtrn_lab.py`, поэтому держи оба файла в одной папке. Две строки с `$` выше — то же самое, набранное руками в двух терминалах. Запускай `sitl_vtrn.py` только с SITL: никогда не давай ему адрес реального полётного контроллера, потому что он армит и взлетает.
+
 На земле узел шлёт известную точку взлёта с `horiz_accuracy` 5 м — иначе арминга нет. Первая версия слала сырые привязки на 2 Гц и получила `PreArm: GPS 2: not healthy`, результат арминга 4 (FAILED).
 
 ### Шаг 6. Потеря GNSS, ложная привязка, возврат
@@ -214,7 +218,12 @@ $ python3 sitl_vtrn.py tcp:127.0.0.1:5790
    vision estimate vs truth at frame time (TRACKING): median 0.44 m, p90 0.77 m, max 2.14 m; heading correction learned from the map +2.0 deg
 ```
 
-Что записать. (1) Колонка `GPS2(vision)-vs-truth` 2.2 м — это возраст измерения: `GPS2_RAW` описывает середину шага VO, 0.2–0.3 с назад при 10 м/с; ошибка самой оценки на момент кадра — 0.44 м. (2) После потери GNSS EKF держит истину в пределах 2 м. (3) Ложные +60 м на 4 с EKF не принял: флаг `EKF_GPS_GLITCHING` (0x8000), ошибка выросла с 0.4 до 1.8 м на инерциалке и вернулась после `Glitch cleared`. (4) RTL привёл к точке взлёта с ошибкой около 1 м на 100 м высоты; последние 45 м — набор `EK3_SRC2` (поток + дальномер), касание в 4.1 м. В dataflash-логе то же самое (`python3 dfsum.py sitl3/logs/00000001.BIN`, в `examples/nav-vtrn/`):
+Что записать.
+1. Колонка `GPS2(vision)-vs-truth` 2.2 м — это возраст измерения: `GPS2_RAW` описывает середину шага VO, 0.2–0.3 с назад при 10 м/с; ошибка самой оценки на момент кадра — 0.44 м.
+2. После потери GNSS EKF держит истину в пределах 2 м.
+3. Ложные +60 м на 4 с EKF не принял: флаг `EKF_GPS_GLITCHING` (0x8000), ошибка выросла с 0.4 до 1.8 м на инерциалке и вернулась после `Glitch cleared`.
+4. RTL привёл к точке взлёта с ошибкой около 1 м на 100 м высоты; последние 45 м — набор `EK3_SRC2` (поток + дальномер), касание в 4.1 м.
+В dataflash-логе то же самое (`python3 dfsum.py sitl-run/logs/00000001.BIN`, в `examples/nav-vtrn/`):
 
 ```text
 on GPS2 (vision) from t = 127.7 s: 1498 XKF4 samples, SP max 8.13, SP median 0.04, SV max 0.95; samples with SP > 1: 42; |IPE| max 60.2 m

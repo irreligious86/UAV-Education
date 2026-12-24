@@ -51,7 +51,12 @@ Neither a switch nor a mission writes to an output directly. The source calls a 
 
 Three consequences follow. First, the driver is created at boot, so a change of `CAM1_TYPE`, `MNT1_TYPE`, `GRIP_ENABLE`, `GRIP_TYPE` or `WINCH_TYPE` needs a reboot. Second, while `TYPE` is 0, a command is accepted and silently does nothing. Third, one output can have several sources: a gripper is released by a switch, by a mission and by a failsafe, and each of them has to be accounted for.
 
-There are two cameras and two gimbals: `CAM1_*`, `CAM2_*`, `MNT1_*`, `MNT2_*`. There is one gripper and one winch.
+There are two cameras and two gimbals:
+- `CAM1_*`
+- `CAM2_*`
+- `MNT1_*`
+- `MNT2_*`
+There is one gripper and one winch.
 
 ### The camera: `CAM1_TYPE` and the trigger parameters
 | `CAM1_TYPE` | Driver | What it does on a trigger |
@@ -121,7 +126,21 @@ Commands the firmware understands:
 How to choose `CAM1_INTRVAL_MIN`: set the camera cycle time (from a picture until it is ready for the next one), measured with the same memory card and format. Then the overlap degrades gradually in a tailwind. With zero, the camera at the same speed simply misses every second picture and the spacing doubles.
 
 ### The `CAM` and `TRIG` logs
-Both messages have the same fields: `TimeUS`, `I` (instance number), `Img` (image number), `GPSTime`, `GPSWeek`, `Lat`, `Lng`, `Alt`, `RelAlt`, `GPSAlt`, `R`, `P`, `Y`. The difference is when they are written, and that depends on `CAM1_FEEDBAK_PIN`:
+Both messages have the same fields:
+- `TimeUS`
+- `I` (instance number)
+- `Img` (image number)
+- `GPSTime`
+- `GPSWeek`
+- `Lat`
+- `Lng`
+- `Alt`
+- `RelAlt`
+- `GPSAlt`
+- `R`
+- `P`
+- `Y`
+The difference is when they are written, and that depends on `CAM1_FEEDBAK_PIN`:
 
 | | Pin not set (−1) | Pin set |
 |---|---|---|
@@ -151,7 +170,12 @@ The pin must be in GPIO mode: the output has `SERVOn_FUNCTION = -1`, and the num
 | 13 | CADDX | UART, `SERIALn_PROTOCOL = 8` | more than 1 MB of flash |
 | 14 | XFRobot | UART, `SERIALn_PROTOCOL = 8` | new in 4.7; more than 1 MB of flash |
 
-For protocols 7 and 8 the firmware sets `SERIALn_BAUD = 115` by itself at boot. The UART wiring is flight controller TX to gimbal RX, RX to TX, and a common ground; for Siyi the ArduPilot wiki gives exactly this set: protocol 8, baud 115, `MNT1_TYPE = 8`, `CAM1_TYPE = 4`. The supply voltage and connectors of specific gimbals are not given in the source or on those pages, so take them from the manufacturer. If `MNT1_TYPE` is set but the driver is not in the build, arming is refused with `PreArm: Mount: check TYPE`; if the gimbal does not respond, with `PreArm: Mount: not healthy`.
+For protocols 7 and 8 the firmware sets `SERIALn_BAUD = 115` by itself at boot. The UART wiring is flight controller TX to gimbal RX, RX to TX, and a common ground; for Siyi the ArduPilot wiki gives exactly this set:
+- protocol 8
+- baud 115
+- `MNT1_TYPE = 8`
+- `CAM1_TYPE = 4`
+The supply voltage and connectors of specific gimbals are not given in the source or on those pages, so take them from the manufacturer. If `MNT1_TYPE` is set but the driver is not in the build, arming is refused with `PreArm: Mount: check TYPE`; if the gimbal does not respond, with `PreArm: Mount: not healthy`.
 
 ### Gimbal parameters
 | Parameter | Default | Range | Meaning |
@@ -223,7 +247,12 @@ From a mission: `DO_GIMBAL_MANAGER_PITCHYAW` (p1 is pitch, p2 is yaw, p5 is the 
 
 The output is function 28. The pulses are written as is, without `SERVOn_MIN/MAX`. Type 1 sets `GRIP_GRAB` or `GRIP_RELEASE` and leaves it there; after 0.5 s the state is considered reached. Type 2 gives a pulse for 0.5 s and returns the output to `GRIP_NEUTRAL`, which is how a magnet that needs only a kick is driven. In the 4.7.2 tree the CAN branch of the EPM driver is closed off by macros that are not defined anywhere, so `GRIP_CAN_ID` affects nothing; a DroneCAN node with a cargo hardpoint is driven as a relay with `RELAYn_PIN` 1000–1015 (`ap-outputs`).
 
-Command sources: the `RCx_OPTION = 19` switch (LOW releases, MIDDLE does nothing, HIGH grabs); `DO_GRIPPER` (211: p1 is the gripper number, not used; p2 is 0 to release, 1 to grab); `NAV_PAYLOAD_PLACE` (Copter: a descent until the payload touches down, a release, a climb; the `PLDP_*` parameters); bit 5 of `FS_OPTIONS` (release on any failsafe action other than "none") and bit 2 of `FLIGHT_OPTIONS` (release on thrust loss). `DO_SET_SERVO` also works on the output with function 28, which is a fourth path that bypasses `GRIP_*`.
+Command sources:
+- the `RCx_OPTION = 19` switch (LOW releases, MIDDLE does nothing, HIGH grabs)
+- `DO_GRIPPER` (211: p1 is the gripper number, not used; p2 is 0 to release, 1 to grab)
+- `NAV_PAYLOAD_PLACE` (Copter: a descent until the payload touches down, a release, a climb; the `PLDP_*` parameters)
+- bit 5 of `FS_OPTIONS` (release on any failsafe action other than "none") and bit 2 of `FLIGHT_OPTIONS` (release on thrust loss)
+`DO_SET_SERVO` also works on the output with function 28, which is a fourth path that bypasses `GRIP_*`.
 
 ### Winch, sprayer, parachute, landing gear
 **Winch** (Copter only). `WINCH_TYPE`: 0 None, 1 PWM, 2 Daiwa (UART, `SERIALn_PROTOCOL = 31`). `WINCH_RATE_MAX` is 1 m/s (0–10), the line rate with no load; `WINCH_POS_P` is 1 (0.01–10), the P gain of the line length controller; `WINCH_OPTIONS` is 7: bit 0 is spin freely on startup, bit 1 is verbose output, bit 2 is retry if stuck (Daiwa only). The output is function 88: `SERVOn_TRIM` is stop, toward `SERVOn_MAX` deploys line; 133 is the clutch (Daiwa). Switch 44: HIGH holds (rate 0), otherwise the spool is relaxed; channel 45 is the rate from a stick. `DO_WINCH` (42600): p2 is 0 relax, 1 relative length (the line changes by p3), 2 rate; p3 is meters (negative retracts); p4 is m/s. With type 1 the line length is not measured but integrated from the commanded rate. Since 4.7 the winch is built only with more than 2048 KB of flash: ordinary H7 boards with 2 MB have no `WINCH_*` parameters and need a custom build.
@@ -290,9 +319,25 @@ The `CAM1_*`, `MNT1_*`, `GRIP_*` and `WINCH_*` names, their defaults and the `mo
 The lab is a calculation exercise: you need no flight controller, simulator or hardware. The parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the formulas and tables of the theory.
 
 ### Step 1. Servo gimbal: angle to microseconds
-The camera pitch is a servo on output 8: `MNT1_TYPE = 1`, `SERVO8_FUNCTION = 7`, `MNT1_PITCH_MIN = -90`, `MNT1_PITCH_MAX = 20`, `SERVO8_MIN = 1100`, `SERVO8_MAX = 1900`, `SERVO8_TRIM = 1500`, `SERVO8_REVERSED = 0`. The vehicle sits level unless stated otherwise. Find the pulse:
+The camera pitch is a servo on output 8:
+- `MNT1_TYPE = 1`
+- `SERVO8_FUNCTION = 7`
+- `MNT1_PITCH_MIN = -90`
+- `MNT1_PITCH_MAX = 20`
+- `SERVO8_MIN = 1100`
+- `SERVO8_MAX = 1900`
+- `SERVO8_TRIM = 1500`
+- `SERVO8_REVERSED = 0`
+The vehicle sits level unless stated otherwise. Find the pulse:
 
-(a) a target of −90°; (b) a target of 0°; (c) a target of −45°; (d) a target of −45° with `SERVO8_REVERSED = 1`; (e) an angle of +30° reaches the servo; (f) a target of −45° relative to the horizon while the vehicle flies pitched nose down by 10°; (g) the gimbal is retracted, `MNT1_RETRACT_Y = 60`; (h) which angle corresponds to a pulse of 1500 µs?
+- (a) a target of −90°
+- (b) a target of 0°
+- (c) a target of −45°
+- (d) a target of −45° with `SERVO8_REVERSED = 1`
+- (e) an angle of +30° reaches the servo
+- (f) a target of −45° relative to the horizon while the vehicle flies pitched nose down by 10°
+- (g) the gimbal is retracted, `MNT1_RETRACT_Y = 60`
+- (h) which angle corresponds to a pulse of 1500 µs?
 
 Result. The angle range is 110°, the pulse range is 800 µs.
 
@@ -312,14 +357,32 @@ The conclusion from (g): the retracted position coincides with the upper limit o
 ### Step 2. Triggering by distance
 Data from `per-mapping`: altitude 100 m, picture footprint 180 × 120 m, the long side across the flight line, forward overlap 80 %. The flight line is 610 m, the planned ground speed is 12 m/s, the camera cycle time is 1.5 s, the shutter delay is 0.12 s.
 
-(a) Which `CAM1_TRIGG_DIST` do you write? (b) How many pictures will there be on the line if the `DO_SET_CAM_TRIGG_DIST` command at its start is given with p3 = 0, and how many with p3 = 1? (c) The interval between pictures at 12 m/s and the speed limit for the camera. (d) On the return line there is a tailwind, the ground speed is 18 m/s, `CAM1_INTRVAL_MIN = 1.5`: what do the spacing and overlap become? And with `CAM1_INTRVAL_MIN = 0`, if the camera misses every second trigger? (e) The georeferencing error of a picture at 12 and 18 m/s without feedback; what is the shift between adjacent opposite lines at 12 m/s? (f) What does `CAM1_FEEDBAK_PIN` change, and what inaccuracy remains?
+- (a) Which `CAM1_TRIGG_DIST` do you write?
+- (b) How many pictures will there be on the line if the `DO_SET_CAM_TRIGG_DIST` command at its start is given with p3 = 0, and how many with p3 = 1?
+- (c) The interval between pictures at 12 m/s and the speed limit for the camera.
+- (d) On the return line there is a tailwind, the ground speed is 18 m/s, `CAM1_INTRVAL_MIN = 1.5`: what do the spacing and overlap become? And with `CAM1_INTRVAL_MIN = 0`, if the camera misses every second trigger?
+- (e) The georeferencing error of a picture at 12 and 18 m/s without feedback; what is the shift between adjacent opposite lines at 12 m/s?
+- (f) What does `CAM1_FEEDBAK_PIN` change, and what inaccuracy remains?
 
-Result. (a) 120 · (1 − 0.8) = **24 m**. (b) 610 / 24 = 25.4 → **25** pictures; with p3 = 1 a picture at the start is added, **26**. (c) 24 / 12 = **2.0 s**; 24 / 1.5 = **16 m/s**. (d) The distance interval 24 / 18 = 1.33 s is less than 1.5 s, so the trigger waits: the spacing is 18 · 1.5 = **27 m**, the overlap is 1 − 27 / 120 = **77.5 %**. With zero and every other trigger missed, the spacing is 48 m and the overlap is **60 %**. (e) 12 · 0.12 = **1.44 m**, 18 · 0.12 = **2.16 m**; on opposite lines the shifts point in opposite directions: 2 · 1.44 = **2.88 m**. (f) With the pin, the `CAM` record gets the time of the shutter edge and the error from the camera delay disappears; what remains is that the position in the record is taken up to 20 ms later: 12 · 0.02 = **0.24 m**, which is removed by interpolating by `TimeUS`. The moment of the command goes to `TRIG`.
+Result.
+- (a) 120 · (1 − 0.8) = **24 m**.
+- (b) 610 / 24 = 25.4 → **25** pictures; with p3 = 1 a picture at the start is added, **26**.
+- (c) 24 / 12 = **2.0 s**; 24 / 1.5 = **16 m/s**.
+- (d) The distance interval 24 / 18 = 1.33 s is less than 1.5 s, so the trigger waits: the spacing is 18 · 1.5 = **27 m**, the overlap is 1 − 27 / 120 = **77.5 %**. With zero and every other trigger missed, the spacing is 48 m and the overlap is **60 %**.
+- (e) 12 · 0.12 = **1.44 m**, 18 · 0.12 = **2.16 m**; on opposite lines the shifts point in opposite directions: 2 · 1.44 = **2.88 m**.
+- (f) With the pin, the `CAM` record gets the time of the shutter edge and the error from the camera delay disappears; what remains is that the position in the record is taken up to 20 ms later: 12 · 0.02 = **0.24 m**, which is removed by interpolating by `TimeUS`. The moment of the command goes to `TRIG`.
 
 ### Step 3. Camera, gimbal and gripper on one board
-A quadcopter on a MatekH743, DShot600 motors on outputs 1–4. The groups from `ap-outputs`: {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; the GPIO pin number of output n is 49 + n. Needed: a gripper servo, a gimbal pitch servo, a camera trigger through a relay, and shutter feedback.
+A quadcopter on a MatekH743, DShot600 motors on outputs 1–4. The groups from `ap-outputs`: {1, 2}, {3, 4, 5, 6}, {7, 8, 9, 10}, {11, 12}, {13}; the GPIO pin number of output n is 49 + n. Needed:
+- a gripper servo
+- a gimbal pitch servo
+- a camera trigger through a relay
+- shutter feedback
 
-(a) Draw up an output plan and the parameters. (b) The same plan is moved to a board with a safety switch and the same numbering. `BRD_SAFETY_MASK` was not touched. Which of the four outputs work while the safety is on? Which value do you write so that only the gimbal moves while the safety is on? (c) Write a mission: takeoff to 30 m, fly to a waypoint, camera down, a picture, a release, another picture 2 s later, return. (d) What changes if the last navigation command before the return lasts 1 s?
+- (a) Draw up an output plan and the parameters.
+- (b) The same plan is moved to a board with a safety switch and the same numbering. `BRD_SAFETY_MASK` was not touched. Which of the four outputs work while the safety is on? Which value do you write so that only the gimbal moves while the safety is on?
+- (c) Write a mission: takeoff to 30 m, fly to a waypoint, camera down, a picture, a release, another picture 2 s later, return.
+- (d) What changes if the last navigation command before the return lasts 1 s?
 
 Result. (a) Outputs 5 and 6 are disabled: they are in a group with motors 3 and 4. The group {7, 8, 9, 10} is free:
 
@@ -337,6 +400,8 @@ CAM1_TYPE,2
 SERVO10_FUNCTION,-1
 CAM1_FEEDBAK_PIN,59
 ```
+
+**What this block is.** The answer to (a) written as lines of an ArduPilot parameter file: the name, a comma, then the value; the line that starts with `#` is a comment. It is put together by hand as a reference: compare it with your own plan line by line, and do not load it into a flight controller. Read it in groups: `SERVO7_FUNCTION` with the `GRIP_*` lines is the gripper, `SERVO8_FUNCTION` with `MNT1_TYPE` is the gimbal pitch servo, `SERVO9_FUNCTION,-1` with the `RELAY1_*` lines and `CAM1_TYPE` turns output 9 into the camera relay pin, and `SERVO10_FUNCTION,-1` with `CAM1_FEEDBAK_PIN` turns output 10 into the shutter feedback input. The pin numbers 58 and 59 follow from the rule 49 + n in the task.
 
 (b) The default is 16383 − 15 = **16368**, outputs 5–14. The bits of outputs 7 (64) and 8 (128) are set: the gripper and the gimbal move while the safety is on. Outputs 9 and 10 are GPIO pins, which the switch does not affect: the camera relay fires too. The gimbal only is **128**; nothing on PWM is **0**.
 
@@ -393,9 +458,19 @@ RC7_OPTION,19
 FS_OPTIONS,16
 ```
 
-Result: there are exactly three mistakes. (1) `RELAY1_FUNCTION,1`: the camera driver looks for a relay with function 4 and does not find one; the pin does not change, but the trigger counts as done and a record is logged for every "picture". It must be 4. (2) `SERVO10_FUNCTION,0` with `CAM1_FEEDBAK_PIN,59`: pin 59 is output 10, which has stayed a timer output and not an input; there is no feedback, and the firmware does not report it. It must be −1. (3) `GRIP_TYPE,2` for a servo: 0.5 s after a grab the EPM driver returns the output to `GRIP_NEUTRAL` = 1500 µs, so the servo goes to mid-travel and the pin comes halfway out. It must be 1.
+**What this block is.** The parameter list of the vehicle from step 3 in the same file form: the name, a comma, then the value. It is put together by hand with mistakes planted on purpose: you read it and do not load it anywhere. It has three groups and one separate line: the `MNT1_*`, `RC6_OPTION` and `SERVO8_*` lines are the gimbal; the `CAM1_*`, `SERVO9_FUNCTION`, `RELAY1_*`, `SERVO10_FUNCTION` and `RC8_OPTION` lines are the camera trigger with its feedback; the `GRIP_*`, `SERVO7_FUNCTION` and `RC7_OPTION` lines are the gripper; the last line, `FS_OPTIONS`, is the failsafe options mask, where bit 5 releases the gripper on a failsafe. Check each group against the description above and the theory, write down the lines that make the system work differently from the plan, then compare with the result below.
 
-The rest is correct: `CAM1_TRIGG_DIST = 0` means the mission sets the spacing; `CAM1_FEEDBAK_POL = 0` matches an active-low pulse; `SERVO8_TRIM` takes no part in the gimbal calculation; `MNT1_RC_RATE = 0` means the stick sets the angle; `FS_OPTIONS = 16` is bit 4 (the default), and bit 5 "Release Gripper" is not set.
+Result: there are exactly three mistakes.
+1. `RELAY1_FUNCTION,1`: the camera driver looks for a relay with function 4 and does not find one; the pin does not change, but the trigger counts as done and a record is logged for every "picture". It must be 4.
+2. `SERVO10_FUNCTION,0` with `CAM1_FEEDBAK_PIN,59`: pin 59 is output 10, which has stayed a timer output and not an input; there is no feedback, and the firmware does not report it. It must be −1.
+3. `GRIP_TYPE,2` for a servo: 0.5 s after a grab the EPM driver returns the output to `GRIP_NEUTRAL` = 1500 µs, so the servo goes to mid-travel and the pin comes halfway out. It must be 1.
+
+The rest is correct:
+- `CAM1_TRIGG_DIST = 0` means the mission sets the spacing
+- `CAM1_FEEDBAK_POL = 0` matches an active-low pulse
+- `SERVO8_TRIM` takes no part in the gimbal calculation
+- `MNT1_RC_RATE = 0` means the stick sets the angle
+- `FS_OPTIONS = 16` is bit 4 (the default), and bit 5 "Release Gripper" is not set
 
 ### Moving to real hardware
 The propellers are off for the whole check. The servos and loads are powered from a separate BEC. No payload is hung until items 1–4 are done.

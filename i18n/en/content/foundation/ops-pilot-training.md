@@ -121,14 +121,21 @@ Settings the learner touches:
 
 The throttle is manual in all four modes. `ALT HOLD` and `POS HOLD` in 2025.12 are separate modes and have nothing to do with learning to pilot.
 
-Why Acro is taught. In ANGLE, to fly forward you hold the stick deflected; in Acro you tilt the aircraft and return the stick. These are different skills, and the first gets in the way of the second. Besides, beyond the 60° limit ANGLE has no dives, no flips and no quick braking. The order that agrees with the sources: Acro in the simulator from the first hour; ANGLE is acceptable on the first real batteries and for checking a hover by line of sight; skip HORIZON. The forum also describes workable detours (ANGLE → ACRO TRAINER → Acro), so this is a recommendation, not a law.
+Why Acro is taught. In ANGLE, to fly forward you hold the stick deflected; in Acro you tilt the aircraft and return the stick. These are different skills, and the first gets in the way of the second. Besides, beyond the 60° limit ANGLE has no dives, no flips and no quick braking. The order that agrees with the sources:
+1. Acro in the simulator from the first hour
+2. ANGLE is acceptable on the first real batteries and for checking a hover by line of sight
+3. skip HORIZON
+The forum also describes workable detours (ANGLE → ACRO TRAINER → Acro), so this is a recommendation, not a law.
 
 ### Sticks, grip and throttle
 **Mode 2** is the layout of most FPV pilots: the left stick is throttle and yaw, the right one is pitch and roll. In Mode 1 throttle and pitch are swapped. The layout is chosen once: relearning is expensive.
 
 **Grip.** Thumbs (thumbs on top) is easier to learn and comfortable on compact radios. Pinch (a pinch with the thumb and index finger) is more precise in small movements, but it requires a large radio and often a neck strap. Hybrid pinch is the thumb on top, the index finger at the side. The reviews agree that there is no “best” grip; what matters is not changing it in the middle of training.
 
-**Throttle.** A beginner's mistakes are almost always in the left stick. Thrust is directed along the aircraft's axis, so at a tilt angle φ only the cos φ share remains vertical. To keep from losing altitude, thrust has to be raised by a factor of n = 1/cos φ: at 30° that is 1.15, at 45° 1.41, at 60° 2.0. For a level turn at a speed v the radius is r = v²/(g·tan φ), and the turn rate is ω = g·tan φ/v. At 10 m/s and a 45° roll you get r = 10.2 m and ω = 56 °/s. Hence three conclusions for training: in a turn, throttle is added before the altitude has dropped; yaw and pitch in a turn are in the tens of °/s (ω·cos φ and ω·sin φ), which is less than a quarter of the stick travel; a sharp upward throttle movement in fright carries the aircraft tens of meters away in a second.
+**Throttle.** A beginner's mistakes are almost always in the left stick. Thrust is directed along the aircraft's axis, so at a tilt angle φ only the cos φ share remains vertical. To keep from losing altitude, thrust has to be raised by a factor of n = 1/cos φ: at 30° that is 1.15, at 45° 1.41, at 60° 2.0. For a level turn at a speed v the radius is r = v²/(g·tan φ), and the turn rate is ω = g·tan φ/v. At 10 m/s and a 45° roll you get r = 10.2 m and ω = 56 °/s. Hence three conclusions for training:
+- in a turn, throttle is added before the altitude has dropped
+- yaw and pitch in a turn are in the tens of °/s (ω·cos φ and ω·sin φ), which is less than a quarter of the stick travel
+- a sharp upward throttle movement in fright carries the aircraft tens of meters away in a second
 
 ### The ladder of exercises
 The criteria are the course's training gates, not a community standard. An exercise counts as done when its condition has been met in two training sessions in a row, according to the entries in your log.
@@ -183,7 +190,15 @@ This is part of the recovery reflex from `diag-troubleshooting`, not a replaceme
 In goggles the eyes see motion while the vestibular system does not feel it. The sensory conflict theory is the most widespread one, but not the only one. No direct studies for FPV goggles could be found; the closest data are for VR. In the work of Adhanom and co-authors (2022; 19 participants, five days in a row, no control group) the nausea score on the SSQ questionnaire went down from 40.7 to 12.1: adaptation works, but the size of the effect is unreliable. Pilots' practice: the first sessions seated and one battery at a time, stopping at the first signs rather than “toughing it out”, a break until the symptoms are completely gone. A simulator on a monitor causes sickness less often and will do until the goggles are mastered.
 
 ### The training log
-One line per session: the date; simulator or aircraft; minutes or number of batteries; the exercise; the result in the units of the criterion (figure eight: 3 laps out of 5); the rate profile; incidents and breakages. The log answers two questions: whether the rung is passed and what breaks most often. The aircraft log from `ops-maintenance` is kept separately.
+One line per session:
+- the date
+- simulator or aircraft
+- minutes or number of batteries
+- the exercise
+- the result in the units of the criterion (figure eight: 3 laps out of 5)
+- the rate profile
+- incidents and breakages
+The log answers two questions: whether the rung is passed and what breaks most often. The aircraft log from `ops-maintenance` is kept separately.
 
 ### Place in the system
 - **Receives:** safety rules and zones (`f-safety`, `f-regulations`); rates and the throttle curve as numbers (`bf-rates-rc`); the behavior of arm, disarm and airmode (`bf-arming-safety`); the flight session protocol and roles (`ops-field`).
@@ -216,6 +231,8 @@ set roll_srate = 60
 set pitch_srate = 60
 set yaw_srate = 50
 ```
+**What this block is.** A fragment of a Betaflight configuration to read, not to type anywhere: on a real aircraft such lines appear in the CLI output of `diff` or `dump`. Each line has the form `set name = value`. `rates_type = ACTUAL` names the rates model whose formula step 2 uses. Each of the three axes has three numbers: `rc_rate` is the center sensitivity and `srate` is the maximum rate, both in units of 10 °/s, and `expo` is the expo in hundredths.
+
 Convert them to the numbers that Betaflight App shows. Roll and pitch: Center Sensitivity 15·10 = 150 °/s, Max Rate 60·10 = 600 °/s, Expo 0.40. Yaw: 120 °/s, 500 °/s, 0.30. Write the six numbers in the log: this is your profile for the whole training period.
 
 ### Step 2. Calculate °/s at half and at full stick
@@ -260,7 +277,13 @@ In your own plan state: the hours per week, the simulator, the rate profile from
 
 The criterion for hardware: a log line with the date, the number of batteries, the exercise and the result in the units of the criterion.
 
-Self-check: the lab is complete when: (1) the six profile numbers from step 1 matched 150 / 600 / 0.40 for roll and pitch and 120 / 500 / 0.30 for yaw; (2) you obtained 145.3 °/s and 600 °/s for roll and 128.3 °/s for yaw with a discrepancy of no more than 1 °/s; (3) profile A is chosen, and two numbers are written against B, 180 and 750 °/s instead of 150 and 600; (4) the orbit calculation for 5 m/s and 30° gave r = 4.4 m, ω = 65 °/s, n = 1.15 with a discrepancy of no more than 2 %; (5) in the four-week plan every week has a criterion in the units of the exercise ladder (laps, landings, batteries, “N out of N”) and the rule of repeating a week is written down. Items 1–5 are done without hardware; for the hardware path a line in your log for the first session is added.
+Self-check: the lab is complete when:
+1. the six profile numbers from step 1 matched 150 / 600 / 0.40 for roll and pitch and 120 / 500 / 0.30 for yaw
+2. you obtained 145.3 °/s and 600 °/s for roll and 128.3 °/s for yaw with a discrepancy of no more than 1 °/s
+3. profile A is chosen, and two numbers are written against B, 180 and 750 °/s instead of 150 and 600
+4. the orbit calculation for 5 m/s and 30° gave r = 4.4 m, ω = 65 °/s, n = 1.15 with a discrepancy of no more than 2 %
+5. in the four-week plan every week has a criterion in the units of the exercise ladder (laps, landings, batteries, “N out of N”) and the rule of repeating a week is written down.
+Items 1–5 are done without hardware; for the hardware path a line in your log for the first session is added.
 
 **Reference for self-check.** The correct answer to step 3 is a comparison by the formulas of the type, not by the digits in the fields: B has a center of 180 °/s and a maximum of 750 °/s, and at full stick it is 150 °/s faster than the configuration. Two common mistakes: B is chosen because the digits 1.50 / 0.60 / 0.40 look the same (the rate type is not taken into account), and C is chosen because the profile from step 1 is confused with the default 7/67/0. In step 2 a result of 70.3 °/s instead of 145.3 means that the term C·x = 75 was lost, while 300 °/s means the maximum was simply multiplied by x. A correct plan in step 5 is one where every week is closed by a log line of the form “10 landings out of 10” or “3 laps out of 5”; “I fly more confidently” and “I logged 5 hours” are not criteria.
 

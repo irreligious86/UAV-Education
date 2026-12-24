@@ -94,7 +94,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       finish(g, drawn, picks);
     };
     show("run");
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });   // a new screen of the test starts at its top, no glide
   }
 
   function finish(g, drawn, picks) {
@@ -114,7 +114,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     });
     $("[data-ct-again]").onclick = function () { start(g); };
     show("result");
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });   // a new screen of the test starts at its top, no glide
   }
 
   document.addEventListener("DOMContentLoaded", function () {

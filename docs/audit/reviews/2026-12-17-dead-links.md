@@ -54,7 +54,7 @@ Each replacement was made in the Russian lesson and in its English and Ukrainian
 ## The `added` field
 
 All 183 lessons in `content/` carry `added:` in their front matter, and so do all 183 English and 183
-Ukrainian translations; the gap of 33 noted in `docs/DEV-PLAN-4W.md` had already been closed before this
+Ukrainian translations; the gap of 33 noted in `archive/plans-2026-12/DEV-PLAN-4W.md` had already been closed before this
 slot. The `added` field is not in `data/content-manifest.json` (0 of 183 entries), but nothing reads it
 there. The clone is shallow (one commit), so the existing dates could not be checked against git history.
 

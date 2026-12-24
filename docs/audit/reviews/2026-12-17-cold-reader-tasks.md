@@ -1,6 +1,6 @@
 # Cold-reader task sample, 17 Dec 2026 (stage 3)
 
-Plan: `docs/AUDIT-2026-12-16.md` §6 stage 3, queue row 1 of 17 Dec. Question: can a person solve a task from its
+Plan: `archive/plans-2026-12/AUDIT-2026-12-16.md` §6 stage 3, queue row 1 of 17 Dec. Question: can a person solve a task from its
 statement alone, and does the checker accept every reasonable reading?
 
 **Method.** 20 tasks drawn from the 497 tasks of the 140 English banks (`en/tasks/*.json`) with
@@ -14,7 +14,7 @@ by Claude against PX4 v1.17.0 `src/modules/rc_update/rc_update.cpp`.
 **Result.** 19 of 20 cold answers are accepted by the checker. One task has two reasonable readings and the checker takes
 only one (A-170, medium). Two tasks are solvable only with a rule or table from the lesson (A-171, A-172, low). Four
 have wording or data to tidy (A-173…A-176, low). No firmware fact in the sample was found wrong. Fixes are not made
-here: the banks are translation files and wait for D3c (`docs/NEXT-STEPS.md`), then go into ru, en and uk together.
+here: the banks are translation files and wait for D3c (`archive/plans-2026-12/NEXT-STEPS.md`), then go into ru, en and uk together.
 
 | # | Module | Task | Key | Cold answer | Accepted | Reader's rating | Verdict |
 |---|---|---|---|---|---|---|---|

@@ -139,7 +139,12 @@ That is, **rate/5 µs per degree** of frame tilt. For a servo that travels 90° 
 
 The rule “one timer, one protocol” is common to all three (in ArduPilot these are output groups; see the module on QuadPlane). INAV airplane servos are covered in the module on wing setup, ArduPilot gimbals in the module on payloads.
 
-**Differences from 4.5:** the names, defaults and ranges of `servo_*`, the `smix` and `servo` commands and the `servos.c` formulas are the same. Added in 2025.12: reading `SERVO5_PIN`…`SERVO8_PIN` from the board config in `pgResetFn_servoConfig()` (in 4.5 only four were assigned by default), the WING package (which includes SERVOS), logging of the servos to Blackbox (`servo[0..7]`, `blackbox_disable_servos`) and the serial gimbal `gimbal_*` (the GIMBAL port function, the GIMBAL option). The last one has nothing to do with servos.
+**Differences from 4.5:** the names, defaults and ranges of `servo_*`, the `smix` and `servo` commands and the `servos.c` formulas are the same. Added in 2025.12:
+- reading `SERVO5_PIN`…`SERVO8_PIN` from the board config in `pgResetFn_servoConfig()` (in 4.5 only four were assigned by default)
+- the WING package (which includes SERVOS)
+- logging of the servos to Blackbox (`servo[0..7]`, `blackbox_disable_servos`)
+- the serial gimbal `gimbal_*` (the GIMBAL port function, the GIMBAL option)
+The last one has nothing to do with servos.
 
 ### Place in the system
 
@@ -150,7 +155,7 @@ The rule “one timer, one protocol” is common to all three (in ArduPilot thes
 ## practice
 > **Lab card**
 > - **Goal:** use the timer map to choose a servo pad that does not break DShot, compute the gimbal pulse and `smix`, then power the servo from a separate BEC and check camera stabilization
-> - **Equipment and software:** Python (`bf-servos-pwm.servo_lab.py`), the board config from `betaflight/config` and the 4.5 source; a board (for example, SPEEDYBEEF405V4), a servo, a separate 5–6 V BEC, a capacitor, a multimeter, a servo tester or oscilloscope
+> - **Equipment and software:** Python (`examples/bf-servos-pwm/servo_lab.py`), the board config from `betaflight/config` and the 4.5 source; a board (for example, SPEEDYBEEF405V4), a servo, a separate 5–6 V BEC, a capacitor, a multimeter, a servo tester or oscilloscope
 > - **Input data:** the `fullTimerHardware[]` table and the `servos.h` constants; the servo datasheet (µs/°); the `smix` rules for flying-wing elevons
 > - **Steps:** 1–6, calculation on the Python model (timers, pads, outputs, CAMSTAB, `smix`, frame rate); hardware 1–7, bench without props (build, `resource`, power, pulse, Servos, motors, gimbal); the flight is optional
 > - **Expected result:** the timer table in your notes; the chosen pad; `rate` and the pulse at 10° and 20° computed; `timer show` after `save`; the servo stall current; the camera angle when the frame is tilted
@@ -158,11 +163,15 @@ The rule “one timer, one protocol” is common to all three (in ArduPilot thes
 > - **Typical errors:** the servo pad on a motor timer channel (two motors do not spin or twitch); M5 with `dshot_bitbang` enabled; `rate` left at 100 (the camera goes to 36°); the servo on the flight controller's 5 V (a reboot)
 > - **Safety:** bench: props off, battery through a current limiter; abort (remove power, restore the “before” `diff all`) on: smell, hot BEC or servo, flight controller reboot, motors twitch, servo hums for over 2 s; flight: 1–2 m in ANGLE, nobody within 15 m; abort on: picture shakes more than without stabilization, a flight controller reset, a 5 V sag in the OSD
 
-The main path is a Python model. The script and the output were captured on the 4.5.x source (the `4.5-maintenance` branch, commit `7dcc851`: `version.h` says 4.5.6, but there is no such release; the latest release is 4.5.5, and the `src/` code matches it except for the version number in `version.h`) and the config of the `4.5-config` branch; the `servos.c` formulas (`servoTable()`, `servoMixer()`, `writeServos()`) did not change in 2025.12, while the timer drivers moved from `src/main/drivers/stm32/` to `src/platform/STM32/`, so the path to `timer_stm32f4xx.c` is different for the 2025.12 tree. Betaflight SITL (4.5 and 2025.12) is built without `USE_SERVOS` (the `!defined(SITL)` condition in `common_pre.h`), and building SITL in this environment is prohibited by policy anyway. The script `bf-servos-pwm.servo_lab.py` (the course working folder, stage 6) reads the board config from `betaflight/config` of the `4.5-config` branch and the 4.5 source: the `fullTimerHardware[]` table (`timer_stm32f4xx.c`) and the constants of `servos.h`, `servos.c`, `dshot_dpwm.h`. It then repeats `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` and `servoMixer()` with C integer arithmetic. Everything below is an actual run.
+The main path is a Python model. The output below is a real run on the 4.5.5 source (the `4.5-maintenance` branch gives the same) and the board config of the `4.5-config` branch; the `servos.c` formulas (`servoTable()`, `servoMixer()`, `writeServos()`) did not change in 2025.12, while the timer drivers moved from `src/main/drivers/stm32/` to `src/platform/STM32/`, so the path to `timer_stm32f4xx.c` is different for the 2025.12 tree. Betaflight SITL (4.5 and 2025.12) is built without `USE_SERVOS` (the `!defined(SITL)` condition in `common_pre.h`), so a servo cannot be tried in the simulator. The script `examples/bf-servos-pwm/servo_lab.py` reads the board config from `betaflight/config` of the `4.5-config` branch and the 4.5 source: the `fullTimerHardware[]` table (`timer_stm32f4xx.c`) and the constants of `servos.h`, `servos.c`, `dshot_dpwm.h`. It then repeats `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` and `servoMixer()` with C integer arithmetic.
+
+**How to run it.** The file is in the course files (this lesson's “Lab files” button, or a `git clone` of the course). It needs only Python 3: no packages, no flight controller. The script needs two downloads: the Betaflight 4.5 source (about 170 MB) and the board config repository `betaflight/config` (about 6 MB, branch `4.5-config`). Those are the first two commands of step 1. Run the third from the course folder, the one that holds `examples/`: the first argument is the path to your board's `config.h`, the second the source's `src/main` folder. The script prints six sections, `== 1.` to `== 6.`, one for each step below, and saves nothing. The model is written for the STM32F405; for another processor the script stops and says so. If it stops with `expected firmware code not found`, this source changed a piece of logic the model repeats.
 
 ### Step 1. The timer map of a real board
-```
-python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main
+```bash
+git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5
+git clone --depth 1 -b 4.5-config https://github.com/betaflight/config.git ~/src/betaflight-config
+python3 -I examples/bf-servos-pwm/servo_lab.py ~/src/betaflight-config/configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main
 ```
 
 The core of the parsing is the occurrence number of the pin in the timer table (`TIMER_PIN_MAP(i, pin, occurrence, dmaopt)`):
@@ -178,37 +187,40 @@ def timer_by_occurrence(rows, pin, occ):
 ```
 
 ```text
-== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
+== 1. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
 resource         pin   timer  ch       clock  dmaopt
-MOTOR1           B06   TIM4   CH1      84 MHz    0
-MOTOR2           B07   TIM4   CH2      84 MHz    0
-MOTOR3           B00   TIM3   CH3      84 MHz    0
-MOTOR4           B01   TIM3   CH4      84 MHz    0
-MOTOR5           C08   TIM8   CH3     168 MHz    0
-MOTOR6           C09   TIM8   CH4     168 MHz    0
-MOTOR7           B10   TIM2   CH3      84 MHz    0
-MOTOR8           A15   TIM2   CH1      84 MHz    0
-SERVO1           B15   TIM12  CH2      84 MHz   -1
-CAMERA_CONTROL   B14   TIM12  CH1      84 MHz   -1
-LED_STRIP        A08   TIM1   CH1     168 MHz    0
-RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1
+MOTOR1           B06   TIM4   CH1     84 MHz    0
+MOTOR2           B07   TIM4   CH2     84 MHz    0
+MOTOR3           B00   TIM3   CH3     84 MHz    0
+MOTOR4           B01   TIM3   CH4     84 MHz    0
+MOTOR5           C08   TIM8   CH3    168 MHz    0
+MOTOR6           C09   TIM8   CH4    168 MHz    0
+MOTOR7           B10   TIM2   CH3     84 MHz    0
+MOTOR8           A15   TIM2   CH1     84 MHz    0
+SERVO1           B15   TIM12  CH2     84 MHz   -1
+CAMERA_CONTROL   B14   TIM12  CH1     84 MHz   -1
+LED_STRIP        A08   TIM1   CH1    168 MHz    0
+RX_PPM/UART2_RX  A03   TIM9   CH2    168 MHz   -1
 ```
 
 The S9 pad (B15) is already assigned as `SERVO 1` in the board config, but it shares TIM12 with CAMERA_CONTROL (B14). `USE_CAMERA_CONTROL` is enabled automatically if the board has a `CAMERA_CONTROL_PIN` and the build has a VTX (`common_post.h`).
 
 ### Step 2. Which pads can do 50 Hz with DShot600
 ```text
+== 2. Pads for a 50 Hz servo with DShot600 on MOTOR1-4 (TIM3, TIM4) ==
 TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -> one timer cannot do both
 pad/resource     timer  shares timer with  timer DShot (board)          dshot_bitbang = ON
 MOTOR5           TIM8   MOTOR6             OK                           RISK: bitbang pacer
+MOTOR6           TIM8   MOTOR5             OK                           RISK: bitbang pacer
 MOTOR7           TIM2   MOTOR8             OK                           OK
 MOTOR8           TIM2   MOTOR7             OK                           OK
 SERVO1           TIM12  CAMERA_CONTROL     only if CAMERA_CONTROL off   only if CAMERA_CONTROL off
 LED_STRIP        TIM1   -                  OK                           RISK: bitbang pacer
 RX_PPM/UART2_RX  TIM9   -                  NO: UART RX pin              NO: UART RX pin
-== 4. servoDevInit(): outputs are taken in order until the first empty SERVO resource ==
-SERVO 1 NONE, SERVO 2 B10              -> active: none
-SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
+(bitbang pacer timers: TIM1, TIM8; serial RX: UART2 on A03)
+servoDevInit(): outputs are taken in order until the first empty SERVO resource
+  SERVO 1 NONE, SERVO 2 B10              -> active: none
+  SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
 ```
 
 The conclusion: for a gimbal with two servos the best pads are S9 (TIM12, after the camera is unassigned) and M7 (TIM2). M7 is safer than M5: TIM2 touches neither DShot on TIM3/TIM4 nor bitbang, should someone enable it later. A ready config (the answer to the frequent question “how do I move a servo to a free pad without breaking DShot”):
@@ -227,6 +239,7 @@ After the reboot, `timer show` should show `TIM2: CH3 : SERVO 2`, `TIM12: CH2 : 
 
 ### Step 3. What ends up on each output
 ```text
+== 3. What ends up on each output ==
 QUADX + SERVO_TILT + CHANNEL_FORWARDING:
    SERVO 1 <- servo[0] GIMBAL_PITCH; SERVO 2 <- servo[1] GIMBAL_ROLL; SERVO 3 <- rcData[4] = AUX1 raw, not constrained; SERVO 4 <- rcData[5] = AUX2 raw, not constrained ...
 CUSTOMAIRPLANE (no features):
@@ -237,6 +250,7 @@ SERVO_TILT has no camera pan (yaw). For pan/tilt without stabilization, CHANNEL_
 
 ### Step 4. The gimbal pulse in CAMSTAB
 ```text
+== 4. The gimbal pulse in CAMSTAB ==
 servo: 90 deg over 1000 us -> 11.11 us/deg; firmware adds rate/5 us per deg -> rate = 5*11.11 = 56
  pitch |  rate 100 servo° |   rate 56  error
   -30° |   1000 us -45.0° |   1164 us  -0.2°
@@ -250,9 +264,15 @@ forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMS
 With rate 100 at a 20° tilt, the servo goes to 36°, and the camera “dips” the other way. Rate 56 holds the horizon with an error of ≤ 0.3°. A forward channel (`servo 0 1000 2000 1500 56 4`) lets the pilot set the tilt angle with a pot, and stabilization is added on top.
 
 ### Step 5. `smix` on an airplane mixer
-The elevons of a flying wing from RC sources: `smix 0 3 4 100 0 0 100 0`, `smix 1 3 5 100 0 0 100 0`, `smix 2 4 4 -100 0 0 100 0`, `smix 3 4 5 100 0 0 100 0`.
+The elevons of a flying wing from RC sources:
+- `smix 0 3 4 100 0 0 100 0`
+- `smix 1 3 5 100 0 0 100 0`
+- `smix 2 4 4 -100 0 0 100 0`
+- `smix 3 4 5 100 0 0 100 0`
 
 ```text
+== 5. smix on an airplane mixer ==
+smix 0 3 4 100 0 0 100 0 / smix 1 3 5 100 0 0 100 0 / smix 2 4 4 -100 0 0 100 0 / smix 3 4 5 100 0 0 100 0
 RC roll 1700 pitch 1300 -> servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
 servo 3 1100 1900 1480 60 -1, roll 1700 pitch 1300 -> servo3 1480 us (rate 60 % of 0, middle 1480)
 same servo, roll 2000 pitch 2000 -> servo3 1900 us (each rule clamped to +-400 = width/2, 800*60/100 = 480, 1480+480 = 1960 -> max 1900)
@@ -266,6 +286,7 @@ The chain is: the rule → clipping to the rule's min/max → the sum → × the
 
 ### Step 6. The frame rate
 ```text
+== 6. The frame rate ==
 333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
 498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us >= period
 ```
@@ -282,7 +303,10 @@ The chain is: the rule → clipping to the rule's min/max → the sum → × the
 
 **Abort:** a smell, a hot BEC or servo, a flight controller reboot when the servo moves, the motors twitch or do not arm after `resource`, the servo hums at rest for longer than 2 s: remove power and restore the “before” `diff all`.
 
-**Flight (optional):** a hover at 1–2 m in ANGLE, CAMSTAB on; an open area, nobody within 15 m. Abort: the picture shakes more than without stabilization (enable `servo_lowpass_hz` 20–40), a flight controller reset, a 5 V sag in the OSD.
+**Flight (optional):** a hover at 1–2 m in ANGLE, CAMSTAB on; an open area, nobody within 15 m. Abort:
+- the picture shakes more than without stabilization (enable `servo_lowpass_hz` 20–40)
+- a flight controller reset
+- a 5 V sag in the OSD
 
 Self-check: the lab is complete when:
 - (model) the script has been run on the config of your own or the teaching board and the source (write down the version); the timer table is saved in your notes (for SPEEDYBEEF405V4 it matches step 1), and a servo pad is chosen for which the “shares timer with” column contains no motor, LED_STRIP, CAMERA_CONTROL or bitbang pacer;

@@ -19,7 +19,7 @@ related:
 next:
   - mav-routing
 source: i18n/en/content/companion/mav-services.md
-source_hash: 11a87995d5f8
+source_hash: 0e2a13486e37
 ---
 
 ## summary
@@ -27,7 +27,13 @@ MAVLink — это не набор сообщений, а набор **диал�
 
 ## theory
 ### Heartbeat и состояние
-`HEARTBEAT` (0) раз в секунду от каждого компонента: тип (`MAV_TYPE`), автопилот, `base_mode` (флаг арма — `MAV_MODE_FLAG_SAFETY_ARMED`), `custom_mode` (номер режима, свой у каждой прошивки), `system_status`. Heartbeat — это и обнаружение участников, и источник адреса для маршрутизации, и основа failsafe: автопилот, переставший слышать heartbeat GCS, запускает GCS failsafe (если включён); companion, переставший слышать автопилот, обязан прекратить выдавать уставки. Правило: начинать любые адресные команды только после первого heartbeat от адресата.
+`HEARTBEAT` (0) раз в секунду от каждого компонента:
+- тип (`MAV_TYPE`)
+- автопилот
+- `base_mode` (флаг арма — `MAV_MODE_FLAG_SAFETY_ARMED`)
+- `custom_mode` (номер режима, свой у каждой прошивки)
+- `system_status`
+Heartbeat — это и обнаружение участников, и источник адреса для маршрутизации, и основа failsafe: автопилот, переставший слышать heartbeat GCS, запускает GCS failsafe (если включён); companion, переставший слышать автопилот, обязан прекратить выдавать уставки. Правило: начинать любые адресные команды только после первого heartbeat от адресата.
 
 ### Команды: COMMAND_LONG, COMMAND_INT и ACK
 `COMMAND_LONG` (76): `target_system`, `target_component`, `command` (MAV_CMD), `confirmation`, семь float-параметров. `COMMAND_INT` (75): та же адресация и param1–4, но без поля `confirmation` (вместо него `current`/`autocontinue`, не используются); параметры 5–6 — целые `x`, `y` (широта/долгота × 10⁷ без потери точности float) и есть поле `frame`; для команд с координатами предпочтителен он. Ответ — `COMMAND_ACK` (77) с `result`:
@@ -62,7 +68,12 @@ MAVLink — это не набор сообщений, а набор **диал�
 
 Ключевая мысль: **инициативу держит принимающая сторона**. Она запрашивает пункты, она же повторяет запрос при таймауте. Отправитель отвечает на каждый запрос, включая повторные, и не шлёт пункты «вперёд». Скачивание (аппарат → клиент) симметрично: `MISSION_REQUEST_LIST` → `MISSION_COUNT` → клиент запрашивает `MISSION_REQUEST_INT` → `MISSION_ITEM_INT` → клиент завершает `MISSION_ACK`.
 
-`mission_type`: 0 — маршрут, 1 — геозона (fence), 2 — точки сбора (rally), 255 — все (для очистки `MISSION_CLEAR_ALL`). Пункт 0 в ArduPilot — домашняя точка; загрузка с пункта 1 в Mission Planner — это интерфейс, а на проводе home всё равно seq 0. Устаревший `MISSION_ITEM` (39) с float-координатами избегайте (точность float на широте ~ метр); устаревший `MISSION_REQUEST` (40) сами не шлите, но принимайте (ArduPilot шлёт его при загрузке).
+`mission_type`:
+- 0 — маршрут
+- 1 — геозона (fence)
+- 2 — точки сбора (rally)
+- 255 — все (для очистки `MISSION_CLEAR_ALL`)
+Пункт 0 в ArduPilot — домашняя точка; загрузка с пункта 1 в Mission Planner — это интерфейс, а на проводе home всё равно seq 0. Устаревший `MISSION_ITEM` (39) с float-координатами избегайте (точность float на широте ~ метр); устаревший `MISSION_REQUEST` (40) сами не шлите, но принимайте (ArduPilot шлёт его при загрузке).
 
 Во время полёта: `MISSION_CURRENT` (42) — текущий пункт, `MISSION_ITEM_REACHED` (46) — достигнут, `MAV_CMD_DO_SET_MISSION_CURRENT` (224) — перейти (сообщение `MISSION_SET_CURRENT` (41) устарело с 2022 г. и заменено этой командой). Частичное обновление: `MISSION_WRITE_PARTIAL_LIST` (38) с диапазоном индексов — поддерживается не везде, надёжнее перезалить целиком и проверить скачиванием.
 
@@ -109,10 +120,14 @@ cd examples/mavlink
 python -m pytest -q tests/test_services.py
 ```
 
+**Что это такое.** `examples/mavlink` — папка репозитория курса, поэтому запускайте блок из корня репозитория. `fake_vehicle.py` изображает аппарат по UDP на вашем компьютере и умеет терять заданную долю пакетов; `tests/test_services.py` гоняет против него `mav_client.py`: команду с ACK, отклонённую команду, запись и чтение параметра при 30 % потерь, загрузку и выгрузку миссии при 0 и 25 % потерь. Поставьте `python3 -m pip install pymavlink pytest`. Если pip отвечает `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), сначала сделайте виртуальное окружение, как в `tools-overview`: `python3 -m venv .venv`, затем `source .venv/bin/activate`, и поставьте снова. Внутри виртуального окружения команда `python` есть; вне его, на Ubuntu, набирайте `python3`. Удачный прогон заканчивается строкой `5 passed`.
+
 Прочитайте `mission_upload`: клиент отвечает на любой `MISSION_REQUEST_INT` (и `MISSION_REQUEST`), включая повторы, и перезапускает транзакцию `MISSION_COUNT`, если аппарат замолчал.
 
 ### Шаг 2. Свой клиент миссий
 Напишите **свою** реализацию `mission_upload/mission_download` (не копируя), подставьте её в тест вместо `mav_client` и добейтесь прохождения при `loss=0.25`. Затем добавьте тест: аппарат отвечает `MISSION_ACK` с ошибкой — клиент обязан поднять исключение, а не «молча успех».
+
+**Как подключить свой клиент.** Положите код в `examples/mavlink/my_client.py`, начните его с `from mav_client import *` и определите свои `mission_upload(m, items, …)` и `mission_download(m, …)` с теми же аргументами, что в `mav_client.py`; всё остальное по-прежнему берётся из эталона. Скопируйте тест в `tests/test_my_client.py` и поменяйте в копии одну строку, `import mav_client as mc`, на `import my_client as mc`. `tests/conftest.py` добавляет `examples/mavlink` в путь импорта, так что импорт сработает. Запуск: `python -m pytest -q tests/test_my_client.py`.
 
 ### Шаг 3. В SITL
 Тем же клиентом загрузите миссию из 10 точек в ArduPilot SITL, скачайте и сравните поэлементно; затем сделайте то же для геозоны (`mission_type = 1`, команды `MAV_CMD_NAV_FENCE_POLYGON_VERTEX_INCLUSION`). Убедитесь, что Mission Planner видит обе.

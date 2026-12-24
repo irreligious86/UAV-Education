@@ -15,7 +15,7 @@ related:
 next:
   - inav-gps
 source: i18n/en/content/inav/inav-intro.md
-source_hash: 77ff13a7ef52
+source_hash: 8edc26d2d502
 ---
 
 ## summary
@@ -33,7 +33,11 @@ INAV — компромисс: навигация без переезда на H
 Первое решение — `platform_type`: MULTIROTOR, AIRPLANE, TRICOPTER (значения HELICOPTER, ROVER, BOAT есть в списке, но реализованы не полностью). От платформы зависят доступные режимы, пресеты миксера, наличие флапов и логика навигации. Крыло и квадрокоптер — это разные прошивки по поведению, хоть и один бинарник.
 
 ### Что знакомо после Betaflight
-Вкладки Ports, Receiver, Modes, OSD, CLI с `set`/`get`/`save`/`diff all`, Blackbox. Приёмник по CRSF или SBUS подключается так же. Имена вкладок Configurator 9.x, которые отличаются от Betaflight (`locale/en/messages.json`): первая вкладка после подключения называется **Status** (в старых версиях и в инструкциях — Setup); калибровка акселерометра и компаса — отдельная вкладка **Calibration**; ориентация внешнего компаса под произвольным углом — **Alignment Tool** (`inav-gps`); PID и рейты — **Tuning**, фильтры — **Filtering**, плюс **Advanced Tuning**, **Mission Control**, **Programming** и **JavaScript Programming** (`inav-ipf`).
+Вкладки Ports, Receiver, Modes, OSD, CLI с `set`/`get`/`save`/`diff all`, Blackbox. Приёмник по CRSF или SBUS подключается так же. Имена вкладок Configurator 9.x, которые отличаются от Betaflight (`locale/en/messages.json`):
+- первая вкладка после подключения называется **Status** (в старых версиях и в инструкциях — Setup)
+- калибровка акселерометра и компаса — отдельная вкладка **Calibration**
+- ориентация внешнего компаса под произвольным углом — **Alignment Tool** (`inav-gps`)
+- PID и рейты — **Tuning**, фильтры — **Filtering**, плюс **Advanced Tuning**, **Mission Control**, **Programming** и **JavaScript Programming** (`inav-ipf`)
 
 ### Что иначе
 - **Арм только тумблером.** Арм стиками удалён ещё в INAV 2.2. Исключение для крыла: `fixed_wing_auto_arm` (по умолчанию OFF) при включённом motorstop армит по газу выше `min_check`, а разармить можно только снятием питания.
@@ -110,7 +114,12 @@ INAV считает позицию и высоту комплементарны�
 {{diagram:inav-upgrade-8-to-9|Обновление 8.0 → 9.1: после Full chip erase шаги 3–4 делаешь вручную или окном миграции Configurator, но в обоих случаях нетронутое получает умолчания 9.x, а завышенные nav_mc_pos_z_p / nav_mc_vel_z_p надо вернуть.}}
 
 ### Переход 8.0 → 9.1: что переименовано и изменилось
-Таблица получена сравнением `settings.yaml`, `logic_condition.h`, `runtime_config.h`, `osd.h`, `cli.c` и `msp_protocol.h` тегов 8.0.1, 9.0.0 и 9.1.0. Настроек было 665, стало 677: 4 убраны, 16 добавлены. По разделам: основной 505 → 511, control-профиль 123 → 126, профиль миксера 9 → 12, батарейный 28 → 28. Окно миграции Configurator (`8_to_9.json`) предупреждает, что умолчание `ahrs_acc_ignore_rate` изменилось с 20 на 15; в `settings.yaml` оно равно 15 и в 8.0.1, и в 9.1.0 — в прошивке этого изменения нет. Флаги блокировки арма и их имена в `status` не менялись.
+Таблица получена сравнением `settings.yaml`, `logic_condition.h`, `runtime_config.h`, `osd.h`, `cli.c` и `msp_protocol.h` тегов 8.0.1, 9.0.0 и 9.1.0. Настроек было 665, стало 677: 4 убраны, 16 добавлены. По разделам:
+- основной 505 → 511
+- control-профиль 123 → 126
+- профиль миксера 9 → 12
+- батарейный 28 → 28
+Окно миграции Configurator (`8_to_9.json`) предупреждает, что умолчание `ahrs_acc_ignore_rate` изменилось с 20 на 15; в `settings.yaml` оно равно 15 и в 8.0.1, и в 9.1.0 — в прошивке этого изменения нет. Флаги блокировки арма и их имена в `status` не менялись.
 
 | Было (8.0.1) | Стало (9.1.0) | Что изменилось | С какого релиза |
 |---|---|---|---|

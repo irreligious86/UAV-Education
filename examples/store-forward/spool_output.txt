@@ -1,0 +1,21 @@
+Store-and-forward simulation: 10 Hz records, 300 s, link 50 records/s, 5 % of acks lost,
+fsync and ack state saved once a second.
+
+A. link down 60-180 s, spool 3000 records
+  records made 3000, unique at ground 3000, duplicates dropped 198
+  lost in the power cut (not fsync'ed) 0, torn tail cut 0 bytes
+  dropped because the spool was full 0, still unsent at 300 s 0
+  check: made - lost - dropped - unsent = 3000 = unique at ground 3000
+
+B. as A plus a 5 s power cut at 120.0 s
+  records made 2950, unique at ground 2941, duplicates dropped 190
+  lost in the power cut (not fsync'ed) 9, torn tail cut 7 bytes
+  dropped because the spool was full 0, still unsent at 300 s 0
+  check: made - lost - dropped - unsent = 2941 = unique at ground 2941
+
+C. as B, but the spool holds only 600 records
+  records made 2950, unique at ground 2399, duplicates dropped 159
+  lost in the power cut (not fsync'ed) 9, torn tail cut 7 bytes
+  dropped because the spool was full 542, still unsent at 300 s 0
+  check: made - lost - dropped - unsent = 2399 = unique at ground 2399
+

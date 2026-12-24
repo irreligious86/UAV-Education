@@ -179,6 +179,16 @@ for row in csv.DictReader(open("batteries.csv")):
     print(row["id"], "OK" if not flags else "CHECK: " + ", ".join(flags))
 ```
 
+**How to run it.** Save the block as `bat_check.py`; it needs only Python 3. Put `batteries.csv` in the same folder: one row per battery, with the cell values separated by `/` and in the same order in every column. `ir_mohm` is today's IR of each cell, `ir_new_mohm` is the IR the same cells had when new (from the logbook), and `v_rest` holds the cell voltages after 30 min of rest. A spreadsheet can save such a file (Save as CSV). For example:
+
+```
+id,ir_mohm,ir_new_mohm,v_rest
+B1,3.1/3.0/3.4/3.2,3.0/3.0/3.1/3.0,4.18/4.17/4.18/4.18
+B2,5.2/3.1/3.3/3.2,3.0/3.0/3.1/3.0,4.18/4.12/4.17/4.18
+```
+
+`python3 bat_check.py` then prints a line per battery: `B1 OK` and `B2 CHECK: IR x1.7, imbalance 0.06 V`. The worst cell of B2 has 1.7 times its new IR (the limit is 1.5), and its cells differ by 0.06 V (the limit is 0.04). `CHECK` tells you which pack to look at against the retirement criteria; it does not decide for you.
+
 ### Step 3. A trend from the logs
 Take 5+ logs of one aircraft over a period (ArduPilot `.bin` or Blackbox). For each: the mean vibration in hover and the mean output of each motor in hover. Plot the trend (pandas/matplotlib, the “Data and Python” module). Is there a motor that is consistently higher? Is vibration growing?
 

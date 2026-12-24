@@ -55,7 +55,7 @@ A copper wire is a resistor. Resistance per meter (20 °C) by gauge:
 | 20–22 | 33–53 | 5 V BEC, VTX, camera |
 | 26–28 | 134–213 | UART and I2C signals, sensors |
 
-Worked example: a 10" on 6S, peak current 60 A, 15 cm each of plus and minus (a 0.3 m loop). 14 AWG: R = 8.3·0.3 = 2.5 mΩ, a 0.15 V drop and 9 W of heating in the wire at the peak. 18 AWG: 0.38 V and 23 W: the wire heats up, the insulation softens, and the drop adds to the battery sag. 12 AWG: 0.09 V and 5.6 W. The criterion (a course guideline, the same as in `el-power-design`): the drop across the power pair at peak current is ≤ 1 % of the pack voltage, which for 22.2 V is 0.22 V; the continuous current is no higher than the rule's line for the gauge in the same module. 14 AWG (0.15 V, 0.7 %) and 12 AWG (0.09 V) pass, 18 AWG (0.38 V, 1.7 %) does not. For a 5" the "14 AWG" row of the table holds with short leads: a 0.2 m loop at a 100 A peak drops 0.17 V. The conclusion: the power gauge is chosen by peak current and length, not "like everyone else"; short power wires are free extra voltage.
+Worked example: a 10" on 6S, peak current 60 A, 15 cm each of plus and minus (a 0.3 m loop). 14 AWG: R = 8.3·0.3 = 2.5 mΩ, a 0.15 V drop and 9 W of heating in the wire at the peak. 18 AWG: 0.38 V and 23 W: the wire heats up, the insulation softens, and the drop adds to the battery sag. 12 AWG: 0.09 V and 5.6 W. The criterion (a course guideline, the same as in `el-power-design`): the drop across the power pair at peak current is ≤ 1 % of the pack voltage, which for 22.2 V is 0.22 V; the continuous current is no higher than the rule's line for the gauge in the same module. 14 AWG (0.15 V, 0.7 %) and 12 AWG (0.09 V) pass, 18 AWG (0.38 V, 1.7 %) does not. For a 5" the "14 AWG" row of the table holds with short leads: a 0.2 m loop at a 100 A peak drops 0.17 V, 0.8 % of 22.2 V on 6S; on 4S the same 0.17 V is 1.1 % of 14.8 V, so a 4S 5″ with such peaks needs the 12 AWG row (0.10 V). The conclusion: the power gauge is chosen by peak current and length, not "like everyone else"; short power wires are free extra voltage.
 
 {{widget:wire-drop}}
 
@@ -66,7 +66,12 @@ A bad solder joint or an old connector is 1–5 mΩ instead of a fraction of a m
 A crimp made with the right tool is a gas-tight connection that does not fear vibration; soldering a crimp makes the strands stiff at the edge, and the wire breaks next to it. Signs of a bad crimp: strands sticking out of the barrel, the insulation not gripped by the second pair of tabs, the wire rotates. Test: pull with 2–3 kg of force for 26–28 AWG (a course guideline; it must stay below the crimp tensile strength that the terminal maker's specification gives for that gauge — check it there); it must not come out.
 
 ### Connectors
-Soldering an XT30/XT60: keep the connector mated (so that the plastic does not warp), heat the pads until the solder flows, insert the wire, add solder. JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).
+Soldering an XT30/XT60:
+1. keep the connector mated (so that the plastic does not warp)
+2. heat the pads until the solder flows
+3. insert the wire
+4. add solder
+JST-SH/GH pins are crimped, not soldered; crimp them with the right tool or buy ready-made harnesses. Secure connectors exposed to vibration (a drop of hot glue on the housing, not on the pins).
 
 ### Harnesses and vibration
 - A wire breaks where one point is stiff and the next is not: at the joint, at the cable tie. Secure it 3–5 cm from the joint, not right next to it.
@@ -125,7 +130,11 @@ On a scrap board/old ESC: 10 joints with 20 AWG, 10 joints with 28 AWG. Solder w
 XT60 → PDB/ESC in 14 AWG. Before the first battery connection: no short between + and − on the multimeter, the polarity checked against the XT60 markings, props off, and the first power-up through a smoke stopper. Check: pull test, continuity, heating under load (after a flight or under a 20–30 A bench load).
 
 ### Step 3. Signal harness
-Receiver → FC (5 V, GND, TX, RX): twist the wires, leave length for bending, secure 3–5 cm from the joint, heat-shrink.
+Receiver → FC (5 V, GND, TX, RX):
+- twist the wires
+- leave length for bending
+- secure 3–5 cm from the joint
+- heat-shrink
 
 ### Step 3b. Connection resistance by the voltage-drop method
 A multimeter cannot measure fractions of a milliohm, but a current plus a millivoltmeter can. A bench power supply in current-limit mode at 5 A, the current passed through the power connection (XT60 + solder joint), the multimeter probes in mV mode right on both sides of the connection.

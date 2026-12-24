@@ -37,6 +37,8 @@ build/sitl/bin/arducopter --model + --speedup 10 -w \
   --home -35.363261,149.165230,584,353
 ```
 
+**How to run it.** Type it as one command (the `\` at the end of a line means that it continues) in the `ardupilot` folder, after the first `sim_vehicle.py` start of the practice has built the program `build/sitl/bin/arducopter`. `--model +` is the frame, `--speedup 10` makes simulated time run ten times faster, `-w` clears saved parameters, `--defaults` lists the parameter files and `--home` is the start point: latitude, longitude, altitude, heading. `lab.parm` is your own text file in the same folder, one `NAME VALUE` per line; leave `,lab.parm` out if you have none. The program then waits for a ground station or a script on TCP port 5760, so the terminal looks idle. Ctrl+C stops it.
+
 ### Parameter layers: what overrides what
 A parameter in SITL gets its value from four layers, and almost every "oddity" of the simulator is a forgotten layer.
 
@@ -121,7 +123,12 @@ where h is the current altitude, d is the horizontal distance to home, and `RTL_
 Logs are written to `logs/` in the working folder (`.BIN`) and are read with the same tools as real ones (`mavexplorer.py`, Mission Planner, `pymavlink`; see the "Python for data" module). That is the point of SITL: to practice the **method** of analysis before real flights.
 
 ### Worked example: testing a mission with a failure
-`sim_vehicle.py -v ArduCopter -f hexa --console --map --speedup 5`; load the mission (`wp load mission.txt`), `mode auto`, `arm throttle`; at the third waypoint `param set SIM_ENGINE_FAIL 4` (motor 3, a bitmask) and watch `RCOU`, the altitude, and the yaw; set it back to `0`; then `param set SIM_RC_FAIL 1` in Loiter to test `FS_THR_ENABLE`. The result goes into the test log (see the "Fault tolerance" module): scenario, expectation, actual result, log. You can write the scenario as a pymavlink script; a starting point is in `examples/sitl-pymavlink` in the course repository.
+`sim_vehicle.py -v ArduCopter -f hexa --console --map --speedup 5`; load the mission (`wp load mission.txt`), `mode auto`, `arm throttle`; at the third waypoint `param set SIM_ENGINE_FAIL 4` (motor 3, a bitmask) and watch `RCOU`, the altitude, and the yaw; set it back to `0`; then `param set SIM_RC_FAIL 1` in Loiter to test `FS_THR_ENABLE`. The result goes into the test log (see the "Fault tolerance" module):
+- scenario
+- expectation
+- actual result
+- log
+You can write the scenario as a pymavlink script; a starting point is in `examples/sitl-pymavlink` in the course repository.
 
 ### Where SITL lies
 There is no vibration or motor noise until you enable it through `SIM_VIB_*`, and even then it is a sine wave at a set frequency, not the spectrum of your frame (you cannot tune filters in SITL); the mechanics are ideal, the ESCs have no delay, the GPS has the noise you specify, and the compass sees no interference except what is modeled. PID tuning parameters from SITL do **not carry over** to a real vehicle; logic, missions, scripts, failsafes, and analysis skills do.
@@ -141,7 +148,11 @@ A SITL run proves that the firmware decides correctly on the inputs it was given
 | Power (voltage sag, brownout, BEC margin, endurance) | the failsafe reaction to the voltage you feed it, or to a simple charge-curve and I·R sag model (`SIM_BATT_CAP_AH`) | real sag under load, BEC dropout, connector heating, the capacity you actually get | thrust stand or bench under load, then flight logs (`BAT`, `POWR`) |
 | Temperature (IMU drift, cold battery, ESC heat) | the IMU and baro temperature drift you configure (`SIM_IMUT*`, `SIM_TEMP_*`), enough to test temperature calibration | your sensors' real drift with temperature, a cold pack's lower voltage, ESC and motor heating | ground warm-up with logging, flights in the real conditions |
 
-The rule this gives: SITL answers "does the logic do what I meant?"; the bench answers "does the hardware do what the logic commands?"; only a controlled flight answers "does the vehicle behave as intended in real air?". A failsafe that worked in SITL counts as tested only after the bench and the staged flight test.
+The rule this gives:
+- SITL answers "does the logic do what I meant?"
+- the bench answers "does the hardware do what the logic commands?"
+- only a controlled flight answers "does the vehicle behave as intended in real air?"
+A failsafe that worked in SITL counts as tested only after the bench and the staged flight test.
 
 {{diagram:sitl-arch|SITL: the same ArduCopter code gets its sensors from a physics model; MAVProxy forwards MAVLink to the GCS and to scripts, and logs are written as in flight.}}
 
@@ -170,12 +181,16 @@ Tools/environment_install/install-prereqs-ubuntu.sh -y
 . ~/.profile
 ```
 
+**Where to type this and what it does.** In a terminal of Ubuntu or of WSL on Windows, line by line, starting in your home folder (`cd ~`). The first line downloads the ArduPilot source code with everything it depends on, so it needs a good connection and a few gigabytes of disk. The second enters the new folder. The third is ArduPilot's own installer: it asks for your password and installs the compiler, the Python libraries, pymavlink and MAVProxy. The last line makes this terminal re-read its settings, so that it finds the `sim_vehicle.py` command.
+
 A clone is on the `master` branch by default, which is development for the next release, and parameter names there may already differ from the course. To make the simulator match the modules, switch to the stable tag: `git checkout Copter-4.7.3`, then `git submodule update --init --recursive`. The outputs below were captured on `Copter-4.7.2`; nothing changes for these steps in 4.7.3 (the differences between releases are in `ap-intro`).
 
 ### Step 2. First start
 ```
 sim_vehicle.py -v ArduCopter -f octa-quad --console --map -w
 ```
+
+**What this command does.** Type it in the same terminal, in the `ardupilot` folder. `sim_vehicle.py` builds the firmware as an ordinary program for your computer (the first time takes several minutes), starts it and connects MAVProxy, a text ground station. `-v ArduCopter` is the vehicle, `-f octa-quad` is the frame with eight motors on four arms, `--console` and `--map` open a window with messages and a map, and `-w` resets the parameters. When it is ready, the terminal shows a prompt with the flight mode, `STABILIZE>`. Ctrl+C in this terminal closes everything.
 
 In the MAVProxy console:
 
@@ -184,6 +199,8 @@ mode guided
 arm throttle
 takeoff 10
 ```
+
+**Where to type this.** At the `STABILIZE>` prompt in the terminal, one line at a time; the console window only shows messages. First wait until the console says that the EKF is using GPS. `mode guided` lets the autopilot take commands from the ground station, `arm throttle` starts the simulated motors, and `takeoff 10` climbs to 10 m. Type `takeoff 10` within about 10 seconds of arming, or the copter disarms by itself.
 
 The drone takes off to 10 m. `mode rtl` brings it home.
 
@@ -225,6 +242,10 @@ while True:
         break
 ```
 
+Run this script only against SITL: never give it the address of a real flight controller, because it arms and takes off.
+
+**How to run it.** Save the block as `takeoff.py` in a folder of your own (in a plain-text editor such as VS Code, not Word). Leave the simulator of step 2 running with the copter on the ground, open a second terminal, type `. ~/.profile` in it (the installer keeps the Python environment with pymavlink there, and a new terminal may not have read it), go to your folder and type `python3 takeoff.py`. The script connects to port 5762, asks for the altitude five times a second, switches to `GUIDED`, tries to arm until the autopilot agrees, sends the takeoff command and prints how long the climb took. It then ends, and the copter stays in the air: `mode rtl` in MAVProxy brings it home.
+
 Output when run alongside MAVProxy on 5760 (SITL 4.7.2, `--speedup 10`):
 
 ```text
@@ -242,8 +263,10 @@ ardupilot-lab/
     run_sitl.sh   # start SITL + GCS with the right frame
 ```
 
+**What this block is.** A plan of folders, not commands: you make them yourself, and the files inside are the ones you write in the lab. In a terminal: `mkdir -p ardupilot-lab/sitl/lib ardupilot-lab/sitl/routes ardupilot-lab/sitl/scenarios`. `run_sitl.sh` is a text file with the start command of step 2, so that you do not have to remember it; run it with `bash run_sitl.sh`.
+
 ### Step 5. Parameter layers, speedup, wind, and RC loss in one script
-This step was run on ArduCopter 4.7.2 (the binary built from the `Copter-4.7.2` tag, pymavlink 2.4.50) without MAVProxy: the script starts SITL itself, connects to SERIAL0 (5760), and performs five checks. The `lab.parm` layer sets `RTL_ALT_M 20` on top of `copter.parm`; the speedup is measured from `time_boot_ms`; an 8 m/s wind from the north is switched on in flight; RTL is tested twice, directly above home and 40 m away from it, the second time through a simulated loss of the transmitter with `SIM_RC_FAIL = 1`. Run it with `mkdir run && cd run && python3 ../sitl_lab.py ~/ardupilot`; the run takes about 1.5 min of real time.
+This step was run on ArduCopter 4.7.2 (the binary built from the `Copter-4.7.2` tag, pymavlink 2.4.50) without MAVProxy: the script starts SITL itself, connects to SERIAL0 (5760), and performs five checks. The `lab.parm` layer sets `RTL_ALT_M 20` on top of `copter.parm`; the speedup is measured from `time_boot_ms`; an 8 m/s wind from the north is switched on in flight; RTL is tested twice, directly above home and 40 m away from it, the second time through a simulated loss of the transmitter with `SIM_RC_FAIL = 1`. Run it with `mkdir run && cd run && python3 ../sitl_lab.py ~/ardupilot`; the run takes about 1.5 min of real time. Run `sitl_lab.py` only against SITL: never point it at a real flight controller, because it arms and takes off.
 
 ```python
 """SITL lab: layered defaults, speedup, wind and RC-loss injection (ArduCopter 4.7.2, no MAVProxy).
@@ -334,6 +357,8 @@ print(f"B: {pos.x:.1f} m north, SIM_RC_FAIL=1 -> RTL after {sim_t() - t_fail:.1f
 sitl.terminate()
 ```
 
+**How to run it.** Close the simulator of step 2 first (Ctrl+C in its terminal): this script starts its own, and both need port 5760. Save the block as `sitl_lab.py` in a new folder and type the command given above this block in that folder. `~/ardupilot` in it is the path to the source folder of step 1; change it if yours is elsewhere. The `run` folder is needed because the simulator leaves its files where it runs: `lab.parm`, `sitl.out`, `eeprom.bin` and `logs/`. The lines appear one by one as the checks finish. If the script stops with an error instead, read `sitl.out`, where the simulator writes its own messages, and type `pkill arducopter` before the next try, so that no old simulator is left holding the port. For the next try stay in `run` and type only `python3 ../sitl_lab.py ~/ardupilot`, because the folder already exists.
+
 Output of the run (2026-11-26):
 
 ```text
@@ -377,6 +402,8 @@ How to read the difference. **Bench up to 0.5 s above SITL** (a course guideline
 0,0,10
 ```
 
+**What this block is.** The whole content of a data file: create `square_20m.csv` in the `routes` folder of step 4 with a text editor and put these four lines in it. Each line is one point: metres to the north, metres to the east, altitude in metres. Together they make a square with a side of 20 m at an altitude of 10 m, and the last line is above the takeoff point.
+
 The scenario reads the file, converts the offsets into GUIDED targets, and waits for arrival within a 1 m radius. A second route is the same format with different numbers.
 
 - **Step 6.** SITL gives about 1 s (1.1 s in step 5 case B, 0.99 s in the air case of `f-safety` lab 1): `RC_FS_TIMEOUT` and nothing else. The bench gives that plus the receiver and the measurement. A bench time more than 0.1 s below `RC_FS_TIMEOUT` means the receiver uses the low-throttle branch; no failsafe within 3 s means stop. Without hardware the bench cell stays "not done" until you have it, and the lab still counts as passed for SITL.
@@ -386,7 +413,12 @@ Write a "takeoff → circuit → landing" scenario so that the coordinates are i
 
 Self-check: the lab is done when `run_sitl.sh` brings up SITL with the right frame and the ground station connects with no manual commands, in step 2 `takeoff 10` gave 10 m, `mode rtl` above home landed the vehicle from 10 m with no climb and 40 m from home it landed after a climb to `RTL_ALT_M` (15 m by default) with the times and altitudes recorded, your step 5 prints a speedup of 10× ± 1 (if it is lower, the machine cannot keep up, which is not a script error), an average tilt in the 8 m/s wind within 5–8° against less than 1° in calm air, case A no higher than 10.5 m, and case B 20 ± 0.5 m with RTL 1–1.5 s after `SIM_RC_FAIL = 1`, the step 3 script reaches 9.5 m by itself and prints a climb time of 5–9 s on the firmware clock (6.6 s in the run), for step 6 the row SITL / bench / difference / cause is filled in with the bench median of five runs, and the difference is at most 0.5 s or has a named cause (without hardware the bench cell says "not done", which does not block the lab), the routes are in `routes/` in the `north_m,east_m,alt_m` format, and the "takeoff → circuit → landing" scenario flew two different routes without a single edit to the scenario code, arriving within a 1 m radius of every point, with the time for each recorded.
 
-**Reference for the self-check.** A correct result: to change the route, only the file name from `routes/` changes. Typical wrong results: (1) the step 3 script is silent and hangs on `recv_match`, because the `MAV_CMD_SET_MESSAGE_INTERVAL` request was dropped from the code and on Copter the `GLOBAL_POSITION_INT` stream on SERIAL1 is off by default; (2) arming is rejected with a `PreArm` message, because the EKF has not started using GPS yet: wait 10–20 s after startup; (3) you had to edit the scenario for the second route, because the coordinates stayed in the code and not in `routes/`. (4) In step 5 case B climbed to 15 m and not to 20 m, because an old `eeprom.bin` was left in the working folder without `-w`, or `lab.parm` is not last in `--defaults`. (5) Case A climbed to 20 m, because RTL was engaged away from home: first wait until the vehicle is back at the takeoff point.
+**Reference for the self-check.** A correct result: to change the route, only the file name from `routes/` changes. Typical wrong results:
+1. the step 3 script is silent and hangs on `recv_match`, because the `MAV_CMD_SET_MESSAGE_INTERVAL` request was dropped from the code and on Copter the `GLOBAL_POSITION_INT` stream on SERIAL1 is off by default
+2. arming is rejected with a `PreArm` message, because the EKF has not started using GPS yet: wait 10–20 s after startup
+3. you had to edit the scenario for the second route, because the coordinates stayed in the code and not in `routes/`.
+4. In step 5 case B climbed to 15 m and not to 20 m, because an old `eeprom.bin` was left in the working folder without `-w`, or `lab.parm` is not last in `--defaults`.
+5. Case A climbed to 20 m, because RTL was engaged away from home: first wait until the vehicle is back at the takeoff point.
 
 ## diagnostics
 - **Symptom:** `sim_vehicle.py: command not found`

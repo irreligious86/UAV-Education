@@ -31,7 +31,11 @@ The difference between an assembler and an engineer is not the soldering iron bu
 Without requirements, any tuning “worked” or “didn't work” by feel. Without an architecture, troubleshooting is trial and error. Without tests, you don't know what yesterday's change broke. Without documentation, a month later you won't recognize your own work. The method costs an hour at the start and saves days later; in large projects (see the accident analyses) its absence costs aircraft and reputations.
 
 ### 1. Requirements
-A requirement is a statement of what the aircraft must do that can be **verified**. Format: ID, text, criterion, verification method.
+A requirement is a statement of what the aircraft must do that can be **verified**. Format:
+- ID
+- text
+- criterion
+- verification method
 
 | ID | Requirement | Criterion | Verification |
 |---|---|---|---|
@@ -43,7 +47,11 @@ A requirement is a statement of what the aircraft must do that can be **verified
 
 Why R-02 has this criterion: at T/W 2.5 the thrust fraction in hover is 1 / 2.5 = 0.40, while the throttle, because thrust is nonlinear, is 55–63 % (the 0.65 curve and the square law, the “Hover throttle” table in `f-physics`). A “throttle ≤ 40 %” criterion would require T/W 4.1–6.25 and would fail even when the requirement is met; 63 % = √(1 / 2.5) is the upper bound for T/W 2.5.
 
-Rules: measurable (“fast” is not a requirement, “accelerates to 15 m/s in 3 s” is); one requirement means one verification; safety and legal requirements go in a separate group (S-xx); the source of every number is stated.
+Rules:
+- measurable (“fast” is not a requirement, “accelerates to 15 m/s in 3 s” is)
+- one requirement means one verification
+- safety and legal requirements go in a separate group (S-xx)
+- the source of every number is stated
 
 ### 2. Architecture
 A diagram of blocks and links: what is connected to what, over which interface, where the power comes from. For a drone, three layers on one sheet:
@@ -262,6 +270,8 @@ for label, skip in [("measure all four motors on the stand", "motor/prop"), ("me
     print(f"next experiment: {label:<38s} -> U(k=2) = {2*c*TW:.3f}, lower bound {TW-2*c*TW:.3f}")
 ```
 
+**How to run it.** Create a folder, for example `tw-budget`, and save the block there as `tw_budget.py` in a plain-text editor such as VS Code or Notepad++, not Word. It needs Python 3 and the NumPy library: `python3 -m pip install numpy` (on Windows, `py -m pip install numpy`); if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. Open a terminal in the folder and type `python3 tw_budget.py`. No stand and no motor are needed: the measured numbers of the example are already in the line that starts with `T1, V0, V`. In under a second the program prints the two corrections, the thrust-to-weight ratio at the requirement's conditions, a table of how much each source of doubt contributes, the interval, the decision, the Monte Carlo check and what each next experiment would change. The random part uses a fixed seed, so your output must match the block below digit for digit; the paragraph after it reads the numbers. Then put your own stand measurement and mass into that line.
+
 Output (run as is, unedited):
 
 ```text
@@ -299,7 +309,11 @@ Write down the decision in the format of section 7: “2026-11-26 — R-02: T/W 
 
 Self-check: the lab is done when git holds requirements with IDs (8 or more), and each passes the “number, unit, verification method” check, like REQ-01…REQ-07 in the examples above; a line like “must be reliable” does not pass it and is rewritten; on the architecture diagram every arrow is labeled with its interface, and the power arrows with their current; the “requirement → test → result” table has no requirement without a test and no test without a requirement, completed tests have a date and a result, the rest are marked “planned”; a three-paragraph README and a change log with a first line in the format “date — what was done — numbers” are in place; the step 6 script on the example data outputs T/W = 2.610, u_c = 3.38 %, U = 0.177, interval 2.43…2.79, “NOT PROVEN” and P(T/W < 2.5) = 10.3 % (seed 42, a match to the last digit is the reproducibility check); your own R-02 has its conditions stated (voltage, temperature), a budget of three or more contributions sorted by share of variance, and a decision by the guard-band rule.
 
-**Reference for self-check.** On the example data the correct result is 2.61 ± 0.18 and “not proven”; the budget is topped by the unit-to-unit spread (59 %), followed by the exponent (21 %) and the voltage (19 %), the scales give 0.2 %. Typical errors: (1) T/W = 3.49 and “met” means the voltage and temperature corrections were forgotten, i.e. the thrust at 16 V and +20 °C is compared with a requirement for 14 V and +35 °C; (2) U ≈ 0.09 instead of 0.18 means the k = 2 factor was forgotten; U ≈ 0.14 means the unit-to-unit spread was divided by √4, as if the thrust of each motor were known independently, although only one motor was measured; U ≈ 0.02 means only the stand calibration was left in the budget; (3) “met, because 2.61 > 2.5” means the mean is compared without a guard band. If the numbers differ on a rerun, the script or the seed was changed, and the result is not reproducible.
+**Reference for self-check.** On the example data the correct result is 2.61 ± 0.18 and “not proven”; the budget is topped by the unit-to-unit spread (59 %), followed by the exponent (21 %) and the voltage (19 %), the scales give 0.2 %. Typical errors:
+1. T/W = 3.49 and “met” means the voltage and temperature corrections were forgotten, i.e. the thrust at 16 V and +20 °C is compared with a requirement for 14 V and +35 °C
+2. U ≈ 0.09 instead of 0.18 means the k = 2 factor was forgotten; U ≈ 0.14 means the unit-to-unit spread was divided by √4, as if the thrust of each motor were known independently, although only one motor was measured; U ≈ 0.02 means only the stand calibration was left in the budget
+3. “met, because 2.61 > 2.5” means the mean is compared without a guard band.
+If the numbers differ on a rerun, the script or the seed was changed, and the result is not reproducible.
 
 ## diagnostics
 - **Symptom:** the requirements sound like wishes (“reliable”, “fast”)

@@ -178,9 +178,23 @@ The devices: ELRS (CRSF), GPS, a digital VTX (DisplayPort), ESC telemetry, a Sma
 4. Enable only **Serial Rx** on the chosen UART; turn **the other functions** on the same UART off (**MSP**, extra telemetry and so on, if they conflict with your wiring).
 5. **Save and Reboot**.
 
-**Exercise without hardware: `serial` masks.** Part A. Write down the function mask for every port of the worked example (F405, five devices): UART1: the CRSF receiver; UART2: GPS; UART3: SmartAudio; UART4: ESC Sensor; SoftSerial: RunCam Device Protocol; USB VCP: MSP. Separately, write down the mask of an HD system's port (MSP + VTX) and of an external Blackbox logger's port.
+**Exercise without hardware: `serial` masks.** Part A. Write down the function mask for every port of the worked example (F405, five devices):
+- UART1: the CRSF receiver
+- UART2: GPS
+- UART3: SmartAudio
+- UART4: ESC Sensor
+- SoftSerial: RunCam Device Protocol
+- USB VCP: MSP
+Separately, write down the mask of an HD system's port (MSP + VTX) and of an external Blackbox logger's port.
 
-Part B. Decode the masks in the table, count the ports with MSP and find all the violations (a teaching example, assembled by hand; the baud rates are omitted). Then write down the corrected masks, knowing what is physically connected: UART1: a Bluetooth bridge for setup from a phone; UART2: the ELRS receiver; UART3: GPS; UART4: the ESC telemetry wire; UART5: empty; UART6: an HD system with OSD. There is no analog VTX on the aircraft.
+Part B. Decode the masks in the table, count the ports with MSP and find all the violations (a teaching example, assembled by hand; the baud rates are omitted). Then write down the corrected masks, knowing what is physically connected:
+- UART1: a Bluetooth bridge for setup from a phone
+- UART2: the ELRS receiver
+- UART3: GPS
+- UART4: the ESC telemetry wire
+- UART5: empty
+- UART6: an HD system with OSD
+There is no analog VTX on the aircraft.
 
 | `diff` line | Mask |
 |---|---|
@@ -226,7 +240,12 @@ Self-check: the lab is complete when:
 - the corrected masks: VCP = 1, UART1 = 1, UART2 = 64, UART3 = 2, UART4 = 1024, UART5 = 0, UART6 = 131073; there are now three ports with MSP (VCP, UART1, UART6);
 - on hardware (if you have it): after steps 3–5, `diff all` contains one `serial` line per port in use, and every mask decodes into the function that is actually wired.
 
-**Reference for self-check.** The four violations: (1) four ports with MSP instead of at most three; (2) UART3 has two functions of different devices on one port (GPS and SmartAudio); (3) UART4 has MSP together with ESC Sensor, while MSP shares a port only with telemetry, Blackbox or VTX; (4) UART6 has bit 131072 without MSP, so there will be no OSD. The result: the port configuration is invalid, and at boot all of it is reset to defaults: the receiver disappears, and arming is blocked by the `RXLOSS` flag. Common wrong answers: “there are three ports with MSP, the limit is not exceeded”, which forgets to count VCP; the HD system's mask written as 131072, which omits the MSP bit (1); 2050 read as one function, although a port mask always decomposes into powers of two from the table and every term is a separate function; a telemetry bit added for CRSF in part A, although CRSF has none: telemetry goes over the Serial RX port with `feature TELEMETRY`.
+**Reference for self-check.** The four violations:
+1. four ports with MSP instead of at most three
+2. UART3 has two functions of different devices on one port (GPS and SmartAudio)
+3. UART4 has MSP together with ESC Sensor, while MSP shares a port only with telemetry, Blackbox or VTX
+4. UART6 has bit 131072 without MSP, so there will be no OSD.
+The result: the port configuration is invalid, and at boot all of it is reset to defaults: the receiver disappears, and arming is blocked by the `RXLOSS` flag. Common wrong answers: “there are three ports with MSP, the limit is not exceeded”, which forgets to count VCP; the HD system's mask written as 131072, which omits the MSP bit (1); 2050 read as one function, although a port mask always decomposes into powers of two from the table and every term is a separate function; a telemetry bit added for CRSF in part A, although CRSF has none: telemetry goes over the Serial RX port with `feature TELEMETRY`.
 
 ## diagnostics
 

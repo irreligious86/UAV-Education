@@ -25,7 +25,7 @@ related:
 next:
   - payload-gimbal
 source: i18n/en/content/betaflight/bf-servos-pwm.md
-source_hash: 32943e515462
+source_hash: 78b36b346ca9
 ---
 
 ## summary
@@ -141,7 +141,12 @@ DShot бывает двух видов. **Timer + DMA**: каждый мотор
 
 Правило «один таймер — один протокол» общее для всех трёх (в ArduPilot — группы выходов, см. модуль про QuadPlane). Самолётные сервы INAV — модуль про настройку крыла, подвесы ArduPilot — модуль про полезную нагрузку.
 
-**Отличия от 4.5:** имена, умолчания и диапазоны `servo_*`, команды `smix` и `servo` и формулы `servos.c` одинаковы. В 2025.12 добавлены: чтение `SERVO5_PIN`…`SERVO8_PIN` из конфига платы в `pgResetFn_servoConfig()` (в 4.5 по умолчанию назначались только четыре), пакет WING (включает SERVOS), запись серв в Blackbox (`servo[0..7]`, `blackbox_disable_servos`) и последовательный подвес `gimbal_*` (функция порта GIMBAL, опция GIMBAL). Последний к сервам не относится.
+**Отличия от 4.5:** имена, умолчания и диапазоны `servo_*`, команды `smix` и `servo` и формулы `servos.c` одинаковы. В 2025.12 добавлены:
+- чтение `SERVO5_PIN`…`SERVO8_PIN` из конфига платы в `pgResetFn_servoConfig()` (в 4.5 по умолчанию назначались только четыре)
+- пакет WING (включает SERVOS)
+- запись серв в Blackbox (`servo[0..7]`, `blackbox_disable_servos`)
+- последовательный подвес `gimbal_*` (функция порта GIMBAL, опция GIMBAL)
+Последний к сервам не относится.
 
 ### Место в системе
 
@@ -152,7 +157,7 @@ DShot бывает двух видов. **Timer + DMA**: каждый мотор
 ## practice
 > **Паспорт лабораторной**
 > - **Цель:** по карте таймеров выбрать пад для сервы, не ломающий DShot, рассчитать импульс подвеса и `smix`, затем подключить серву от отдельного BEC и проверить стабилизацию камеры
-> - **Оборудование и ПО:** Python (`bf-servos-pwm.servo_lab.py`), конфиг платы из `betaflight/config` и исходник 4.5; плата (пример — SPEEDYBEEF405V4), серва, отдельный BEC 5–6 В, конденсатор, мультиметр, сервотестер или осциллограф
+> - **Оборудование и ПО:** Python (`examples/bf-servos-pwm/servo_lab.py`), конфиг платы из `betaflight/config` и исходник 4.5; плата (пример — SPEEDYBEEF405V4), серва, отдельный BEC 5–6 В, конденсатор, мультиметр, сервотестер или осциллограф
 > - **Исходные данные:** таблица `fullTimerHardware[]` и константы `servos.h`; даташит сервы (мкс/°); правила `smix` элевонов летающего крыла
 > - **Шаги:** 1–6 — расчёт на Python-модели (таймеры, пады, выходы, CAMSTAB, `smix`, частота кадров); железо: 1–7 — стол без пропов (сборка, `resource`, питание, импульс, Servos, моторы, подвес); полёт — по желанию
 > - **Ожидаемый результат:** таблица таймеров в заметках; выбранный пад; расчёт `rate` и импульса при 10° и 20°; `timer show` после `save`; ток сервы при упоре; угол камеры при наклоне рамы
@@ -160,11 +165,15 @@ DShot бывает двух видов. **Timer + DMA**: каждый мотор
 > - **Типичные ошибки:** пад сервы на канале таймера моторов — два мотора не крутятся или дёргаются; M5 при включённом `dshot_bitbang`; `rate` оставлен 100 — камера уходит на 36°; серва от 5 В полётника — перезагрузка
 > - **Безопасность:** стол — пропы сняты, АКБ через «дымоуловитель»; прерывание (снять питание, вернуть `diff all` «до») — запах, горячий BEC или серва, перезагрузка полётника, моторы дёргаются, серва гудит дольше 2 с; полёт — 1–2 м в ANGLE, никого ближе 15 м; прерывание — картинка трясётся сильнее, чем без стабилизации, сброс полётника, просадка 5 В в OSD
 
-Основной путь — Python-модель. Скрипт и вывод сняты на исходнике 4.5.x (ветка `4.5-maintenance`, коммит `7dcc851`: в `version.h` стоит 4.5.6, но такого выпуска нет; последний выпуск 4.5.5, код `src/` совпадает с ним, кроме номера версии в `version.h`) и конфиге ветки `4.5-config`; формулы `servos.c` (`servoTable()`, `servoMixer()`, `writeServos()`) в 2025.12 не изменились, а драйверы таймеров переехали из `src/main/drivers/stm32/` в `src/platform/STM32/`, поэтому путь к `timer_stm32f4xx.c` для дерева 2025.12 другой. Betaflight SITL (4.5 и 2025.12) собран без `USE_SERVOS` (условие `!defined(SITL)` в `common_pre.h`), а сборка SITL в этой среде всё равно запрещена политикой. Скрипт `bf-servos-pwm.servo_lab.py` (рабочая папка курса, этап 6) читает конфиг платы из `betaflight/config` ветки `4.5-config` и исходник 4.5: таблицу `fullTimerHardware[]` (`timer_stm32f4xx.c`), константы `servos.h`, `servos.c`, `dshot_dpwm.h`. Затем он повторяет `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` и `servoMixer()` с целочисленной арифметикой C. Всё ниже — реальный прогон.
+Основной путь — Python-модель. Вывод ниже — реальный прогон на исходнике 4.5.5 (ветка `4.5-maintenance` даёт то же самое) и конфиге платы из ветки `4.5-config`; формулы `servos.c` (`servoTable()`, `servoMixer()`, `writeServos()`) в 2025.12 не изменились, а драйверы таймеров переехали из `src/main/drivers/stm32/` в `src/platform/STM32/`, поэтому путь к `timer_stm32f4xx.c` для дерева 2025.12 другой. Betaflight SITL (4.5 и 2025.12) собран без `USE_SERVOS` (условие `!defined(SITL)` в `common_pre.h`), так что серву в симуляторе не попробуешь. Скрипт `examples/bf-servos-pwm/servo_lab.py` читает конфиг платы из `betaflight/config` ветки `4.5-config` и исходник 4.5: таблицу `fullTimerHardware[]` (`timer_stm32f4xx.c`), константы `servos.h`, `servos.c`, `dshot_dpwm.h`. Затем он повторяет `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` и `servoMixer()` с целочисленной арифметикой C.
+
+**Как его запустить.** Файл лежит в файлах курса (кнопка «Файлы лабы» этого урока или `git clone` курса). Нужен только Python 3: ни пакетов, ни полётника. Скрипту нужны два скачивания: исходник Betaflight 4.5 (около 170 МБ) и репозиторий конфигов плат `betaflight/config` (около 6 МБ, ветка `4.5-config`). Это первые две команды в шаге 1. Третью запускай из папки курса, той, где лежит `examples/`: первым аргументом путь к `config.h` своей платы, вторым — к папке `src/main` исходника. Скрипт печатает шесть разделов, от `== 1.` до `== 6.`, по одному на шаг ниже, и ничего не сохраняет. Модель написана для STM32F405; для другого процессора скрипт честно остановится. Если он остановился с `expected firmware code not found`, в этом исходнике изменился кусок логики, который повторяет модель.
 
 ### Шаг 1. Карта таймеров настоящей платы
-```
-python3 -I bf-servos-pwm.servo_lab.py configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main
+```bash
+git clone --depth 1 -b 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5
+git clone --depth 1 -b 4.5-config https://github.com/betaflight/config.git ~/src/betaflight-config
+python3 -I examples/bf-servos-pwm/servo_lab.py ~/src/betaflight-config/configs/SPEEDYBEEF405V4/config.h ~/src/betaflight-4.5/src/main
 ```
 
 Ядро разбора — номер вхождения пина в таблице таймеров (`TIMER_PIN_MAP(i, pin, occurrence, dmaopt)`):
@@ -180,37 +189,40 @@ def timer_by_occurrence(rows, pin, occ):
 ```
 
 ```text
-== 2. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
+== 1. Timer map of SPEEDYBEEF405V4 (STM32F405), dshot_bitbang default DSHOT_BITBANG_OFF ==
 resource         pin   timer  ch       clock  dmaopt
-MOTOR1           B06   TIM4   CH1      84 MHz    0
-MOTOR2           B07   TIM4   CH2      84 MHz    0
-MOTOR3           B00   TIM3   CH3      84 MHz    0
-MOTOR4           B01   TIM3   CH4      84 MHz    0
-MOTOR5           C08   TIM8   CH3     168 MHz    0
-MOTOR6           C09   TIM8   CH4     168 MHz    0
-MOTOR7           B10   TIM2   CH3      84 MHz    0
-MOTOR8           A15   TIM2   CH1      84 MHz    0
-SERVO1           B15   TIM12  CH2      84 MHz   -1
-CAMERA_CONTROL   B14   TIM12  CH1      84 MHz   -1
-LED_STRIP        A08   TIM1   CH1     168 MHz    0
-RX_PPM/UART2_RX  A03   TIM9   CH2     168 MHz   -1
+MOTOR1           B06   TIM4   CH1     84 MHz    0
+MOTOR2           B07   TIM4   CH2     84 MHz    0
+MOTOR3           B00   TIM3   CH3     84 MHz    0
+MOTOR4           B01   TIM3   CH4     84 MHz    0
+MOTOR5           C08   TIM8   CH3    168 MHz    0
+MOTOR6           C09   TIM8   CH4    168 MHz    0
+MOTOR7           B10   TIM2   CH3     84 MHz    0
+MOTOR8           A15   TIM2   CH1     84 MHz    0
+SERVO1           B15   TIM12  CH2     84 MHz   -1
+CAMERA_CONTROL   B14   TIM12  CH1     84 MHz   -1
+LED_STRIP        A08   TIM1   CH1    168 MHz    0
+RX_PPM/UART2_RX  A03   TIM9   CH2    168 MHz   -1
 ```
 
 Пад S9 (B15) уже назначен как `SERVO 1` в конфиге платы, но делит TIM12 с CAMERA_CONTROL (B14). `USE_CAMERA_CONTROL` включается автоматически, если у платы есть `CAMERA_CONTROL_PIN` и в сборке есть VTX (`common_post.h`).
 
 ### Шаг 2. Какие пады выдержат 50 Гц при DShot600
 ```text
+== 2. Pads for a 50 Hz servo with DShot600 on MOTOR1-4 (TIM3, TIM4) ==
 TIM3: DShot600 needs PSC 6 ARR 19 (bit 1.667 us); a 50 Hz servo needs PSC 83 ARR 19999 (frame 20 ms) -> one timer cannot do both
 pad/resource     timer  shares timer with  timer DShot (board)          dshot_bitbang = ON
 MOTOR5           TIM8   MOTOR6             OK                           RISK: bitbang pacer
+MOTOR6           TIM8   MOTOR5             OK                           RISK: bitbang pacer
 MOTOR7           TIM2   MOTOR8             OK                           OK
 MOTOR8           TIM2   MOTOR7             OK                           OK
 SERVO1           TIM12  CAMERA_CONTROL     only if CAMERA_CONTROL off   only if CAMERA_CONTROL off
 LED_STRIP        TIM1   -                  OK                           RISK: bitbang pacer
 RX_PPM/UART2_RX  TIM9   -                  NO: UART RX pin              NO: UART RX pin
-== 4. servoDevInit(): outputs are taken in order until the first empty SERVO resource ==
-SERVO 1 NONE, SERVO 2 B10              -> active: none
-SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
+(bitbang pacer timers: TIM1, TIM8; serial RX: UART2 on A03)
+servoDevInit(): outputs are taken in order until the first empty SERVO resource
+  SERVO 1 NONE, SERVO 2 B10              -> active: none
+  SERVO 1 B15, SERVO 2 NONE, SERVO 3 A15 -> active: SERVO 1=B15
 ```
 
 Вывод: для подвеса из двух серв лучшие пады — S9 (TIM12, после отвязки камеры) и M7 (TIM2). M7 надёжнее M5: TIM2 не трогает ни DShot на TIM3/TIM4, ни bitbang, если его кто-то включит позже. Готовый конфиг (ответ на частый вопрос «как перенести серву на свободный пад, не сломав DShot»):
@@ -229,6 +241,7 @@ save
 
 ### Шаг 3. Что окажется на каждом выходе
 ```text
+== 3. What ends up on each output ==
 QUADX + SERVO_TILT + CHANNEL_FORWARDING:
    SERVO 1 <- servo[0] GIMBAL_PITCH; SERVO 2 <- servo[1] GIMBAL_ROLL; SERVO 3 <- rcData[4] = AUX1 raw, not constrained; SERVO 4 <- rcData[5] = AUX2 raw, not constrained ...
 CUSTOMAIRPLANE (no features):
@@ -239,6 +252,7 @@ CUSTOMAIRPLANE (no features):
 
 ### Шаг 4. Импульс подвеса в CAMSTAB
 ```text
+== 4. The gimbal pulse in CAMSTAB ==
 servo: 90 deg over 1000 us -> 11.11 us/deg; firmware adds rate/5 us per deg -> rate = 5*11.11 = 56
  pitch |  rate 100 servo° |   rate 56  error
   -30° |   1000 us -45.0° |   1164 us  -0.2°
@@ -252,9 +266,15 @@ forward AUX pot at 1300 us as tilt offset, pitch +10 deg, rate 56: 1412 us; CAMS
 С rate 100 при наклоне 20° серва уходит на 36° — камера «клюёт» в обратную сторону. Rate 56 держит горизонт с ошибкой ≤ 0.3°. Forward-канал (`servo 0 1000 2000 1500 56 4`) задаёт пилоту угол тилта крутилкой, стабилизация прибавляется сверху.
 
 ### Шаг 5. `smix` на самолётном миксере
-Элевоны летающего крыла из RC-источников: `smix 0 3 4 100 0 0 100 0`, `smix 1 3 5 100 0 0 100 0`, `smix 2 4 4 -100 0 0 100 0`, `smix 3 4 5 100 0 0 100 0`.
+Элевоны летающего крыла из RC-источников:
+- `smix 0 3 4 100 0 0 100 0`
+- `smix 1 3 5 100 0 0 100 0`
+- `smix 2 4 4 -100 0 0 100 0`
+- `smix 3 4 5 100 0 0 100 0`
 
 ```text
+== 5. smix on an airplane mixer ==
+smix 0 3 4 100 0 0 100 0 / smix 1 3 5 100 0 0 100 0 / smix 2 4 4 -100 0 0 100 0 / smix 3 4 5 100 0 0 100 0
 RC roll 1700 pitch 1300 -> servo3 (SERVO 2 pad) 1500 us, servo4 (SERVO 3 pad) 1100 us
 servo 3 1100 1900 1480 60 -1, roll 1700 pitch 1300 -> servo3 1480 us (rate 60 % of 0, middle 1480)
 same servo, roll 2000 pitch 2000 -> servo3 1900 us (each rule clamped to +-400 = width/2, 800*60/100 = 480, 1480+480 = 1960 -> max 1900)
@@ -268,6 +288,7 @@ speed 10, PID 8000 Hz: 0 -> 500 (1500 -> 2000 us) in 50 loops =    6.2 ms
 
 ### Шаг 6. Частота кадров
 ```text
+== 6. The frame rate ==
 333 Hz: period  3003 us, ARR  3002; 1000-2000 us: OK; CLI max OK
 498 Hz: period  2008 us, ARR  2007; 1000-2000 us: OK; CLI max max 2500 us >= period
 ```
@@ -284,7 +305,10 @@ speed 10, PID 8000 Hz: 0 -> 500 (1500 -> 2000 us) in 50 loops =    6.2 ms
 
 **Прерывание:** запах, горячий BEC или серва, перезагрузка полётника при движении сервы, моторы дёргаются или не армятся после `resource`, серва гудит в покое дольше 2 с — отключи питание и верни `diff all` «до».
 
-**Полёт (опционально):** висение 1–2 м в ANGLE, CAMSTAB включён; открытое место, никого ближе 15 м. Прерывание: дрожь картинки сильнее, чем без стабилизации (включи `servo_lowpass_hz` 20–40), сброс полётника, просадка 5 В в OSD.
+**Полёт (опционально):** висение 1–2 м в ANGLE, CAMSTAB включён; открытое место, никого ближе 15 м. Прерывание:
+- дрожь картинки сильнее, чем без стабилизации (включи `servo_lowpass_hz` 20–40)
+- сброс полётника
+- просадка 5 В в OSD
 
 Самопроверка: лабораторная выполнена, когда:
 - (модель) скрипт запущен на конфиге своей или учебной платы и исходнике (запиши версию); таблица таймеров сохранена в заметках (для SPEEDYBEEF405V4 она совпадает с шагом 1), и выбран пад сервы, для которого столбец «shares timer with» не содержит ни одного мотора, LED_STRIP, CAMERA_CONTROL или пейсера bitbang;

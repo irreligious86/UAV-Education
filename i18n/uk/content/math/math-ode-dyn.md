@@ -20,7 +20,7 @@ related:
 next:
   - math-prob-est
 source: i18n/en/content/math/math-ode-dyn.md
-source_hash: cc03718ebd92
+source_hash: 0d2a5f84d9c8
 ---
 
 ## summary
@@ -126,6 +126,8 @@ def ring(t, y, t0=0.0):
     if len(swing) < 4: return 0.0, 0.0                              # nothing that can be called an oscillation
     return np.pi / np.mean(np.diff(te)), np.exp(2 * np.mean(np.diff(np.log(swing))))
 ```
+
+**Як запустити.** Збережи блок як `axis.py`; потрібен numpy, а для графіків matplotlib: `python3 -m pip install numpy matplotlib`. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Поруч напиши свій скрипт, який починається з `from axis import sim_axis, ring`. `sim_axis` повертає три масиви: час, швидкість і команду мотора: `t, rate, u = sim_axis(3, 0, 0)`, і тоді `print(rate[-1])` друкує 0.904, ті самі 0.90 з еталона. Графік — `import matplotlib.pyplot as plt`, `plt.plot(t, rate)`, `plt.show()`. `ring(t, rate, t0=0.5)` повертає два числа: частоту коливань у рад/с і відношення розмахів за період; для `sim_axis(210, 0, 0, T=3, delay=0.005)` це близько 97 рад/с і 1.008, тобто 210 — трохи за межею.
 
 Без затримки (`delay` не задавати). Побудуй відгук на стрибок для (kp, ki, kd) = (1, 0, 0), (3, 0, 0), (3, 0, 0.05), (3, 5, 0.05) і порівняй поведінку з віджетом у модулі ctl-theory за тих самих параметрів. Потім kp = 50: виміряй перерегулювання і частоту коливань (`ring(t, rate)`) і порівняй із полюсами, обчисленими за формулою другого порядку. Підніми kp до 500 і 5000 і переконайся, що межі немає: відношення розмахів зростає, але лишається меншим за 1.
 

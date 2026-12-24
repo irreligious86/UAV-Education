@@ -23,7 +23,7 @@ related:
 next:
   - per-tracking
 source: i18n/en/content/companion/per-vision-pipeline.md
-source_hash: d3a045e8821c
+source_hash: 155786cba84b
 ---
 
 ## summary
@@ -112,6 +112,8 @@ source_hash: d3a045e8821c
 > - **Безпека:** стенд — без пропелерів; поле — лише після проходу `sitl_follow.py`, з `follow_field.py`; пілот злітає в Loiter, потім GUIDED; прив'язь 5 м або зависання на 3 м, нікого ближче за 15 м (7″+ — 30 м); `v_max` = 1 м/с, `FENCE_RADIUS = 30`, `FENCE_ALT_MAX = 10`, АКБ ≥ 50 %; ціль на жердині або RC-машинці; переривання (Loiter, посадка) — коливання зростають, швидкість вища за 1.5 м/с, натяглася прив'язь, зникла телеметрія
 
 Код — `examples/vision-pipeline/` (`gen_video.py`, `pipeline.py`, `score.py`, `sitl_follow.py`, `make_dataset.py`), геометрія — з `examples/perception/camgeo.py`. Залежності: `opencv-python`, `numpy`, `pymavlink`; для гілки YOLO — `ultralytics`. Числа — з 2 ядер Xeon 2.1 ГГц, Python 3.13, OpenCV 5.0; SITL — ArduCopter 4.6.3 (збирання — ap-sitl), екземпляр `-I 4`.
+
+**Як запустити.** Працюй з `examples/vision-pipeline/` репозиторію курсу; `pipeline.py` сам знаходить `camgeo.py` у сусідній теці `examples/perception/`. Один раз постав: `python3 -m pip install opencv-python numpy pymavlink pytest`. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. `data` у командах — тека, яку створює `gen_video.py` і читають інші скрипти, тож іди по черзі: спочатку `gen_video.py`, потім `pipeline.py`, потім `score.py`. Рядок, що починається з `$`, — команда, яку ти набираєш, без `$`. Для кроку 5 потрібні два термінали. У першому запусти SITL з нової порожньої теки з повними шляхами: `mkdir sitl4 && cd sitl4 && ~/ardupilot/build/sitl/bin/arducopter -w -S --model + -I 4 --speedup 1 --home -35.363261,149.165230,584,353 --defaults ~/ardupilot/Tools/autotest/default_params/copter.parm` (екземпляр 4 слухає TCP 5800). У другому, з `examples/vision-pipeline`, запусти `python3 sitl_follow.py tcp:127.0.0.1:5800 data/targets.csv`. У теці `sample-output/` лежать прогони, які цитує урок, — для порівняння зі своїми, а `python3 -m pytest -q tests` (7 тестів, SITL не потрібен) перевіряє код інтерлоків кроку 6.
 
 ### Крок 1. Дані
 `gen_video.py` малює політ без датасету: надирна камера 640×480, 30 кадрів/с, f = 400 px, дисторсія k1 = −0.10, k2 = 0.02, висота 15 ± 0.5 м, крен ±8° на 0.5 Гц і тангаж ±5° на 0.35 Гц (до 27 °/с). Ціль — помаранчевий диск R = 0.4 м (Ø 21 px), іде по колу 6 м зі швидкістю 0.6 м/с. Завади: помаранчевий камінь R = 0.3 м, тіні, провал експозиції до 0.25 на 20–24 с, змаз на 28–30 с, перекриття на 33–35 с. Поруч пишуться `telemetry.csv` (`ATTITUDE` 50 Гц, `GLOBAL_POSITION_INT` 10 Гц, кожне зі своїм `time_boot_ms`) і `truth.csv` для оцінювання.

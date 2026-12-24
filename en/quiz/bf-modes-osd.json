@@ -28,12 +28,12 @@
       "q": "Why keep ANGLE on a switch if you fly ACRO?",
       "options": [
         "For racing",
-        "A rescue and a condition of AUTO-LAND",
+        "A rescue when you lose orientation",
         "There is no reason",
         "For the OSD elements with a horizon"
       ],
       "answer": 1,
-      "explain": "Self-leveling brings the horizon back and is needed by the failsafe landing."
+      "explain": "Self-leveling brings the horizon back when you lose orientation. The failsafe landing does not need the switch: in Stage 2 Betaflight turns ANGLE on by itself if there is an accelerometer (fc/core.c)."
     },
     {
       "q": "When should FLIP OVER AFTER CRASH be turned on?",

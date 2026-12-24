@@ -110,7 +110,7 @@ T_J = T_A + P · θ_JA
 
 T_J is the junction (die) temperature, T_A the air around the board, θ_JA the junction-to-ambient thermal resistance in °C/W from the datasheet. Two catches decide whether that number means anything.
 
-- **θ_JA belongs to a test board, not to yours.** TI (SPRA953): θ_JA "is a measure of the thermal performance of an IC package mounted on a specific test coupon", the JEDEC boards of JESD51-7 and JESD51-3. Using it to predict a real junction temperature "is a misapplication"; it is "best used as a comparison of package thermal performance". The LMR33630 datasheet says the same about its own 42.9 °C/W: it "is not valid for design purposes", and its application section works with an effective θ_JA of 30 or 50 °C/W for real boards. A real board can be better or worse than the JEDEC figure: more copper and airflow make it better, a small drone board with thin copper and no airflow often makes it worse. Only a measurement tells you which.
+- **θ_JA belongs to a test board, not to yours.** TI (SPRA953): θ_JA "is a measure of the thermal performance of an IC package mounted on a specific test coupon", the JEDEC boards of JESD51-7 and JESD51-3. Using it to predict a real junction temperature "is a misapplication"; it is "best used as a comparison of package thermal performance". The LMR33630 datasheet says the same about its own 42.9 °C/W: it "can not be used for design purposes", and its application section works with an effective θ_JA of 30 or 50 °C/W for real boards. A real board can be better or worse than the JEDEC figure: more copper and airflow make it better, a small drone board with thin copper and no airflow often makes it worse. Only a measurement tells you which.
 - **ψ_JT turns a measured package temperature into the junction temperature.** ψ_JT "is not a true thermal resistance"; it is a characterisation parameter for estimating T_J from the top of the package: T_J = T_top + ψ_JT · P. ψ_JT is small (2.9 °C/W for the LM1117 in SOT-223, 4.3 °C/W for the LMR33630), so the package top is a good measure of the die. This is the bridge from the calculation to the bench measurement in the next section.
 
 **The design limit.** A datasheet gives two junction figures: the operating range, where the part is guaranteed to work (up to 125 °C for both chips above; the LMR33630 adds that running above 125 °C "degrades the lifetime"), and the absolute maximum, 150 °C, which is a stress limit, not a working point. ECSS counts from the absolute maximum. ECSS-Q-ST-30-11C, the European space derating standard, sets the junction limit for ICs and MOSFETs at "110 °C or Tj max - 40 °C, whichever is lower": 110 °C for a 150 °C part, 85 °C for a 125 °C part. NASA's PD-ED-1201 gives 100 °C for microcircuits and 110 °C for semiconductor devices. These are the conservative end; the course uses the ECSS rule because it is written down and checkable, and an aircraft that stands in the sun at 40 °C before take-off is not far from the conditions it was written for.
@@ -278,6 +278,8 @@ print(f"   AOD4185 RDS(on) 12.5 -> 19 mOhm from 25 to 125 C: x{19 / 12.5:.2f}, t
       f"{19 / 12.5 * 100 - 100:.0f} % more heat")
 ```
 
+**How to run it.** Save the block as `bench_lab.py` in any folder, in a plain-text editor such as VS Code or Notepad++, not Word, open a terminal in that folder and type `python3 bench_lab.py` (on Windows, `py bench_lab.py`). It needs only Python 3: no supply, no board and no libraries. The program prints nine numbered parts, and each one is a calculation you will repeat on real hardware in steps 2–5: where a load turns the supply from CV to CC, the voltage lost in the leads, the current limits, the largest test current at each pack voltage, the BEC figures, the capacity test, the junction temperatures, the heating time constant and the verdict at 40 °C. Your output must match the block below line for line; the paragraph after it reads the parts one by one. If a line differs, the block was not copied in full.
+
 Real output of `python3 bench_lab.py`:
 
 ```text
@@ -331,7 +333,23 @@ Output off. Fix one thermocouple on the top of the BEC's IC with paste and polyi
 Only with a load, a pack with a balance lead and the safety rules from the card. Balance-charge the pack to full. Check the polarity with the multimeter, fuse in the positive lead, cell checker on the balance lead, thermocouple on the middle cell's wrap, pack in the fireproof bag. Load in CC (never CV) at the base current from part 4: at most 1C and at most half the load's envelope at full charge. Set the cut-off for the chemistry in the load's battery-test function and test it first on the lab supply (Von alone does not stop the discharge when Von Latch is on). A sample of the voltage every minute or the load's own log. Ah, Wh, mean voltage; a short step to twice the current for the DC resistance (2C at a 1C base, so it must stay within the cell's continuous rating), read 1 s after the step. Stop on any of the card's abort signs. Write the current, the cut-off and the room temperature, then put the pack on storage charge.
 
 ### Step 6. The table
-One row per measurement: point, instrument, set value, measured value, norm (datasheet or course rule), conclusion. For the temperatures: part, sensor and where it sat, air temperature, steady-state temperature, rise, T_J at 40 °C, limit, U, verdict.
+One row per measurement:
+- point
+- instrument
+- set value
+- measured value
+- norm (datasheet or course rule)
+- conclusion
+For the temperatures:
+- part
+- sensor and where it sat
+- air temperature
+- steady-state temperature
+- rise
+- T_J at 40 °C
+- limit
+- U
+- verdict
 
 ### What should come out and what to write down
 - **First power-up:** CV within 1 s, the current within the expected value; if not, where the short was.

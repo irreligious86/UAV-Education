@@ -1,0 +1,77 @@
+{
+  "module": "comp-field-updates",
+  "tasks": [
+    {
+      "id": "slot-size",
+      "title": "Root slot size on an A/B card",
+      "statement": "An SD card holds **{C} GB**. The data partition takes **{D} GB**, and the boot partitions (the autoboot one and the two slot boot partitions) take **{b} GB** together. How many gigabytes is each of the two root partitions if they share the rest equally?",
+      "params": {
+        "C": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "D": [
+          4,
+          8,
+          16
+        ],
+        "b": [
+          1,
+          1.5,
+          2
+        ]
+      },
+      "answer": "(C - D - b) / 2",
+      "unit": "GB",
+      "tol": 0.01,
+      "solution": "Two root slots share what is left: (C − D − b) / 2. This is why A/B costs storage: each copy gets less than half of the card."
+    },
+    {
+      "id": "download-time",
+      "title": "Time to download an update over the link",
+      "statement": "A compressed root image is **{S} MB** (1 MB = 10⁶ bytes), and the ground link carries **{r} Mbit/s** of useful data. How many minutes does the download take?",
+      "params": {
+        "S": [
+          200,
+          400,
+          800,
+          1500
+        ],
+        "r": [
+          2,
+          5,
+          10,
+          20
+        ]
+      },
+      "answer": "S * 8 / r / 60",
+      "unit": "min",
+      "tol": 0.02,
+      "solution": "Bits to send: S · 8 Mbit; at r Mbit/s that is S · 8 / r seconds, divided by 60 for minutes. The vehicle has to stay on the ground and powered for all of it, plus the trial boot and the health check."
+    },
+    {
+      "id": "rollback-time",
+      "title": "Worst-case time of a rolled-back update",
+      "statement": "A trial boot takes **{B} s** to reach the point where its kernel hangs, the watchdog timeout is **{W} s**, and the normal boot after the reset takes **{B} s** too. How many seconds pass from `reboot '0 tryboot'` to the old slot running again, in the worst case?",
+      "params": {
+        "W": [
+          5,
+          8,
+          10,
+          15
+        ],
+        "B": {
+          "min": 12,
+          "max": 60,
+          "step": 2
+        }
+      },
+      "answer": "2 * B + W",
+      "unit": "s",
+      "tol": 0.01,
+      "solution": "The trial boot (B), then the watchdog fires at most W seconds after the last ping, then the old slot boots (B): 2·B + W. This is the time the ground crew waits before the companion is back."
+    }
+  ]
+}

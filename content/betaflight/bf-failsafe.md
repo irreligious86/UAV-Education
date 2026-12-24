@@ -16,7 +16,7 @@ related:
 next:
   - bf-rpm-filter
 source: i18n/en/content/betaflight/bf-failsafe.md
-source_hash: 13815f45b4eb
+source_hash: c40266d6859a
 ---
 
 ## summary
@@ -107,7 +107,18 @@ DROP — честный выбор для фристайла над безопа
 ### GPS Rescue: что нужно, чтобы он работал
 GPS с fix ≥ `gps_rescue_min_sats` (8 по умолчанию) **до арма** (дом записывается при арме), `gps_rescue_min_start_dist` (минимальная дистанция, ближе — просто посадка/DROP логика), высота возврата `gps_rescue_alt_mode` (MAX_ALT / FIXED_ALT / CURRENT_ALT) и `gps_rescue_return_alt`, скорости `gps_rescue_ground_speed`, `gps_rescue_ascend_rate/descend_rate`, снижение и посадка `gps_rescue_descent_dist` (дистанция, с которой начинается снижение), `gps_rescue_descend_rate`, `gps_rescue_disarm_threshold` (дизарм при ударе), `gps_rescue_initial_climb`; без компаса курс берётся по GPS в движении — поэтому Rescue сначала набирает высоту и летит, «нащупывая» курс; с компасом (`mag_hardware`) надёжнее. Санитарные проверки (`gps_rescue_sanity_checks`) прерывают Rescue, если расстояние растёт или аппарат падает. Тест — только на открытой площадке, тумблером GPS RESCUE на умеренной высоте и дистанции, с пальцем на тумблере режима и наблюдателем; `gps_rescue_allow_arming_without_fix` оставить OFF — иначе Rescue без дома бесполезен.
 
-**С чего начинать.** Умолчания Betaflight 2025.12.5 (`pg/gps_rescue_multirotor.c`): `gps_rescue_min_start_dist` 15 м, `gps_rescue_alt_mode` MAX_ALT, `gps_rescue_initial_climb` 10 м, `gps_rescue_return_alt` 30 м, `gps_rescue_ground_speed` 750 (7.5 м/с), `gps_rescue_ascend_rate` 750 (7.5 м/с), `gps_rescue_descent_dist` 20 м, `gps_rescue_descend_rate` 150 (1.5 м/с), `gps_rescue_disarm_threshold` 30, `gps_rescue_min_sats` 8. Менять по месту (ориентир курса): высоту возврата — выше самого высокого препятствия на маршруте с запасом, скорость возврата — ниже той, что аппарат держит против ветра (`ops-weather`); остальное оставить, пока тест тумблером не покажет причину. Пример изменений для 7" — следующий подраздел.
+**С чего начинать.** Умолчания Betaflight 2025.12.5 (`pg/gps_rescue_multirotor.c`):
+- `gps_rescue_min_start_dist` 15 м
+- `gps_rescue_alt_mode` MAX_ALT
+- `gps_rescue_initial_climb` 10 м
+- `gps_rescue_return_alt` 30 м
+- `gps_rescue_ground_speed` 750 (7.5 м/с)
+- `gps_rescue_ascend_rate` 750 (7.5 м/с)
+- `gps_rescue_descent_dist` 20 м
+- `gps_rescue_descend_rate` 150 (1.5 м/с)
+- `gps_rescue_disarm_threshold` 30
+- `gps_rescue_min_sats` 8
+Менять по месту (ориентир курса): высоту возврата — выше самого высокого препятствия на маршруте с запасом, скорость возврата — ниже той, что аппарат держит против ветра (`ops-weather`); остальное оставить, пока тест тумблером не покажет причину. Пример изменений для 7" — следующий подраздел.
 
 ### Разобранный пример: 7" long range
 `failsafe_procedure = GPS-RESCUE`, `failsafe_delay = 10` (1 с: на 250 Гц это 250 потерянных пакетов — явная потеря), `gps_rescue_min_sats = 8`, `gps_rescue_alt_mode = MAX_ALT` (вернуться на максимальной высоте полёта + запас), `gps_rescue_return_alt = 50`, `gps_rescue_ground_speed = 1000` (10 м/с), `gps_rescue_descend_rate = 150`, `rxfail 5 s 1700` (канал ANGLE), ELRS: по CRSF приёмник при потере связи сам перестаёт слать каналы; на выходе SBUS годятся оба режима — `No Pulses` (кадров нет) и `Last Position` (кадры идут с флагом failsafe, Betaflight его читает в `rx/sbus_channels.c`); «No Pulses» обязателен только там, где флага нет (PWM/PPM-выходы), иначе Stage 1 не начнётся, предупреждение LQ в OSD. Проверка: на земле без пропов — выключить пульт: без арма failsafe не запускается, в OSD будет только `RXLOSS`; стадии проверять тумблером FAILSAFE в арме без пропов; в поле — тумблером на 30 м высоты и 60 м от дома, наблюдатель, готовность перехватить.
@@ -137,6 +148,8 @@ get failsafe
 rxfail
 ```
 
+**Куда это вводить.** На вкладку CLI в Betaflight Configurator, когда полётный контроллер подключён по USB, а пропеллеры сняты. Обе команды только читают, ничего не меняется и не сохраняется. `get failsafe` печатает все настройки с `failsafe` в имени вместе с текущим значением, а `rxfail` печатает по каналам, что прошивка подставляет на Stage 1: `a` означает auto, `h` означает hold, `s` с числом означает заданное значение. Скопируй вывод в свои заметки: это значения твоего контроллера, и ты сравниваешь их с шагом 2 и с записью в журнале из шага 4.
+
 ### Шаг 2. Настроить AUTO-LAND с тестом по тумблеру
 Пример из практики (7", тумблер failsafe на AUX6):
 
@@ -148,6 +161,8 @@ set failsafe_throttle = 1250
 set failsafe_landing_time = 45
 save
 ```
+
+**Куда это вводить.** На ту же вкладку CLI, пропеллеры сняты: вставь строки и нажми Enter; `save` записывает их и перезагружает плату. Это значения аппарата из примера, а не числа для слепого копирования: `failsafe_procedure` выбирает, что делает Stage 2, `failsafe_switch_mode = STAGE1` заставляет тумблер вести себя как потеря связи, `failsafe_delay = 15` означает 1.5 с, потому что единица равна десятой доле секунды, `failsafe_throttle` задаёт газ во время посадки, а `failsafe_landing_time` задаёт секунды до дизарма. После перезагрузки прочитай их обратно командой `get failsafe`. Ничто здесь не считается проверенным до пункта 1 шага 4, на столе без пропеллеров.
 
 45 с — по правилу из теории для этого аппарата: рабочая высота до 30 м, цель шага 3 — около 1 м/с, 30 / 1 × 1.5 = 45. Это стартовое значение: после измерения в шаге 4 пересчитай его по своей скорости снижения и своей h_max. Значение 10 при 1 м/с даёт дизарм через 10 м снижения — с 30 м это падение с 20 м.
 
@@ -198,7 +213,6 @@ save
 ## references
 - Failsafe — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Failsafe | primary | A
 - Failsafe tab — Betaflight App | https://betaflight.com/docs/wiki/app/failsafe-tab | primary | A
-- Betaflight — Failsafe tab | https://betaflight.com/docs/wiki/app/failsafe-tab | secondary | B
 - Betaflight 2025.12.5 — исходник: `flight/failsafe.c` (таймер и дизарм AUTO-LAND), `rx/rx.c` (подстановка `failsafe_throttle`), `flight/alt_hold_multirotor.c` (снижение в failsafe), `flight/pid.c` (`disarmOnImpact`) | https://github.com/betaflight/betaflight | primary | A
 
 ## checklist

@@ -2,7 +2,7 @@
 
 Создание черновика: `python scripts/new_article.py SECTION ID "Заголовок" L2`
 
-Полные правила: `PROJECT-DIRECTIVES.md`. Пайплайн и таблицы: `content/README.md`. Квизы: `docs/QUIZZES.md`. Схемы: `docs/DIAGRAMS.md`.
+Исторические правила первого этапа: `archive/plans-2026-12/PROJECT-DIRECTIVES.md`; действующие — `CONTRIBUTING.md`. Пайплайн и таблицы: `content/README.md`. Квизы: `docs/QUIZZES.md`. Схемы: `docs/DIAGRAMS.md`.
 
 ## Front matter
 

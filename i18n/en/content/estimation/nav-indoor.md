@@ -41,7 +41,13 @@ GNSS gives the EKF position, velocity, sometimes altitude and heading. Without i
 {{diagram:nav-indoor-sources|Four paths into EKF3 meet in one place, the EK3_SRC1_* set: each source has its own driver, its own delay and its own POSXY / VELXY / YAW values; pick the wrong row and you get "Need Position Estimate".}}
 
 ### EK3_SRC: who is responsible for what
-The values (`AP_NavEKF_Source.cpp`, the same in 4.6.3 and 4.7.3): `EK3_SRC1_POSXY`: 0 None, 3 GPS, 4 Beacon, 6 ExternalNav; `EK3_SRC1_VELXY`: the same plus 5 OpticalFlow and 7 WheelEncoder; `EK3_SRC1_POSZ`: 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav; `EK3_SRC1_VELZ`: 0, 3, 4, 6; `EK3_SRC1_YAW`: 0, 1 Compass, 2 GPS, 3 GPS with Compass Fallback, 6 ExternalNav, 8 GSF. `EK3_SRC_OPTIONS`: bit 0 FuseAllVelocities (cleared by default in 4.7, `EK3_SRC_OPTIONS = 0`; in 4.6 it was set, value 1), bit 1 AlignExtNavPosWhenUsingOptFlow, bit 3 UsePerCoreEKFSources (since 4.7: each EKF core gets its own source set). The three sets and the `RCx_OPTION = 90` switch are covered in est-alt-sources.
+The values (`AP_NavEKF_Source.cpp`, the same in 4.6.3 and 4.7.3):
+- `EK3_SRC1_POSXY`: 0 None, 3 GPS, 4 Beacon, 6 ExternalNav
+- `EK3_SRC1_VELXY`: the same plus 5 OpticalFlow and 7 WheelEncoder
+- `EK3_SRC1_POSZ`: 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav
+- `EK3_SRC1_VELZ`: 0, 3, 4, 6
+- `EK3_SRC1_YAW`: 0, 1 Compass, 2 GPS, 3 GPS with Compass Fallback, 6 ExternalNav, 8 GSF
+`EK3_SRC_OPTIONS`: bit 0 FuseAllVelocities (cleared by default in 4.7, `EK3_SRC_OPTIONS = 0`; in 4.6 it was set, value 1), bit 1 AlignExtNavPosWhenUsingOptFlow, bit 3 UsePerCoreEKFSources (since 4.7: each EKF core gets its own source set). The three sets and the `RCx_OPTION = 90` switch are covered in est-alt-sources.
 
 | Scenario | POSXY | VELXY | POSZ | VELZ | YAW |
 |---|---|---|---|---|---|
@@ -53,7 +59,12 @@ The values (`AP_NavEKF_Source.cpp`, the same in 4.6.3 and 4.7.3): `EK3_SRC1_POSX
 Indoors, rebar makes the compass wrong by tens of degrees: with mocap, take heading from it as well (`EK3_SRC1_YAW = 6`, `COMPASS_USE = 0`); with flow and UWB the compass remains the weak spot.
 
 ### Optical flow as a velocity source
-The sensor outputs the angular rate of the image (rad/s); the velocity over the floor is `v = (flow − ω_gyro) · h` (est-alt-sources), so there is no flow without a rangefinder. Parameters: `FLOW_TYPE` (1 PX4Flow, 2 Pixart, 4 CXOF, 5 MAVLink, 6 DroneCAN, 7 MSP, 8 UPFLOW, 10 SITL), `FLOW_ORIENT_YAW` (centidegrees), `FLOW_POS_X/Y/Z`, the scale `FLOW_FXSCALER` / `FLOW_FYSCALER` in parts per thousand: the flow is multiplied by `1 + FXSCALER/1000`, range ±800. In the EKF: `EK3_FLOW_USE` (1 navigation, 2 terrain estimation only), `EK3_FLOW_DELAY` (10 ms by default, 0–250), `EK3_FLOW_M_NSE` (0.25 rad/s), `EK3_FLOW_I_GATE` (300 = 3σ), `EK3_FLOW_MAX` (2.5 rad/s; before 4.7, `EK3_MAX_FLOW`).
+The sensor outputs the angular rate of the image (rad/s); the velocity over the floor is `v = (flow − ω_gyro) · h` (est-alt-sources), so there is no flow without a rangefinder. Parameters: `FLOW_TYPE` (1 PX4Flow, 2 Pixart, 4 CXOF, 5 MAVLink, 6 DroneCAN, 7 MSP, 8 UPFLOW, 10 SITL), `FLOW_ORIENT_YAW` (centidegrees), `FLOW_POS_X/Y/Z`, the scale `FLOW_FXSCALER` / `FLOW_FYSCALER` in parts per thousand: the flow is multiplied by `1 + FXSCALER/1000`, range ±800. In the EKF:
+- `EK3_FLOW_USE` (1 navigation, 2 terrain estimation only)
+- `EK3_FLOW_DELAY` (10 ms by default, 0–250)
+- `EK3_FLOW_M_NSE` (0.25 rad/s)
+- `EK3_FLOW_I_GATE` (300 = 3σ)
+- `EK3_FLOW_MAX` (2.5 rad/s; before 4.7, `EK3_MAX_FLOW`)
 
 Two consequences. The EKF limits ground speed: `ekfGndSpdLimit = (EK3_FLOW_MAX − 1) · h`, which is 1.5 m/s at a height of 1 m. And flow gives no position (`POSXY = 0`): the EKF integrates velocity, the hold point creeps, and Loiter will not climb above `RNGFND1_MAX` (meters; before 4.7, `RNGFND1_MAX_CM` in centimeters).
 
@@ -63,7 +74,12 @@ Two consequences. The EKF limits ground speed: `ekfGndSpdLimit = (EK3_FLOW_MAX �
 - **AP_DDS (ROS 2).** The `/ap/tf` topic (`tf2_msgs/TFMessage`); only the `odom → base_link` transform is used; the conversion in the code is `x, −y, −z`, so the X axis of your `odom` must point to the EKF's "north." There is no jitter correction (a TODO in the code), the error is 0, and there are no resets. Setting up AP_DDS is covered in ros2-ardupilot. Through MAVROS: `/mavros/vision_pose/pose` (ENU) → `VISION_POSITION_ESTIMATE` (NED), with the conversion done by the plugin.
 
 ### Trap 1: coordinate frames
-ArduPilot expects position in NED relative to the origin and attitude as "nose–right–down" (FRD). ROS and almost every mocap system output ENU / FLU, and OptiTrack defaults to Y up. ENU → NED: `N = y`, `E = x`, `D = −z`, `yaw_NED = π/2 − yaw_ENU`. An axis mistake is invisible on the ground: at (0, 0, 0) any axes agree, and pre-arm passes (step 5). There is one check before the props go on: carry the vehicle by hand 1 m forward along the hall's "north," 1 m to the right, and lift it by 0.5 m; `LOCAL_POSITION_NED` should show `x +1`, `y +1`, `z −0.5`, and a clockwise turn seen from above should increase yaw.
+ArduPilot expects position in NED relative to the origin and attitude as "nose–right–down" (FRD). ROS and almost every mocap system output ENU / FLU, and OptiTrack defaults to Y up. ENU → NED:
+- `N = y`
+- `E = x`
+- `D = −z`
+- `yaw_NED = π/2 − yaw_ENU`
+An axis mistake is invisible on the ground: at (0, 0, 0) any axes agree, and pre-arm passes (step 5). There is one check before the props go on: carry the vehicle by hand 1 m forward along the hall's "north," 1 m to the right, and lift it by 0.5 m; `LOCAL_POSITION_NED` should show `x +1`, `y +1`, `z −0.5`, and a clockwise turn seen from above should increase yaw.
 
 ### Trap 2: time and delay
 The EKF fuses a measurement with the state at the moment it was taken. It computes the measurement time as `t = t_received(after jitter correction) − VISO_DELAY_MS − half a filter step`. The message's `usec` field is used **only to remove jitter** (`JitterCorrection`: the fastest packet is assumed to have arrived with zero delay). The flight controller cannot learn the constant camera → tracking → network → UART delay from the timestamps, even with perfectly synchronized clocks; all of it goes into `VISO_DELAY_MS` (10 ms by default). The limit is hard: at initialization the EKF takes `min(VISO_DELAY_MS, 250)` and sizes the IMU buffer (the fusion horizon) for it, so 250 ms is the maximum. The parameter itself is subtracted from each packet's time immediately, without a reboot, but the timestamp cannot go deeper than the horizon allocated at boot (`MAX(timeStamp_ms, imuDataDelayed.time_ms)`), so reboot after increasing `VISO_DELAY_MS`. An uncompensated remainder Δτ makes the estimate lag by `e ≈ v · Δτ` and, worse, adds phase lag to the position loop.
@@ -79,6 +95,8 @@ Without GPS the EKF has no lat/lon origin, and without one there is no "home": p
 
 ### Mocap through ROS 2
 The chain: cameras → tracking software (Motive, Tracker) → network (NatNet / VRPN) → a ROS 2 node publishing the rigid body's `PoseStamped` → MAVROS `vision_pose` or AP_DDS `/ap/tf` → the flight controller. Each link has its own delay (the author's estimates, except the camera): camera and tracking 5–10 ms (the OptiTrack PrimeX 22 is rated at 2.8 ms per camera, plus reconstruction in software), Wi-Fi 5–50 ms with outliers, UART at 921600 about 1.4 ms per packet (`VISION_POSITION_ESTIMATE` in MAVLink 2 ≈ 130 bytes × 10 bits). A 300 ms Wi-Fi outlier means "source unhealthy" to the EKF; the bridge must stop publishing when the mocap loses the rigid body, not repeat the last pose (per-visual-nav, source failure). Put the rigid-body center at the IMU or set `VISO_POS_X/Y/Z`.
+
+{{fw:px4}}
 
 ### PX4 in brief
 EKF2 (1.18): `EKF2_EV_CTRL` is a bitmask (0 horizontal position, 1 vertical position, 2 velocity, 3 yaw; the default is 0, off, and you set the bits you need; in 1.15 the default was 15), `EKF2_HGT_REF` (0 baro, 1 GPS, 2 range sensor, 3 vision), `EKF2_EV_DELAY` (0 ms by default, maximum 300) with the overall `EKF2_DELAY_MAX` of 200 ms, `EKF2_GPS_CTRL = 0` turns GNSS off. Flow: `EKF2_OF_CTRL = 1` (the default since 1.16; in 1.15 it was 0), `EKF2_OF_DELAY` 20 ms, a rangefinder is mandatory. `VISION_POSITION_ESTIMATE` and `ODOMETRY` (pose `frame_id` `MAV_FRAME_LOCAL_NED` or `LOCAL_FRD`; `LOCAL_ENU`/`LOCAL_FLU` are converted by the receiver, but their covariance is not rotated) are accepted at 30–50 Hz; `VICON_POSITION_ESTIMATE` and `GLOBAL_VISION_POSITION_ESTIMATE` are not supported.
@@ -97,7 +115,13 @@ Flow with a rangefinder on PX4 is a chain of three links, and every one is off b
 | Sensor limits | `SENS_FLOW_MINHGT` / `SENS_FLOW_MAXHGT`, `SENS_FLOW_MAXR` | 0.08 m / 100 m, 8 rad/s | per the datasheet: when navigating on flow, the height setpoint will not rise above `MAXHGT`, and flow above `MAXR` is not fused |
 | EKF2 fusion | `EKF2_OF_CTRL`; `EKF2_RNG_CTRL` | 1 (since 1.16, before that 0); 1 (conditional mode) | on 1.15, set 1 by hand; on 1.16+ flow is fused as soon as it is present |
 
-If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's build: for example, the default builds of fmu-v5, fmu-v6c and fmu-v6x v1.18.0 contain no flow driver at all (in v1.17.0 fmu-v6c and fmu-v5 had them); then use flow over CAN, MAVLink or your own build. The rule: the input is the sensor and the bus; the decision is a row of the table; the check after a reboot is that `listener vehicle_optical_flow` and `listener distance_sensor` show fresh messages and `listener estimator_status_flags` shows `cs_opt_flow: True`. On 1.16+ the `EKF2_OF_CTRL` = 1 default has a downside: flow connected "just to try it" on a vehicle with GPS will also be fused; if you do not need it, set 0. Adjust the `SENS_FLOW_SCALE` scale last: first `SENS_FLOW_ROT` and the rangefinder height, because a rotation error looks like a scale error on one axis.
+If a `SENS_EN_*` parameter is missing in QGC, the driver is not in the board's build: for example, the default builds of fmu-v5, fmu-v6c and fmu-v6x v1.18.0 contain no flow driver at all (in v1.17.0 fmu-v6c and fmu-v5 had them); then use flow over CAN, MAVLink or your own build. The rule:
+- the input is the sensor and the bus
+- the decision is a row of the table
+- the check after a reboot is that `listener vehicle_optical_flow` and `listener distance_sensor` show fresh messages and `listener estimator_status_flags` shows `cs_opt_flow: True`
+On 1.16+ the `EKF2_OF_CTRL` = 1 default has a downside: flow connected "just to try it" on a vehicle with GPS will also be fused; if you do not need it, set 0. Adjust the `SENS_FLOW_SCALE` scale last: first `SENS_FLOW_ROT` and the rangefinder height, because a rotation error looks like a scale error on one axis.
+
+{{/fw}}
 
 ### Place in the system
 
@@ -129,6 +153,23 @@ ARMING_CHECK 1         FS_EKF_ACTION 1
 ```
 
 The `examples/sitl-nav-labs/extnav_feed.py` script (pymavlink, 185 lines; `indoor.parm`, `analyze.py`, `timeline.py`, `truth_at.py` and the run commands are in the same folder and its README) plays the mocap bridge: it reads `SIM_STATE` at 50 Hz (the `lat_int/lon_int` fields: the float fields lose about a meter), converts it to NED from the first point, adds 2 cm of Gaussian noise, holds each sample in a queue for `--lag` ms by the flight controller's clock, and sends `VISION_POSITION_ESTIMATE` at 30 Hz with `covariance[0] = NaN`. Then it runs automatically: `SET_GPS_GLOBAL_ORIGIN` → 25 s wait → Loiter, arm → Guided, take off to 2 m → hover 15 s → a 4 × 4 m square at 1.5 m/s → Loiter 10 s → Land. It needs `MAVLINK20=1`: `covariance` and `reset_counter` are MAVLink 2 extension fields. `analyze.py` reads the `.BIN` through `pymavlink.DFReader` and compares `XKF1.PN/PE` with the `SIM.Lat/Lng` truth.
+
+**How to run the five steps.** You need ArduCopter SITL built from the `Copter-4.6.3` tag as in `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) and the `examples/sitl-nav-labs` folder of the course repository; run the commands from that folder. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. `run_lab.sh` starts the same `arducopter` with `copter.parm` plus `indoor.parm` (as instance 3, TCP 5790, and passes that port to the script), runs `extnav_feed.py` and stops SITL when the script ends; the script sets `MAVLINK20=1` itself. Run `extnav_feed.py` only against SITL: never give it the address of a real flight controller, because it arms and takes off. One run per step, as in the folder's README:
+
+```bash
+export ARDUPILOT=~/ardupilot          # checkout at Copter-4.6.3 with build/sitl/bin/arducopter
+export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400
+./run_lab.sh in_noorigin indoor.parm "" extnav_feed.py --no-origin               # step 1
+./run_lab.sh in_50_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 50     # step 2
+./run_lab.sh in_150_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 150   # step 3, one table row
+./run_lab.sh in_jump indoor.parm "" extnav_feed.py --jump 2                      # step 4
+./run_lab.sh in_jump_reset indoor.parm "" extnav_feed.py --jump 2 --jump-reset   # step 4, with the reset
+./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy                     # step 5
+python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
+unset HOME_LOC LAB_TIMEOUT            # when done: the ros2-nav oa runs expect heading 0
+```
+
+A run takes 1–2 minutes of real time (`--speedup 1`). The lines with a time in square brackets, such as `[   29.9s] …`, are what `extnav_feed.py` prints, the time being the flight controller's time since boot; they are also saved in `sitl-run/<name>/feed.log`. The summary lines under them (`XKF1 vs truth…`, `XKF3…`, `XKF4…`, `VISP…`) come from the log through `analyze.py`, the last command above. For the step 3 table, give each run its own name and set `--lag` and `VISO_DELAY_MS` to the pair in the table row. The per-second tables of steps 4 and 5 are `python3 timeline.py <log.BIN> <t0> <t1>` over the seconds around the event, and the truth lines of step 5 are `python3 truth_at.py <log.BIN> 48 100`. Expect the numbers to move by a few per cent from run to run.
 
 ### Step 1. Arming without GPS and without an origin
 Run with `--no-origin`:
@@ -247,7 +288,10 @@ Flow in SITL (`FLOW_TYPE = 10`, `RNGFND1_TYPE = 100`) is step 3 of the est-alt-s
 3. **Hand walk, props off.** `EK3_SRC1_VELXY = 5`, `POSXY = 0`, `POSZ = 1`, `YAW = 1`, origin set from the GCS. Carry the vehicle at 1 m height in a straight line for 3 m and back: on the map it should move 3 ± 0.3 m the same way and come back within ±0.3 m.
 4. **Props go on only here.** The first hover is in AltHold with `EK3_SRC1_VELXY = 0`: 30 s at 0.5–1.5 m; in the log `XKF5.rng` follows the height, and `OF.bodyX/Y` repeat the gyro. Then `VELXY = 5`, take off in Loiter to 1 m, finger on the AltHold switch, free space all around (a netted cage with everyone outside the net, or nobody within 15 m (30 m for 7″ and larger)): on bad flow the vehicle reaches maximum tilt without warning. Abort on: drift over 1 m, wobbling, any `EKF variance`.
 
-Acceptance: Loiter for 60 s at 1 m without sticks, drift no more than 0.5 m; `XKF5.FIX/FIY` without a systematic offset; after a 2 × 2 m square, return within ±0.5 m.
+Acceptance:
+- Loiter for 60 s at 1 m without sticks, drift no more than 0.5 m
+- `XKF5.FIX/FIY` without a systematic offset
+- after a 2 × 2 m square, return within ±0.5 m
 
 **B. UWB or mocap: what counts as ready.**
 - UWB (4 anchors, a tag on UART): on the ground, within a minute the position jumps to `BCN_LATITUDE/LONGITUDE` and stays within ±0.3 m; `BCN.D0…D3` agree with a tape measure to 0.2 m at four points of the area; a hand walk around the perimeter reproduces the shape on the map; `XKF4.SP < 0.5`. Flight: tethered or in a net with everyone outside it, AltHold → Loiter at 1–1.5 m, finger on the AltHold switch, hold within ±0.5 m. Abort: switch to AltHold and land on a drift over 1 m, wobbling or any `EKF variance`.

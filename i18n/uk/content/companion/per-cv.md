@@ -19,7 +19,7 @@ related:
 next:
   - per-visual-nav
 source: i18n/en/content/companion/per-cv.md
-source_hash: 06cdc4f4bd1d
+source_hash: 06497722b727
 ---
 
 ## summary
@@ -99,6 +99,8 @@ while n < 300:
     n += 1
 print(f"{n / (time.perf_counter() - t0):.1f} FPS")
 ```
+**Як запустити.** Збережи блок як `aruco_fps.py` у будь-якій теці й один раз постав OpenCV: `python3 -m pip install opencv-python` (4.7 або новіший, де є `ArucoDetector`). Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. `VideoCapture(0)` відкриває першу камеру комп'ютера (USB-вебкамеру або камеру плати; спробуй `1`, якщо `0` — вбудована камера ноутбука). Роздрукуй маркер зі словника DICT_4X4_50, наприклад id 0, зроблений командою `python3 -c "import cv2; cv2.imwrite('m0.png', cv2.aruco.generateImageMarker(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50), 0, 400))"`, і тримай його перед камерою. Скрипт читає 300 кадрів, друкує рядок на кожен кадр, де бачить маркер (його id і центр чотирьох кутів у пікселях), і наприкінці пише FPS захоплення разом із детекцією. Якщо до FPS не прийшло жодного рядка, маркер не знайдено в жодному кадрі.
+
 HSV-детектор кольорового об'єкта: пороги підібрано за гістограмою, площа/форма фільтрують; FPS і хибні спрацьовування за зміни світла.
 
 ### Крок 2. Дані й донавчання

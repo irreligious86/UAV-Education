@@ -22,7 +22,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
   const noSideScroll = async (p, w, what) => { const sw = await p.evaluate(() => document.documentElement.scrollWidth); assert.ok(sw <= w, `${what}: scrollWidth ${sw} > ${w}`); };
 
   for (const width of [1280, 400]) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 }, acceptDownloads: true });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width, height: 900 }, acceptDownloads: true });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });   // local mode: accounts off
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/${LESSON}`, { waitUntil: "networkidle" });
@@ -152,7 +152,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
 
   // ------------------------------------------------------------------ old positional anchors ("sec-N", before build ids)
   {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 1280, height: 900 } });
     await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false, url: "", anonKey: "" }; });   // local mode: accounts off
     const p = await ctx.newPage(); watch(p);
     await p.goto(`${BASE}/${LESSON}`, { waitUntil: "networkidle" });
@@ -215,7 +215,7 @@ const NOTES = "uav-student:notes:v1", MARKS = "uav-student:bookmarks:v1";
 
   // ------------------------------------------------------------------ signed in (fake backend)
   {
-    const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
+    const ctx = await browser.newContext({ locale: "ru-RU", viewport: { width: 400, height: 860 } });
     await ctx.addInitScript(FAKE);
     const p = await ctx.newPage(); watch(p);
     const db = () => p.evaluate(() => JSON.parse(localStorage.getItem("fake-supabase-db") || "{}"));

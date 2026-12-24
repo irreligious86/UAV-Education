@@ -32,7 +32,10 @@ The mean of N independent samples has variance σ²/N: averaging 100 samples red
 ### The Gaussian and why it is everywhere
 The density N(μ, σ²): p(x) = (1/(σ√(2π)))·exp(−(x − μ)²/(2σ²)). Within ±1σ lie 68 % of the values, within ±2σ 95 %, within ±3σ 99.7 %. The EKF innovation gates (`EK3_*_I_GATE`) are exactly "reject everything further than kσ." The Gaussian arises from the central limit theorem: the sum of many small independent contributions (thermal noise, vibration, quantization) is almost normally distributed, whatever the individual contributions look like. The second argument is practical: a Gaussian is fully described by two numbers, and linear operations on Gaussians give Gaussians. For a filter this means the state can be stored as (mean, covariance) rather than as a histogram.
 
-Where the Gaussian model breaks down: outliers (GPS multipath, a magnetic anomaly), with tails heavier than normal, hence the gates; quantization and saturation; noise that depends on the operating mode (vibration under throttle).
+Where the Gaussian model breaks down:
+- outliers (GPS multipath, a magnetic anomaly), with tails heavier than normal, hence the gates
+- quantization and saturation
+- noise that depends on the operating mode (vibration under throttle)
 
 ### Two measurements of the same thing
 Measurements z₁ with variance σ₁² and z₂ with σ₂² of the same quantity x. The best (minimum-variance, unbiased) linear estimate weights them by their inverse variances:
@@ -101,6 +104,8 @@ def allan_dev(x, fs, taus):
         out.append(np.sqrt(np.mean(d**2) / (2 * tau**2)))
     return np.array(out)
 ```
+**How to use it.** The block is only the function. Save it as `allan.py`, install `python3 -m pip install numpy matplotlib`, and call it from a script of your own next to it. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. Before you use your recording, check it on noise whose answer you know: with `fs = 1000` and `x = np.random.default_rng(1).standard_normal(fs * 600) * 0.01`, `allan_dev(x, fs, [1.0])` gives about 0.00033, close to the white-noise value 0.01/√1000 = 0.00032. To read an ArduPilot log, export the IMU messages with `mavlogdump.py --types IMU --format csv log.bin > imu.csv` (pymavlink); then `d = np.genfromtxt("imu.csv", delimiter=",", names=True)`, `d = d[d["I"] == 0]`, `x = d["GyrX"]`, `fs = 1e6 / np.median(np.diff(d["TimeUS"]))`: `I` is the IMU number, the gyro is in rad/s, and the rate is taken from the time stamps. The log-log plot is then `taus = np.logspace(-2, np.log10(300), 40)`, `plt.loglog(taus, allan_dev(x, fs, taus))`, `plt.show()`, with `import matplotlib.pyplot as plt` at the top.
+
 Plot it log-log for τ from 0.01 to 300 s. Find the ARW (the value on the −½ slope at τ = 1 s) and the bias instability (the minimum). Compare with the chip datasheet (ICM-42688: ~0.0028 °/s/√Hz). Convert it to rad/s/√Hz (0.0028 °/s/√Hz = 4.9·10⁻⁵ rad/s/√Hz) and then to an rms rate in rad/s over the sensor bandwidth (× √bandwidth, e.g. × √200 ≈ 7·10⁻⁴ rad/s), which are the units of `EK3_GYRO_P_NSE` (rad/s). The default 0.015 is about 20 times larger, which is the margin for vibration and model errors.
 
 ### Step 3. Fusion by hand

@@ -53,7 +53,10 @@ Units matter: the error is in rad/s and the output is a fraction of the maximum 
 ### Defaults for every axis (v1.17.0; the same in v1.18.0)
 1.18 adds an optional feed-forward to the attitude loop from a second-order reference model: `MC_REF_FF` (0…1, default 0, the old behavior), natural frequency `MC_REF_W_N` (50 rad/s) and the cap `MC_REF_FF_MAX` (100 deg/s) (`mc_att_control_params.yaml`, v1.18.0). The table below is without it.
 
-How to read it: start from the axis and the cascade level; the table gives the number a generic airframe starts from (4001 Generic Quadcopter does not override the gains; ready-made airframes for specific frames can); check that `param show MC_ROLLRATE*` (and `MC_PITCHRATE*`, `MC_YAWRATE*`; `*` is only allowed at the end of the filter) in the console matches the table as long as you have changed nothing.
+How to read it:
+- start from the axis and the cascade level
+- the table gives the number a generic airframe starts from (4001 Generic Quadcopter does not override the gains; ready-made airframes for specific frames can)
+- check that `param show MC_ROLLRATE*` (and `MC_PITCHRATE*`, `MC_YAWRATE*`; `*` is only allowed at the end of the filter) in the console matches the table as long as you have changed nothing
 
 | Level | Roll | Pitch | Yaw | Unit |
 |---|---|---|---|---|

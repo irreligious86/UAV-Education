@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """nav-indoor lab: feed ArduCopter SITL with VISION_POSITION_ESTIMATE built from SITL truth.
-
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 Truth = SIM_STATE (lat/lon/alt + attitude).  We convert it to a local NED frame anchored at the
 first sample, add Gaussian noise and a transport lag (in SIM time), stamp it with the FC clock
 (usec = time_boot_ms*1000, as a time-synced mocap bridge would) and send it as

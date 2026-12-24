@@ -1,0 +1,51 @@
+# version
+# Betaflight / SITL (SITL) 4.5.3 Dec 23 2026 / 08:51:10 (0e533ba) MSP API: 1.46
+
+# start the command batch
+batch start
+
+# reset configuration to default settings
+defaults nosave
+
+mcu_id 000000000000000100000002
+signature 
+
+# name: viking
+
+# feature
+feature -GPS
+feature -TELEMETRY
+
+# master
+set failsafe_delay = 10
+set failsafe_procedure = GPS-RESCUE
+set craft_name = viking
+
+profile 0
+
+# profile 0
+set d_roll = 30
+set d_min_roll = 20
+
+profile 1
+
+profile 2
+
+profile 3
+
+# restore original profile selection
+profile 0
+
+rateprofile 0
+
+rateprofile 1
+
+rateprofile 2
+
+rateprofile 3
+
+# restore original rateprofile selection
+rateprofile 0
+
+# save configuration
+save

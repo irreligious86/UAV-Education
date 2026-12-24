@@ -283,6 +283,9 @@
             "emb-basics",
             "emb-protocols",
             "comp-raspberry",
+            "comp-resilient-linux",
+            "comp-field-updates",
+            "comp-own-distro",
             "comp-jetson-nano",
             "ap-companion",
             "eng-ci-configs",
@@ -4296,6 +4299,82 @@
             ]
           },
           "url": "m/comp-raspberry.html"
+        },
+        {
+          "id": "comp-resilient-linux",
+          "title": "Resilient onboard Linux: degradation, store-and-forward, read-only root, watchdogs",
+          "level": "L3",
+          "hours": 5,
+          "status": "published",
+          "prerequisites": [
+            "comp-raspberry"
+          ],
+          "objectives": [
+            "draw up a degradation table of the onboard stack and express it in systemd unit dependencies",
+            "send logs and telemetry through a spool on disk that survives a link loss and a power cut",
+            "keep a read-only root with a separate data drive that does not break the boot",
+            "measure the boot time and test the watchdog chain down to the hardware timer"
+          ],
+          "lab": {
+            "title": "A companion that survives failures",
+            "criteria": [
+              "Stopping an optional service leaves the router and the logger running",
+              "The spool count balances after a link loss and a power cut",
+              "Root on the overlay, data on /data, the boot finishes without the stick",
+              "Boot time measured from power-on, a kernel crash ends in a watchdog reboot"
+            ]
+          },
+          "url": "m/comp-resilient-linux.html"
+        },
+        {
+          "id": "comp-field-updates",
+          "title": "Updates in the field: A/B slots, trial boot and rollback without bricking the drone",
+          "level": "L3",
+          "hours": 4,
+          "status": "published",
+          "prerequisites": [
+            "comp-resilient-linux"
+          ],
+          "objectives": [
+            "choose how to update an onboard computer by what a power cut in the middle leaves behind",
+            "build a rollback from three parts: a one-shot trial boot, a watchdog and a health check",
+            "use the Raspberry Pi's autoboot.txt and tryboot and compare RAUC, SWUpdate and Mender"
+          ],
+          "lab": {
+            "title": "Trial boot and rollback on a Raspberry Pi",
+            "criteria": [
+              "The trial boot was seen and reverted with no file edited",
+              "The crashed trial kernel was reset by the watchdog and came back in a normal boot",
+              "The health check refused a trial with a broken stack",
+              "A partition plan for the full A/B layout is written"
+            ]
+          },
+          "url": "m/comp-field-updates.html"
+        },
+        {
+          "id": "comp-own-distro",
+          "title": "Your own onboard distribution: Buildroot, Yocto or a customised Raspberry Pi OS",
+          "level": "L3",
+          "hours": 6,
+          "status": "published",
+          "prerequisites": [
+            "comp-field-updates"
+          ],
+          "objectives": [
+            "choose between Buildroot, Yocto and rpi-image-gen by fleet, variants and maintenance",
+            "build a minimal Raspberry Pi 5 image from a pinned release and keep the configuration in git",
+            "make the root read-only and measure size and boot time against Raspberry Pi OS"
+          ],
+          "lab": {
+            "title": "A minimal image for the Raspberry Pi 5",
+            "criteria": [
+              "The stock Buildroot image booted on the Pi 5, boot time measured from power-on",
+              "The rebuilt image has Python and a read-only root",
+              "The saved defconfig rebuilds the same image from a fresh copy",
+              "The second tool's image booted, the choice is written"
+            ]
+          },
+          "url": "m/comp-own-distro.html"
         },
         {
           "id": "comp-jetson-nano",

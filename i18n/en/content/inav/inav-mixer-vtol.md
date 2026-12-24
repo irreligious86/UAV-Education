@@ -57,7 +57,11 @@ The syntax: `mmix <n> <throttle> <roll> <pitch> <yaw>`, `n` = 0…11 (`MAX_SUPPO
 motor[n] = pitch·P + roll·R − yaw·Y + constrain(throttle command · throttle)
 ```
 
-P, R, Y are `axisPID`, ±500. The signs of the weights per `docs/Mixer.md`: a positive `roll` means the motor speeds up on a roll to the right (so it is on the left); a positive `pitch` means it speeds up when the nose goes down (it is at the rear); a positive `yaw` means it speeds up on a clockwise turn, that is, its prop spins counterclockwise. The minus before yaw in the formula is not a mistake: `rcCommand[YAW]` is the stick with the opposite sign (`fc_core.c:404`). The setting `motor_direction_inverted = ON` flips the sign of the whole yaw column at once (props-out), and the table does not have to be touched.
+P, R, Y are `axisPID`, ±500. The signs of the weights per `docs/Mixer.md`:
+- a positive `roll` means the motor speeds up on a roll to the right (so it is on the left)
+- a positive `pitch` means it speeds up when the nose goes down (it is at the rear)
+- a positive `yaw` means it speeds up on a clockwise turn, that is, its prop spins counterclockwise
+The minus before yaw in the formula is not a mistake: `rcCommand[YAW]` is the stick with the opposite sign (`fc_core.c:404`). The setting `motor_direction_inverted = ON` flips the sign of the whole yaw column at once (props-out), and the table does not have to be touched.
 
 A line from the geometry: for a motor on an arm at azimuth φ clockwise from the nose, with all arms of the same length, `roll = −sin φ` and `pitch = −cos φ`. For Quad X (φ = 45°, 135°, 225°, 315°) that gives ±0.707; the preset scales the table to ±1, because the PIDs compensate for the common factor of an axis, and what matters is the ratios between the motors.
 
@@ -148,7 +152,12 @@ An elevon with weights 50 + 50 reaches its endpoint only with full commands on b
 ### Gimbals and the head tracker
 **A servo gimbal** is two rules with inputs 12 and 13. They are non-zero only with the CAMSTAB mode (id 8) active. Input 12 gives 500 / 90 = 5.56 units per degree of pitch, input 13 gives 2.78 units per degree of roll. For a servo with 11.11 µs/°, 1 : 1 compensation requires a weight of 200 in pitch and 400 in roll; the sign comes from a tilt test.
 
-**A serial gimbal** (since INAV 8, the Walksnail GM protocol): the GIMBAL port function (67108864). The radio channels are set by `gimbal_pan_channel`, `gimbal_tilt_channel`, `gimbal_roll_channel` (0 means none), the sensitivity by `gimbal_sensitivity` (−16…15), the center trim by `gimbal_pan_trim`, `gimbal_tilt_trim`, `gimbal_roll_trim` (±500). The modes: GIMBAL LEVEL TILT (65), GIMBAL LEVEL ROLL (66), GIMBAL CENTER (67), GIMBAL HEADTRACKER (68). The mixer does not control a serial gimbal.
+**A serial gimbal** (since INAV 8, the Walksnail GM protocol): the GIMBAL port function (67108864). The radio channels are set by `gimbal_pan_channel`, `gimbal_tilt_channel`, `gimbal_roll_channel` (0 means none), the sensitivity by `gimbal_sensitivity` (−16…15), the center trim by `gimbal_pan_trim`, `gimbal_tilt_trim`, `gimbal_roll_trim` (±500). The modes:
+- GIMBAL LEVEL TILT (65)
+- GIMBAL LEVEL ROLL (66)
+- GIMBAL CENTER (67)
+- GIMBAL HEADTRACKER (68)
+The mixer does not control a serial gimbal.
 
 **Head tracker**: `headtracker_type` = NONE / SERIAL / MSP, the GIMBAL_HEADTRACKER port function (134217728), the ratios `headtracker_pan_ratio`, `headtracker_tilt_ratio`, `headtracker_roll_ratio` (0…5, default 1). `gimbal_serial_single_uart = ON` shares one UART: TX goes to the gimbal, RX to the tracker. An ordinary servo turret is moved by the tracker through inputs 39–41. The choice and mechanics of gimbals are in payload-gimbal.
 
@@ -176,7 +185,13 @@ What was verified against `mixer_profile.c`:
 
 The automated transition: with `mixer_automated_switch = ON` in the multirotor profile, on RTH, if home is farther than 3 × `nav_fw_loiter_radius` (225 m at the default 7500 cm), the aircraft holds altitude, enables transition mixing for `mixer_switch_trans_timer` × 0.1 s and switches to the airplane profile. With `ON` in the airplane profile, it switches back before the RTH landing; the timer is taken from the current profile. A mandatory condition is that the `MIXER PROFILE 2` mode is assigned to a channel.
 
-The requirements of the documentation: `airmode_type` is not `THROTTLE_THRESHOLD`; a compass for navigation in the multirotor profile; each profile is first flown separately; bench checks without props; the feature is called experimental. Switching to the airplane profile without airspeed is an immediate stall.
+The requirements of the documentation:
+- `airmode_type` is not `THROTTLE_THRESHOLD`
+- a compass for navigation in the multirotor profile
+- each profile is first flown separately
+- bench checks without props
+- the feature is called experimental
+Switching to the airplane profile without airspeed is an immediate stall.
 
 ### A worked example: 4+1
 A quad X plus a pusher motor and an airplane tail. Profile 1 is the airplane, profile 2 is the hover:
@@ -267,6 +282,8 @@ smix 4 4 24 100 0 -1
 smix 5 4 14 -100 20 -1
 ```
 
+**What this block is.** The input data of the task, not something to type into a board: you calculate with it on paper or in Python. A `servo` line is the servo number, `min`, `max`, center and rate in percent (a negative rate reverses it). A `smix` line is the rule number, the servo, the input source, the rate, the speed and a logic condition, where `-1` means the rule always works. Inputs 23 and 24 are the positive and negative halves of roll (that is how the differential is built), input 14 is FLAPERON, and its speed 20 is how fast it moves when switched on. You need the `servos.c` arithmetic from the theory for each case.
+
 `flaperon_throw_offset = 200`. Calculate the steady-state pulses of servos 3 and 4 for five cases: A: roll +300, FLAPERON off; B: roll −300, off; C: roll +300, on; D: roll −300, on; E: roll +400, on. Mark where the `min`/`max` limit applied. How many seconds after FLAPERON is turned on does input 14 reach 200?
 
 ### Step 3. The MATEKF405TE timers
@@ -289,6 +306,8 @@ The table from `src/main/target/MATEKF405TE/target.c` (INAV 9.1.0, lines 28–42
 
     DEF_TIM(TIM3,  CH4,  PB1,  TIM_USE_LED,    0, 0), // 2812LED  D(1,2,5)
 ```
+
+**How to read this table.** It is copied from the INAV source on GitHub; for your own board open `src/main/target/<your board>/target.c` at the tag of your firmware version. Each `DEF_TIM` line is one output pad: the timer, its channel, the processor pin and the use, where `TIM_USE_OUTPUT_AUTO` means a motor or a servo. The comment at the end gives the label on the board (S1, S2…) and its DMA; `DMA NONE` means no DShot on that pad. Outputs with the same timer, for example the four TIM2 lines, form one group: they all become motors or all become servos.
 
 DShot requires DMA: TIM12 and TIM13 do not have it (`timer_def_stm32f4xx.h:71, 74`), and a DShot motor on S9 or S10 will not start: the target is built with `USE_DSHOT_DMAR`, the output initialization returns an error, `status` shows `PWM output init error`, and arming is blocked by the `PWMOUT` flag.
 
@@ -314,6 +333,8 @@ smix 0 1 1 50 0 -1
 smix 1 2 0 50 0 -1
 smix 2 3 0 50 0 -1
 ```
+
+**What this block is.** A config with three deliberate errors, for reading only: do not paste it into a real board, because on that aircraft it gives a stall on the transition. Read it line by line against the correct hover profile from the theory. `mixer_profile 2` opens the hover profile, `set platform_type` is the kind of aircraft this profile flies, the other three `set` lines are the profile switching settings, `mmix 0`–`3` are the four lift motors, `mmix 4` is the pusher motor, and the `smix` lines are the servos in hover. For each line ask what it does in the transition, then write the three errors with their consequences.
 
 First, for the **correct** config from the theory, fill in the table with what motors 0–3, motor 4, servo 1 (with a pitch `axisPID` of +200) and servo 4 output in three states: hover, transition (MIXER TRANSITION active), the airplane profile. Then find three errors in the config above. The owner wanted a 4 s acceleration with the pusher motor at 30 % and separate PIDs in each profile.
 

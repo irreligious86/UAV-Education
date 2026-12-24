@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """nav-vtrn SITL lab: closed loop "camera -> map matching -> GPS_INPUT -> EKF3" on ArduCopter 4.6.3.
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 
 The copter flies in SITL over the SYNTHETIC orthophoto of vtrn_lab.py. A "vision node" renders the nadir
 camera frame from the simulator's true pose (stabilised camera: roll/pitch are not rendered), runs VO at

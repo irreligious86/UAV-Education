@@ -70,7 +70,12 @@ The gains from the configurator (“45”) are multiplied by the scale factors i
 - **Air mode**: PID works at zero throttle as well (`feature AIRMODE` or the AIR MODE mode), with a minimum idle (`motor_idle`; before 2025.12, `dshot_idle_value`); otherwise, the aircraft is uncontrollable in a zero-throttle descent.
 
 ### A worked example: where bounce-back comes from
-The log: after a sharp stick stop in roll, the gyro goes to −18% of the maneuver amplitude. Check in order: (1) are the D filters too low (delay)? `dterm_lpf1_dyn_max_hz` is 150, OK; (2) is there enough D? Moving the Damping slider 1.0 → 1.15 cuts bounce-back 18 → 11%, and the motors are warm; (3) is I-term relax on (`iterm_relax = RP`)? Yes; (4) the mechanics: the spectrum is clean. The result: Damping 1.15, an entry in the decision table. If the motors were running hot, the path would be the opposite: filters/mechanics, not D.
+The log: after a sharp stick stop in roll, the gyro goes to −18% of the maneuver amplitude. Check in order:
+1. are the D filters too low (delay)? `dterm_lpf1_dyn_max_hz` is 150, OK
+2. is there enough D? Moving the Damping slider 1.0 → 1.15 cuts bounce-back 18 → 11%, and the motors are warm
+3. is I-term relax on (`iterm_relax = RP`)? Yes
+4. the mechanics: the spectrum is clean
+The result: Damping 1.15, an entry in the decision table. If the motors were running hot, the path would be the opposite: filters/mechanics, not D.
 
 {{diagram:bf-pid-terms|PID in Betaflight: P and I from the error, D from the gyro (with D max), FF from the derivative of the setpoint; everything adds up to pidSum.}}
 
@@ -121,7 +126,12 @@ The Dynamic Idle page in the betaflight.com documentation (`docs/wiki/guides/cur
 ### thrust_linear: more gain at low throttle
 The formula (`flight/pid.c:338–342`, k = `thrust_linear`/100, `pid_init.c:392`): **output = x · (1 + k · (1 − x)²)**, where x is the throttle plus the PID correction, as a fraction of the motor range. Prop thrust grows roughly as the square of the RPM, so at low throttle 1 % of command hardly changes the thrust, and PID is “weak” there. Linearization raises the slope at zero to 1 + k (1.2 at 20, 1.4 at 40). At x = 1/3 the slope is 1 again, and above 1/3 it is **less** than 1: at 40 it drops to 0.87 at x = 2/3. This follows directly from the derivative 1 + k(1 − x)(1 − 3x).
 
-So that the hover point does not move, the collective throttle is divided in advance by 1 + (k − k²/2)·(1 − t)² (`pid.c:328–335`, `pid_init.c:393`). The compensation is approximate. With a hover at 0.30 and `thrust_linear` = 40 the throttle after compensation is 0.2593, the output 0.3162 (+5.4 %), and the local slope ≈ 1.07 (1.06 for +1 % of correction). The conclusion: on a 5″ that hovers at about 30 %, linearization changes almost nothing. It works in the zone x < 0.2: idle, falls, whoops, ESCs with 48–96 kHz PWM (`f-esc-firmware`). The description of the PID Tuning tab in the betaflight.com documentation (`docs/wiki/app/pid-tuning-tab.mdx`) calls 30–40 % a common value.
+So that the hover point does not move, the collective throttle is divided in advance by 1 + (k − k²/2)·(1 − t)² (`pid.c:328–335`, `pid_init.c:393`). The compensation is approximate. With a hover at 0.30 and `thrust_linear` = 40 the throttle after compensation is 0.2593, the output 0.3162 (+5.4 %), and the local slope ≈ 1.07 (1.06 for +1 % of correction). The conclusion: on a 5″ that hovers at about 30 %, linearization changes almost nothing. It works in the zone x < 0.2:
+- idle
+- falls
+- whoops
+- ESCs with 48–96 kHz PWM (`f-esc-firmware`)
+The description of the PID Tuning tab in the betaflight.com documentation (`docs/wiki/app/pid-tuning-tab.mdx`) calls 30–40 % a common value.
 
 The price: above a third of the range PID authority is slightly reduced, and the low end of the throttle travel feels different. The motor balance analysis in `bf-motor-balance` assumes `thrust_linear` = 0.
 
@@ -245,6 +255,8 @@ set dyn_notch_q = 250
 save
 ```
 
+**Where to type this.** In the CLI tab of Betaflight App (Betaflight Configurator for 4.5), with the flight controller connected by USB and the props off. Before you change anything, type `diff all` and save the answer to a file: it is your way back. Then paste the lines. Each `set` line changes one setting and the CLI answers with the new value; `INVALID NAME` in an answer means a typing error or a firmware version that has no such setting. The first two lines set the second gyro low-pass filter, the next two the second D-term low-pass filter, and the last two the upper limit and the Q of the dynamic notch. `save` writes everything to the board and reboots it.
+
 {{lesson:bf-tuning-method|So that the steps below give a conclusion and not an impression: one variable per flight, a control flight, one maneuver program and a comparison of two logs by a script.}}
 
 ### Step 3. Step-by-step tuning
@@ -265,6 +277,8 @@ set i_yaw = 80
 set d_yaw = 0
 save
 ```
+
+**Where to type this.** In the same CLI tab. These are the stock values of 2025.12, so on a board that still has them the lines change nothing: you need them when the profile already holds someone else's numbers. To see what is there now, type `get p_roll` for one value or `diff` for every setting that differs from the defaults. The values go into the PID profile that is active at that moment.
 
 In 2025.12 `d_roll`/`d_pitch` are the base D and `d_max_roll`/`d_max_pitch` the peak D. On 4.5 the same aircraft is set differently: `d_roll = 40`, `d_min_roll = 30`, `d_pitch = 46`, `d_min_pitch = 34` (there `d_*` is the peak and `d_min_*` the base); do not paste a block from one version into the other.
 
@@ -354,6 +368,8 @@ for warn in (3.50, 3.00):
           f" 3.80 V -> {sag(3.80, 100, warn)*100:.1f} %, 3.30 V -> {sag(3.30, 100, warn)*100:.1f} %")
 print("dyn idle 30 ->", 30 * 100 / 60, "rev/s; DShot lower limit:", round(48 + 0.055 * 1999, 1), "-> 48")
 ```
+
+**How to run it.** Save the block as `throttle_path.py` in a folder of your own, for example `uav-labs`, in a plain-text editor such as VS Code or Notepad++, not Word; open a terminal in that folder and type `python3 throttle_path.py` (on Windows, `py throttle_path.py`). Only Python 3 is needed. The script prints eight lines, and they must match the block below: two for `thrust_linear` = 40 (written as 0.4 in the code), three for the TPA factor at a throttle of 1000, 1500 and 2000, two for the share of the top of the range that `vbat_sag_compensation` cuts at two warning voltages, and one for dynamic idle and the DShot lower limit. For part 2, add your own `print` lines at the end of the file, for example `print(tpa(1750), tpa(1750, rate=80, bp=1250))` for question 2: `rate` is `tpa_rate`, `bp` is `tpa_breakpoint`, and the last argument of `sag` is `vbat_warning_cell_voltage` in volts.
 
 The output (Python 3, an actual run):
 

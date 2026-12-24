@@ -37,7 +37,11 @@ A single node that does everything works only until the first bug in its least r
 
 {{diagram:ros2-graph|The four roles in the node graph: bridge, perception, decision, safeguards.}}
 
-The direction rule: decision subscribes to perception and to the safeguards; the safeguards can stop decision; perception does not know about decision. No non-critical node may sit on the "autopilot status → setpoints" path.
+The direction rule:
+- decision subscribes to perception and to the safeguards
+- the safeguards can stop decision
+- perception does not know about decision
+No non-critical node may sit on the "autopilot status → setpoints" path.
 
 ### Managed nodes (lifecycle)
 An ordinary node starts working as soon as it is launched. A lifecycle node (`rclpy.lifecycle` / `rclcpp_lifecycle`) goes through explicit states: **unconfigured → inactive → active → finalized**, with the transitions `configure`, `activate`, `deactivate`, `cleanup`, `shutdown`, each with its own callback that can return an error. What this gives you on board:
@@ -141,7 +145,13 @@ Whether callbacks run in parallel is decided by **callback groups**. A `Mutually
 Two caveats for Python. First: rclpy threads are ordinary Python threads. Pure Python code holds the GIL, so there is no parallelism; numpy and onnxruntime release the GIL while they compute, and then threads help. Second: for heavy perception a separate process is more reliable. A 402 ms gap does not exceed `COM_OF_LOSS_T` (PX4 1.17/1.18, 1.0 s by default) or `GUID_TIMEOUT` (3 s), but a stall of more than a second while loading a model or collecting garbage already takes PX4 out of Offboard (`ros2-px4`), and ArduPilot stops the vehicle in GUIDED after 3 s.
 
 ### QoS by topic class
-Compatibility is computed with the "requested versus offered" (RxO) model. There is a connection only if for **every** policy the subscriber requests no more than the publisher offers: reliability (BEST_EFFORT < RELIABLE), durability (VOLATILE < TRANSIENT_LOCAL), deadline (the requested one no shorter than the offered one), liveliness (AUTOMATIC < MANUAL_BY_TOPIC) and lease duration. An incompatibility raises no exception: an "incompatible QoS" warning goes to the log, the subscriber stays silent, and both sides get `requested/offered incompatible QoS` events. The basics and the `topic info -v` diagnostics are covered in `ros2-basics`; here we choose the profile by the topic's role.
+Compatibility is computed with the "requested versus offered" (RxO) model. There is a connection only if for **every** policy the subscriber requests no more than the publisher offers:
+- reliability (BEST_EFFORT < RELIABLE)
+- durability (VOLATILE < TRANSIENT_LOCAL)
+- deadline (the requested one no shorter than the offered one)
+- liveliness (AUTOMATIC < MANUAL_BY_TOPIC)
+- lease duration
+An incompatibility raises no exception: an "incompatible QoS" warning goes to the log, the subscriber stays silent, and both sides get `requested/offered incompatible QoS` events. The basics and the `topic info -v` diagnostics are covered in `ros2-basics`; here we choose the profile by the topic's role.
 
 {{lesson:ros2-basics|QoS from scratch: why a RELIABLE subscription to a BEST_EFFORT PX4 publisher is silent and how to see it in `ros2 topic info -v`.}}
 
@@ -219,6 +229,8 @@ Steps 1–3 are plain Python; they were run in the course sandbox and the output
 cd examples/ros2-docker/ws/src/uav_ros2_labs
 python -m pytest -q test/test_watchdog.py
 ```
+**Where to run it.** `examples/ros2-docker` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder. This step needs no ROS, only pytest (`python3 -m pip install pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`); the test file adds the package folder to the import path itself. If your system has no `python` command, type `python3`. `5 passed` means all five tests in the file passed; a failing test prints its name and the line where it failed.
+
 Result in the sandbox (Python 3.13): `5 passed in 0.01s`. Take apart `test_hysteresis_on_flapping_input`. The `targets` input disappeared for 1 s and came back for 0.5 s, and the level is still DEGRADED; after another 0.6 s it is OK. Explain why.
 
 ### Step 2. The QoS matrix of your graph without ROS
@@ -264,6 +276,8 @@ for name, p, s in cases:
     why = compatible(p, s)
     print(f"{'OK ' if not why else 'NO '} {name}" + ("" if not why else "\n      " + "; ".join(why)))
 ```
+
+**How to run it and how to read it.** Save the block as `qos_matrix.py` and run `python3 qos_matrix.py`; it uses only the Python standard library. Each case starts with `OK` (the subscriber will receive the topic) or `NO`, then the topic and who publishes to which subscriber profile. Under a `NO` line, an indented line names the QoS setting that does not match: what the publisher offers and what the subscriber requests.
 
 ```text
 NO  /fmu/out/vehicle_odometry  PX4 -> default sub
@@ -334,6 +348,12 @@ for label, n, groups in [
           f"setpoints skipped {sp:3d}  frames dropped {fr}")
 ```
 
+**How to run it and how to read it.** Save the block as `executor_model.py` and run `python3 executor_model.py`; it also needs only the standard library. One line per executor setup:
+- the longest gap between two setpoints
+- how late the setpoints are at the 99th percentile
+- how many setpoint ticks were skipped
+- how many camera frames the inference callback dropped
+
 ```text
 SingleThreadedExecutor, one default group     max gap 402 ms  p99 late  43 ms  setpoints skipped 115  frames dropped 45
 MultiThreaded(2), one default group           max gap 402 ms  p99 late  43 ms  setpoints skipped 115  frames dropped 45
@@ -352,11 +372,21 @@ In SITL: start a tracking mission (`perception_stub` provides a target), then `k
 Write a systemd unit (or compose with restart) for the companion computer: start after the network, restart on crash, circular bag recording. Reboot the machine/container and confirm that the system came up by itself: without a single manual command, `ros2 node list` shows all four nodes. In its default (SITL) mode the ros2-px4 state machine does not provide this: it leaves WAIT_READY as soon as the position is valid and requests arming a second later. So `decision_node` uses its field mode (`OffboardFSM(field_mode=True)`): it leaves WAIT_READY only on an explicit start (a service call or the pilot's switch) while the vehicle is already armed and never requests arming or landing (tested in `test/test_offboard_fsm_field.py`); check with a test that the autostarted `decision_node` stays in WAIT_READY and sends no arm command on boot or after a restart. On the vehicle, the autostart is tested with props off.
 
 ### Moving to real hardware
-On a companion computer connected to the autopilot, **props removed**, powered from the battery through the standard BEC. (1) Start the system through systemd and run `ros2 topic hz` on the setpoints: 20 ± 1 Hz (course guideline). (2) Load the CPU (`stress-ng --cpu 0 --timeout 60s` or real inference at full resolution) and watch `ros2 topic hz` and `tegrastats`/`htop`: the setpoint rate must not drop below 18 Hz (course guideline: 10 % below nominal). If it drops, the heavy callback has not been moved into its own group or its own process. (3) `kill -9` the perception node: DEGRADED within the `max_age` of the targets input, OK `recover_s` after the restart. (4) Disconnect the bridge cable (UART/Ethernet): FAILSAFE on the companion computer, and in the autopilot log its own timeout: PX4 leaves Offboard after `COM_OF_LOSS_T` (1.0 s), ArduPilot stops after `GUID_TIMEOUT` (3 s) while staying in GUIDED. Stop and investigate if you see any of these: setpoints still going out after FAILSAFE, the autopilot not noticing the loss of the stream, not all four nodes coming up after a reboot. Only after all four checks pass and a SITL run of the same application: a tethered flight or a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger), a geofence set, the offboard-loss action set (PX4 `COM_OBL_RC_ACT` 0 Position or 4 Land; ArduPilot `GUID_TIMEOUT` 3 s); the pilot arms and takes off by hand and holds the mode switch; the explicit start of `decision_node` comes only after takeoff, and its setpoint for this flight is holding the current point (without the `alt` and the square of the ros2-px4 state machine: with them the node climbs 5 m above its start point and flies a 10 m square). Abort: switch to Position/LOITER at any setpoint jump, a mode change nobody commanded, the level going to FAILSAFE or an altitude error above 0.5 m.
+On a companion computer connected to the autopilot, **props removed**, powered from the battery through the standard BEC.
+1. Start the system through systemd and run `ros2 topic hz` on the setpoints: 20 ± 1 Hz (course guideline).
+2. Load the CPU (`stress-ng --cpu 0 --timeout 60s` or real inference at full resolution) and watch `ros2 topic hz` and `tegrastats`/`htop`: the setpoint rate must not drop below 18 Hz (course guideline: 10 % below nominal). If it drops, the heavy callback has not been moved into its own group or its own process.
+3. `kill -9` the perception node: DEGRADED within the `max_age` of the targets input, OK `recover_s` after the restart.
+4. Disconnect the bridge cable (UART/Ethernet): FAILSAFE on the companion computer, and in the autopilot log its own timeout: PX4 leaves Offboard after `COM_OF_LOSS_T` (1.0 s), ArduPilot stops after `GUID_TIMEOUT` (3 s) while staying in GUIDED.
+Stop and investigate if you see any of these: setpoints still going out after FAILSAFE, the autopilot not noticing the loss of the stream, not all four nodes coming up after a reboot. Only after all four checks pass and a SITL run of the same application: a tethered flight or a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger), a geofence set, the offboard-loss action set (PX4 `COM_OBL_RC_ACT` 0 Position or 4 Land; ArduPilot `GUID_TIMEOUT` 3 s); the pilot arms and takes off by hand and holds the mode switch; the explicit start of `decision_node` comes only after takeoff, and its setpoint for this flight is holding the current point (without the `alt` and the square of the ros2-px4 state machine: with them the node climbs 5 m above its start point and flies a 10 m square). Abort: switch to Position/LOITER at any setpoint jump, a mode change nobody commanded, the level going to FAILSAFE or an altitude error above 0.5 m.
 
 Self-check: the lab is done when the watchdog tests pass and your explanation of `test_hysteresis_on_flapping_input` matches the reference below, the four-node skeleton handles both failures in SITL (logs saved): after `kill -9` of perception the level is DEGRADED, the vehicle holds position, and after the node returns the level is OK again after `recover_s`; after the bridge is stopped it is FAILSAFE, decision stops the setpoints and the autopilot log shows its own timeout; after a reboot the system comes up without manual commands; the step 2 script gives no NO lines on your own graph, and on the example it gives exactly four NO lines with the reasons reliability, reliability, durability, deadline; the step 3 model gives 402 / 402 / 50 ms maximum gap, 115 / 115 / 0 skipped ticks and 45 lost frames, and with `threads=1` and different groups, 402 ms again; on hardware the setpoint rate under CPU load is no lower than 18 Hz.
 
-**Reference for the self-check.** After 0.5 s of recovery the level is still DEGRADED, because an input counts as recovered only if it has been fresh continuously for `recover_s` (for example, 1 s), and 0.5 s is less. Typical wrong results: (1) tracking switches on and off several times a second: there is no hysteresis, or `recover_s` is too small; (2) after a reboot the application does not start: the service starts before the network or the serial port appears (`After=`, `BindsTo=`); (3) the mission was aborted when perception crashed: a non-critical node ended up on the "autopilot status → setpoints" path. (4) A MultiThreadedExecutor is in place, but the setpoints still break for the duration of the inference: the callbacks stayed in the node's default group (MutuallyExclusive). (5) After a restart the decision node "does not see" FAILSAFE until the level changes: the level publisher is VOLATILE; you need TRANSIENT_LOCAL on both sides.
+**Reference for the self-check.** After 0.5 s of recovery the level is still DEGRADED, because an input counts as recovered only if it has been fresh continuously for `recover_s` (for example, 1 s), and 0.5 s is less. Typical wrong results:
+1. tracking switches on and off several times a second: there is no hysteresis, or `recover_s` is too small
+2. after a reboot the application does not start: the service starts before the network or the serial port appears (`After=`, `BindsTo=`)
+3. the mission was aborted when perception crashed: a non-critical node ended up on the "autopilot status → setpoints" path.
+4. A MultiThreadedExecutor is in place, but the setpoints still break for the duration of the inference: the callbacks stayed in the node's default group (MutuallyExclusive).
+5. After a restart the decision node "does not see" FAILSAFE until the level changes: the level publisher is VOLATILE; you need TRANSIENT_LOCAL on both sides.
 
 ## diagnostics
 - **Symptom:** when the neural network hangs, the vehicle "hangs" with its setpoints

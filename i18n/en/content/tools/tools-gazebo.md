@@ -125,11 +125,16 @@ def test_takeoff_hold_land():
     assert abs(alts[-1] - 10) < 1.0, f"not holding altitude: {alts[-1]:.1f} m"
     m.set_mode("LAND")
 ```
+**How to run it.** Save the block as `test_scenario.py`: pytest runs every `test_*` function in files whose names start with `test_`. Install `python3 -m pip install pytest pymavlink`. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again. The test does not start the simulator, so start it first, in two terminals with the environment variables from step 1: `gz sim -s -r <your world>.sdf` (`-s` is the server only, with no window, `-r` starts the clock at once), then `sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console`. MAVProxy sends its stream to UDP 14550, the port the test listens on. In a third terminal run `python3 -m pytest -v test_scenario.py`. A pass ends with `1 passed in … s`, and that time is the run time to record; a failure prints the message from the `assert` that stopped it, for example `did not climb`. Before you run it again, wait until the vehicle has landed and disarmed. Run `test_scenario.py` only against SITL: never point the stream of a real flight controller at its port, because it arms and takes off.
+
 Add a second test: a geofence (`FENCE_ENABLE = 1`, 50 m radius) and a flight to a point outside it; the vehicle must take the fence action. Record how long each test takes to run.
 
 Self-check: the lab is done when Iris takes off in Gazebo to 10 m from MAVProxy and the RTF in hover is recorded, your world with the pole loads and the waypoint is moved so the route passes 3 m from the pole, the camera image is visible in ROS 2 and the frame rate from `ros2 topic hz` and the resolution are recorded, both scenario tests pass under pytest headless (takeoff–hold–land: climbs above 9 m and holds 10 ± 1 m; 50 m geofence: the vehicle takes the fence action) and the run time of each is recorded.
 
-**Reference answer for self-check.** Correct result: the test answers pass/fail by itself, without anyone looking at a screen. Typical wrong results: (1) the vehicle "hangs" on the ground and SITL does not see Gazebo: `GZ_SIM_SYSTEM_PLUGIN_PATH` is not set, or SITL was not started with the `JSON` model; (2) the RTF is well below 1: cameras and lidars on a weak machine, or rendering in a window; run the server without a GUI; (3) the bridge is running but there is no image topic in ROS 2: wrong name or type; check against `gz topic -l`.
+**Reference answer for self-check.** Correct result: the test answers pass/fail by itself, without anyone looking at a screen. Typical wrong results:
+1. the vehicle "hangs" on the ground and SITL does not see Gazebo: `GZ_SIM_SYSTEM_PLUGIN_PATH` is not set, or SITL was not started with the `JSON` model
+2. the RTF is well below 1: cameras and lidars on a weak machine, or rendering in a window; run the server without a GUI
+3. the bridge is running but there is no image topic in ROS 2: wrong name or type; check against `gz topic -l`.
 
 ## diagnostics
 - **Symptom:** SITL does not see Gazebo, the vehicle "hangs" on the ground

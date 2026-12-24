@@ -30,7 +30,16 @@ One quadcopter, from a blank flight controller to a logged first hover, in a 17-
 
 ## theory
 ### The vehicle we use
-The example for the whole module: an X quad on 7" props, 1.4 kg, a 6S LiPo of 4000 mAh, an H7 flight controller with a barometer and an SD card, a 4-in-1 ESC running BLHeli32/AM32, an ELRS receiver, a GPS with a compass on a mast, analog video. A 2806.5 motor with a 7×3.5 prop gives about 1200 g of thrust (module f-aero-props), T/W ≈ 4 × 1.2 / 1.4 = 3.4, and the expected hover throttle is `MOT_THST_HOVER` ≈ 1/3.4 ≈ 0.29.
+The example for the whole module:
+- an X quad on 7" props
+- 1.4 kg
+- a 6S LiPo of 4000 mAh
+- an H7 flight controller with a barometer and an SD card
+- a 4-in-1 ESC running BLHeli32/AM32
+- an ELRS receiver
+- a GPS with a compass on a mast
+- analog video
+A 2806.5 motor with a 7×3.5 prop gives about 1200 g of thrust (module f-aero-props), T/W ≈ 4 × 1.2 / 1.4 = 3.4, and the expected hover throttle is `MOT_THST_HOVER` ≈ 1/3.4 ≈ 0.29.
 
 Version: ArduCopter 4.7 (checked against the 4.7.2 source and parameters). Names that differ from 4.6 (the full table is in module ap-intro): `ARMING_SKIPCHK` (before 4.7 it was `ARMING_CHECK`, with the opposite meaning), `RTL_ALT_M` in meters (before 4.7 it was `RTL_ALT` in centimeters), `PSC_D_ACC_P/I` (before 4.7 they were `PSC_ACCZ_P/I`, with values 10 times larger). The SITL outputs in the practice section were captured on Copter-4.6.3 and are left unedited.
 
@@ -152,6 +161,8 @@ sim_vehicle.py -v ArduCopter -f X --console --map -w
 # without MAVProxy, for your own script: sim_vehicle.py -v ArduCopter -f X -w --no-mavproxy  -> tcp:127.0.0.1:5760
 ```
 
+**How to start it and where to type.** Install the simulator as in `ap-sitl`, then type the first line in a Linux terminal (Ubuntu or WSL); the lines that start with `#` are notes. The first start builds the simulator, which takes several minutes. Then a console window and a map open, and the terminal shows the MAVProxy prompt with the flight mode, for example `STABILIZE>`. That prompt is where you do this whole section: `param show NAME` prints a parameter, `param set NAME VALUE` changes it, and `reboot` restarts the simulated board when a parameter asks for a reboot. `-w` resets all parameters to the defaults, so leave it out next time if you want to keep your settings. The grey blocks from step 1 on are the printout of the author's script, which is not part of the lesson. You do not type them: do the step yourself and compare your numbers with them.
+
 All outputs below come from a pymavlink script run (the commands are the same ones the Mission Planner buttons send) against SITL built from tag Copter-4.6.3: the `./waf copter` build took 12 min 24 s on 2 cores. In 4.7.2 only `RTL_ALT` (now `RTL_ALT_M`, meters) and `ARMING_CHECK` (now `ARMING_SKIPCHK`) are named differently, and the full list has a different number of parameters.
 
 ### Step 1. Firmware and backup
@@ -165,6 +176,8 @@ params received: 1397 of 1397
   BATT_MONITOR = 4       BATT_VOLT_MULT = 10.1 BATT_AMP_PERVLT = 17
   FS_THR_ENABLE = 1      FS_THR_VALUE = 975    BATT_FS_LOW_ACT = 0
 ```
+
+**How to read it and how to repeat it.** `1397 of 1397` means that the whole list arrived, so the saved file is complete. Below it are the starting values that the later steps change. At the MAVProxy prompt type `param save 00_defaults.param`: the file appears in the folder where you started the simulator. Then check a few lines, for example `param show BATT_FS_LOW_ACT`, and compare them with the block.
 
 `BATT_FS_LOW_ACT = 0` by default: a low battery only produces a warning. Write that down; we fix it at step 12.
 
@@ -182,6 +195,8 @@ The port: `SERIALn_PROTOCOL = 23` (RCIN); leave the baud rate alone, the firmwar
   after reboot SERIAL2_PROTOCOL = 23   RC_PROTOCOLS = 512   RC_OPTIONS = 8736
 ```
 
+**How to read it and how to repeat it.** `set X = N` is what the script changed; the second line shows that the values survived a reboot. By hand it is `param set SERIAL2_PROTOCOL 23` and the same for the other three, then `reboot`, then `param show SERIAL2_PROTOCOL`, `param show RC_PROTOCOLS` and `param show RC_OPTIONS`.
+
 SITL feeds RC through its own channel, so after the check put back `RC_PROTOCOLS = 1`, `SERIAL2_PROTOCOL = 2`. Bind and the link check are hardware only (link-elrs).
 
 ### Step 5. Channels and radio calibration
@@ -196,10 +211,17 @@ In SITL the channels are already calibrated (`RC1..8_MIN/MAX` = 1000/2000 in the
   after reboot MOT_PWM_TYPE = 6
 ```
 
+**How to read it and how to repeat it.** Type `param set MOT_PWM_TYPE 6` and `param set SERVO_DSHOT_ESC 1`, then `reboot`, then `param show MOT_PWM_TYPE`: the answer must be 6. The middle line is not a mistake of yours: the simulator has no ESCs, so its firmware is built without the `SERVO_BLH_*` parameters.
+
 The outputs of one timer group must be of one type: DShot and PWM do not mix within a group.
 
 ### Step 7. Motor order: Motor Test
-The Motor Test letters go clockwise from the first motor to the right of the nose, not by output number. For Quad X the motor numbers are: 1 front right (CCW), 2 rear left (CCW), 3 front left (CW), 4 rear right (CW). A 10 % test for 2 s (`MAV_CMD_DO_MOTOR_TEST`; MAVProxy `motortest 1 0 10 2`):
+The Motor Test letters go clockwise from the first motor to the right of the nose, not by output number. For Quad X the motor numbers are:
+- 1 front right (CCW)
+- 2 rear left (CCW)
+- 3 front left (CW)
+- 4 rear right (CW)
+A 10 % test for 2 s (`MAV_CMD_DO_MOTOR_TEST`; MAVProxy `motortest 1 0 10 2`):
 
 ```text
   idle SERVO1-4 = [1000, 1000, 1000, 1000]
@@ -209,6 +231,8 @@ The Motor Test letters go clockwise from the first motor to the right of the nos
   seq 4 (D): ack 0, SERVO1-4 = [1000, 1000, 1100, 1000] -> output [3]
 ```
 
+**How to read it and how to repeat it.** `idle` is the pulse on outputs 1–4 before the test, in microseconds: 1000 means stopped. In each `seq` line the letter is the Motor Test button, `ack 0` means that the autopilot accepted the command, and the output that shows 1100 is the one that was driven. In `motortest 1 0 10 2` the numbers are the place in the circle (1 is A), the type (0 is percent), 10 percent and 2 seconds; repeat it with 2, 3 and 4 in the first place. In the simulator nothing spins. On a real aircraft the same command does spin a motor, so do it only with the props off.
+
 A → output 1, B → 4, C → 2, D → 3: around the circle front right → rear right → rear left → front left. 10 % throttle = 1000 + 0.10 × 1000 = 1100 µs. Write down the table "button → output → position → direction": on hardware you fill it in by eye. The same outputs are visible in Mission Planner on the SETUP → Mandatory Hardware → Servo Output screen: for each output it shows the function (`SERVOn_FUNCTION`), Min/Trim/Max, Reverse, and a live bar of the current pulse. "A motor is in the wrong position" is resolved here: you move function 33–36 (Motor1–4) to the right output, you do not change the letter in Motor Test. The check is a repeat Motor Test that gives the same table A→1, B→4, C→2, D→3.
 
 ### Step 8. Idle speed: MOT_SPIN_ARM and MOT_SPIN_MIN
@@ -217,6 +241,8 @@ Armed in Stabilize with the throttle at zero:
 ```text
   armed=True, throttle stick low: SERVO1-4 = [1100, 1100, 1100, 1100]
 ```
+
+**How to read it and how to repeat it.** The line says that the copter is armed, the throttle stick is at the bottom, and all four outputs already give 1100 µs: this is the idle speed. In the simulator type `mode stabilize`, `rc 3 1000` (channel 3 is the throttle, 1000 is the bottom), `arm throttle` and then `status SERVO_OUTPUT_RAW`: the fields `servo1_raw` to `servo4_raw` are the same four numbers. Do it within about 10 seconds, because with the throttle at the bottom the copter then disarms by itself; `disarm` does it at once.
 
 That is `MOT_PWM_MIN` + `MOT_SPIN_ARM` × (2000 − 1000) = 1000 + 0.10 × 1000. The real values are found on the bench from the point where the motors start to spin (see the hardware section). ESC calibration does not exist in SITL.
 
@@ -233,6 +259,8 @@ SITL models a 3DR Power Brick sensor: V_pin = V / 10.1, I_pin = I / 17. So a wro
   current in hover: PERVLT 17 -> 28.10 A, 20 -> 33.09 A, back to 17 -> 28.10 A
 ```
 
+**How to read it and how to repeat it.** `SIM_BATT_VOLTAGE` is the true voltage of the simulated battery and plays the part of your multimeter. The first line is a correct reading. In the second the multiplier was spoiled on purpose, and the new one is computed as old multiplier × true voltage / shown voltage. The third line is the check, and the fourth shows the same dependence for current. To repeat it, type `mode guided`, `arm throttle` and `takeoff 10`, then `param set BATT_VOLT_MULT 11.0`; `status SYS_STATUS` shows the voltage as `voltage_battery` in millivolts. At the end set `BATT_VOLT_MULT` back to 10.1 and land with `mode rtl`: the next step is done on the ground.
+
 The voltage and current readings are directly proportional to the multiplier (33.09 / 28.10 = 1.178 ≈ 20/17), and the formula from the theory holds to the third digit. Write down the reference (here `SIM_BATT_VOLTAGE`), the reading, the calculation and the check.
 
 ### Step 11. Modes and arming
@@ -245,6 +273,8 @@ FS_THR_VALUE=1000:  ['Arm: Check FS_THR_VALUE']
 throttle 950:       ['Arm: Throttle below failsafe', 'Arm: Radio failsafe on',
                      'PreArm: Throttle below failsafe', 'PreArm: Radio failsafe on']
 ```
+
+**How to read it and how to repeat it.** On the left is what was changed before the attempt, in the brackets are the messages of the autopilot; `40 s idle` means that nobody tried to arm and the message came by itself. You see the same messages in the MAVProxy console. All of this is on the ground and disarmed: change a parameter with `param set`, set the throttle with `rc 3 1000` or `rc 3 950`, then type `arm throttle` and read the refusal. A refusal is the result you want here.
 
 The first line is a final check that does not run in the background; the second is the same parameter check at arming and in the background once every 30 s; the third is two causes at once, and neither goes away while the throttle is below `FS_THR_VALUE`. After the run put back `FS_THR_VALUE = 975`, `RC5_OPTION = 0`.
 
@@ -263,6 +293,8 @@ The output was captured on Copter-4.6.3; in 4.7.2 `RTL_ALT = 1500` (cm) is calle
   disarmed after 29 s more
 ```
 
+**How to read it and how to repeat it.** Each `==` line opens one test. In the first the simulated receiver goes silent while the copter hovers in Loiter: 1.7 s later the mode is RTL by itself, 8 s later the copter is climbing to the return altitude, and `Radio Failsafe Cleared` comes when the signal is back. In the simulator take off with `mode guided`, `arm throttle` and `takeoff 10`, then move the copter some 20 m away from the start (right button on the map, `Fly To`, altitude 10), because straight above home RTL does not climb and goes down at once. When it is there, type `rc 3 1500` (stick in the centre) and `mode loiter`. The loss is `param set SIM_RC_FAIL 1`, and `param set SIM_RC_FAIL 0` brings the signal back; the mode stays RTL until you choose another one. The second test needs a new takeoff. In it the battery voltage drops below `BATT_LOW_VOLT`; you lower it with `param set SIM_BATT_VOLTAGE 10.8`. After the landing type `param set SIM_BATT_VOLTAGE 12.6` and then `reboot`: until you do, the battery failsafe stays on and the copter refuses to arm in the next steps. Set the parameters named at the start of this step before you take off.
+
 On the ground the same `SIM_RC_FAIL = 1` produced "Radio Failsafe - Disarming": an armed vehicle on the ground disarms immediately on RC loss, and that is what you verify on the bench. The full failure matrix is in module ap-safety-fs.
 
 ### Step 13. OSD
@@ -279,6 +311,8 @@ SITL has a GPS from the start (`GPS1_TYPE = 1`): wait for "EKF3 IMU0 is using GP
   MOT_THST_HOVER after flight = 0.429
 ```
 
+**How to read it and how to repeat it.** Each line is one mode of the same flight. `SERVO1-4` are the pulses to the four motors: when they are nearly equal, the copter is balanced. `6.7 -> 6.7 m` is the altitude at the start and at the end of 20 s, and `MOT_THST_HOVER` is the share of full thrust that holds the hover. In the simulator type `mode stabilize`, `rc 3 1000`, `arm throttle`, then raise the throttle in small steps with `rc 3 1300`, `rc 3 1400` and so on until the copter lifts off. At a few metres type `mode althold` and `rc 3 1500` (stick in the centre: hold the altitude), then `mode loiter`. `param show MOT_THST_HOVER` prints the learned value.
+
 In AltHold the altitude did not move by even 0.1 m, and `MOT_THST_HOVER` is learned automatically (`MOT_HOVER_LEARN = 2`): 0.39 → 0.361 in Loiter and 0.429 by the end of the flight on a battery sagged to 10.8 V. Checking the formula: at 0.361 and `MOT_THST_EXPO` 0.65, r = 0.523, the output is 0.15 + 0.8 × 0.523 = 0.569, PWM ≈ 1569 µs against 1590 in the log; the difference comes from voltage compensation (`MOT_BAT_VOLT_MAX` = 12.8 in SITL) and the position-hold corrections. The first attempt of this run crashed: the throttle override timed out after 3 s, and in AltHold "throttle at zero" means descending at the maximum rate, hence "SIM Hit ground at 2.49 m/s".
 
 ### Step 16. First tune
@@ -293,6 +327,8 @@ events:
     151.9 s  ERR Subsys=5 ECode=0      167.8 s  ERR Subsys=6 ECode=1
     167.8 s  MODE RTL (reason 4)
 ```
+
+**How to read it and how to repeat it.** This is a summary of the flight log. `VIBE p95` is the vibration that 95 % of the samples stay below (zero, because a simulator does not shake), and `clip total` counts accelerometer overloads. The events carry the time in seconds since boot: `ECode=1` means that a failsafe started, `ECode=0` that it ended, and `MODE RTL` is the reaction to it. Your log is a `.BIN` file in the `logs` folder, inside the folder where you started the simulator. From the course repository run `python3 examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab failsafe` with the path to your file, or open the file in Mission Planner → DataFlash Logs → Review a Log.
 
 ERR Subsys 5 is radio, 6 is battery; MODE reasons 3 and 4 are RADIO_FAILSAFE and BATTERY_FAILSAFE. The course checker `check_lab_log.py --lab failsafe` on this log: PASS (reaction 0.0 s). `--lab hover` returned FAIL on battery sag (13.72 → 10.80 V), which we caused ourselves in steps 10 and 12, so record a separate clean log for the hover check (`--lab hover`). The second `.param` after setup and its comparison with the first one (Mission Planner → Compare Params or a `diff` of the two files) is ArduPilot's "diff all".
 

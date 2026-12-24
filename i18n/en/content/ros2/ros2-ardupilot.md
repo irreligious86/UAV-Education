@@ -85,7 +85,14 @@ ArduCopter arms only in a mode that allows arming (GUIDED does) and only after t
 ### MAVROS
 MAVROS is a node that holds the MAVLink connection and dispatches it to plugins: `/mavros/state` (connection, armed, mode), `/mavros/local_position/pose`, `/mavros/setpoint_position/local`, `/mavros/setpoint_velocity/cmd_vel`, the services `/mavros/cmd/arming`, `/mavros/set_mode`, `/mavros/cmd/takeoff`, `/mavros/mission/push`, parameters, geofences, and full access to any MAVLink message through `mavros_msgs/Mavlink`. It also converts ENU ↔ NED. Launch: `ros2 launch mavros apm.launch fcu_url:=udp://:14550@` (a connection to SITL or to a router on the companion computer).
 
-When MAVROS is better than AP_DDS: you need functionality that AP_DDS does not have (missions, parameters, camera, arbitrary MAVLink messages); the fleet is mixed (one codebase for ArduPilot and PX4 over MAVLink); the firmware has no DDS. When AP_DDS is better: fewer layers and less latency, standard ROS types, no MAVLink traffic on the companion computer for the ROS part.
+When MAVROS is better than AP_DDS:
+- you need functionality that AP_DDS does not have (missions, parameters, camera, arbitrary MAVLink messages)
+- the fleet is mixed (one codebase for ArduPilot and PX4 over MAVLink)
+- the firmware has no DDS
+When AP_DDS is better:
+- fewer layers and less latency
+- standard ROS types
+- no MAVLink traffic on the companion computer for the ROS part
 
 ### Comparing the routes
 | | PX4 uXRCE-DDS | ArduPilot AP_DDS | MAVROS |
@@ -127,6 +134,8 @@ strings build/sitl/bin/arducopter | grep -c "rt/ap/"      # stock 4.7.2 SITL bui
 # param audit of the same SITL (companion_lab.py from ap-companion):
 # DDS_ENABLE        = None
 ```
+
+**Where to run it.** In your ArduPilot checkout after the SITL build from `ap-sitl`. `strings` prints every piece of readable text inside a program file (on Ubuntu it comes with `binutils`), and `grep -c "rt/ap/"` counts the lines that contain a DDS topic name.
 
 Zero strings and a missing parameter mean a build without `--enable-DDS`. In a DDS build `strings` finds the names from `AP_DDS_Topic_Table.h` (`rt/ap/pose/filtered` and others), and `DDS_ENABLE` equals 1 without any setup.
 
@@ -185,6 +194,8 @@ for hdg in (0, 90):
 print("cmd_vel frame 'odom' ->", cmd_vel_in("odom", (1, 0, 0), 0, 0))
 ```
 
+**How to run it and how to read it.** Save the block as `ap_dds_frames.py` and run `python3 ap_dds_frames.py`; it uses only the standard library. Each group starts with the case in words, then shows what AP_DDS would publish or command for it, with the frame named at the start of the line.
+
 ```text
 pose: vehicle 10 m north, 5 m east, 20 m up, heading north (NED yaw 0)
   /ap/pose/filtered position ENU = (5, 10, 20), ENU yaw = 90.0 deg
@@ -235,6 +246,8 @@ The course's Docker variant is `examples/ros2-docker` (`docker compose --profile
 ### Step 5. A square through AP_DDS (not run here)
 `ros2 launch uav_ros2_labs ap_square.launch.py`. Compare the state machine transitions in the log with the modes in Mission Planner/QGC. Plot the trajectory from `/tmp/ap_flight.csv`. Stop the node in the middle of the square and measure in the ArduPilot log how long it takes the vehicle to stop; compare that with `GUID_TIMEOUT`.
 
+**If you use the course container.** `examples/ros2-docker` runs this step too: `docker compose --profile ardupilot up` in that folder starts ArduPilot SITL with DDS and the agent, and `docker compose run --rm ros bash` in a second terminal gives the shell for `ros2 launch`. `/tmp/ap_flight.csv` stays inside the container, so copy it out with `cp /tmp/ap_flight.csv /bags/` before you leave the shell; it lands in `examples/ros2-docker/bags`.
+
 ### Step 6. The same square through MAVROS (not run here)
 Write a wrapper `mavros_square.py` (the same state machine): `/mavros/state` → armed/mode, `/mavros/local_position/pose` → position, `/mavros/setpoint_position/local` → setpoints, the services `cmd/arming`, `set_mode` (custom_mode "GUIDED"), `cmd/takeoff`. Confirm that you did not have to touch the state machine tests.
 
@@ -253,7 +266,12 @@ Per the AP_DDS 4.7.2 README (the Pixhawk 6X section), DDS over a UART: firmware 
 
 Self-check: the lab is done when **(doable without ROS)** in step 1 you have determined whether your build has AP_DDS (`strings … | grep -c "rt/ap/"` > 0 and `DDS_ENABLE` = 1: it does; 0 and "no such parameter": it does not); the step 2 script gives exactly: ENU pose (5, 10, 20), headings 90.0° and 0.0°, NED velocity (2, 1, −0.5) with a yaw rate of −0.3, for `base_link` at headings 0° and 90°, (0, 1, 0) and (−1, 0, 0), and None for `odom`; the step 3 calculation gives 3 "exiting" messages and 1.5–2 s to detect that the agent is gone. **(With ROS 2 Humble and a DDS build)** the square has been flown through AP_DDS: the trajectory from `/tmp/ap_flight.csv` is a square with corners within a couple of meters of the target points, and the state machine transitions match the modes in the ground station; the time from the last setpoint to the start of braking in the ArduPilot log is `GUID_TIMEOUT` (3 s) ± 0.5 s, as in the ap-companion measurement (3.2–3.3 s); the MAVROS wrapper passes the same state machine tests without changing them; the comparison table is filled with the median and maximum latency over 20+ setpoints and the CPU load for AP_DDS and MAVROS. On hardware, the three criteria from the previous subsection.
 
-**Reference for the self-check.** The correct result: one state machine and one set of tests, two wrappers, and the only differences are in the frames and units of the topics; the step 2 script prints exactly the output above. Typical wrong results: (1) the vehicle flies "east instead of north": a setpoint in ENU was sent as NED (or the other way round), or the wrong `frame_id`; (2) a sideways command in `base_link` goes right instead of left: that is how the 4.7.2 code behaves (y is not inverted), not a bug in the node; switch to `map`; (3) `cmd_vel` setpoints are ignored on the ground: takeoff in GUIDED was not done, or the vehicle is not armed; (4) the GCS shows three "DDS: No ping response, exiting" messages and you decided that DDS is broken: that is the boot race, and the client will connect by itself; (5) for MAVROS you had to change the state machine tests: logic has leaked from the state machine into the wrapper.
+**Reference for the self-check.** The correct result: one state machine and one set of tests, two wrappers, and the only differences are in the frames and units of the topics; the step 2 script prints exactly the output above. Typical wrong results:
+1. the vehicle flies "east instead of north": a setpoint in ENU was sent as NED (or the other way round), or the wrong `frame_id`
+2. a sideways command in `base_link` goes right instead of left: that is how the 4.7.2 code behaves (y is not inverted), not a bug in the node; switch to `map`
+3. `cmd_vel` setpoints are ignored on the ground: takeoff in GUIDED was not done, or the vehicle is not armed
+4. the GCS shows three "DDS: No ping response, exiting" messages and you decided that DDS is broken: that is the boot race, and the client will connect by itself
+5. for MAVROS you had to change the state machine tests: logic has leaked from the state machine into the wrapper.
 
 ## diagnostics
 - **Symptom:** there are no `/ap/*` topics

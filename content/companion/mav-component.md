@@ -19,7 +19,7 @@ related:
 next:
   - mav-sdk
 source: i18n/en/content/companion/mav-component.md
-source_hash: 1dfeda6b152c
+source_hash: f0323ea652e3
 ---
 
 ## summary
@@ -45,10 +45,20 @@ ArduPilot: `RNGFND1_TYPE = 10` (MAVLink), `RNGFND1_ORIENT = 25` (вниз), `RNG
 - `VISION_POSITION_ESTIMATE` (102), `VISION_SPEED_ESTIMATE` (103), `ODOMETRY` (331): поза/скорость от VIO или motion capture → EKF ArduPilot как ExternalNav (`EK3_SRC1_POSXY = 6`), PX4 — как vision (`EKF2_EV_CTRL`). Здесь важно время (`usec` метки, TIMESYNC) и системы координат (FRD/NED против FLU/ENU — модуль math-linalg-rot).
 
 ### Отладочные сообщения
-Чтобы вывести своё значение в GCS и в лог без своего диалекта: `NAMED_VALUE_FLOAT` (251) — имя до 10 символов и float; `NAMED_VALUE_INT` (252); `DEBUG_VECT` (250) — имя и три float. Mission Planner показывает их в Quick tab/графиках, ArduPilot пишет полученные `NAMED_VALUE_FLOAT` в лог (`NVAL`), PX4 — в ulog топиками debug. Для постоянной интеграции — свой диалект (модуль mav-protocol) или `TUNNEL` (385).
+Чтобы вывести своё значение в GCS и в лог без своего диалекта:
+- `NAMED_VALUE_FLOAT` (251) — имя до 10 символов и float
+- `NAMED_VALUE_INT` (252)
+- `DEBUG_VECT` (250) — имя и три float
+Mission Planner показывает их в Quick tab/графиках, ArduPilot пишет полученные `NAMED_VALUE_FLOAT` в лог (`NVAL`), PX4 — в ulog топиками debug. Для постоянной интеграции — свой диалект (модуль mav-protocol) или `TUNNEL` (385).
 
 ### Реализация на Python
-`examples/mavlink/virtual_rangefinder.py` — компонент целиком: свой compid (`MAV_COMP_ID_PERIPHERAL`), heartbeat, чтение `GLOBAL_POSITION_INT` для имитации измерения, публикация `DISTANCE_SENSOR` на заданной частоте, ограничение диапазона. Структура (опрос, отправка с фиксированной частотой, heartbeat отдельно) одинакова для любого датчика: замените `measurement_cm()` на чтение реального лидара по UART/I2C — и это рабочий драйвер.
+`examples/mavlink/virtual_rangefinder.py` — компонент целиком:
+- свой compid (`MAV_COMP_ID_PERIPHERAL`)
+- heartbeat
+- чтение `GLOBAL_POSITION_INT` для имитации измерения
+- публикация `DISTANCE_SENSOR` на заданной частоте
+- ограничение диапазона
+Структура (опрос, отправка с фиксированной частотой, heartbeat отдельно) одинакова для любого датчика: замените `measurement_cm()` на чтение реального лидара по UART/I2C — и это рабочий драйвер.
 
 ### Реализация на ESP32 (C)
 На микроконтроллере используют сгенерированную C-библиотеку (header-only `c_library_v2` или свою из mavgen):
@@ -71,7 +81,11 @@ static void send_distance(uart_port_t uart, uint16_t dist_cm) {
 Приём — побайтно через `mavlink_parse_char(chan, byte, &msg, &status)` в задаче, читающей UART. Отдельная задача FreeRTOS шлёт heartbeat раз в секунду; отправка из нескольких задач — под мьютексом, иначе кадры перемешаются в UART. Подробности по ESP-IDF и UART — модуль comp-esp32.
 
 ### Тестирование компонента
-Компонент тестируется на трёх уровнях: (1) юнит — функция измерения/упаковки (`test_component.py`, ограничение диапазона); (2) интеграция с фейковым аппаратом — сообщение дошло с правильными compid и ориентацией; (3) SITL — автопилот действительно использует данные (`RFND.Dist` в логе совпадает с тем, что слали, `RNGFND1` в статусе healthy). Только третий уровень доказывает, что параметры автопилота и сообщение согласованы.
+Компонент тестируется на трёх уровнях:
+1. юнит — функция измерения/упаковки (`test_component.py`, ограничение диапазона)
+2. интеграция с фейковым аппаратом — сообщение дошло с правильными compid и ориентацией
+3. SITL — автопилот действительно использует данные (`RFND.Dist` в логе совпадает с тем, что слали, `RNGFND1` в статусе healthy).
+Только третий уровень доказывает, что параметры автопилота и сообщение согласованы.
 
 {{diagram:mav-component-seq|Минимум «правильного» компонента: HEARTBEAT со своим compid, данные датчика, параметры по запросу и ответ на каждую команду.}}
 
@@ -97,10 +111,12 @@ static void send_distance(uart_port_t uart, uint16_t dist_cm) {
 cd examples/mavlink
 python -m pytest -q tests/test_component.py
 ```
+**Что нужно.** `examples/mavlink` — папка репозитория курса (`git clone https://github.com/irreligious86/UAV-Education.git`). Один раз поставьте pymavlink и pytest (`python3 -m pip install pymavlink pytest`, в виртуальном окружении, если pip отвечает `externally-managed-environment`, как в `tools-overview`) и набирайте `python3` там, где в блоке `python`. `2 passed` значит, что прошли оба теста файла.
+
 Прочитайте, что проверяют тесты: compid отправителя, ориентация, диапазон значений.
 
 ### Шаг 2. ArduPilot SITL принимает дальномер
-Запустите SITL (модуль ap-sitl), задайте `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (на 4.6 и раньше — `RNGFND1_MAX_CM = 4000`), перезагрузите. Запустите `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (скрипт слушает отдельный выход SITL/роутера `--out=udp:127.0.0.1:14551` и отвечает на адрес, с которого пришёл поток). Взлетите на 10 м: в Mission Planner `rangefinder1` показывает ~10 м минус «рельеф», в логе — `RFND`. Остановите скрипт — через несколько сотен миллисекунд автопилот должен перестать считать дальномер здоровым.
+Запустите SITL (модуль ap-sitl), задайте `RNGFND1_TYPE = 10`, `RNGFND1_ORIENT = 25`, `RNGFND1_MAX = 40` (на 4.6 и раньше — `RNGFND1_MAX_CM = 4000`), перезагрузите. Запустите `virtual_rangefinder.py --master udpin:0.0.0.0:14551` (скрипт слушает отдельный выход SITL/роутера `--out=udp:127.0.0.1:14551` и отвечает на адрес, с которого пришёл поток; с `sim_vehicle.py` добавьте `--out=udp:127.0.0.1:14551` в его командную строку или наберите `output add 127.0.0.1:14551` в консоли MAVProxy у запущенного SITL). Взлетите на 10 м: в Mission Planner `rangefinder1` показывает ~10 м минус «рельеф», в логе — `RFND`. Остановите скрипт — через несколько сотен миллисекунд автопилот должен перестать считать дальномер здоровым.
 
 ### Шаг 3. Параметр компонента
 Добавьте компоненту параметр `RF_OFFSET_CM` (смещение установки): ответы на `PARAM_REQUEST_LIST`/`READ`/`SET` для своего compid, хранение в JSON-файле. Проверьте, что QGC видит его в группе компонента и что изменение из QGC сразу меняет `DISTANCE_SENSOR`. Учтите: по определению MAVLink `MAV_COMP_ID_PERIPHERAL` (158) — для устройств без протокола параметров; когда у компонента появились параметры, дайте ему другой свободный compid (например, `MAV_COMP_ID_USER1`… или `MAV_COMP_ID_ONBOARD_COMPUTER2` (192) на companion).

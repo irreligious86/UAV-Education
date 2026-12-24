@@ -100,6 +100,8 @@ Procedure:
 
 How to check: the ground station connected over UDP and downloaded the parameters in about the t from step 4; in `RADIO_STATUS` the `txbuf` field does not sit at zero. The `rssi` field here is LQ × 2.55 (ELRS 4.1.0 source, `SerialMavlink.cpp`), and `remrssi` is the RSSI of the receiver's antenna 1 in dBm with the minus sign dropped (85 = −85 dBm); the SiK formula "dBm ≈ RSSI / 1.9 − 127" does not apply to ELRS. The Backpack transmits in 2.4 GHz next to the control link; at races, forwarding is turned off.
 
+{{fw:px4}}
+
 ### A PX4 flight controller port for a telemetry radio
 PX4 1.18 (checked against `mavlink/module.yaml` and `Tools/serial/generate_config.py` v1.18.0). A SiK radio goes on TELEM1: that is the port of MAVLink instance 0, and it is enabled by default.
 
@@ -112,6 +114,8 @@ PX4 1.18 (checked against `mavlink/module.yaml` and `Tools/serial/generate_confi
 | `MAV_0_MODE` | 0 Normal | the set of streams | a narrow link (LoRa, ELRS at a low packet rate): 13 Low Bandwidth (since 1.16) or 7 Minimal |
 
 All five are read when MAVLink starts: reboot after a change. Check: in the MAVLink Console, `mavlink status` for the instance on the right device shows `tx rate max` equal to `MAV_0_RATE` (or baud / 20 with 0), `tx` no higher than that, `type: RADIO Link` (the radio sends `RADIO_STATUS`; otherwise `MAV_0_RADIO_CTL` is useless), and `txbuf` not sitting at zero. Port numbers on a specific board and the second MAVLink instance are in `px4-hardware-peripherals`.
+
+{{/fw}}
 
 ### How to choose
 | Job | Link |
@@ -166,6 +170,8 @@ while time.time() - t0 < 30:
         print(f"rssi {msg.rssi} rem {msg.remrssi} noise {msg.noise} buffer free {msg.txbuf}%")
 print(f"{nbytes / 30 / 1024:.1f} KB/s down")
 ```
+**How to run it and how to read it.** This is a small Python program that listens to the telemetry radio for 30 seconds. Save the block as `link_load.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word). It needs Python 3 and two libraries, pymavlink and pyserial (pymavlink does not install the serial-port library by itself): `python3 -m pip install pymavlink pyserial` (on Windows, `py -m pip install pymavlink pyserial`); if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. Plug the ground radio into USB with its antenna on, and have the flight controller sending telemetry through the other radio, as in step 2 (props off if the aircraft runs from its battery). `/dev/ttyUSB0` is the radio's serial port on Linux; put your own port there (on Windows a name like `COM5` from Device Manager), and 57600 is the usual serial speed of a SiK radio. If Linux answers `Permission denied`, add yourself to the `dialout` group with `sudo usermod -aG dialout $USER` and log in again. Run `python3 link_load.py` (on Windows, `py link_load.py`). The program waits for the first heartbeat, then counts the bytes of every message it receives. Each time a `RADIO_STATUS` message arrives it prints one line: `rssi` and `rem` are the signal levels at the local and the remote radio and `noise` is the local noise, all in the radio's own units from step 2, and `buffer free` is the free space of the transmit buffer in percent. After 30 s the last line gives the average incoming stream in KB/s. If nothing is printed at all, the program is still waiting for a heartbeat: check the port name and that the radios are linked.
+
 Compare the stream with the throughput of your `AIR_SPEED`. Download the parameters: how does the free space in `txbuf` drop?
 
 Self-check: the lab is done when the radio pair is set up with a unique `NETID` and a frequency range per your country's rules (`ATI5` and `RTI5` match in `AIR_SPEED`, `NETID`, `ECC`, `MIN/MAX_FREQ`, `NUM_CHANNELS`). `RADIO_STATUS` must be read and converted to dBm (RSSI / 1.9 − 127) and to fade margin ((RSSI − noise) / 2), and RSSI on both sides at 1 m must be above ~190 (the course guideline). The distance test must be done at two `AIR_SPEED` values and compared with the model, and the measured stream in KB/s must be written next to the air link throughput.

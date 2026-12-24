@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-ci-configs.md
-source_hash: 622e12915f24
+source_hash: eebb2f2a7f62
 ---
 
 ## summary
@@ -32,10 +32,10 @@ source_hash: 622e12915f24
 fleet/                     # repository root: CI runs every path below from here
   fleet.yaml               # manifest: site, craft list, firmware versions, config paths
   schema/fleet.schema.json # JSON Schema for fleet.yaml
-  viking2/
+  viking/
     README.md              # что за аппарат, железо, версия прошивки
     betaflight/diff-all.txt  # diff all после каждого изменения
-  hex1/
+  arduhex/
     ardupilot/params.param   # полный список параметров (Mission Planner / mavproxy param save)
     notes/CHANGELOG.md     # что и зачем менялось, датой
   tools/
@@ -93,9 +93,14 @@ Workflow — тоже код, который выполняется с прав�
 {{diagram:ci-config-check-chain|Job config-ci — четыре проверки подряд через &&: схема ловит опечатку в манифесте, скрипт инвариантов — сломанный failsafe и diff не той версии; любая красная проверка останавливает слияние.}}
 
 ### SITL-автотест
-ArduPilot в CI (Ubuntu runner): собрать SITL (`./waf configure --board sitl && ./waf copter`) или взять готовый образ; запустить `sim_vehicle.py` без GUI с `--add-param-file params.param`; скрипт pymavlink: арм в Guided, взлёт 10 м, `SIM_RC_FAIL = 1` → ожидать режим RTL/LAND в течение 5 с → `assert`; затем отдельным прогоном (с `SIM_RC_FAIL = 0`) — миссия из 4 точек → `assert` достижение. Время — 2–4 минуты (ориентир курса; один прогон `sitl_fs_test.py` в лабораторной — около минуты). ArduPilot-овский `Tools/autotest` — пример, как это сделано у разработчиков (`autotest.py test.Copter.ThrottleFailsafe`).
+ArduPilot в CI (Ubuntu runner):
+1. собрать SITL (`./waf configure --board sitl && ./waf copter`) или взять готовый образ
+2. запустить `sim_vehicle.py` без GUI с `--add-param-file params.param`
+3. скрипт pymavlink: арм в Guided, взлёт 10 м, `SIM_RC_FAIL = 1` → ожидать режим RTL/LAND в течение 5 с → `assert`
+4. затем отдельным прогоном (с `SIM_RC_FAIL = 0`) — миссия из 4 точек → `assert` достижение
+Время — 2–4 минуты (ориентир курса; один прогон `sitl_fs_test.py` в лабораторной — около минуты). ArduPilot-овский `Tools/autotest` — пример, как это сделано у разработчиков (`autotest.py test.Copter.ThrottleFailsafe`).
 
-Главная ловушка автотеста — он может проверять не твой конфиг. Тест, который сам выставляет `FS_THR_ENABLE = 1` перед проверкой (так сделан учебный `examples/sitl-pymavlink/test_failsafe.py` в репозитории курса — чтобы документировать ожидание), пройдёт при любом `.param` в репозитории. Тест парка должен только загрузить конфиг аппарата и ничего в нём не чинить: `arducopter -w --defaults copter.parm,hex1/ardupilot/params.param` (ключ `-w` стирает эмулированную EEPROM, и значения берутся из файлов умолчаний; без него в SITL останутся параметры прошлого запуска). Проверка, что тест умеет падать, — mutation test: подменить `FS_THR_ENABLE` на 0 и убедиться, что результат красный. В лабораторной оба прогона сделаны на ArduCopter 4.7.2 SITL: с исправленным конфигом — `PASS: mode RTL 1.0 s after RC loss`, с мутантом — `FAIL: mode still GUIDED 5 s after RC loss`, по минуте на прогон.
+Главная ловушка автотеста — он может проверять не твой конфиг. Тест, который сам выставляет `FS_THR_ENABLE = 1` перед проверкой (так сделан учебный `examples/sitl-pymavlink/test_failsafe.py` в репозитории курса — чтобы документировать ожидание), пройдёт при любом `.param` в репозитории. Тест парка должен только загрузить конфиг аппарата и ничего в нём не чинить: `arducopter -w --defaults copter.parm,arduhex/ardupilot/params.param` (ключ `-w` стирает эмулированную EEPROM, и значения берутся из файлов умолчаний; без него в SITL останутся параметры прошлого запуска). Проверка, что тест умеет падать, — mutation test: подменить `FS_THR_ENABLE` на 0 и убедиться, что результат красный. В лабораторной оба прогона сделаны на ArduCopter 4.7.2 SITL: с исправленным конфигом — `PASS: mode RTL 1.0 s after RC loss`, с мутантом — `FAIL: mode still GUIDED 5 s after RC loss`, по минуте на прогон.
 
 {{diagram:ci-sitl-failsafe-seq|SITL-автотест по шагам: после SIM_RC_FAIL = 1 режим обязан смениться на RTL или LAND за 5 с, иначе assert падает и PR не сливается.}}
 
@@ -105,7 +110,7 @@ Betaflight: SITL-сборка проверяет компиляцию и CLI; д
 PR = изменение + причина + доказательство (лог до/после, спектр, число). Чек-лист self-review (ревьюер здесь — ты сам): причина понятна? риск (failsafe, моторы, лимиты)? проверено в SITL/на стенде? откат описан? Порядок для одного человека: PR с описанием, CI зелёный, мерж через день (ориентир курса: эффект «утро вечера мудренее») — и перед мержем пройти эти четыре вопроса по своему же PR.
 
 ### Релизы и откат
-Тег `viking7-v12` на коммит, с которым летали; `CHANGELOG.md` по версиям; релиз в GitHub с приложенными `diff all`/`.param` и логом контрольного полёта. Откат — `git checkout viking7-v11 -- viking7/` и загрузка конфига. Прошивка — её версия и сборочный ключ (Betaflight: `version` и BUILD KEY из `status`; ArduPilot: сообщение `AUTOPILOT_VERSION` или `version` в MAVProxy) в README релиза.
+Тег `viking-v12` на коммит, с которым летали; `CHANGELOG.md` по версиям; релиз в GitHub с приложенными `diff all`/`.param` и логом контрольного полёта. Откат — `git checkout viking-v11 -- viking/` и загрузка конфига. Прошивка — её версия и сборочный ключ (Betaflight: `version` и BUILD KEY из `status`; ArduPilot: сообщение `AUTOPILOT_VERSION` или `version` в MAVProxy) в README релиза.
 
 {{diagram:config-ci|Изменение конфига как изменение кода: снять, закоммитить, проверить инварианты и SITL, отрецензировать, выпустить с возможностью отката.}}
 
@@ -119,14 +124,14 @@ PR = изменение + причина + доказательство (лог 
 > **Паспорт лабораторной**
 > - **Цель:** завести конфиги парка в git с манифестом, схемой и инвариантами, прогнать CI локально на пяти случаях, доказать SITL-тестом failsafe на `.param` аппарата и сверить аппарат с тегом
 > - **Оборудование и ПО:** Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0`, git и GitHub Actions, ArduPilot SITL; для железа — аппараты на Betaflight и ArduPilot, пульт
-> - **Исходные данные:** `viking2/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3; `hex1/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2; манифест, схема и скрипты — в тексте шагов
+> - **Исходные данные:** `viking/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3; `arduhex/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2; манифест, схема и скрипты — в тексте шагов
 > - **Шаги:** 1–4 — локально (репозиторий, экспорт, `check_configs.py` и workflow, `bash run_ci_lab.sh` на случаях A–E); 5 — SITL (`sitl_fs_test.py` на исправленном конфиге и мутанте, PR); переход на железо — стол без пропов, затем поле
 > - **Ожидаемый результат:** вывод пяти случаев с числом ошибок и exit code; пара `PASS: mode RTL` / `FAIL: mode still GUIDED`; PR с изменением, причиной и доказательством; пустая разница «аппарат − тег»
-> - **Критерии зачёта:** A — `1 ERROR(S)` у `viking2` и `5 ERROR(S)` у `hex1`, exit code 1; B — `OK`, exit code 0; C — одна ошибка `FS_THR_ENABLE`; D — две у `viking2`; E — две ошибки схемы; на железе — разница «аппарат − тег» пуста для обоих стеков, тег на коммите с зелёным CI, полевой фейлсейф даёт режим, проверенный в SITL; полностью — в «Самопроверке» в конце
-> - **Типичные ошибки:** мутант тоже даёт PASS — тест сам выставляет `FS_THR_ENABLE` или SITL запущен без `-w`; нет ошибки `RTL_ALT_M` у `hex1` — порог 15 м вместо 25 м из манифеста; `yamllint` ругается на `on:` — нет `check-keys: false` в `.yamllint`
+> - **Критерии зачёта:** A — `1 ERROR(S)` у `viking` и `5 ERROR(S)` у `arduhex`, exit code 1; B — `OK`, exit code 0; C — одна ошибка `FS_THR_ENABLE`; D — две у `viking`; E — две ошибки схемы; на железе — разница «аппарат − тег» пуста для обоих стеков, тег на коммите с зелёным CI, полевой фейлсейф даёт режим, проверенный в SITL; полностью — в «Самопроверке» в конце
+> - **Типичные ошибки:** мутант тоже даёт PASS — тест сам выставляет `FS_THR_ENABLE` или SITL запущен без `-w`; нет ошибки `RTL_ALT_M` у `arduhex` — порог 15 м вместо 25 м из манифеста; `yamllint` ругается на `on:` — нет `check-keys: false` в `.yamllint`
 > - **Безопасность:** пропы сняты на столе; поле: 5 м, никого ближе 15 м (7″ и крупнее — 30 м), наблюдатель, сначала RTL с тумблера; режим не сменился за 2 × `RC_FS_TIMEOUT` — включить пульт, садиться вручную; DROP в полёте не проверяют; файл ≠ тег — не летать
 
-Главный путь — локальный прогон тех же команд, что в workflow, на настоящих файлах: `viking2/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3 (лабораторная модуля про автоматизацию CLI: `failsafe_delay = 10`, `failsafe_procedure = GPS-RESCUE`, `d_roll = 30`, `d_min_roll = 20`, `feature -GPS`); `hex1/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2 из лога SITL (лабораторная модуля «Python для анализа полётных данных», там `FS_THR_ENABLE = 0` ради RC override). Окружение: Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0` (PyYAML 6.0.4 приходит зависимостью).
+Главный путь — локальный прогон тех же команд, что в workflow, на настоящих файлах: `viking/betaflight/diff-all.txt` — `diff all` из SITL Betaflight 4.5.3 (лабораторная модуля про автоматизацию CLI: `failsafe_delay = 10`, `failsafe_procedure = GPS-RESCUE`, `d_roll = 30`, `d_min_roll = 20`, `feature -GPS`); `arduhex/ardupilot/params.param` — 1015 параметров ArduCopter 4.7.2 из лога SITL (лабораторная модуля «Python для анализа полётных данных», там `FS_THR_ENABLE = 0` ради RC override; образец в `examples/eng-ci-configs/fleet/` — тот же сценарий, прогнанный как гексакоптер X: `--model hexax`, `FRAME_CLASS = 2`, `FRAME_TYPE = 1`). Окружение: Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0` (PyYAML 6.0.4 приходит зависимостью).
 
 ### Шаг 1. Репозиторий
 Структура выше; первый коммит — текущие конфиги с README (железо, версии). `.gitattributes` для LFS на `.bin/.BFL`. Манифест, схема и настройки линтера:
@@ -138,14 +143,14 @@ site:
   name: field-north
   obstacle_m: 25            # tallest obstacle around the field, m (RTL must clear it)
 craft:
-  - name: viking2
+  - name: viking
     stack: betaflight
     firmware: "4.5.3"
-    config: viking2/betaflight/diff-all.txt
-  - name: hex1
+    config: viking/betaflight/diff-all.txt
+  - name: arduhex
     stack: ardupilot
     firmware: "4.7.2"
-    config: hex1/ardupilot/params.param
+    config: arduhex/ardupilot/params.param
 
 # --- schema/fleet.schema.json ---
 {
@@ -188,6 +193,8 @@ rules:
   comments: {min-spaces-from-content: 1}
   document-start: disable
 ```
+
+**Что это за блок.** Это три файла в одном блоке, каждый начинается со строки `# --- name ---`. Раздели их и сохрани каждый под его именем в своей папке `fleet/`, репозитории из шага 1: `fleet.yaml` в корне, `schema/fleet.schema.json` и `.yamllint`; сами строки `# --- … ---` в файлы не входят, их не копируй. Пустую строку перед каждой из них тоже не копируй: `fleet.yaml` должен заканчиваться сразу после своей последней строки, потому что `yamllint` считает пустую строку в конце файла ошибкой (`too many blank lines`). Два файла аппаратов, на которые ссылается манифест, уже лежат в репозитории курса, в `examples/eng-ci-configs/fleet/`: скопируй оттуда `viking/betaflight/diff-all.txt` и `arduhex/ardupilot/params.param` по тем же путям внутри своей `fleet/`. Если ты делал названные выше прошлые лабораторные, можешь положить туда свои файлы.
 
 ### Шаг 2. Экспорт скриптом
 `export_bf.py` или `param save` по команде; коммит «snapshot before tuning». Для лабораторной экспорт уже сделан: файлы выше взяты из двух SITL-прогонов без правки руками (у `.param` удалены только строки `SIM_*`).
@@ -285,6 +292,8 @@ if __name__ == "__main__":
     sys.exit(1 if bad else 0)
 ```
 
+**Куда это положить.** Сохрани блок как `fleet/tools/check_configs.py` — по этому пути его вызывают workflow и скрипт шага 4. Кроме Python 3 ему нужен PyYAML, который ставится вместе с `yamllint` из карточки лабораторной (`pip install yamllint==1.38.0 check-jsonschema==0.39.0`). Ставь их в одно виртуальное окружение, как в `tools-overview`, и туда же добавь pymavlink для шага 5: скрипты ниже вызывают `python3 -I`, а он не видит пакеты, поставленные через `pip install --user`. Запускай его изнутри `fleet/` как `python3 tools/check_configs.py fleet.yaml`: он печатает строку на каждый аппарат с `OK` или числом ошибок, затем по строке `ERROR` на каждое нарушенное правило и выходит с кодом 1, если есть хоть одна ошибка, — именно это делает CI красным.
+
 ```yaml
 # .github/workflows/config-ci.yml
 name: config-ci
@@ -314,10 +323,18 @@ jobs:
         run: python3 tools/check_configs.py fleet.yaml
 ```
 
+**Куда это положить.** Сохрани блок как `fleet/.github/workflows/config-ci.yml`. На твоём компьютере он ничего не делает: когда `fleet/` станет репозиторием на GitHub, GitHub Actions будет запускать его на каждый pull request и на каждый push в `main` на чистой машине с Ubuntu и показывать в PR зелёную галочку или красный крестик. Четыре именованных шага — те же проверки, которые ты запускаешь вручную в шаге 4; длинные шестнадцатеричные строки после `@` закрепляют точные версии двух actions.
+
 Правила, чьи параметры переименованы между версиями (`RTL_ALT` → `RTL_ALT_M` в 4.7), держи с обоими именами, или проверяй версию прошивки из README аппарата. Для Betaflight — тот же подход по строкам `set name = value` из `diff all`.
 
 ### Шаг 4. Прогнать CI локально: пять случаев
-Скрипт ниже выполняет цепочку проверок из workflow (через `&&`, как в job) пять раз: (A) снимок как выгружен; (B) починка — RC- и батарейный failsafe, геозона, RTL 30 м, notch, failsafe Betaflight `DROP`; (C) mutation test — `FS_THR_ENABLE` обратно в 0; (D) в манифесте прошивку viking2 подняли до 2025.12.5, а `diff all` оставили от 4.5.3; (E) опечатка в манифесте. Запуск: `bash run_ci_lab.sh <копия fleet/>` — копия, потому что скрипт правит файлы через `sed`.
+Скрипт ниже выполняет цепочку проверок из workflow (через `&&`, как в job) пять раз:
+- (A) снимок как выгружен
+- (B) починка — RC- и батарейный failsafe, геозона, RTL 30 м, notch, failsafe Betaflight `DROP`
+- (C) mutation test — `FS_THR_ENABLE` обратно в 0
+- (D) в манифесте прошивку viking подняли до 2025.12.5, а `diff all` оставили от 4.5.3
+- (E) опечатка в манифесте
+Запуск: `bash run_ci_lab.sh <копия fleet/>` — копия, потому что скрипт правит файлы через `sed`.
 
 ```bash
 #!/bin/bash
@@ -326,7 +343,7 @@ cd "$1" || exit 2
 ci() { yamllint --strict . && check-jsonschema --schemafile schema/fleet.schema.json fleet.yaml \
        && check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml \
        && python3 -I tools/check_configs.py fleet.yaml; echo "CI exit code: $?"; }
-p=hex1/ardupilot/params.param; d=viking2/betaflight/diff-all.txt
+p=arduhex/ardupilot/params.param; d=viking/betaflight/diff-all.txt
 echo "== A. snapshot as exported"; ci
 echo "== B. fix: RC/battery failsafe, fence, RTL 30 m, notch; BF failsafe DROP"
 sed -i -e 's/^FS_THR_ENABLE,0$/FS_THR_ENABLE,1/' -e 's/^BATT_FS_LOW_ACT,0$/BATT_FS_LOW_ACT,2/' \
@@ -342,13 +359,15 @@ echo "== E. typo in the manifest: stack: inav, firmware: 4.7"
 sed -i -e 's/stack: ardupilot/stack: inav/' -e 's/firmware: "4.7.2"/firmware: "4.7"/' fleet.yaml; ci
 ```
 
+**Как запустить.** Сохрани блок как `run_ci_lab.sh` рядом с `fleet/`, а не внутри, сделай копию командой `cp -r fleet fleet-lab` и набери `bash run_ci_lab.sh fleet-lab` в терминале Linux или WSL (в macOS `sed -i` работает иначе). Нужны те же пакеты, что и для `check_configs.py` выше, и оба файла аппаратов на месте. Скрипт пять раз прогоняет четыре проверки workflow: A на файлах как есть, затем от B до E после правок копии через `sed`, и после каждого прогона печатает `CI exit code:` с кодом; 0 значит, что CI был бы зелёным, любое другое — красным. Сравни свой вывод с блоком ниже построчно.
+
 ```text
 == A. snapshot as exported
 ok -- validation done
 ok -- validation done
-viking2  betaflight 4.5.3     1 ERROR(S)
+viking   betaflight 4.5.3     1 ERROR(S)
    ERROR failsafe_procedure = GPS-RESCUE without feature GPS: firmware resets it to DROP on save (config.c validateAndFixConfig) (bf-failsafe)
-hex1     ardupilot  4.7.2     5 ERROR(S)
+arduhex  ardupilot  4.7.2     5 ERROR(S)
    ERROR FS_THR_ENABLE: RC failsafe must act (ap-safety-fs)
    ERROR BATT_FS_LOW_ACT: low battery must act (ap-safety-fs)
    ERROR FENCE_ENABLE: geofence on for field flights (ap-safety-fs)
@@ -358,23 +377,23 @@ CI exit code: 1
 == B. fix: RC/battery failsafe, fence, RTL 30 m, notch; BF failsafe DROP
 ok -- validation done
 ok -- validation done
-viking2  betaflight 4.5.3     OK
-hex1     ardupilot  4.7.2     OK
+viking   betaflight 4.5.3     OK
+arduhex  ardupilot  4.7.2     OK
 CI exit code: 0
 == C. mutation test: FS_THR_ENABLE back to 0
 ok -- validation done
 ok -- validation done
-viking2  betaflight 4.5.3     OK
-hex1     ardupilot  4.7.2     1 ERROR(S)
+viking   betaflight 4.5.3     OK
+arduhex  ardupilot  4.7.2     1 ERROR(S)
    ERROR FS_THR_ENABLE: RC failsafe must act (ap-safety-fs)
 CI exit code: 1
 == D. firmware bumped in fleet.yaml, diff left from 4.5.3
 ok -- validation done
 ok -- validation done
-viking2  betaflight 2025.12.5 2 ERROR(S)
+viking   betaflight 2025.12.5 2 ERROR(S)
    ERROR firmware in file 4.5.3 != fleet.yaml 2025.12.5 (bf-cli-automation)
    ERROR profile 0: d_min_roll does not exist in 2025.12, now d_max_roll with the opposite meaning (bf-intro)
-hex1     ardupilot  4.7.2     OK
+arduhex  ardupilot  4.7.2     OK
 CI exit code: 1
 == E. typo in the manifest: stack: inav, firmware: 4.7
 Schema validation errors were encountered.
@@ -383,7 +402,7 @@ Schema validation errors were encountered.
 CI exit code: 1
 ```
 
-Что доказывает вывод. В случае A пойманы все шесть нарушений, которые есть в файлах: пять у `hex1` и тихое исправление failsafe у `viking2`; exit code 1 — PR с таким снимком не сольётся. B — зелёный, и это единственный зелёный: значит, правила не «всегда красные». C — ровно одна ошибка на ровно одну мутацию. D — проверка версии сработала раньше правил: файл 4.5.3 под прошивку 2025.12.5 даёт и несовпадение версии, и устаревшее имя `d_min_roll`. E — схема остановила job до проверки конфигов, с указанием пути `$.craft[1].stack`.
+Что доказывает вывод. В случае A пойманы все шесть нарушений, которые есть в файлах: пять у `arduhex` и тихое исправление failsafe у `viking`; exit code 1 — PR с таким снимком не сольётся. B — зелёный, и это единственный зелёный: значит, правила не «всегда красные». C — ровно одна ошибка на ровно одну мутацию. D — проверка версии сработала раньше правил: файл 4.5.3 под прошивку 2025.12.5 даёт и несовпадение версии, и устаревшее имя `d_min_roll`. E — схема остановила job до проверки конфигов, с указанием пути `$.craft[1].stack`.
 
 ### Шаг 5. SITL-тест failsafe на конфиге парка
 `sitl_fs_test.py` — тест, который не трогает `FS_THR_ENABLE`, а грузит `.param` аппарата через `--defaults`. Запуск на исправленном конфиге и на мутанте:
@@ -399,7 +418,7 @@ from pymavlink import mavutil
 ardu, parm, fleet, work = sys.argv[1:5]
 os.makedirs(work, exist_ok=True)
 I = 23                                                 # TCP 5990
-sitl = subprocess.Popen([ardu, "-S", "--model", "+", "--speedup", "1", "-I", str(I), "-w",
+sitl = subprocess.Popen([ardu, "-S", "--model", "hexax", "--speedup", "1", "-I", str(I), "-w",
                          "--defaults", f"{parm},{os.path.abspath(fleet)}", "--home", "50.45,30.52,100,0"],
                         cwd=work, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 code = 1
@@ -440,7 +459,7 @@ try:
 finally:
     sitl.terminate(); sitl.wait()
 sys.exit(code)
-# python3 -I sitl_fs_test.py arducopter copter.parm run/hex1/ardupilot/params.param fs_ok   (after case B)
+# python3 -I sitl_fs_test.py arducopter copter.parm run/arduhex/ardupilot/params.param fs_ok   (after case B)
 # FS_THR_ENABLE in SITL = 1.0
 # PASS: mode RTL 1.0 s after RC loss          exit=0, 60 s
 # python3 -I sitl_fs_test.py arducopter copter.parm mut.param fs_mut                     (FS_THR_ENABLE,0)
@@ -448,14 +467,20 @@ sys.exit(code)
 # FAIL: mode still GUIDED 5 s after RC loss   exit=1, 64 s
 ```
 
+**Как запустить.** Нужны сборка ArduCopter для SITL (`./waf configure --board sitl && ./waf copter` в дереве ArduPilot, как в `ap-sitl`) и pymavlink (`python3 -m pip install pymavlink` в том же виртуальном окружении). Сохрани блок как `sitl_fs_test.py` и передай ему четыре пути, как показывают строки-комментарии в его конце: бинарник `arducopter` (`build/sitl/bin/arducopter` в дереве), `copter.parm` (в `Tools/autotest/default_params/` дерева), `.param` аппарата и новую рабочую папку. Он запускает SITL с этими значениями по умолчанию, ждёт GPS, армится в GUIDED, взлетает на 10 м, выключает симулированный пульт (`SIM_RC_FAIL`) и 5 с следит за режимом. `PASS: mode RTL` с кодом выхода 0 — это исправленный конфиг; `FAIL: mode still GUIDED` с кодом 1 — мутант, копия `mut.param` со строкой `FS_THR_ENABLE,0`. Каждый прогон занимает около минуты. Запускай `sitl_fs_test.py` только с SITL: никогда не давай ему адрес реального полётного контроллера, потому что он армит и взлетает.
+
 Сравнить с учебной заготовкой из репозитория курса: [examples/sitl-pymavlink](https://github.com/irreligious86/UAV-Education/tree/main/examples/sitl-pymavlink) (`test_failsafe.py` + `ci.yml`). Заготовка сама ставит `FS_THR_ENABLE = 1` и закреплена на `actions/checkout@v4` по тегу — для парка возьми подход из `sitl_fs_test.py` и SHA из таблицы теории. Один PR с изменением параметра, описанием, CI и мержем.
 
 ### Переход на реальное железо
 CI проверяет файлы, а не аппарат, поэтому последний шаг — сверить, что на аппарате то же, что в git. Пропеллеры сняты. Betaflight: после заливки конфига снять `diff all` той же командой, что и для репозитория, и сравнить с файлом из тега по ключам (`parse_diff` из модуля про автоматизацию CLI) — разница должна быть пустой; если прошивка что-то исправила при `save`, разница это покажет. ArduPilot: `param fetch` + `param save` и `diff` с файлом из тега; затем этапы проверки failsafe из `f-safety` («Проверка failsafe: четыре этапа») как в `ap-safety-fs`: на столе, пропы сняты, арм в STABILIZE с газом в ноль, пульт выключить → дизарм примерно через 1 с; затем на 5 м, никого ближе 15 м (для 7″ и крупнее — 30 м), с наблюдателем, сначала RTL с тумблера (`RCx_OPTION = 4`), и только потом выключение пульта; ожидаемый режим — RTL или LAND за время `RC_FS_TIMEOUT`. Прерывание: если за 2 × `RC_FS_TIMEOUT` (2 с) режим не сменился на RTL или LAND — включить пульт, сменить режим и садиться вручную. Для аппарата на Betaflight (failsafe DROP) проверка заканчивается на столе: DROP в полёте никогда не проверяют. Прервать: любое отличие файла на аппарате от тега — не летать, пока не объяснено. Критерии на железе: разница «аппарат − тег» пустая для обоих стеков; тег релиза указывает на коммит с зелёным CI; полевой failsafe-тест даёт тот режим, который проверял SITL.
 
-Самопроверка: лабораторная выполнена, когда (локально) случай A печатает `1 ERROR(S)` у `viking2` и `5 ERROR(S)` у `hex1` с exit code 1; случай B — `OK` у обоих и exit code 0; C — ровно одна ошибка `FS_THR_ENABLE` и exit code 1; D — две ошибки у `viking2` (версия и `d_min_roll`); E — две ошибки схемы с путями `$.craft[1].stack` и `$.craft[1].firmware`; (SITL) исправленный конфиг даёт `PASS: mode RTL`, мутант с `FS_THR_ENABLE = 0` — `FAIL: mode still GUIDED`; в PR есть изменение, причина и доказательство, и перед мержем ты сам прошёл по нему чек-лист self-review из теории: на каждый из четырёх вопросов (причина, риск, проверка, откат) в описании PR есть письменный ответ.
+Самопроверка: лабораторная выполнена, когда (локально) случай A печатает `1 ERROR(S)` у `viking` и `5 ERROR(S)` у `arduhex` с exit code 1; случай B — `OK` у обоих и exit code 0; C — ровно одна ошибка `FS_THR_ENABLE` и exit code 1; D — две ошибки у `viking` (версия и `d_min_roll`); E — две ошибки схемы с путями `$.craft[1].stack` и `$.craft[1].firmware`; (SITL) исправленный конфиг даёт `PASS: mode RTL`, мутант с `FS_THR_ENABLE = 0` — `FAIL: mode still GUIDED`; в PR есть изменение, причина и доказательство, и перед мержем ты сам прошёл по нему чек-лист self-review из теории: на каждый из четырёх вопросов (причина, риск, проверка, откат) в описании PR есть письменный ответ.
 
-**Эталон для самопроверки.** Верный результат — вывод шага 4 строка в строку (числа ошибок и exit code) и пара PASS/FAIL шага 5; время RTL после потери RC — около 1 с. Типичные неверные: (1) мутант тоже даёт PASS — тест выставляет `FS_THR_ENABLE` сам или SITL запущен без `-w` и взял параметры из EEPROM прошлого прогона; (2) в случае A у `hex1` нет ошибки `RTL_ALT_M` — в правиле стоит порог 15 м вместо высоты препятствий 25 м из манифеста, или скрипт ищет `RTL_ALT` и делит 15 на 100; (3) `yamllint` красный на workflow с `truthy` — нет `check-keys: false` в `.yamllint`; (4) случай E проходит схему — в схеме нет `additionalProperties: false` или `enum` у `stack`.
+**Эталон для самопроверки.** Верный результат — вывод шага 4 строка в строку (числа ошибок и exit code) и пара PASS/FAIL шага 5; время RTL после потери RC — около 1 с. Типичные неверные:
+1. мутант тоже даёт PASS — тест выставляет `FS_THR_ENABLE` сам или SITL запущен без `-w` и взял параметры из EEPROM прошлого прогона
+2. в случае A у `arduhex` нет ошибки `RTL_ALT_M` — в правиле стоит порог 15 м вместо высоты препятствий 25 м из манифеста, или скрипт ищет `RTL_ALT` и делит 15 на 100
+3. `yamllint` красный на workflow с `truthy` — нет `check-keys: false` в `.yamllint`
+4. случай E проходит схему — в схеме нет `additionalProperties: false` или `enum` у `stack`.
 
 ## diagnostics
 - **Симптом:** diff all каждый раз отличается целиком

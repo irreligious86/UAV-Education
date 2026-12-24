@@ -116,10 +116,18 @@ while True:
                     mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, LOITER, 0, 0, 0, 0, 0)
                 held.add(b)
 ```
+**How to run it and how to read it.** This is a small Python program that plays a traffic supervisor: it listens to the positions of all vehicles and orders one of a pair into LOITER when the two come too close. It works with the three simulated copters from step 1, so leave `sim_vehicle.py` running. Save the block as `supervisor.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word). It needs Python 3 and the pymavlink library: `python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. The script does not connect to the vehicles itself: `udpin:0.0.0.0:14560` means it waits for MAVLink packets on UDP port 14560 of your machine, so the router from step 2 has to send a copy of the stream there (in the MAVProxy console, `output add 127.0.0.1:14560`). Then run `python3 supervisor.py` in a separate terminal. For every `GLOBAL_POSITION_INT` it stores the sender's latitude, longitude and height, skips vehicles that have been silent for more than 2 s, and for every pair computes the horizontal distance and the height difference. If both are under the limits (15 m and 5 m), it sends the vehicle with the larger sysid the command to switch to LOITER and remembers it, so each vehicle is stopped only once per run. While there is no conflict the script prints nothing; that is normal. A line like `conflict 1-2: 14.6 m / 0.3 m → LOITER for 2` reads: vehicles 1 and 2 are 14.6 m apart horizontally and 0.3 m apart in height, and vehicle 2 got the LOITER command. To repeat the test, stop the script with Ctrl+C and start it again.
+
 Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that. This lab is SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so it is never started on a machine or router that also carries a real vehicle; before starting it, check in the GCS that the only sysids visible are the three SITL instances.
 
 ### Step 4. FOLLOW
-Vehicle 3: `FOLL_ENABLE = 1` (refresh the parameters), `FOLL_SYSID = 2`, `FOLL_OFS_X = -10`, `FOLL_OFS_Z = -5` (5 m above), `FOLL_OFS_TYPE = 1`. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
+Vehicle 3:
+- `FOLL_ENABLE = 1` (refresh the parameters)
+- `FOLL_SYSID = 2`
+- `FOLL_OFS_X = -10`
+- `FOLL_OFS_Z = -5` (5 m above)
+- `FOLL_OFS_TYPE = 1`
+Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
 
 ### Step 5. The distance calculation
 For your own speeds and telemetry delay, compute the supervisor's minimum trigger distance (as in the theory section) and compare it with the result of step 3.

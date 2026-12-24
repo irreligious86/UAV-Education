@@ -45,7 +45,11 @@ Checked against the regulators' pages on 2026-11-17; the rules change, check the
 | United Kingdom (CAA) | UK1, UK2, UK3, UK5, UK6 | the built-in Direct Remote ID function: enter your Remote ID and enable it before the flight | from 1 January 2026 |
 | United Kingdom, second stage | UK0 from 100 g with a camera; UK4 (models), unless exempt; home-built and legacy aircraft from 100 g with a camera | built-in or a module | from 1 January 2028 |
 
-For a home-built FPV aircraft this means: in the US, a broadcast module (or a FRIA) if the aircraft is registered; in the UK, the deadline is 1 January 2028 if the aircraft is 100 g or more and has a camera; in the EU, by class and operation category. Other countries have their own rules, and they change, so check with your aviation regulator before your first flight; the `f-regulations` module is the starting point and has the table of official pages.
+For a home-built FPV aircraft this means:
+- in the US, a broadcast module (or a FRIA) if the aircraft is registered
+- in the UK, the deadline is 1 January 2028 if the aircraft is 100 g or more and has a camera
+- in the EU, by class and operation category
+Other countries have their own rules, and they change, so check with your aviation regulator before your first flight; the `f-regulations` module is the starting point and has the table of official pages.
 
 ### Remote ID on ArduPilot and PX4
 - **A module over MAVLink or DroneCAN** takes the position from the autopilot and broadcasts it. Ready-made modules (Cube ID, Holybro and others with OpenDroneID support) or the open **ArduRemoteID**, ArduPilot firmware for ESP32-S3/ESP32-C3 boards connected over MAVLink or DroneCAN (CAN needs an external transceiver).
@@ -108,6 +112,9 @@ Start ArduPilot SITL with MAVProxy. Enable signing:
 ```text
 signing setup mysecretphrase
 ```
+
+**Where to type this.** At the MAVProxy prompt (the line that starts with the flight mode, such as `STABILIZE>`), after you have started SITL as in `ap-sitl`. MAVProxy makes the key from the phrase and prints `Sent secret_key` and `Setup signing key`; the autopilot stores the key. `mysecretphrase` is only an example: for a real aircraft make up your own phrase and keep it out of repositories and chats. Leave MAVProxy running and open a second terminal for the script below. When you have finished the whole step, `signing remove` at the same prompt takes the key off the autopilot.
+
 MAVProxy will pass the key to the autopilot and start signing its packets. Then, from a separate script without the key, try to change the mode:
 ```python
 from pymavlink import mavutil
@@ -115,12 +122,18 @@ m = mavutil.mavlink_connection("tcp:127.0.0.1:5763"); m.wait_heartbeat()
 m.set_mode("GUIDED")                       # unsigned
 print(m.recv_match(type="COMMAND_ACK", blocking=True, timeout=3))
 ```
+
+**How to run it and how to read it.** This small Python program plays a stranger who has no key and tries to switch the mode. Save the block as `mode_test.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word). It needs Python 3 and the pymavlink library: `python3 -m pip install pymavlink` (on Windows, `py -m pip install pymavlink`); if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. Run `python3 mode_test.py` in the second terminal while SITL is running. The program waits for a heartbeat, asks for `GUIDED`, waits up to 3 seconds for an answer and prints it. `None` means that no answer came: the autopilot ignored the unsigned command, and the mode in the MAVProxy prompt has not changed. That is the result you want here. A line that starts with `COMMAND_ACK` means that the autopilot did take the command; then check that the port in the script is 5763.
+
 The script connects directly to a SITL port (`tcp:127.0.0.1:5763`, SERIAL2), not through MAVProxy: MAVProxy is connected to SITL's SERIAL0 (`tcp:127.0.0.1:5760`), and ArduPilot treats channel 0 as secure (like USB) and accepts unsigned packets, so through a MAVProxy `--out` the command passes without a key and signing shows nothing. Write down whether the mode was accepted without the key, then with the key:
 ```python
 import hashlib
 key = hashlib.sha256(b"mysecretphrase").digest()   # MAVProxy derives the key the same way
 m.setup_signing(key, sign_outgoing=True)
 ```
+
+**Where to put this.** Into the same `mode_test.py`, between the `mavlink_connection` line and the `m.set_mode` line; it is not a separate program, because it uses `m` from the first block. The phrase in quotes must be exactly the one you typed in MAVProxy. The second line turns the phrase into the key, and the third tells pymavlink to sign every packet it sends. Save the file and run `python3 mode_test.py` again. Now a `COMMAND_ACK` line should come: `result : 0` in it means that the command was accepted, and the MAVProxy prompt changes to `GUIDED>`. Another number after `result` means that the autopilot heard you but refused the mode. `None` again means that the phrases differ.
+
 Check that with the key the mode changes. Separately check that downlink telemetry is readable even without the key, because signing does not encrypt.
 
 ### Step 3. Companion

@@ -209,7 +209,11 @@ On each aircraft, the air unit is connected to UART4 (identifier 3). Write down 
 3. DJI O4 Pro + Goggles 3, the goggles menu has the OSD type “INAV”;
 4. DJI O3 + Goggles 2, there is no “INAV” item in the menu.
 
-The `serial` line is the same for all: `serial 3 33554432 115200 115200 0 115200`. Only the grid differs: `HDZERO` (50×18), `AVATAR` (53×20), `DJI_NATIVE` (53×20), `BFHDCOMPAT` (53×20, some glyphs are `?`).
+The `serial` line is the same for all: `serial 3 33554432 115200 115200 0 115200`. Only the grid differs:
+- `HDZERO` (50×18)
+- `AVATAR` (53×20)
+- `DJI_NATIVE` (53×20)
+- `BFHDCOMPAT` (53×20, some glyphs are `?`)
 
 ### Step 2. Ten `osd_layout` lines: the grid and the boundaries
 Layout 0 is built for Walksnail (53×20):
@@ -227,17 +231,31 @@ osd_layout 0 110 2 3 H
 osd_layout 0 147 22 3 V
 ```
 
+**What this block is.** Ten lines from a `diff all` for layout 0, for reading, not for pasting. Each line is `osd_layout <layout> <element> <column> <row> <V|H>`, the format from the theory; the element numbers are in `docs/OSD.md` of INAV. On your own aircraft these lines appear in a `diff all` in the CLI tab of INAV Configurator, and typing one there moves that element. Make a small table with one row per line: element, column, row, visible, then yes or no for each of the three grids.
+
 For each line, write down: the element (from `docs/OSD.md`), the column, the row, whether it is visible. Then check whether the anchor of the element (its left cell) falls inside the grid: column < the number of columns **and** row < the number of rows. Do this for 53×20, 50×18 and 30×16.
 
 The result: all ten fit in 53×20. In 50×18 three drop out: elements 14, 30 and 12 (row 18 with rows 0–17). In 30×16 six drop out: 15 and 23 (column 44), 14, 30 and 12 (row 18), 7 (row 17). Element 110 is in the grid but hidden (`H`).
 
-Element 147 is defined by the line `osd_custom_elements 0 1 0 6 2 0 0 2 5 "bat low"`. Parse it: part 1 is text (type 1), `BAT LOW` on the screen, 7 cells; part 2 is type 6, GVAR 2 with two digits, 3 cells with the sign; part 3 is empty; visibility 2 means while logic condition 5 is true. The width is 10 cells: columns 22–31. In 30×16 the anchor is inside, but the last two characters are beyond the edge (columns 30 and 31).
+Element 147 is defined by the line `osd_custom_elements 0 1 0 6 2 0 0 2 5 "bat low"`. Parse it:
+- part 1 is text (type 1), `BAT LOW` on the screen, 7 cells
+- part 2 is type 6, GVAR 2 with two digits, 3 cells with the sign
+- part 3 is empty
+- visibility 2 means while logic condition 5 is true
+The width is 10 cells: columns 22–31. In 30×16 the anchor is inside, but the last two characters are beyond the edge (columns 30 and 31).
 
 ### Step 3. Packing a position
 Convert three lines into the 16-bit words that `MSP2_INAV_OSD_LAYOUTS` returns: `2 1 V` → 2 + 1·64 + 8192 = 8258 (0x2042); `44 18 V` → 44 + 18·64 + 8192 = 9388 (0x24AC); `2 3 H` → 2 + 3·64 = 194 (0x00C2). Now back: 0x2118 → x = 0x2118 & 63 = 24, y = (0x2118 >> 6) & 63 = 4, the 0x2000 bit is set, so (24, 4), visible; 0x03D5 → (21, 15), hidden.
 
 ### Step 4. Alarm thresholds in firmware units
-A fixed wing; the pilot thinks in feet and km/h, and the screen has `osd_units = IMPERIAL`. The thresholds needed: a ceiling of 400 feet; a distance of 1.5 miles; a time of 18 min; the ESC no hotter than 80 °C; the airspeed no lower than 40 km/h and no higher than 110 km/h; a current of 45 A; a full redraw of the HD OSD once every 2.5 s.
+A fixed wing; the pilot thinks in feet and km/h, and the screen has `osd_units = IMPERIAL`. The thresholds needed:
+- a ceiling of 400 feet
+- a distance of 1.5 miles
+- a time of 18 min
+- the ESC no hotter than 80 °C
+- the airspeed no lower than 40 km/h and no higher than 110 km/h
+- a current of 45 A
+- a full redraw of the HD OSD once every 2.5 s
 
 The conversion: 400 · 0.3048 = 121.92 m → `osd_alt_alarm = 121` (round an upper threshold down: 122 m is already 400.3 feet); 1.5 · 1609.344 = 2414 m → `osd_dist_alarm = 2414`; `osd_time_alarm = 18`; `osd_esc_temp_alarm_max = 800`; 40 / 3.6 · 100 = 1111 cm/s → `osd_airspeed_alarm_min = 1112` (a lower threshold is rounded up), 110 / 3.6 · 100 = 3055.6 → `osd_airspeed_alarm_max = 3055`; `osd_current_alarm = 45`; `osd_msp_displayport_fullframe_interval = 25`.
 
@@ -258,7 +276,11 @@ Self-check: the lab is done when:
 - the words match: 8258, 9388, 194; the reverse decoding gave (24, 4, visible) and (21, 15, hidden);
 - the thresholds match: 121, 2414, 18, 800, 1112, 3055, 45, 25 (±1 is acceptable for the airspeed).
 
-**Reference for the self-check.** The correct result is the numbers from the four items above. Typical errors: (1) no element dropped out of 50×18: you compared row 18 with the row count 18 using “≤”; rows are numbered from zero, and in a grid of 18 rows the last one is 17. If two elements came out outside 30×16 (15 and 23), you checked only the columns. (2) The words came out as 8226 and 8812 (or 8780 if the column was also truncated to 5 bits), or decoding 0x2118 gave (24, 8): the five-bit formula `x | (y << 5)` was applied; in INAV it remains only for the old DJI protocol (`OSD_POS_SD`), and in the layouts a coordinate takes 6 bits. (3) `osd_alt_alarm = 400` or `osd_esc_temp_alarm_max = 80` means the threshold was written in screen units: the altitude in the firmware is always in meters, the temperature in tenths of a degree; with 80 the element would already blink at 8 °C. (4) The mask 33554433 or 2097152 means an extra MSP bit was added or the old DJI protocol was chosen: the INAV grid needs the single function MSP DisplayPort.
+**Reference for the self-check.** The correct result is the numbers from the four items above. Typical errors:
+1. no element dropped out of 50×18: you compared row 18 with the row count 18 using “≤”; rows are numbered from zero, and in a grid of 18 rows the last one is 17. If two elements came out outside 30×16 (15 and 23), you checked only the columns.
+2. The words came out as 8226 and 8812 (or 8780 if the column was also truncated to 5 bits), or decoding 0x2118 gave (24, 8): the five-bit formula `x | (y << 5)` was applied; in INAV it remains only for the old DJI protocol (`OSD_POS_SD`), and in the layouts a coordinate takes 6 bits.
+3. `osd_alt_alarm = 400` or `osd_esc_temp_alarm_max = 80` means the threshold was written in screen units: the altitude in the firmware is always in meters, the temperature in tenths of a degree; with 80 the element would already blink at 8 °C.
+4. The mask 33554433 or 2097152 means an extra MSP bit was added or the old DJI protocol was chosen: the INAV grid needs the single function MSP DisplayPort.
 
 ## diagnostics
 - **Symptom:** there is HD video, but no INAV OSD at all

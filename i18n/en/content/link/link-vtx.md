@@ -40,8 +40,15 @@ vtxtable powerlevels 3
 vtxtable powervalues 14 20 26
 vtxtable powerlabels 25 100 400
 ```
+**What this block is.** An abridged example for reading the syntax, not a table to paste: it declares 5 bands but shows only 2 of the `band` lines. Every line is a Betaflight CLI command; a complete table is entered in the CLI tab of Betaflight Configurator, with `save` at the end, or loaded on the Video Transmitter tab. The first two lines set the size of the table: how many bands, and how many channels in each. Each `band` line fills one band, with the fields listed below. The last three lines describe power: how many levels there are, the value sent to the VTX for each level, and the label the OSD shows for it.
 
-Fields of a band line: number, name, letter, mode, eight frequencies. A frequency of `0` blocks that channel.
+Fields of a band line:
+- number
+- name
+- letter
+- mode
+- eight frequencies
+A frequency of `0` blocks that channel.
 
 ### FACTORY versus CUSTOM
 - FACTORY: Betaflight sends the VTX the band and channel number, and the VTX uses its built-in table. The frequencies in the FC table are for display only, which is why they must match the VTX's real table.
@@ -74,7 +81,10 @@ The `vtx_*` variables, the `vtx` command and the `io/vtx.c` logic in 2025.12 are
 - **SmartAudio** (TBS, versions 1/2/2.1): one wire from an FC TX pin → VTX, 4800 baud, no inversion needed, but some VTXs need a pull-up (Betaflight always sends 2 stop bits); the versions break compatibility, and in the CLI `vtx_info` lists the power levels the device reported.
 - **IRC Tramp**: also one wire, its own commands, always CUSTOM frequencies.
 - **MSP** (digital systems over MSP DisplayPort): VTX settings travel over the same UART as the OSD; the table is built from what the air unit reports.
-Check: CLI `get vtx` → `vtx_band/channel/power/freq`; `vtx_info` → what the device reported; `vtxtable` → the table.
+Check:
+- CLI `get vtx` → `vtx_band/channel/power/freq`
+- `vtx_info` → what the device reported
+- `vtxtable` → the table
 
 ### VTX in INAV 9.1: what differs from the above
 None of the `vtxtable` material applies to INAV: there is no such command, and the bands (1 A, 2 B, 3 E, 4 F, 5 Race) and channels 1–8 are built into the firmware (`settings.yaml`, `drivers/vtx_common.h` 9.1.0). The rule for turning "I want N mW" into a setting:
@@ -128,6 +138,7 @@ set vtx_power = 1
 set vtx_low_power_disarm = ON
 save
 ```
+**Where to type this.** In the CLI tab of Betaflight Configurator, with the flight controller connected by USB; one line at a time, Enter after each. `get vtx` changes nothing: it prints every setting with `vtx` in its name and its current value, so write them down first. The numbers in the `set` lines are positions in your `vtxtable`, not megahertz or milliwatts: band 4, channel 1 and power level 1 are an example, and you enter the band and channel you found in step 1. `save` stores the values and reboots the flight controller. The new channel reaches the VTX only when the VTX has power: if that means connecting the battery, take the props off first and follow item 0 of step 1 (antenna on, pit mode or the lowest power); step 3 checks the result in the OSD or the goggles.
 
 `ON` in the example is for group flying; when flying alone, use `UNTIL_FIRST_ARM` (the rule is in the theory). Switch the video receiver (goggles, ground station) to the same frequency. For digital systems (Walksnail, DJI, HDZero) the channel is changed in their menu; the selection logic is the same.
 

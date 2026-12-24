@@ -111,7 +111,7 @@ Thrust is roughly proportional to the square of the RPM, and the RPM to the thro
 > - **Expected result:** a SITL `diff all` in your repository; the arming and failsafe script log; the channel table; the voltage error at two points; Stage 2 failsafe recorded; a 60 s hover log and the hover throttle in the aircraft log
 > - **Pass criteria:** an arm with motors at 0.07, the `THROTTLE` block, `FAILSAFE`/`BOXFAILSAFE`, then `ARMSWITCH`; calibration 112, 230 mA, 351; a voltage error under 0.05 V per cell; mAh within 5 %; hover throttle 12–60 %; the full criteria are in the self-check at the end
 > - **Typical errors:** the `ANGLE` flag in SITL means the script is not feeding FDM; if failsafe does not disarm at once, `failsafe_switch_mode = STAGE2` is missing; if the aircraft flips at takeoff, the motor order or direction is wrong
-> - **Safety:** props off until item 13, the first power-up through a smoke stopper; ESC calibration only with all props off; the first hover over grass, people beyond 10 m, the pilot 5 m behind, at 1–1.5 m for 60 s; disarm on a roll or spin at liftoff; land on oscillation, throttle above 60 % or below 12 %, or a hot motor; GPS Rescue only after item 13, from a switch at 30–50 m
+> - **Safety:** props off until item 13, the first power-up through a smoke stopper; ESC calibration only with all props off; the first hover over grass, nobody within 15 m (30 m for 7″ and larger), the pilot 5 m behind, at 1–1.5 m for 60 s; disarm on a roll or spin at liftoff; land on oscillation, throttle above 60 % or below 12 %, or a hot motor; GPS Rescue only after item 13, from a switch at 30–50 m
 
 ### Step 1. Build SITL, connect Betaflight App, save the initial config
 Step 1 of 17. The commands and the output were captured on the 4.5-maintenance branch (commit 7dcc851). The branch moves, so clone the tag `-b 4.5.5`: it has the same `src/` code except for the version number, and SITL will call itself 4.5.5. For 2025.12 take `-b 2025.12.5`; the ELF size will be different. The build on gcc 13.3 took about a minute:
@@ -123,6 +123,8 @@ make TARGET=SITL            # -> obj/main/betaflight_SITL.elf
 mkdir -p ~/bfsitl && cd ~/bfsitl && ~/betaflight/obj/main/betaflight_SITL.elf
 ```
 
+**Where to type this.** In a terminal on Linux (Ubuntu, or Ubuntu under WSL on Windows), one line at a time. The build needs `git`, `make`, `gcc` and `curl`: `sudo apt install git build-essential curl`. Start in your home folder (`cd ~`), because line 4 looks for the simulator there; a WSL terminal often opens in a Windows folder. Line 1 downloads the Betaflight source code into a new folder `betaflight` and enters it. Line 2 downloads the ARM compiler into that folder; it is a large download and takes a few minutes. Line 3 builds the simulator: the same Betaflight code compiled as an ordinary program for your computer, with no board and no motors behind it. Line 4 makes a working folder `~/bfsitl` and starts the simulator in it; the simulator keeps its settings there in the file `eeprom.bin`, the way a board keeps them in its flash memory. This last command does not return: the simulator runs in this terminal until you press Ctrl+C. Leave it running and open a second terminal for the commands that follow.
+
 Without the ARM toolchain `make` stops with `arm-none-eabi-gcc not in the PATH`. This compiler is not used for SITL, so a dummy `arm-none-eabi-gcc` script in the PATH that prints `10.3.1` is enough. That is how I built it:
 
 ```text
@@ -130,12 +132,16 @@ Without the ARM toolchain `make` stops with `arm-none-eabi-gcc not in the PATH`.
  291764	  16456	  73832	 382052	  5d464	./obj/main/betaflight_SITL.elf
 ```
 
+**What this block is.** The last lines that `make` prints after a successful build, not something to type. It is the size table of the file it built: `text`, `data` and `bss` are the sizes of the code and of two kinds of data in bytes, `dec` is their sum, and `hex` is the same sum in hexadecimal. Your numbers will differ with another compiler or another tag. If the build fails, `make` ends with an `Error` line and prints no such table.
+
 The official way to connect is Betaflight App 2025.12 (the web version) through websockify. Turn on “Enable manual connection mode” in Options and enter `ws://127.0.0.1:6761` in the port field:
 
 ```bash
 pip3 install --user websockify
 python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761
 ```
+
+**Where to type this.** In the second terminal, while the simulator from the first block keeps running. Betaflight App works in a browser, and a browser page cannot open the simulator's plain TCP port 5761. `websockify` is a small relay program: it accepts the browser's WebSocket connection on port 6761 and passes the bytes on to port 5761. Line 1 installs it once; if pip answers `externally-managed-environment`, make and activate a virtual environment first, as in `tools-overview`, and run line 1 in it without `--user` (inside a virtual environment pip refuses that option). Line 2 starts the relay, and it does not return either: leave it running, press Connect in the app, and stop the relay with Ctrl+C when you have finished.
 
 I checked the bridge with MSP requests over the websocket: `MSP_API_VERSION` returned 1.46 (that is 4.5; SITL from the branch calls itself 4.5.6), and `MSP_FC_VARIANT` returned `BTFL`. The CLI is available without the application too: send `#` to TCP 5761. The first thing to do is run `diff all` and save the result. On a real board this is the backup of the old config before flashing.
 
@@ -175,6 +181,8 @@ print(f"ibata_scale: 400 -> {new_i}; same flight would read {mah_after:.0f} mAh 
       f"({(mah_after/1032-1)*100:+.1f} % vs charger)")
 ```
 
+**How to run it and how to read it.** This small Python program only does arithmetic: it needs no simulator and no board, only Python 3. Save the block as `battery_cal.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word) and run `python3 battery_cal.py` in a terminal opened in that folder (on Windows, `py battery_cal.py`). It prints the four lines of the block below. Line 1 is the new `vbat_scale` and the voltage the FC would show with it. Line 2 is how much one step of `vbat_scale` changes the reading, which is why a small error remains. Line 3 is the new `ibata_offset`. Line 4 is the new `ibata_scale` and what the same flight would read with it. For your own aircraft, put your numbers in place of the example's in the lines below the three functions (`24.42` and `1032` each stand there twice) and run the program again; you enter the results on the bench, in item 8 below (voltage and current).
+
 ```text
 vbat_scale: 110 -> 112; FC would show 24.48 V; error 10 mV/cell
 one vbat_scale step = 0.89 % = 36 mV/cell on a full 6S
@@ -185,7 +193,12 @@ ibata_scale: 400 -> 351; same flight would read 1031 mAh (-0.1 % vs charger)
 Strictly speaking, the offset is part of the mAh too: 0.23 A for the 6 minutes from power-up to disconnection is 23 mAh. The exact formula 400 × (905 − 23) / (1032 − 23) gives 350 instead of 351, a difference of 0.3 %. The current in flight is tens of times the quiescent current, so the offset is set first, then the scale, and a control flight checks both corrections.
 
 ### Step 5. Modes and arming
-Step 11. Setup from a clean `eeprom.bin` in a single CLI batch: ARM on AUX1 (1700–2100), ANGLE on AUX2, the FAILSAFE mode (id 27) on AUX3, the PWM protocol (SITL has no DShot). The actual output, with the `Allowed …` lines removed:
+Step 11. Setup from a clean `eeprom.bin` in a single CLI batch:
+- ARM on AUX1 (1700–2100)
+- ANGLE on AUX2
+- the FAILSAFE mode (id 27) on AUX3
+- the PWM protocol (SITL has no DShot)
+The actual output, with the `Allowed …` lines removed:
 
 ```text
 # status
@@ -206,7 +219,15 @@ Rebooting
 SITL exit code after save: 0
 ```
 
-Five arming disable flags are five reasons why the aircraft will not arm: no RC, the horizon is unknown, the boot time has not elapsed, the CLI is open, no motor protocol is selected. Each following step clears its own flag.
+**What this block is.** A record of one CLI session for you to repeat. A line that starts with `# ` is a command: the `#` is the CLI prompt, and you type only what follows it. The lines without it are the simulator's answers; `status` prints more lines than the two kept here. Type the commands in the CLI tab of Betaflight App, one per line. `status` and `mixer` only print, the rest change settings. An `aux` line reads: the slot number, the mode id (0 is ARM, 1 is ANGLE, 27 is FAILSAFE), the AUX channel counted from 0, the start and the end of the range in µs, and two more fields left at 0. `save` writes the settings to `eeprom.bin` and reboots; in SITL a reboot ends the program, so start the simulator again with line 4 of the first block of step 1 and press Connect again. The last line, `SITL exit code after save`, is not CLI output: the script that recorded this session added it.
+
+Five arming disable flags are five reasons why the aircraft will not arm:
+- no RC
+- the horizon is unknown
+- the boot time has not elapsed
+- the CLI is open
+- no motor protocol is selected
+Each following step clears its own flag.
 
 ### Step 6. Arming and failsafe from a switch
 Step 12. The script starts SITL and does three things: it sends RC packets (a `double` timestamp + 16 × `uint16`) to UDP 9004, feeds the FDM of a stationary aircraft to 9003 and reads the motor outputs from 9002. It takes the arming flags from `MSP_STATUS_EX` (150) over TCP 5761:
@@ -269,6 +290,8 @@ rc[4]=1800; time.sleep(0.5); show("re-arm")
 sitl.terminate()
 ```
 
+**How to run it and how to read it.** This Python program plays the pilot's radio and the airframe for the simulator: it starts SITL itself, feeds it stick and switch positions, and prints what the simulated flight controller does. It talks only to that simulator on your own computer (the address `127.0.0.1`), so nothing real can spin; the same test on real hardware is item 10 below, with the props off. Save the block as `arm_check.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word); it needs only Python 3. First press Disconnect in the app and stop your own simulator with Ctrl+C in its terminal: the program starts its own copy, and two copies cannot share the same ports. Then run `python3 arm_check.py ~/betaflight/obj/main/betaflight_SITL.elf ~/bfsitl`: the first argument is the simulator built in step 1, the second is the folder with the `eeprom.bin` saved in step 5. It runs for about 10 seconds and prints the 10 lines of the block below. Each line shows the time since the start, what the program has just done, `armed` (1 means armed: the motors may spin), the four motor outputs on a scale from 0 to 1, and `disable`, the list of reasons that forbid arming at that moment.
+
 ```text
 t=  1.0s boot: RC + FDM, arm switch low     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=['BOOTGRACE']
 t=  4.0s after gyro calibration             armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[]
@@ -303,6 +326,8 @@ set failsafe_switch_mode = STAGE2
 set craft_name = SCRATCH5
 ```
 
+**What this block is.** What the simulator answers to `diff all` typed in the CLI: one CLI command per line, only for the settings that differ from the defaults. The program of step 6 stopped its copy of the simulator, so first start yours again as in step 1 and reconnect the app. Your output is longer: it also has more comment lines that start with `#` and service lines such as `batch start`. The three `aux` lines and the three `set` lines are the ones entered in step 5; a `feature -NAME` line switches a feature off. Copy the whole text from the CLI window into a plain-text file, for example `sitl-scratch.txt`, and commit it to your repository: the lab card asks for it.
+
 The restore check: delete `eeprom.bin`, paste the diff into the CLI of a new SITL (`batch start`, `defaults nosave`, the commands, `save`) and run `diff all` again. For me the `set`/`aux`/`feature` lines matched completely. That is exactly how you will restore the aircraft after reflashing.
 
 ### Moving to real hardware
@@ -310,7 +335,10 @@ Props off until item 13. The first power-up after soldering goes through a smoke
 
 **1. Firmware (step 1).** Save the `diff all` of the old firmware to a file. In Betaflight App: the board target, a Cloud Build with the options for this aircraft (CRSF, DShot, OSD SD or HD, GPS, a magnetometer if there is one, the VTX protocol), Full chip erase (bf-intro; the checklist for moving from 4.5 is there too).
 
-**2. Orientation and ports (steps 2–3).** In the Setup tab tilt the aircraft: the model must follow the movement. If the board is rotated, set `align_board_yaw`. In Ports: the receiver UART → Serial Rx; GPS (if there is one) → GPS; VTX → Peripherals: SmartAudio or Tramp for analog, MSP + `osd_displayport_device = MSP` for HD (bf-ports, link-vtx).
+**2. Orientation and ports (steps 2–3).** In the Setup tab tilt the aircraft: the model must follow the movement. If the board is rotated, set `align_board_yaw`. In Ports:
+- the receiver UART → Serial Rx
+- GPS (if there is one) → GPS
+- VTX → Peripherals: SmartAudio or Tramp for analog, MSP + `osd_displayport_device = MSP` for HD (bf-ports, link-vtx)
 
 **3. Receiver and channels (steps 4–5).** Receiver: Serial, `serialrx_provider = CRSF`. ELRS bind: a binding phrase, and the major ELRS versions on the TX and the RX must match (4.x with 4.x; 3.x and 4.x do not link with each other). An on-board SPI receiver under Betaflight 2025.12 is ELRS 3, so a module on 4.x needs a separate receiver on a UART (link-elrs). The radio: `map AETR1234`. CRSF in Betaflight gives 988–2012 µs (`rx/crsf.c`: 172 → 988, 1811 → 2012). Fill in the channel table:
 
@@ -347,7 +375,7 @@ Props off until item 13. The first power-up after soldering goes through a smoke
 - the OSD shows 4.15–4.20 V per cell;
 - Blackbox is erased, the mode is ANGLE.
 
-The site: grass, 10 × 10 m clear, people no closer than 10 m, the pilot 5 m behind the aircraft. Fly the first time in line of sight, without goggles. Arm → raise the throttle smoothly to liftoff → hover at 1–1.5 m for 60 s → land → disarm. **Disarm immediately** if at liftoff the aircraft rolls or spins in place: that is the motor order or direction, not PID. Land and investigate if:
+The site: grass, 10 × 10 m clear, nobody within 15 m (30 m for 7″ and larger), the pilot 5 m behind the aircraft. Fly the first time in line of sight, without goggles. Arm → raise the throttle smoothly to liftoff → hover at 1–1.5 m for 60 s → land → disarm. **Disarm immediately** if at liftoff the aircraft rolls or spins in place: that is the motor order or direction, not PID. Land and investigate if:
 - oscillations can be heard or seen;
 - the hover throttle is above 60 % or below 12 %;
 - in ANGLE without stick input the aircraft drifts more than 1 m in 5 s in calm air (trim the accelerometer);
@@ -363,7 +391,12 @@ Self-check: the lab is complete when:
 - **SITL**: Betaflight SITL is built (the lab was captured on 4.5-maintenance). Your repository holds a `diff all` with `aux` for ARM, ANGLE and FAILSAFE and `failsafe_switch_mode`; its `set`/`aux`/`feature` lines match step 7. The script log shows the same sequence as in step 6: an arm (`armed=1`, motors 0.07), the `THROTTLE` block, the triggering of `FAILSAFE`/`BOXFAILSAFE` and the `ARMSWITCH` block (in 2025.12, `ARM_SWITCH`) after failsafe. Restoring the diff into a clean SITL was checked: the repeated `diff all` matched the original. The calculation of `vbat_scale`, `ibata_offset` and `ibata_scale` was done with the formulas from the source and on the example data gives 112, 230 mA and 351.
 - **Hardware**: the channel table is filled in, the motor order and direction correspond to `QUADX`, and calibration is done for PWM ESCs. The voltage error is less than 0.05 V per cell at two points, and the FC's mAh is within 5 % of the charger. Stage 2 failsafe is recorded. The Blackbox log of a 60-second hover and the `diff all` from the real aircraft are saved; the hover throttle (the median of `rcCommand[3]`) is written in the aircraft log and lies between 12 and 60 %.
 
-**Reference for self-check.** The SITL part is correct if the log lines match step 6 in meaning: an arm attempt with the throttle at 1300 gives `armed=0` and `['THROTTLE', 'ARMSWITCH']`; throttle 1400 while armed gives an output of 0.412; the FAILSAFE switch gives `armed=0` already after 0.1 s; after it, arming is possible only through a lowered switch. If the `ANGLE` flag remains and there is no arm at all, the script is not feeding FDM, and the horizon is not estimated. If failsafe did not disarm immediately, the config does not have `failsafe_switch_mode = STAGE2`. An `ibata_scale` of 350 instead of 351 in the battery calculation is not a mistake: that is the exact formula with the offset taken into account (a difference of 0.3 %). On hardware the hover throttle of a typical 5″ on 6S is 20–35 %; a value outside 12–60 % means a problem with the propulsion system or the weight, not with the setup.
+**Reference for self-check.** The SITL part is correct if the log lines match step 6 in meaning:
+- an arm attempt with the throttle at 1300 gives `armed=0` and `['THROTTLE', 'ARMSWITCH']`
+- throttle 1400 while armed gives an output of 0.412
+- the FAILSAFE switch gives `armed=0` already after 0.1 s
+- after it, arming is possible only through a lowered switch
+If the `ANGLE` flag remains and there is no arm at all, the script is not feeding FDM, and the horizon is not estimated. If failsafe did not disarm immediately, the config does not have `failsafe_switch_mode = STAGE2`. An `ibata_scale` of 350 instead of 351 in the battery calculation is not a mistake: that is the exact formula with the offset taken into account (a difference of 0.3 %). On hardware the hover throttle of a typical 5″ on 6S is 20–35 %; a value outside 12–60 % means a problem with the propulsion system or the weight, not with the setup.
 
 ## diagnostics
 - **Symptom:** `make TARGET=SITL` stops with `arm-none-eabi-gcc not in the PATH`

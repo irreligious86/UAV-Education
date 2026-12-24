@@ -25,7 +25,7 @@ related:
 next:
   - bf-hd-osd-video
 source: i18n/en/content/betaflight/bf-led-buzzer.md
-source_hash: 4080be2111c6
+source_hash: 03081cbe565f
 ---
 
 ## summary
@@ -69,7 +69,14 @@ Cloud Build: опция `LED_STRIP`, `LED_STRIP_64` — 64 светодиода 
 ### Палитра и `mode_color`
 `color <i> <h>,<s>,<v>`: i 0…15, H 0…359, S и V 0…255. Насыщенность **инвертирована** (`hsvToRgb24()`: `sat = 255 − s`): S = 0 — чистый цвет, 255 — белый. Поэтому WHITE = `0,255,255`, RED = `0,0,255`. Число за пределом — ошибка, и цвет обнуляется в чёрный. По умолчанию: 0 BLACK, 1 WHITE, 2 RED, 3 ORANGE, 4 YELLOW, 5 LIME_GREEN, 6 GREEN, 7 MINT_GREEN, 8 CYAN, 9 LIGHT_BLUE, 10 BLUE, 11 DARK_VIOLET, 12 MAGENTA, 13 DEEP_PINK, 14–15 чёрные.
 
-`mode_color <режим> <функция> <цвет>`: режимы 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × направления 0–5 — цвета для `F` (приоритет HEADFREE, MAG, HORIZON, ANGLE, иначе ORIENTATION; BARO не используется). По умолчанию ORIENTATION: N WHITE, E DARK_VIOLET, S RED, W DEEP_PINK, U BLUE, D ORANGE. `mode_color 6 <0…7> <цвет>` — особые: дизарм, арм, анимация, фон, фон мигания, GPS без спутников / без фикса / фикс. `mode_color 7 0 <канал>` — канал оверлея `T` (по умолчанию 3, газ).
+`mode_color <режим> <функция> <цвет>`: режимы 0–5 (ORIENTATION, HEADFREE, HORIZON, ANGLE, MAG, BARO) × направления 0–5 — цвета для `F` (приоритет HEADFREE, MAG, HORIZON, ANGLE, иначе ORIENTATION; BARO не используется). По умолчанию ORIENTATION:
+- N WHITE
+- E DARK_VIOLET
+- S RED
+- W DEEP_PINK
+- U BLUE
+- D ORANGE
+`mode_color 6 <0…7> <цвет>` — особые: дизарм, арм, анимация, фон, фон мигания, GPS без спутников / без фикса / фикс. `mode_color 7 0 <канал>` — канал оверлея `T` (по умолчанию 3, газ).
 
 ### Профили и яркость
 - **STATUS** (по умолчанию) — всё, что выше.
@@ -93,7 +100,11 @@ Cloud Build: опция `LED_STRIP`, `LED_STRIP_64` — 64 светодиода 
 - `beeper -ИМЯ` выключает, `beeper ИМЯ` включает, `beeper -ALL` / `beeper ALL` — все сразу; в `diff` выключенное выглядит как `beeper -RX_LOST`.
 - Имя сравнивается **по префиксу без регистра**, берётся первое совпадение в таблице: `beeper -RX` выключит RX_LOST.
 
-Режимы на тумблерах (`aux`, id по `msp_box.c`): **13 BEEPER** — пока активен, `beeperUpdate()` каждые 10 мс просит RX_SET, и пищалка звучит непрерывно 0.1 с / 0.1 с; **52 BEEPER MUTE** — `beeper()` сразу глушит всё, включая RX_LOST, а с ним и маяк RX_LOST; маяк RX_SET в 2025.12 (тумблер BEEPER при живой связи) MUTE не глушит; **37 GPS BEEP SATELLITE COUNT** — число спутников (при фиче GPS); **15 LEDLOW** — гасит ленту.
+Режимы на тумблерах (`aux`, id по `msp_box.c`):
+- **13 BEEPER** — пока активен, `beeperUpdate()` каждые 10 мс просит RX_SET, и пищалка звучит непрерывно 0.1 с / 0.1 с
+- **52 BEEPER MUTE** — `beeper()` сразу глушит всё, включая RX_LOST, а с ним и маяк RX_LOST; маяк RX_SET в 2025.12 (тумблер BEEPER при живой связи) MUTE не глушит
+- **37 GPS BEEP SATELLITE COUNT** — число спутников (при фиче GPS)
+- **15 LEDLOW** — гасит ленту
 
 ### Условия, приоритеты, звук
 Бит маски = `1 << (номер в beeperMode_e − 1)` (`BEEPER_GET_FLAG`), а не номер строки таблицы. Приоритет — второе поле `beeperTable[]`, 0 — высший. Звук — из массивов `beep_*` (единица 10 мс): «+500 −500» — 500 мс звук, 500 мс пауза; повтора внутри последовательности нет, повторяет вызывающий код. Таблица — вывод скрипта шага 6 по исходникам 4.5.3 и 2025.12.5.
@@ -226,7 +237,7 @@ ESC пищит обмотками мотора по DShot-команде BEACON1
 ## practice
 > **Паспорт лабораторной**
 > - **Цель:** на портах логики прошивки разобрать строки `led`, цвета, бюджет тока, маски бипера и таймлайн RX_LOST и маяка, собрать конфиг ленты и бипера и проверить его на столе
-> - **Оборудование и ПО:** Python (`bf-led-buzzer.led_lab.py`, `bf-led-buzzer.lab2.py`), исходники 4.5 и 2025.12; свой аппарат с лентой и бипером, мультиметр, амперметр, отдельный BEC при нехватке
+> - **Оборудование и ПО:** Python 3, скрипты `examples/bf-led-buzzer/led_lab.py` и `lab2.py`, исходники 4.5.5 и 2025.12.5; свой аппарат с лентой и бипером, мультиметр, амперметр, отдельный BEC при нехватке
 > - **Исходные данные:** строки `led` раскладки из теории; пример BEC 2 A и 0.9 A прочих нагрузок; модель «20 мА на канал при 255»; `failsafe_delay` = 15
 > - **Шаги:** 1–6 — расчёт на Python (`led`, сетка, ток, маски, таймлайн, `rxfail`); 7 — конфиг; железо: 1–7 — стол без пропов (прозвонка, таймеры, ток, бипер, маяк, `rxfail`, профили); полёт — по желанию, ночью
 > - **Ожидаемый результат:** вывод скриптов в заметках; ток худшего случая и запас BEC для своей раскладки; `timer show` / `dma show`; замеры тока при 100 и 30 %; записанные сигналы RX_LOST, маяка, BEEPER MUTE и `rxfail`
@@ -234,12 +245,15 @@ ESC пищит обмотками мотора по DShot-команде BEACON1
 > - **Типичные ошибки:** «SE» даёт фиолетовый — `F` берёт первый бит направления; `0,0::C:0` обрезает ленту; `beeper -RX` отключил нужный сигнал; LED на таймере мотора — ESC пищит «нет сигнала»; просадка 5 В — перезагрузка на белом
 > - **Безопасность:** пропы сняты, АКБ через ограничитель тока; прозвонка до питания; прерывание — запах, горячая лента или BEC, перезагрузка FC, 5 В ниже 4.75 В, дёрнулся мотор или горячие моторы после маяка, включился другой режим при тесте rxfail; полёт — ночью, яркость 30 %, только где разрешено, площадка знакома днём, никого ближе 30 м, с наблюдателем, посадка при любом предупреждении
 
-SITL Betaflight здесь собрать нельзя, а ленты и пищалки в SITL и нет. Основной путь — два скрипта (рабочая папка курса, этап 6): `bf-led-buzzer.led_lab.py` (шаги 1–5) и `bf-led-buzzer.lab2.py` (шаг 6). Таблицы берутся из исходника, логика повторяет прошивку. Ток — модель «20 мА на канал при 255», на железе её проверяют амперметром.
+SITL Betaflight здесь собрать нельзя, а ленты и пищалки в SITL и нет. Основной путь — два скрипта на Python из репозитория курса: `examples/bf-led-buzzer/led_lab.py` (шаги 1–5) и `examples/bf-led-buzzer/lab2.py` (шаг 6); рядом лежит их общий модуль `bfsrc.py`. Таблиц прошивки в скриптах нет: они читают таблицы из исходника Betaflight, который ты скачаешь, и повторяют над ними логику прошивки. Ток — модель «20 мА на канал при 255», на железе её проверяют амперметром.
 
-Вывод шагов 1–5 снят на исходнике ветки `4.5-maintenance` (коммит `7dcc851`). В её `version.h` уже стоит 4.5.6, но такого выпуска нет: последний выпуск ветки 4.5.5. Код `src/` совпадает с ним, кроме номера версии в `version.h`; кроме него отличаются только сборочные файлы. Дальше в модуле это дерево названо «4.5-maintenance». Второй аргумент скрипта — дерево 2025.12 — нужен только для строки сравнения в шаге 4. Разбор `led`, палитра и маски в 2025.12 считаются так же; отличаются таблица условий пищалки, три новые базовые функции ленты (`P`, `E`, `U`) и тайминг маяка и условие RX_LOST в шаге 5 (разбор — в теории). Шаг 6 снят на 4.5.3 и 2025.12.5: скрипт читает `io/beeper.h`, `io/beeper.c`, `cli/cli.c`, `rx/rx.h`, а логику `flight/failsafe.c` и `rx/rx.c` портирует вручную; beeper.c/.h, failsafe.c, rx.c/.h в 4.5.3 и 4.5.5 одинаковы (cli.c отличается, но не в коде `rxfail`).
+**Как повторить.** Нужен только Python 3, ставить ничего не надо. Исходники двух версий (собирать их не нужно): `git clone --depth 1 --branch 4.5.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-4.5` (около 170 МБ) и `git clone --depth 1 --branch 2025.12.5 https://github.com/betaflight/betaflight.git ~/src/betaflight-2025.12` (около 250 МБ). Из папки, где лежит `examples/`, запусти две команды ниже. Первая печатает пять разделов, `== Step 1` … `== Step 5`, по одному на шаг, и с `--svg grid.svg` рисует раскладку с цветами в файл `grid.svg` (открой его в браузере). Вторая печатает пять разделов шага 6. Каждый блок вывода ниже — кусок этого вывода, а после блока сказано, как его читать.
+
+Вывод шагов 1–5 снят на исходнике ветки `4.5-maintenance` (коммит `7dcc851`). В её `version.h` уже стоит 4.5.6, но такого выпуска нет: последний выпуск ветки 4.5.5. Код `src/` совпадает с ним, кроме номера версии в `version.h`; кроме него отличаются только сборочные файлы. Дальше в модуле это дерево названо «4.5-maintenance». Второй аргумент скрипта — дерево 2025.12 — нужен только для строки сравнения в шаге 4. Разбор `led`, палитра и маски в 2025.12 считаются так же; отличаются таблица условий пищалки, три новые базовые функции ленты (`P`, `E`, `U`) и тайминг маяка и условие RX_LOST в шаге 5 (разбор — в теории). Шаг 6 снят на 4.5.3 и 2025.12.5: скрипт читает `io/beeper.h`, `io/beeper.c`, `cli/cli.c`, `rx/rx.h`, а логику `flight/failsafe.c` и `rx/rx.c` портирует вручную; beeper.c/.h, failsafe.c, rx.c/.h в 4.5.3 и 4.5.5 одинаковы (cli.c отличается, но не в коде `rxfail`). Для повтора бери выпуск 4.5.5: на нём, на 4.5.3 и на 4.5-maintenance вывод обоих скриптов одинаковый.
 
 ```
-python3 -I bf-led-buzzer.led_lab.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main --svg grid.svg
+python3 -I examples/bf-led-buzzer/led_lab.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main --svg grid.svg
+python3 -I examples/bf-led-buzzer/lab2.py ~/src/betaflight-4.5/src/main ~/src/betaflight-2025.12/src/main
 ```
 
 ### Шаг 1. Разбор строк `led`
@@ -260,9 +274,9 @@ python3 -I bf-led-buzzer.led_lab.py ~/src/betaflight-4.5/src/main ~/src/betaflig
 ```
 
 ```text
-led 3 14,1:EN:FW:0       -> 0x0C0401E1  prints 'led 3 14,1:NE:FW:0'
-led 4 14,14:SE:FW:0      -> 0x180401EE  prints 'led 4 14,14:ES:FW:0'
-led 10 0,0::C:0          -> 0x00000000  prints 'led 10 0,0::C:0'
+led 3 14,1:EN:FW:0     -> 0x0C0401E1  prints 'led 3 14,1:NE:FW:0'
+led 4 14,14:SE:FW:0    -> 0x180401EE  prints 'led 4 14,14:ES:FW:0'
+led 10 0,0::C:0         -> 0x00000000  prints 'led 10 0,0::C:0'
 strip length = 10 (updateLedCount stops at the first all-zero entry; led 10 0,0::C:0 is that terminator)
   1,1:NW:FCW:0           -> '1,1:NW:CW:0'  packed 0x24040011
   17,1::C:2              -> '1,1::C:2'  packed 0x00800011
@@ -282,6 +296,7 @@ strip length = 10 (updateLedCount stops at the first all-zero entry; led 10 0,0:
   led 8: fn L dirs    hsv (120, 0, 255) -> rgb (0, 255, 0)   20.0 mA
   total 380 mA (model, 20 mA per channel at 255)
   L function at battery  20 %: hue   0 -> rgb (255, 0, 0)
+  L function at battery  60 %: hue  60 -> rgb (255, 255, 0)
 quadrants (updateDimensions): north y<=7, south y>=8, west x<=7, east x>=8
 ```
 
@@ -306,6 +321,8 @@ BEC 2 А и 0.9 А прочих нагрузок — пример, подста�
 Бит = `1 << (enum − 1)` по `beeperMode_e`, а не по таблице:
 
 ```text
+    'beeper -GYRO' -> Disabled GYRO_CALIBRATED
+    'beeper -ON_USB' -> Disabled ON_USB
     'beeper -RX' -> Disabled RX_LOST
     'beeper -ARM' -> Disabled ARMING
   beeper_off_flags = 0x00020013 -> off: ['GYRO_CALIBRATED', 'RX_LOST', 'ARMING', 'ON_USB']
@@ -315,7 +332,7 @@ BEC 2 А и 0.9 А прочих нагрузок — пример, подста�
   2025.12: removed ['CRASH_FLIP', 'RC_SMOOTHING_INIT_FAIL'], added ['CRASHFLIP']; ARMING_GPS_NO_FIX bit 23 -> 22
 ```
 
-`beeper -RX`, набранное «для краткости», выключило самый нужный сигнал. Маски между 4.5 и 2025.12 не переносимы — переноси именами (и помни, что имя CRASH_FLIP в 2025.12 пишется CRASHFLIP).
+Первые две команды (`-GYRO`, `-ON_USB`) — как в типичном `diff` гоночного аппарата. `beeper -RX`, набранное «для краткости», выключило самый нужный сигнал. Маски между 4.5 и 2025.12 не переносимы — переноси именами (и помни, что имя CRASH_FLIP в 2025.12 пишется CRASHFLIP).
 
 ### Шаг 5. Таймлайн RX_LOST и маяка
 Модель `beeperUpdate()` на 100 Гц, `beacon RX_LOST` включён; «TX off» — момент, когда прошивка признала потерю сигнала:
@@ -324,15 +341,15 @@ BEC 2 А и 0.9 А прочих нагрузок — пример, подста�
   A) never armed since power-up, TX off at 0 s: buzzer starts 0 times, DShot beacons 0
   B) armed 0 s, disarmed 1.0 s, TX off 1.5 s: buzzer on at [1.5, 2.51, 3.52, 4.53, 5.54] s
      DShot beacon at [2.5, 3.51, 4.52, 5.53] s (guard 1200 ms after disarm, interval > 950 ms)
-  C) armed and TX off at 1.5 s (still armed): buzzer 2 starts, DShot beacons 0 (motors running)
-  D) BEEPER switch on, disarmed: buzzer on at [0.0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.26, 1.47] ... s
-     DShot beacon at [0.0, 0.52, 1.04, 1.57, 2.09, 2.62] s (interval > 450 ms)
+  C) armed and TX off at 1.5 s (stays armed in this model): buzzer 5 starts, DShot beacons 0 (motors running)
+  D) BEEPER switch on at 0 s, disarmed: buzzer on at [0.0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.26, 1.47] ... s
+     DShot beacon at [0.0, 0.52, 1.04, 1.57, 2.09, 2.62] ... s (beacon RX_SET on, interval > 450 ms)
 ```
 
 A — «выключил пульт на столе, а он молчит»: не было арма. B — первый маяк не раньше 2.2 с (дизарм + 1.2), затем раз в ~1 с. C — в арме маяка нет. D — тумблер BEEPER: маяк каждые ~0.52 с.
 
 ### Шаг 6. Условия, `rxfail` и «кто пищит после краша»
-Скрипт берёт таблицы пищалки из обоих деревьев и портирует `cliRxFailsafe()`, `beeper()`, `beeperUpdate()` (обе версии), условие RX_LOST и 300 мс удержания канала. Тики 10 мс, `failsafe_delay` = 15, оба `beacon` включены. Раздел 1 вывода — таблица условий в теории, раздел 5 — пример BEC из «Железа ленты» (16 белых, +140 мА при нужных 220). Запуск: `python3 -I bf-led-buzzer.lab2.py <4.5>/src/main <2025.12>/src/main`. Разделы 2–4:
+Скрипт берёт таблицы пищалки из обоих деревьев и портирует `cliRxFailsafe()`, `beeper()`, `beeperUpdate()` (обе версии), условие RX_LOST и 300 мс удержания канала. Тики 10 мс, `failsafe_delay` = 15, оба `beacon` включены. Раздел 1 вывода — таблица условий в теории, раздел 5 — пример BEC из «Железа ленты» (16 белых, +140 мА при нужных 220). Запуск — вторая команда в начале практики. Разделы 2–4:
 
 ```text
 == 2. beeper_off_flags
@@ -341,33 +358,32 @@ A — «выключил пульт на столе, а он молчит»: н�
   decode 0x00400000: 4.5 ['RC_SMOOTHING_INIT_FAIL']  2025.12 ['ARMING_GPS_NO_FIX']
 
 == 3. rxfail (index 0..3 = roll, pitch, yaw, throttle; AUXn = 3 + n)
-  rxfail 10            -> rxfail 10 h
-  rxfail 10 a          -> ###ERROR IN rxfail: PARSING FAILED###
-  rxfail 10 s          -> ###ERROR IN rxfail: INVALID ARGUMENT COUNT###
-  rxfail 10 s 2000     -> rxfail 10 s 2000
-  rxfail 7 s 1990      -> rxfail 7 s 1975
-  rxfail 7 s 2500      -> rxfail 7 s 2250
-  rxfail 3 a           -> rxfail 3 a
-  rxfail 10 h 2000     -> ###ERROR IN rxfail: PARSING FAILED###
-  rxfail 18 h          -> ###ERROR IN rxfail: CHANNEL NOT BETWEEN 0 AND 17###
+  rxfail 10           -> rxfail 10 h
+  rxfail 10 a         -> ###ERROR IN rxfail: PARSING FAILED###
+  rxfail 10 s         -> ###ERROR IN rxfail: INVALID ARGUMENT COUNT###
+  rxfail 10 s 2000    -> rxfail 10 s 2000
+  rxfail 7 s 1990     -> rxfail 7 s 1975
+  rxfail 7 s 2500     -> rxfail 7 s 2250
+  rxfail 3 a          -> rxfail 3 a
+  rxfail 10 h 2000    -> ###ERROR IN rxfail: PARSING FAILED###
+  rxfail 18 h         -> ###ERROR IN rxfail: CHANNEL NOT BETWEEN 0 AND 17###
 
-== 4. beeper arbitration after link loss (10 ms ticks, failsafe_delay 15, beacon RX_LOST and RX_SET enabled)
+== 4. who beeps after link loss (12 s, 10 ms ticks, failsafe_delay 15, beacon RX_LOST and RX_SET on)
   A crash, disarm 0 s, TX off 2 s, battery, no USB
-    4.5      buzzer: first 3.49 s, sequences ['RX_LOST'] x9 in 12 s; DShot beacons 9 first (3.49, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from None
-    2025.12  buzzer: first 3.49 s, sequences ['RX_LOST'] x9 in 12 s; DShot beacons 19 first (3.49, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from None
+    4.5      buzzer: first 3.5 s, sequences RX_LOST x9; DShot beacons 9, first 3.5 s (RX_LOST); strip 4 Hz (RACE/BEACON) from -
+    2025.12  buzzer: first 3.5 s, sequences RX_LOST x9; DShot beacons 19, first 3.5 s (RX_LOST); strip 4 Hz (RACE/BEACON) from -
   B FC rebooted on impact: boot 0 s, no link, never armed
-    4.5      buzzer: first None s, sequences [] x0 in 12 s; DShot beacons 0 first None; strip 4 Hz (RACE/BEACON) from None
-    2025.12  buzzer: first 5.01 s, sequences ['RX_LOST'] x7 in 12 s; DShot beacons 16 first (5.01, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from None
+    4.5      buzzer: first -, sequences - x0; DShot beacons 0, first -; strip 4 Hz (RACE/BEACON) from -
+    2025.12  buzzer: first 5.01 s, sequences RX_LOST x7; DShot beacons 16, first 5.01 s (RX_LOST); strip 4 Hz (RACE/BEACON) from -
   C = B + rxfail <BEEPER ch> s 2000
-    4.5      buzzer: first 0.3 s, sequences ['RX_SET'] x56 in 12 s; DShot beacons 21 first (1.24, 'RX_SET'); strip 4 Hz (RACE/BEACON) from 0.3
-    2025.12  buzzer: first 0.3 s, sequences ['RX_LOST', 'RX_SET'] x30 in 12 s; DShot beacons 16 first (5.01, 'RX_LOST'); strip 4 Hz (RACE/BEACON) from 0.3
+    4.5      buzzer: first 0.3 s, sequences RX_SET x56; DShot beacons 21, first 1.24 s (RX_SET); strip 4 Hz (RACE/BEACON) from 0.3 s
+    2025.12  buzzer: first 0.3 s, sequences RX_LOST+RX_SET x30; DShot beacons 16, first 5.01 s (RX_LOST); strip 4 Hz (RACE/BEACON) from 0.3 s
   D bench: USB in, never armed, TX off 2 s
-    4.5      buzzer: first None s, sequences [] x0 in 12 s; DShot beacons 0 first None; strip 4 Hz (RACE/BEACON) from None
-    2025.12  buzzer: first None s, sequences [] x0 in 12 s; DShot beacons 0 first None; strip 4 Hz (RACE/BEACON) from None
-
+    4.5      buzzer: first -, sequences - x0; DShot beacons 0, first -; strip 4 Hz (RACE/BEACON) from -
+    2025.12  buzzer: first -, sequences - x0; DShot beacons 0, first -; strip 4 Hz (RACE/BEACON) from -
 ```
 
-Как читать. A: RX_LOST начинается через 1.49 с после последнего пакета (это `failsafe_delay`, а не 100 мс), маяков в 4.5 — 9 за 8.5 с, в 2025.12 — 19 (интервалы из теории). B: перезагрузка FC стёрла WAS_EVER_ARMED — 4.5 молчит; 2025.12 начинает с 5 с, когда включается мониторинг failsafe. C: `rxfail … s 2000` на канале BEEPER — звук и лента с 0.3 с в обеих версиях; маяк RX_SET в 4.5 с 1.24 с (защита 1.2 с от загрузки), в 2025.12 моторы ждут RX_LOST — маяку RX_SET нужна живая связь. D: на USB никто не пищит. Раздел 3: AUX не принимает `a`, значение квантуется вниз шагом 25 и обрезается на 2250.
+Как читать. A: RX_LOST начинается в 3.5 с: последний пакет пришёл в 1.99 с, а прошивка ждёт больше `failsafe_delay` = 1.5 с (а не 100 мс), маяков в 4.5 — 9 за 8.5 с, в 2025.12 — 19 (интервалы из теории). B: перезагрузка FC стёрла WAS_EVER_ARMED — 4.5 молчит; 2025.12 начинает с 5 с, когда включается мониторинг failsafe. C: `rxfail … s 2000` на канале BEEPER — звук и лента с 0.3 с в обеих версиях; маяк RX_SET в 4.5 с 1.24 с (защита 1.2 с от загрузки), в 2025.12 моторы ждут RX_LOST — маяку RX_SET нужна живая связь. D: на USB никто не пищит. Раздел 3: AUX не принимает `a`, значение квантуется вниз шагом 25 и обрезается на 2250.
 
 ### Шаг 7. Конфиг
 ```
@@ -400,13 +416,13 @@ save
 **Полёт** (по желанию, ночью, яркость 30 %; только где ночные полёты разрешены, `f-regulations`, на площадке, знакомой при свете, никого ближе 30 м, с наблюдателем; при любом предупреждении — посадка): 2 мин висения; просадка напряжения в OSD не больше, чем без ленты, + 0.1 В (ориентир курса).
 
 Самопроверка: лабораторная выполнена, когда:
-- (расчёт) первый скрипт запущен на исходнике (запиши версию), вывод шагов 1–5 сохранён в заметках и совпадает с выводом в модуле (на 4.5-maintenance: `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`), и ты своими словами записал, почему «SE» дал фиолетовый и почему `0,0::C:0` обрезает ленту (сверь с эталоном ниже);
+- (расчёт) первый скрипт запущен на исходнике (запиши версию), вывод шагов 1–5 сохранён в заметках и совпадает с выводом в модуле (на 4.5.5 или 4.5-maintenance: `strip length = 10`, `total 380 mA`, `beeper_off_flags = 0x00020013`), и ты своими словами записал, почему «SE» дал фиолетовый и почему `0,0::C:0` обрезает ленту (сверь с эталоном ниже);
 - (расчёт) второй скрипт выдал те же строки разделов 2–4, что в шаге 6: маска `0x00020082`, `rxfail 7 s 1990 -> rxfail 7 s 1975`, сценарий B для 4.5 без звука, сценарий C с первым звуком на 0.3 с;
 - (расчёт) для своей раскладки посчитан худший ток (белый на 100 %: 60 мА на светодиод в модели, 10 штук — 600 мА, 32 — 1920 мА) и запас BEC; запас меньше 20 % от (I_BEC − I_прочих) — отдельный BEC;
 - (железо) в заметках лежат `timer show` / `dma show`, где LED_STRIP не делит таймер с MOTOR, и замеры тока на 100 и 30 % рядом с числами модели; 5 В под нагрузкой не ниже 4.75 В (ориентир курса);
 - (железо) ты сам услышал и записал: RX_LOST через `failsafe_delay` после выключения пульта, маяк не раньше 1.2 с после дизарма, BEEPER MUTE глушит пищалку, `rxfail` на канале BEEPER даёт звук без пульта сразу после загрузки.
 
-**Эталон для самопроверки.** «SE» фиолетовый, потому что функция `F` берёт первый бит направления в порядке N, E, S, W: у «SE» это E, а не S; исправление — направление `S`. `led 10 0,0::C:0` упаковывается в `0x00000000`, а `updateLedCount` останавливается на первой нулевой записи — всё после неё в ленту не входит. Если ток 32 белых на 30 % у тебя вышел 576 мА вместо 572 — яркость применена к току, а не к значению канала (76 из 255). Если в таймлайне B маяк стоит раньше 2.2 с — не учтена защита 1200 мс после дизарма; если в сценарии A пищалка звучит — модель не проверяет условие RX_LOST 4.5. Во втором скрипте: RX_LOST в сценарии A на 2.1 с вместо 3.49 — потеря связи взята как 100 мс, а не `failsafe_delay`; маяк RX_SET в сценарии C для 2025.12 — пропущено условие живой связи; `rxfail 7 s 1990` = 1990 — забыто квантование шагом 25 вниз.
+**Эталон для самопроверки.** «SE» фиолетовый, потому что функция `F` берёт первый бит направления в порядке N, E, S, W: у «SE» это E, а не S; исправление — направление `S`. `led 10 0,0::C:0` упаковывается в `0x00000000`, а `updateLedCount` останавливается на первой нулевой записи — всё после неё в ленту не входит. Если ток 32 белых на 30 % у тебя вышел 576 мА вместо 572 — яркость применена к току, а не к значению канала (76 из 255). Если в таймлайне B маяк стоит раньше 2.2 с — не учтена защита 1200 мс после дизарма; если в сценарии A пищалка звучит — модель не проверяет условие RX_LOST 4.5. Во втором скрипте: RX_LOST в сценарии A на 2.1 с вместо 3.5 — потеря связи взята как 100 мс, а не `failsafe_delay`; маяк RX_SET в сценарии C для 2025.12 — пропущено условие живой связи; `rxfail 7 s 1990` = 1990 — забыто квантование шагом 25 вниз.
 
 ## diagnostics
 - **Симптом:** лента не горит

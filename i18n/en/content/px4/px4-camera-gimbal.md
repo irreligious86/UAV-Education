@@ -53,7 +53,11 @@ By default `MNT_MODE_IN` = −1 and `TRIG_MODE` = 0: neither the gimbal nor the 
 | 4 | MAVLink Gimbal v2 only | control from a ground station, a mission or a companion; the RC does not steer the gimbal |
 | 5 (since 1.18) | fixed world-frame attitude, no commands accepted | the gimbal holds pitch `MNT_FIXED_PITCH` (−90…90°, default 0), for example a camera that always looks at nadir |
 
-The rule: you need the RC and something else, 0; the RC only, 1; software control only, 4. In mode 1 mission commands and ROI do not move the gimbal. In mode 0 whoever updated last is in control; to keep the RC from grabbing the gimbal by accident it needs a "large move": the channel must change by more than 0.25 on the −1…+1 scale (one eighth of full travel, 12.5 %) from the last accepted value, on any of the three axes. After such a move primary control goes to the autopilot, and the `GIMBAL_MANAGER_SET_ATTITUDE` stream from the ground station is ignored until the station takes control back with `DO_GIMBAL_MANAGER_CONFIGURE`.
+The rule:
+- you need the RC and something else, 0
+- the RC only, 1
+- software control only, 4
+In mode 1 mission commands and ROI do not move the gimbal. In mode 0 whoever updated last is in control; to keep the RC from grabbing the gimbal by accident it needs a "large move": the channel must change by more than 0.25 on the −1…+1 scale (one eighth of full travel, 12.5 %) from the last accepted value, on any of the three axes. After such a move primary control goes to the autopilot, and the `GIMBAL_MANAGER_SET_ATTITUDE` stream from the ground station is ignored until the station takes control back with `DO_GIMBAL_MANAGER_CONFIGURE`.
 
 A detail from the code: the `MAV_PROTOCOL_CAPABILITY_COMPONENT_IMPLEMENTS_GIMBAL_MANAGER` flag in `AUTOPILOT_VERSION` is set only with `MNT_MODE_IN` = 4; with 0 it is absent. How a particular ground station reacts to that cannot be seen in the PX4 tree (not verified).
 
@@ -341,6 +345,8 @@ PWM_AUX_MIN6      1100
 PWM_AUX_MAX6      1900
 PWM_AUX_CENT6     1460
 ```
+**What this block is.** A list of PX4 parameters, one per line: the name on the left, the value on the right. It is put together by hand for this exercise: you read it and do not type it anywhere. On a real vehicle you would see the same names in QGroundControl on the Parameters screen (the search box finds a parameter by name) or in the MAVLink Console (Analyze Tools → MAVLink Console) with `param show MNT_*`. The `MNT_*` lines describe the gimbal, `RC_MAP_AUX2` together with `MNT_MAN_PITCH` picks the RC channel for manual pitch control, and the last four lines, `PWM_AUX_FUNC6` to `PWM_AUX_CENT6`, describe output AUX6, where the pitch servo is connected. The next paragraph explains the values you need, and the tasks after it are computed from these numbers.
+
 The frame is assumed level, so the `MNT_DO_STAB` = 1 tilt correction is zero (and without it, in 1.18 world-frame setpoints would not reach the output). `PWM_AUX_CENT6` = 1460 is the trim: at this pulse the camera on the bench looks straight ahead. `MNT_TAU` = 0 so that the stick in rate mode works at the rated speed. A worked example, in flight, setpoint θ = −30°: the −60…+60° limit does not kick in; c = −30 / 60 = −0.5; c < 0 → µs = 1460 + (−0.5) · (1460 − 1100) = 1460 − 180 = **1280**.
 
 Compute it yourself:
@@ -393,6 +399,7 @@ TRIG_MIN_INTERVA   2000
 TRIG_ACT_TIME      40
 CAM_CAP_FBACK      0
 ```
+**What this block is.** Another hand-made parameter list in the same form: the name on the left, the value on the right. It is not taken from a real vehicle, and three errors are planted in it on purpose, so do not copy it into QGroundControl. Go through it line by line with the theory tables: the `MNT_*` and `RC_MAP_AUX2` lines set up the gimbal and its manual control, the `PWM_*` lines assign outputs and their pulse rate, and the `TRIG_*` and `CAM_CAP_FBACK` lines set up the camera trigger and its feedback. Write down what you think is wrong and the rule each error breaks, then compare with the reference for the self-check at the end of the practice.
 
 ### Moving to real hardware
 Only after all four steps check out. The propellers stay off until the end of the procedure.
@@ -404,7 +411,11 @@ Only after all four steps check out. The propellers stay off until the end of th
 5. Feedback: `CAM_CAP_FBACK` = 1, function 2032, reboot; after ten test frames `camera_capture status` shows "Frame sequence : 10".
 6. Fly one leg only after the vehicle has passed `px4-setup-scratch` items 13–14: within line of sight, at the survey altitude from your plan, nobody within 15 m (30 m for 7″ and larger) of the leg, geofence on. Abort: switch to Position (or Return) if the vehicle leaves the leg by more than 10 m, heads toward people or the battery reaches its reserve. Check: the number of files on the memory card equals the number of `camera_capture` records in the log.
 
-Hardware criteria: the pulse on `gimbal test` matches the calculation ±10 µs; `gimbal status` shows the expected input, output and control owner; the number of frames on the card equals the number of `camera_capture` records; the interval between neighboring records is no less than the camera cycle.
+Hardware criteria:
+- the pulse on `gimbal test` matches the calculation ±10 µs
+- `gimbal status` shows the expected input, output and control owner
+- the number of frames on the card equals the number of `camera_capture` records
+- the interval between neighboring records is no less than the camera cycle
 
 Self-check: the lab is done when
 - step 1: five pulses match the reference ±1 µs, the rate mode and angle mode angles match exactly, the `MNT_MIN_PITCH` for nadir and the cost of a microsecond on both halves are named, and for task 6 the reason is named (the filter inside the accumulation loop);
@@ -443,7 +454,10 @@ Step 4, part A.
 
 For payload 3 an honest answer has a caveat: the Gimbal set (10) does not include the `CAMERA_TRIGGER` stream that a MAVLink camera needs (the Onboard set, 2). On one port the two requirements cannot both be met without configuring streams by hand; how a particular device behaves you check on the bench.
 
-Step 4, part B. (1) `RC_MAP_AUX2` = 0 with `MNT_MAN_PITCH` = 2: nobody fills the aux2 field, so the stick does nothing. (2) `PWM_MAIN_FUNC3` = 2000: on a board with IO the driver reads only `PWM_AUX_FUNCn`, so the trigger does not work on an IO output. (3) `TRIG_MIN_INTERVA` = 2000 ms with a 1.5 s interval: every other frame drops out; it should be 1200 (the camera cycle).
+Step 4, part B.
+1. `RC_MAP_AUX2` = 0 with `MNT_MAN_PITCH` = 2: nobody fills the aux2 field, so the stick does nothing.
+2. `PWM_MAIN_FUNC3` = 2000: on a board with IO the driver reads only `PWM_AUX_FUNCn`, so the trigger does not work on an IO output.
+3. `TRIG_MIN_INTERVA` = 2000 ms with a 1.5 s interval: every other frame drops out; it should be 1200 (the camera cycle).
 
 Typical wrong answers and their cause:
 

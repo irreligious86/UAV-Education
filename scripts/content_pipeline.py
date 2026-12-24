@@ -239,9 +239,11 @@ def render_diagram(name: str, caption: str) -> str:
     svg = diagram_svg(name)
     if svg is None:
         return ""
-    return (f'<figure class="diagram" data-diagram="{name}"><div class="diagram__svg">{svg}</div>'
-            f'<figcaption class="gc-muted">{format_inline(caption)}</figcaption>'
-            f'<div class="diagram__hint">{html.escape(i18n._("Схему можно прокрутить по горизонтали"))}</div></figure>')
+    # the hint comes before the picture, so that on a phone it is read before the cut edge (Alex, 22 Dec)
+    return (f'<figure class="diagram" data-diagram="{name}">'
+            f'<div class="diagram__hint"><span aria-hidden="true">⇆ </span>{html.escape(i18n._("Схему можно прокрутить по горизонтали"))}</div>'
+            f'<div class="diagram__svg">{svg}</div>'
+            f'<figcaption class="gc-muted">{format_inline(caption)}</figcaption></figure>')
 
 
 # Lesson cards: a line "{{lesson:id|Why to read it}}" becomes a highlighted link card to another module
@@ -344,10 +346,69 @@ def render_table(run: list[str]) -> str:
             f"<thead><tr>{thead}</tr></thead><tbody>{''.join(body)}</tbody></table></div>")
 
 
+# Firmware blocks: lines "{{fw:betaflight}}" … "{{/fw}}" around a part of a shared lesson that is about one firmware.
+# Rendered as <div class="fw-block" data-fw="…">; assets/fw-filter.js folds the blocks of other firmwares when the
+# reader has chosen a firmware path. Without a choice or without JS the text reads as before.
+FIRMWARES = ("betaflight", "inav", "ardupilot", "px4")
+FW_OPEN_RE = re.compile(r"^\{\{fw:(" + "|".join(FIRMWARES) + r")\}\}$")
+FW_CLOSE = "{{/fw}}"
+
+
+def split_fw_blocks(block: str) -> list[tuple[str | None, str]]:
+    """Split a section into (firmware or None, text) parts at {{fw:…}} / {{/fw}} lines outside code fences."""
+    parts: list[tuple[str | None, list[str]]] = [(None, [])]
+    fence = False
+    for ln in block.splitlines():
+        s = ln.strip()
+        if s.startswith("```"):
+            fence = not fence
+        m = None if fence else FW_OPEN_RE.match(s)
+        if m and parts[-1][0] is None:
+            parts.append((m.group(1), []))
+            continue
+        if not fence and s == FW_CLOSE and parts[-1][0] is not None:
+            parts.append((None, []))
+            continue
+        parts[-1][1].append(ln)
+    return [(fw, "\n".join(lines)) for fw, lines in parts if "\n".join(lines).strip()]
+
+
+
+# Code blocks (Alex, 22 Dec): a header line says what the block is (the file named in its first comment line, or the
+# language) and how long it is, and a long block starts folded under it; every block has a button that copies it whole
+# (assets/app.js initCodeCopy). The words a lesson says about a block are content and belong to the lesson.
+CODE_LANGS = {"python": "Python", "bash": "Bash", "sh": "Bash", "lua": "Lua", "ini": "INI", "c": "C", "cpp": "C++",
+              "yaml": "YAML", "xml": "XML", "json": "JSON"}
+CODE_FOLD_LINES = 8
+_CODE_FILE = re.compile(r"^\s*(?:#|//|--|;)\s*([\w.-]+\.[A-Za-z]{1,5})\b")
+
+
+def code_block(code: str, info: str = "") -> str:
+    import i18n   # the header words are interface strings (i18n/<lang>/ui.json)
+    lines = code.count("\n") + 1
+    f = _CODE_FILE.match(code)
+    lang = CODE_LANGS.get(info.split()[0].lower() if info else "", "")
+    name = " · ".join(x for x in ((f.group(1) if f else ""), lang) if x) or i18n._("Код")
+    fold = lines >= CODE_FOLD_LINES
+    caption = " · ".join(html.escape(x) for x in (name, i18n._("строк: {n}", n=lines), i18n._("разверни, чтобы прочитать, или скопируй")))
+    copy = html.escape(i18n._("Скопировать код"))
+    pre = '<pre class="cli-block"><code>' + html.escape(code) + "</code></pre>"
+    body = f'<details class="code-block__fold"><summary class="code-block__head">{caption}</summary>{pre}</details>' if fold else pre
+    return ('<div class="code-block">' + body +
+            f'<button type="button" class="code-block__copy" data-code-copy aria-label="{copy}" title="{copy}">'
+            '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/>'
+            '<path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>')
+
+
 def block_to_paragraphs(block: str) -> str:
     block = block.strip()
     if not block:
         return ""
+    if "{{fw:" in block:
+        return "\n".join(
+            (f'<div class="fw-block" data-fw="{fw}">' + block_to_paragraphs(text) + "</div>") if fw
+            else block_to_paragraphs(text)
+            for fw, text in split_fw_blocks(block))
     chunks: list[str] = []
 
     def render_text_chunk(text: str) -> None:
@@ -415,17 +476,15 @@ def block_to_paragraphs(block: str) -> str:
 
     # Поддержка fenced code blocks: ```lang ... ```
     # Если блоков нет, рендерим как раньше.
-    fence_re = re.compile(r"```[^\r\n]*\r?\n(.*?)\r?\n```", re.DOTALL)
+    fence_re = re.compile(r"```([^\r\n]*)\r?\n(.*?)\r?\n```", re.DOTALL)
     pos = 0
     for m in fence_re.finditer(block):
         before = block[pos : m.start()]
         if before.strip():
             render_text_chunk(before)
-        code = m.group(1).rstrip("\n")
+        code = m.group(2).rstrip("\n")
         if code.strip():
-            chunks.append(
-                '<pre class="cli-block"><code>' + html.escape(code) + "</code></pre>"
-            )
+            chunks.append(code_block(code, m.group(1).strip()))
         pos = m.end()
     tail = block[pos:]
     if tail.strip():

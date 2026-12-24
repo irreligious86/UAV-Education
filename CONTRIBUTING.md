@@ -77,12 +77,10 @@ node --test tests/js/*.test.js
 
 | File | What |
 |---|---|
-| `docs/DEV-PLAN-4W.md` | current four-week plan, one step every hour (since 2026-12-03 evening) |
-| `docs/NEXT-STEPS.md` | rolling plan: the next hourly runs, rewritten at the end of every run |
-| `docs/PLAN-INBOX.md` | Alex's corrections to the plan, read before every step |
+| `docs/PLAN.md` | the single current plan: status, work queue, who does what, merge rules, owner's decisions |
 | `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`) |
 | `docs/DEPLOY-VPS.md` | VPS deployment and the accounts backend |
 | `docs/I18N.md` | languages and translation workflow |
 | `docs/MULTIUSER-PLAN.md` | accounts, roles and access rules |
-| `ARCHITECTURE.md`, `ROADMAP.md` | repository layout, site layers, contracts; longer-term direction |
-| `PROJECT-DIRECTIVES.md`, `archive/` | historical first-stage directives; `docs/` wins on any conflict |
+| `ARCHITECTURE.md` | repository layout, site layers, contracts |
+| `archive/plans-2026-12/` | plans cancelled on 2026-12-22 (old roadmap, four-week plan, rolling queue, inbox, first-stage directives); history only, `docs/` wins on any conflict |

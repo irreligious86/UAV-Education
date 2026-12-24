@@ -103,6 +103,8 @@ mkdir build_SITL && cd build_SITL && cmake -GNinja -DSITL=ON .. && ninja
 ./inav_8.0.1_SITL          # in a separate folder: eeprom.bin will appear there
 ```
 
+**Where to run it.** In a Linux terminal (Ubuntu or WSL on Windows). The build needs `git`, `cmake`, `ninja`, `ruby` and gcc (13 or newer is recommended); on Ubuntu that is `sudo apt install git cmake ninja-build ruby gcc g++`. The first line downloads only the 8.0.1 sources, the second builds the simulator into `inav/build_SITL`. Start the result from a separate empty folder, for example `mkdir ~/sitl && cd ~/sitl && ~/inav/build_SITL/inav_8.0.1_SITL`: SITL keeps its settings in `eeprom.bin` in the folder it was started from, so this is where your config will live. Leave the terminal open, because closing it stops the simulator. Then in Configurator pick SITL in the port list and press Connect. The output below is what a first start prints: `Unable to load eeprom.bin` only means that there are no settings yet. Your next step is the CLI tab, `diff all`, and Save to File.
+
 ```text
 INAV 8.0.1 SITL (ae47bcba)
 [SIM] No interface specified. Configurator only.
@@ -123,12 +125,25 @@ mmix 2  1.000  1.000  1.000  1.000      # 3: rear left, CCW
 mmix 3  1.000  1.000 -1.000 -1.000      # 4: front left, CW
 ```
 
-The columns: throttle, roll, pitch, yaw. The sign of yaw shows the direction of rotation: on a “yaw clockwise” command, motor 1 has to slow down (−1), so it spins clockwise (CW). This is the “props in” layout; for “props out” set `motor_direction_inverted = ON`.
+**Where you see this.** You do not type these lines. Press Load and apply for Quad X on the Mixer tab, then open the CLI tab, type `mmix` and press Enter: the CLI prints the current mixer, and it must match these four lines. Each line is one motor: its number, then how much it reacts to throttle, roll, pitch and yaw. Next, compare the numbers with the motor diagram on the Mixer tab; on the bench, with the props off, the motor test must spin the motor that sits in the same place.
+
+The columns:
+- throttle
+- roll
+- pitch
+- yaw
+The sign of yaw shows the direction of rotation: on a “yaw clockwise” command, motor 1 has to slow down (−1), so it spins clockwise (CW). This is the “props in” layout; for “props out” set `motor_direction_inverted = ON`.
 
 The ports are set with the command `serial <n> <functions> <msp> <gps> <telem> <periph>`, and the functions are a bitmask: MSP = 1, GPS = 2, RX_SERIAL = 64, BLACKBOX = 128, MSP_OSD (DisplayPort) = 33554432. In SITL I enabled MSP on UART3 (`serial 2 1 115200 115200 0 115200`), and after a reboot the port `Bind TCP 0.0.0.0:5762 to UART3` appeared. On a real board it is usually this: `serial 1 64 …` for the receiver on UART2 and `serial 2 2 …` for GPS on UART3. The other bits, the rules for combining two functions on one UART and the ports for telemetry and a ground station are in `inav-telemetry-gcs`.
 
 ### Step 4–5. Receiver and channel map: a check in SITL
-In SITL the receiver is connected through `receiver_type = MSP`. A Python script sends `MSP_SET_RAW_RC` (code 200) to port 5762 50 times a second in AETR order: roll 1500, pitch 1500, throttle 1000, yaw 1500, AUX1 1000. It reads back `MSP_RC` (105): the channels after `map` has been applied, in INAV's internal order: roll, pitch, yaw, throttle.
+In SITL the receiver is connected through `receiver_type = MSP`. A Python script sends `MSP_SET_RAW_RC` (code 200) to port 5762 50 times a second in AETR order:
+1. roll 1500
+2. pitch 1500
+3. throttle 1000
+4. yaw 1500
+5. AUX1 1000
+It reads back `MSP_RC` (105): the channels after `map` has been applied, in INAV's internal order: roll, pitch, yaw, throttle.
 
 The output of both blocks of this step was captured on 8.0.1; in 9.1.0 the MSP codes 200 and 105 and the flag names (`CAL`, `NAV`, `ACC`, `RX`, `CLI`, `THR`) are the same.
 
@@ -141,6 +156,8 @@ MSP_RC ch1-8: (1500, 1500, 1500, 1000, 1000, 1000, 1500, 1500)
 ### 3. RC stopped 2 s ago
 Arming disabled flags: CAL NAV ACC RX CLI
 ```
+
+**How to read this output.** It was printed by a short Python script that is not shown in the lesson; what you need here is reading it. The script printed `status` three times. `### 1` is before any RC frames, `### 2` is while it sends them, `### 3` is two seconds after it stopped. Compare the flag lists: `RX` is present in 1, gone in 2 and back in 3, while `CAL NAV ACC CLI` stay, because SITL has no real sensors and the CLI is open. The `MSP_RC` line shows the eight channels after `map`, and the fourth value is the throttle.
 
 The `RX` flag disappears while frames are arriving and comes back about 0.9 s after they stop (MSP receiver: 200 ms signal timeout + 200 ms + `failsafe_delay` × 100 ms); this is the same logic that triggers failsafe. With `map AETR` the throttle (the fourth value) is 1000, as intended. If you make a mistake and set `map TAER`, you get:
 
@@ -171,6 +188,8 @@ old_off, i_inav, i_meter = 0, 0.69, 0.45
 new_off = round(old_off + (i_inav - i_meter) * new_cs)     # offset/scale = amps
 ```
 
+**How to run it.** Save the block as `vbat_cal.py` in any folder and run `python3 vbat_cal.py`; it needs nothing beyond Python. As written it only computes, so add `print(new_vs, new_cs, new_off)` as the last line, and it prints `1132 435 104`. The output below is the same three numbers with checks: 16.414 V is 15.95 × 1132 / 1100, the 1.5 mV per cell is (16.42 − 16.414) / 4, and +8.7 % is 1120 / 1030 − 1. Then replace the six readings with your own multimeter, charger and bench-supply numbers. Next, the three results go into the `set vbat_scale`, `set current_meter_scale` and `set current_meter_offset` lines of the next block.
+
 ```text
 vbat_scale 1100 -> 1132; after: 16.414 V, error 1.5 mV/cell
 current_meter_scale 400 -> 435 (mAh error before +8.7 %)
@@ -197,6 +216,8 @@ set current_meter_offset = 104
 set nav_mc_hover_thr = 1380
 ```
 
+**Where to type this.** In the CLI tab of Configurator, with the props off: paste the whole block and press Enter, then type `save`, and the board reboots. The CLI drops everything after `#`, so the comments can stay. On a real aircraft put your own `vbat_scale`, `current_meter_*` and `nav_mc_hover_thr` values instead of the example ones. Then open the Modes tab and move the switches: ARM must light up only with AUX1 high, and NAV RTH only with AUX2 high. If a mode lights up in the wrong switch position, fix the `aux` line before any test with a battery.
+
 The second number in `aux` is the permanent id of the mode, not its ordinal number: ARM = 0, ANGLE = 1, NAV ALTHOLD = 3, NAV RTH = 10, NAV POSHOLD = 11, FAILSAFE = 27 (the table in `fc_msp_box.c`). Without a simulator, SITL does not arm: the flags `CAL NAV ACC` stay in `status`, that is, the sensors are calibrating, there is no GPS fix and the accelerometer is not calibrated. So the full test “radio off → RTH → landing” passes in SITL only with RealFlight. In that case fly 100 m away before RTH, stop the RC transmission and measure the distance of the landing point from home on the Configurator map. Without RealFlight, you check the chain in SITL up to the trigger: losing RC gives the `RX` flag (step 4–5), and the RTH procedure is in the config.
 
 ### Step 17. diff all and a restore check
@@ -217,6 +238,8 @@ set gps_provider = FAKE
 set nav_rth_altitude = 3000
 ```
 
+**How to get it.** In the CLI tab type `diff all` and press Enter, then press Save to File and name the file with the date and the version. The block above is only a fragment; your file will be longer and will also hold the `mmix`, `serial` and `aux` lines. Every `set` line is a setting that differs from the default, so a short diff means a config close to the defaults. To restore, paste the whole file into the CLI, as described next.
+
 The backup check: I deleted `eeprom.bin`, pasted all 56 command lines of the diff into the CLI (from `batch start` to `save`) and took a `diff all` again. All the `set`, `aux`, `mmix` and `serial` lines matched. A backup that has never been restored is not a backup yet. Important: **do not move a SITL diff to a real board as a whole**. The lines `*_hardware = FAKE`, `receiver_type = MSP`, `gps_provider = FAKE` and the `serial` lines for TCP are needed only in SITL. A real aircraft gets its own diff.
 
 ### Moving to real hardware
@@ -232,7 +255,12 @@ Safety: the props stay off until the “First hover” step. Apply power for the
 | Roll, pitch, yaw center | 1500 ± 5 | subtrim on the radio, trims at 0 |
 | AUX1 (ARM) | two positions: < 1300 and > 1700 | the radio mixer |
 
-**3. Protocol and motors.** For BLHeli_S, BLHeli_32 and AM32: `motor_pwm_protocol = DSHOT300`, `throttle_idle` = 8 % (the 9.1 default, unchanged since 8.0; 15 % in 7.1; for a 5" 5–8 % is usually enough). PWM ESCs: STANDARD or ONESHOT125 plus calibration (item 4). The test: connect the battery, Outputs → enable the motor test, raise each motor in turn to ~1100. The motor that responds must be in the place with the same number on the Quad X diagram: 1 is rear right CW, 2 is front right CCW, 3 is rear left CCW, 4 is front left CW. Watch the rotation with a strip of tape on the bell. A wrong order is fixed by the Motor Mixer Wizard on the Mixer tab: you click the position of each motor that responds. For a wrong direction, reverse it in the ESC configurator or swap two phase wires.
+**3. Protocol and motors.** For BLHeli_S, BLHeli_32 and AM32: `motor_pwm_protocol = DSHOT300`, `throttle_idle` = 8 % (the 9.1 default, unchanged since 8.0; 15 % in 7.1; for a 5" 5–8 % is usually enough). PWM ESCs: STANDARD or ONESHOT125 plus calibration (item 4). The test: connect the battery, Outputs → enable the motor test, raise each motor in turn to ~1100. The motor that responds must be in the place with the same number on the Quad X diagram:
+- 1 is rear right CW
+- 2 is front right CCW
+- 3 is rear left CCW
+- 4 is front left CW
+Watch the rotation with a strip of tape on the bell. A wrong order is fixed by the Motor Mixer Wizard on the Mixer tab: you click the position of each motor that responds. For a wrong direction, reverse it in the ESC configurator or swap two phase wires.
 
 **4. ESC calibration (PWM/OneShot only).** Props off, battery disconnected. Outputs → enable the test, move the Master slider to maximum (2000). Connect the battery, wait for the maximum tone, then move the Master slider to minimum (1000), wait for the confirmation tone, disconnect the battery. After that all the motors must start moving at the same time, and the spread at ~1050 is no more than one or two ticks. DShot ESCs need no calibration: the command is digital.
 

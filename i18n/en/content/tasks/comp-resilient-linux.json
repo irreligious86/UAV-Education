@@ -1,0 +1,81 @@
+{
+  "module": "comp-resilient-linux",
+  "tasks": [
+    {
+      "id": "spool-size",
+      "title": "Spool size for an outage",
+      "statement": "Records go to the spool at **{r}** per second, the longest planned outage is **{T} s**, and a record takes **{b}** bytes with its header. How many kilobytes (1 kB = 1000 bytes) must the spool hold?",
+      "params": {
+        "r": [
+          5,
+          10,
+          20,
+          50
+        ],
+        "T": {
+          "min": 60,
+          "max": 600,
+          "step": 30
+        },
+        "b": [
+          32,
+          64,
+          128,
+          256
+        ]
+      },
+      "answer": "r * T * b / 1000",
+      "unit": "kB",
+      "tol": 0.01,
+      "solution": "Size = rate × outage × bytes per record / 1000. Example from the module: 10 × 120 × 64 / 1000 = 76.8 kB, so the size is a decision, not a storage problem."
+    },
+    {
+      "id": "drain-time",
+      "title": "Time to drain the backlog",
+      "statement": "During a **{T} s** outage the spool collected records at **{r}** per second. When the link is back it carries **{c}** records per second, and new records keep arriving at **{r}** per second. After how many seconds is the backlog gone?",
+      "params": {
+        "r": [
+          5,
+          10,
+          20
+        ],
+        "T": {
+          "min": 60,
+          "max": 600,
+          "step": 60
+        },
+        "c": [
+          40,
+          50,
+          100
+        ]
+      },
+      "answer": "r * T / (c - r)",
+      "unit": "s",
+      "tol": 0.02,
+      "solution": "The backlog is r·T records, and it shrinks at c − r records per second, because new records take part of the link. Time = r·T / (c − r). With the module's simulation numbers, 10 × 120 / (50 − 10) = 30 s."
+    },
+    {
+      "id": "wd-recovery",
+      "title": "Recovery time after a kernel hang",
+      "statement": "The hardware watchdog is armed with `RuntimeWatchdogSec={W}s`, and the companion needs **{B} s** from the reset to its first record at the ground. The kernel hangs right after a ping. In the worst case, how many seconds pass from the hang to the first record at the ground?",
+      "params": {
+        "W": [
+          5,
+          8,
+          10,
+          15
+        ],
+        "B": {
+          "min": 12,
+          "max": 60,
+          "step": 2
+        }
+      },
+      "answer": "W + B",
+      "unit": "s",
+      "tol": 0.01,
+      "solution": "Right after a ping the timer has its whole timeout left, so it fires W seconds after the hang; then the boot takes B seconds. Worst case = W + B. This is the pass criterion of the lab's kernel crash test."
+    }
+  ]
+}

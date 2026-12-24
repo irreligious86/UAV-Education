@@ -1,11 +1,11 @@
 # Architecture
 
-UAV Student is a **modular monolith on static hosting**: one build, one deploy, strict internal
+UAV Education is a **modular monolith on static hosting**: one build, one deploy, strict internal
 boundaries. The site is static HTML committed to `main`; the VPS (`learn.voron-cloud.uk`) serves it
 together with a small accounts backend (`docs/DEPLOY-VPS.md`), and the GitHub Pages copy only forwards
 visitors there. This document is the **single source of truth for the repository layout**: which
 directories are sources, which are generated, what builds what, and the contracts between the layers.
-Other files (`README.md`, `CONTRIBUTING.md`, `PROJECT-DIRECTIVES.md`, `archive/`, `content/README.md`)
+Other files (`README.md`, `CONTRIBUTING.md`, `archive/`, `content/README.md`)
 point here instead of repeating the tree.
 
 ## Repository layout
@@ -29,7 +29,8 @@ Sources (edited by hand)
                            qualifications.json, competencies.json, en-style-baseline.json (check_en_style),
                            references.json (empty, unused by the build)
   assets/                  site CSS/JS: site.css, app.js, progress-store.js, grading.js, account.js, user-data.js,
-                           uav-quiz.js, uav-tasks.js, search.js, offline.js, *-page.js, widgets/*.js,
+                           uav-quiz.js, uav-tasks.js, search.js, nav.js (quick jump, lesson bar), offline.js, *-page.js, widgets/*.js,
+                           course-3d.js + course-3d.css (3D course structure, pages/course-3d.html; loaded by that page only),
                            vendor/supabase/, img/lessons/ (lesson header masks, docs/LESSON-IMAGES.md),
                            backend-config.js (public anon key only)
   scripts/                 build and checks (publish.py runs them in order); scripts/diagrams/ = diagram sources
@@ -43,8 +44,8 @@ Sources (edited by hand)
   docs/                    plans, audit (docs/audit/), reviews, daily notes, reports; see CONTRIBUTING.md
   .github/                 workflows/ (CI) and ISSUE_TEMPLATE/
   archive/                 first-stage leftovers: stubs/*.md (old file names), references.json (archive/README.md)
-  root files               README.md, CONTRIBUTING.md, ARCHITECTURE.md, ROADMAP.md, PROJECT-DIRECTIVES.md
-                           (historical), LICENSE, AI-ARTICLE-PROMPT.txt, publish.sh / publish.bat, .nojekyll
+  root files               README.md, CONTRIBUTING.md, ARCHITECTURE.md, ROADMAP.md (pointer to docs/PLAN.md),
+                           LICENSE, AI-ARTICLE-PROMPT.txt, publish.sh / publish.bat, .nojekyll
 
 Generated (committed, served as-is, never edited by hand)
   index.html               course map                     m/<id>.html       one page per module
@@ -99,9 +100,10 @@ Rules:
 | File | Shape | Future server endpoint |
 |---|---|---|
 | `curriculum.json` | groups → modules (id, title, level, hours, status, prerequisites, objectives, lab, url) | `GET /api/v1/curriculum` |
-| `search.json` | documents (id, type, title, url, group, level, summary, headings, text, tags) | `GET /api/v1/search?q=` (server-side ranking) |
+| `search.json` | documents (id, type, title, url, group, level, summary, headings, text, tags; a module also has `section`, the key the firmware filter `assets/fw-filter.js` reads) | `GET /api/v1/search?q=` (server-side ranking) |
 | `quiz/<id>.json` (site root, not under `api/v1/`) | module, pass, questions[{q, options, answer, explain}] | `GET /api/v1/quiz/<id>` — note: a server should strip `answer` and grade server-side |
 | `grading.json`, `headings.json`, `qualifications.json`, `competencies.json` | grading inputs per module; lesson heading ids and names; qualification and competency data for their pages | none planned |
+| `nav.json` | `[url, title, track or section, section key]` (the key is `""` for a path; read by the firmware filter `assets/fw-filter.js`) of every path and published lesson, for the quick jump (`assets/nav.js`) | none planned |
 
 These files are produced by `scripts/build_site.py` (once per language: `en/api/v1/`, `uk/api/v1/`) and define
 the JSON a server must return.

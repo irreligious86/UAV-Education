@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """per-visual-nav lab: three VIO failure modes against ArduCopter 4.7.2 SITL (no GPS, ExternalNav only).
-
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 Truth = SIM_STATE, converted to local NED at the first sample, +noise, +transport lag (sim time),
 stamped with the FC clock and sent as VISION_POSITION_ESTIMATE at --rate Hz.
 Flight: origin -> arm in LOITER -> GUIDED takeoff to --alt -> LOITER hover; at t_fault (s after hover

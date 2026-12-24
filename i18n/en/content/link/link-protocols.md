@@ -22,7 +22,12 @@ The receiver sends stick positions to the flight controller over one of several 
 
 ## theory
 ### What a UART frame is
-A UART sends bytes one bit at a time: a start bit, 8 data bits, an (optional) parity bit, then stop bits. When idle, the line sits at logic one, the high level. The start bit pulls it to zero; the receiver catches that edge and starts counting bits.
+A UART sends bytes one bit at a time:
+- a start bit
+- 8 data bits
+- an (optional) parity bit
+- then stop bits
+When idle, the line sits at logic one, the high level. The start bit pulls it to zero; the receiver catches that edge and starts counting bits.
 
 ### What "inverted" means
 In an inverted signal everything is flipped: idle is low, a one is low, a zero is high. The data is the same; only the electrical levels are reversed. Feed an inverted signal into a normal UART and the receiver sees garbage, because it looks for the start bit in the wrong place.
@@ -58,7 +63,12 @@ Routing: a device with more than one CRSF port forwards frames between them (a s
 By default Betaflight receives CRSF at 420000 baud (`serialrx_provider = CRSF`); the specification says 416666 8N1, and the difference is within UART tolerance (< 1%).
 
 ### SBUS inside
-A 25-byte frame every 7–14 ms: `0x0F`, 22 bytes of 11-bit channels (1–16), a flags byte (channels 17/18, `frame lost`, `failsafe`), `0x00`. Values 172…1811 ↔ 988…2012 µs (the same scale as CRSF, and not by accident). The receiver sets the `failsafe` flag when the link is lost, and the firmware must read it (Betaflight reads the flag on its own); otherwise failsafe never triggers in the FC while the receiver "holds" the last values.
+A 25-byte frame every 7–14 ms:
+- `0x0F`
+- 22 bytes of 11-bit channels (1–16)
+- a flags byte (channels 17/18, `frame lost`, `failsafe`)
+- `0x00`
+Values 172…1811 ↔ 988…2012 µs (the same scale as CRSF, and not by accident). The receiver sets the `failsafe` flag when the link is lost, and the firmware must read it (Betaflight reads the flag on its own); otherwise failsafe never triggers in the FC while the receiver "holds" the last values.
 
 {{diagram:sbus-frame|An SBUS frame: 25 bytes, 16 channels of 11 bits and a flags byte with the failsafe bit.}}
 
@@ -127,6 +137,7 @@ set serialrx_inverted = OFF
 set serialrx_halfduplex = OFF
 save
 ```
+**Where to type this.** In the CLI tab of Betaflight Configurator, with the flight controller connected by USB and the props off; type or paste one line at a time and press Enter after each. `get serialrx` changes nothing: it prints every setting with `serialrx` in its name and its current value, so copy that output into your notes first; it is the "before" record the lab asks for. The three `set` lines write new values, and the CLI answers each with the new value. `save` stores them and reboots the flight controller, so the Configurator disconnects for a few seconds; reconnect and run `get serialrx` again for the "after" record. Nothing is stored until `save`: if you leave the tab without it, the old values stay.
 
 ### Step 2. Connecting SBUS
 1. On F4, only on a UART with a hardware inverter (the SBUS pad, per the board's schematic) or with a receiver that can output a non-inverted signal.

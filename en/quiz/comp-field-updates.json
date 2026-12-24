@@ -1,0 +1,94 @@
+{
+  "module": "comp-field-updates",
+  "pass": 80,
+  "questions": [
+    {
+      "q": "An updater writes the new image to slot B and immediately sets slot B as the default in autoboot.txt. The new kernel hangs. What happens?",
+      "options": [
+        "The Pi reboots into slot B on every boot and hangs each time",
+        "The bootloader notices the hang and returns to slot A",
+        "The watchdog reset clears the trial flag and slot A boots",
+        "Nothing: autoboot.txt is ignored without tryboot_a_b"
+      ],
+      "answer": 0,
+      "explain": "Switching the default at install time skips the trial boot. A watchdog reset only clears the one-shot tryboot flag, and here there is no flag: the default itself points at the bad slot."
+    },
+    {
+      "q": "During a trial boot started with `reboot '0 tryboot'` the power is cut. Which configuration loads at the next power-on?",
+      "options": [
+        "The trial one, because the flag stays set until the health check commits the update and clears it",
+        "The original one, because the bootloader cleared the flag before starting the firmware",
+        "Whichever partition was written last by the updater",
+        "None: the Pi waits for a USB recovery boot"
+      ],
+      "answer": 1,
+      "explain": "The Raspberry Pi documentation: the one-shot flag is cleared before the firmware starts, so a crash or reset (a power cut included) loads the original configuration next time."
+    },
+    {
+      "q": "What does `tryboot_a_b=1` in autoboot.txt change?",
+      "options": [
+        "It makes the Pi alternate between slots A and B on every boot, so both copies get tested",
+        "The firmware loads config.txt from the tryboot partition instead of tryboot.txt",
+        "It enables the hardware watchdog during the trial boot",
+        "It writes the new slot as the default after a successful boot"
+      ],
+      "answer": 1,
+      "explain": "With tryboot_a_b the switch is made at the partition level, so each slot keeps an ordinary config.txt. Nothing in the bootloader commits: the commit is a rewrite of autoboot.txt by your health check."
+    },
+    {
+      "q": "`cat /proc/device-tree/chosen/bootloader/tryboot` prints nothing in a trial boot. Why?",
+      "options": [
+        "The value is a raw 32-bit big-endian integer, not text",
+        "The file exists only on Raspberry Pi 5",
+        "The trial flag was already cleared, so the file is empty",
+        "Device-tree files can only be read by the kernel itself"
+      ],
+      "answer": 0,
+      "explain": "The documentation reads these values with od and printf. The flag is cleared before the firmware starts, but the value at the start of the boot is still reported here."
+    },
+    {
+      "q": "A health check commits the update as soon as `systemctl is-system-running --wait` returns. What can it still let through?",
+      "options": [
+        "A kernel that hangs halfway through the boot of the new slot",
+        "An image whose router runs but gets no FC heartbeat",
+        "An update file with a broken signature",
+        "A power cut while the image is written"
+      ],
+      "answer": 1,
+      "explain": "A system that booted is not one that works. The check has to test what the vehicle needs: the router, the logger and an FC heartbeat through the router. A hanging kernel never reaches the check; the watchdog handles it."
+    },
+    {
+      "q": "In the lab, why is `kernel_watchdog_timeout=10` added to tryboot.txt and not left to systemd alone?",
+      "options": [
+        "systemd cannot open the watchdog on a Raspberry Pi",
+        "It covers a hang before systemd starts pinging the watchdog",
+        "It makes the watchdog fire twice as fast as RuntimeWatchdogSec",
+        "It is required for `reboot '0 tryboot'` to work at all"
+      ],
+      "answer": 1,
+      "explain": "The firmware enables the watchdog and hands it to the OS at boot (it sets systemd's open timeout), so a kernel that hangs before systemd takes over is reset too. The documentation notes that RuntimeWatchdogSec still has to be set for the running system."
+    },
+    {
+      "q": "Which framework step plays the role of this module's health check?",
+      "options": [
+        "`rauc install` writing the bundle to the other slot",
+        "`rauc status mark-good` from a service started after the relevant services",
+        "Signing the RAUC bundle with an X.509 certificate before it goes to the vehicle",
+        "The U-Boot BOOT_ORDER variable listing A B"
+      ],
+      "answer": 1,
+      "explain": "RAUC's documentation recommends a service that runs `rauc status mark-good` only after the relevant services came up. Installing writes the slot, the signature protects the file, BOOT_ORDER is how the bootloader picks a slot."
+    },
+    {
+      "q": "Before an over-the-air update the companion reads HEARTBEAT from the FC. What should it check there?",
+      "options": [
+        "That `base_mode` does not have the safety armed flag set",
+        "That `custom_mode` is the GUIDED mode number",
+        "That `system_status` is MAV_STATE_CRITICAL",
+        "That `mavlink_version` matches the new image"
+      ],
+      "answer": 0,
+      "explain": "An update reboots the companion, so it may only start on the ground with the vehicle disarmed: MAV_MODE_FLAG_SAFETY_ARMED in base_mode must be clear. The flight mode or the MAVLink version say nothing about that."
+    }
+  ]
+}

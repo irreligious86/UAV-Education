@@ -35,7 +35,7 @@ LiPo is the norm for 5" quads and anything that needs 20C or more, but long-rang
 | Parameter | LiPo (graphite/LCO-NMC) | Li-Ion 18650/21700 (NMC/NCA) | LiFePO4 |
 |---|---|---|---|
 | Nominal cell voltage | 3.7 V (4.2 full; under load: warning 3.5, critical 3.3, never below 3.0; `f-power`) | 3.6 V (4.2 full; under load: warning 3.3, land at 3.0; 2.5 is the P42A datasheet discharge cut-off, `f-power`) | 3.2 V (3.65 full; land at 2.8–3.0 under load; 2.5 is the cut-off) |
-| Specific energy | 150–200 Wh/kg | 220–270 Wh/kg (high-capacity 21700) | 90–140 Wh/kg |
+| Specific energy | 150–200 Wh/kg | 220–270 Wh/kg (high-capacity 21700) | 90–120 Wh/kg for 26650 cells; large prismatic cells up to about 170 (EVE LF280K: 280 Ah × 3.2 V at 5.22 kg) |
 | Continuous current | 20–100C on the label (a 1300 mAh 75C pack ≈ 100 A); labels are inflated, so choose by IR: R_cell ≤ 0.5 V / I_peak (`f-power`) | 3–11C per cell (P42A is the upper end: 45 A at 4.2 Ah ≈ 10.7C; 40T: 35 A at 4 Ah; VTC6: 15 A per the datasheet, 30 A only with an 80 °C temperature cut, at 3 Ah) | 1–3C, high-drain cells up to 10C |
 | Cycle life | 150–300 cycles to 80% (typical values for the whole row, a course estimate; cycle life depends on C rate, depth of discharge and temperature — the cell datasheet gives it at its test conditions) | 300–500 | 2000–4000 |
 | Internal resistance | 1–5 mΩ per cell | 15–40 mΩ per cell | 5–20 mΩ (26650) |
@@ -100,7 +100,7 @@ The charger shows IR per cell: a new 21700 is ≈ 15–25 mΩ; a rise to 50+ is 
 > - **Expected result:** pack R, sag, heat, mass and Wh/kg compared with LiPo; the welding layout; group voltages, real capacity (integral of I·dt), R = ΔU/I, temperature after discharge
 > - **Pass criteria:** capacity ≥ 90 % of rated × P, temperature ≤ 45 °C, measured R = ΔU/I not above the calculated value including the strip; in full in the self-check at the end
 > - **Typical errors:** R computed without dividing by P (150 mΩ instead of 38); P taken right at the rated current without the 0.6 factor; one group always lower — weak cell or bad weld; heavy sag — too few P or thin strip
-> - **Safety:** charge supervised, at most the datasheet standard current, in a fireproof bag or box on a non-flammable surface; no charging a damaged pack or odd group; stop the discharge above 60 °C or on smell, hissing or swelling; welding — insulators, glasses, sand, water bucket, fuse before connecting; flight — nobody within 15 m (30 m for 7″+), land at 3.0 V/cell under load
+> - **Safety:** charge supervised, at most the datasheet standard current, only between 0 and 45 °C (P42A datasheet; a cold pack warms to room temperature first), in a fireproof bag or box on a non-flammable surface; no charging a damaged pack or odd group; stop the discharge above 60 °C or on smell, hissing or swelling; welding — insulators, glasses, sand, water bucket, fuse before connecting; flight — nobody within 15 m (30 m for 7″+), land at 3.0 V/cell under load
 
 ### Step 1. Choose the chemistry for the job
 For your aircraft: average hover/cruise current from the log, the desired flight time, the mass. Calculate the C rate for the LiPo and Li-Ion candidates (for LiPo: capacity from the average current and R_cell ≤ 0.5 / I_peak, `f-power`). If the average current is ≤ 1.5C on Li-Ion, go on with Li-Ion.
@@ -109,11 +109,18 @@ For your aircraft: average hover/cruise current from the log, the desired flight
 Choose a cell (datasheet: capacity, continuous current, IR). P ≥ maximum current / (0.6 × cell current), a 40% margin for heat and sag. Calculate the pack R, the sag at maximum current and in hover, the heat, the mass and Wh/kg. Compare with LiPo.
 
 ### Step 3. Welding design
-Drawing: cell layout, strip direction, run cross-section for the group current, balance lead points, connector (XT60/XT90 for the current), a fuse on the output. For the lab, "designed" without building it is acceptable. If you build it, follow "Spot welding" → Safety above: insulator rings on every positive terminal before any strip goes on, one connection at a time, no metal tools, rings or watches over the assembled part, safety glasses, sand, a non-flammable box and a bucket of water within reach; after each series link, check the group voltages with a multimeter; the output leads are heat-shrunk one at a time, and the fuse is in place before the pack is connected to anything.
+Drawing:
+- cell layout
+- strip direction
+- run cross-section for the group current
+- balance lead points
+- connector (XT60/XT90 for the current)
+- a fuse on the output
+For the lab, "designed" without building it is acceptable. If you build it, follow "Spot welding" → Safety above: insulator rings on every positive terminal before any strip goes on, one connection at a time, no metal tools, rings or watches over the assembled part, safety glasses, sand, a non-flammable box and a bucket of water within reach; after each series link, check the group voltages with a multimeter; the output leads are heat-shrunk one at a time, and the fuse is in place before the pack is connected to anything.
 
 ### Step 4. Test the pack
-1. Full balance charge, supervised the whole time, with the pack in a fireproof bag or box on a non-flammable surface, at no more than the cell datasheet's standard charge current; a pack with a dented cell, a torn wrap, a hot weld or a group voltage that does not match the others is not charged. Record the group voltages.
-2. Discharge at a constant load to 3.0 V per cell: a discharger with a voltage cut-off, or a resistor rated for the pack voltage × the test current, on a non-flammable surface, with the pack in a fireproof bag or box and supervised the whole time; a thermometer probe taped to the middle of the pack, and the discharge stops at once if the pack passes 60 °C (a course guideline) or smells, hisses or swells. Or a flight with a current log, with nobody within 15 m (30 m for 7″ and larger) of the flight path, landed at 3.0 V per cell under load. the integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
+1. Full balance charge, supervised the whole time, with the pack in a fireproof bag or box on a non-flammable surface, at no more than the cell datasheet's standard charge current and only within its charge temperature range (P42A: 0 to 45 °C); a pack brought in from the cold warms to room temperature first, because charging below 0 °C plates lithium on the anode; a pack with a dented cell, a torn wrap, a hot weld or a group voltage that does not match the others is not charged. Record the group voltages.
+2. Discharge at a constant load to 3.0 V per cell: a discharger with a voltage cut-off, or a resistor rated for the pack voltage × the test current, on a non-flammable surface, with the pack in a fireproof bag or box and supervised the whole time; a thermometer probe taped to the middle of the pack, and the discharge stops at once if the pack passes 60 °C (a course guideline) or smells, hisses or swells. Or a flight with a current log, with nobody within 15 m (30 m for 7″ and larger) of the flight path, landed at 3.0 V per cell under load. The integral of I·dt is the real capacity. Compare with datasheet × P: ≥ 90% is normal.
 3. Sag: voltage at no load and under 1C after 10 s; pack R = ΔU/I. Compare with the calculation.
 4. Pack temperature after the discharge ≤ 45 °C.
 
@@ -141,8 +148,9 @@ Self-check: the lab is done when the step 2 formulas match on the worked 6S4P P4
 ## references
 - ArduPilot — Battery Monitors (voltage/current, failsafe context) | https://ardupilot.org/copter/docs/common-powermodule-landingpage.html | primary | A
 - Molicel — INR21700-P42A product data sheet (V4) | https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf | primary | A
-- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650 and 21700) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
+- Battery Design — Specific heat capacity of lithium-ion cells (measured values, 18650) | https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/ | secondary | B
 - Battery University — Types of Lithium-ion | https://batteryuniversity.com/article/types-of-lithium-ion | secondary | B
+- EVE Energy — LF280K product specification, version A, 16 Jan 2021 (280 Ah, 3.2 V, 5220 ± 200 g); forum mirror | https://akkudoktor.net/uploads/short-url/maYfKTLNOcRNqlYZNRluaz43RTL.pdf | primary | B
 - Battery University — BU-302: Series and Parallel Battery Configurations | https://batteryuniversity.com/article/serial-and-parallel-battery-configurations | secondary | B
 
 ## checklist

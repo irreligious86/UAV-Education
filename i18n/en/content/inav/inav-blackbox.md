@@ -125,19 +125,66 @@ No `End of log` line at all means the log broke off: power was lost, space ran o
 | `hwHealthStatus` | 2 bits per sensor (S-frame) | sensor health |
 | `sagCompensatedVBat`, `powerSupplyImpedance` | 0.01 V, mΩ (S-frame) | the voltage without sag and the resistance of the battery and wiring |
 
-`navState` numbers are persistent and do not depend on the version: 1 IDLE, 2–3 ALTHOLD, 6–7 POSHOLD_3D, 8–14 RTH (8 INITIALIZE, 9 CLIMB_TO_SAFE_ALT, 10 HEAD_HOME, 11 LOITER_PRIOR_TO_LANDING, 12 LANDING, 13 FINISHING, 14 FINISHED), 15–21 WAYPOINT, 22–24 EMERGENCY_LANDING, 25–28 LAUNCH, 29–31 COURSE_HOLD, 32–34 CRUISE, 36 RTH_LOITER_ABOVE_HOME, 38 RTH_TRACKBACK, 42–48 fixed-wing landing FW_LANDING.
+`navState` numbers are persistent and do not depend on the version:
+- 1 IDLE
+- 2–3 ALTHOLD
+- 6–7 POSHOLD_3D
+- 8–14 RTH (8 INITIALIZE, 9 CLIMB_TO_SAFE_ALT, 10 HEAD_HOME, 11 LOITER_PRIOR_TO_LANDING, 12 LANDING, 13 FINISHING, 14 FINISHED)
+- 15–21 WAYPOINT
+- 22–24 EMERGENCY_LANDING
+- 25–28 LAUNCH
+- 29–31 COURSE_HOLD
+- 32–34 CRUISE
+- 36 RTH_LOITER_ABOVE_HOME
+- 38 RTH_TRACKBACK
+- 42–48 fixed-wing landing FW_LANDING
 
 `navFlags`: bit 0 means altitude is trusted, bit 1 height above ground, bit 2 position (`POS_TRUSTED`), bit 5 heading. A cleared bit 2 in POSHOLD or a mission means the position estimator has lost it, and the vehicle either drifts or goes into an emergency landing.
 
-`hwHealthStatus` has two bits per sensor in the order gyro, accelerometer, compass, barometer, GPS, rangefinder, pitot: 0 not fitted, 1 healthy, 2 unavailable, 3 unhealthy. For example, 341 = 1 + 1·4 + 1·16 + 1·64 + 1·256: gyro, accelerometer, compass, barometer and GPS are healthy, and there is no rangefinder or pitot.
+`hwHealthStatus` has two bits per sensor in the order gyro, accelerometer, compass, barometer, GPS, rangefinder, pitot:
+- 0 not fitted
+- 1 healthy
+- 2 unavailable
+- 3 unhealthy
+For example, 341 = 1 + 1·4 + 1·16 + 1·64 + 1·256: gyro, accelerometer, compass, barometer and GPS are healthy, and there is no rangefinder or pitot.
 
 ### Switches versus the real mode
 The most common question for an INAV log is "why did it go home by itself". The answer is in the difference between two S-frame fields. `flightModeFlags` are the switches: which modes are on at the transmitter. `activeFlightModeFlags` is what the firmware is really doing. If `NAV_RTH` is active and it is not among the switches, the pilot did not start RTH: a failsafe, a geozone or a lost position in a mission did. Look at `FAILSAFE` in the active modes and at `failsafePhase` next to it.
 
-`activeFlightModeFlags` bits: 0 ANGLE, 1 HORIZON, 2 HEADING, 3 NAV_ALTHOLD, 4 NAV_RTH, 5 NAV_POSHOLD, 6 HEADFREE, 7 NAV_LAUNCH, 8 MANUAL, 9 FAILSAFE, 10 AUTO_TUNE, 11 NAV_WP, 12 NAV_COURSE_HOLD, 13 FLAPERON, 14 TURN_ASSISTANT, 15 TURTLE, 16 SOARING, 17 ANGLEHOLD, 18 NAV_FW_AUTOLAND, 19 NAV_SEND_TO. The decoder prints `flightModeFlags` as mode names (`ARM|ANGLE|NAVWP`) and `activeFlightModeFlags` as a number, so you count the bits yourself or with a script.
+`activeFlightModeFlags` bits:
+- 0 ANGLE
+- 1 HORIZON
+- 2 HEADING
+- 3 NAV_ALTHOLD
+- 4 NAV_RTH
+- 5 NAV_POSHOLD
+- 6 HEADFREE
+- 7 NAV_LAUNCH
+- 8 MANUAL
+- 9 FAILSAFE
+- 10 AUTO_TUNE
+- 11 NAV_WP
+- 12 NAV_COURSE_HOLD
+- 13 FLAPERON
+- 14 TURN_ASSISTANT
+- 15 TURTLE
+- 16 SOARING
+- 17 ANGLEHOLD
+- 18 NAV_FW_AUTOLAND
+- 19 NAV_SEND_TO
+The decoder prints `flightModeFlags` as mode names (`ARM|ANGLE|NAVWP`) and `activeFlightModeFlags` as a number, so you count the bits yourself or with a script.
 
 ### Failsafe in time
-`failsafePhase`: 0 IDLE, 1 RX_LOSS_DETECTED, 2 RX_LOSS_IDLE, 3 RETURN_TO_HOME, 4 LANDING, 5 LANDED, 6 RX_LOSS_MONITORING, 7 RX_LOSS_RECOVERED. This is how it looks in the log:
+`failsafePhase`:
+- 0 IDLE
+- 1 RX_LOSS_DETECTED
+- 2 RX_LOSS_IDLE
+- 3 RETURN_TO_HOME
+- 4 LANDING
+- 5 LANDED
+- 6 RX_LOSS_MONITORING
+- 7 RX_LOSS_RECOVERED
+This is how it looks in the log:
 
 1. `rxSignalReceived` drops to 0: data from the receiver stopped.
 2. After 200 ms + `failsafe_delay` × 100 ms (5 by default, 0.7 s in total) the failsafe triggers. The `RX_LOSS_DETECTED` phase is usually not visible in the log: the firmware chooses the procedure in the same call and goes straight to `RETURN_TO_HOME`, `LANDING` or `LANDED`. The exception is a mission with `failsafe_mission_delay`: then the phase stays at `RX_LOSS_DETECTED` and the mission carries on.
@@ -161,7 +208,13 @@ Take Explorer and the decoder from the `iNavFlight` repositories, not Betaflight
 - `LOG00001.01.gps.csv` and `.gps.gpx`: the track;
 - `LOG00001.01.event`: one event per line, like `{"name":"Sync beep", "time":12080000}`. The file appears only if the log has events the decoder knows; a log without them has no `.event` file.
 
-Units in the CSV headers: `time (us)`, `vbat (V)`, `amperage (A)`, `BaroAlt (cm)`, `GPS_speed (m/s)`. Accelerations and angular rates are printed as logged by default (`--unit-rotation` and `--unit-acceleration` change that). `flightModeFlags` and `stateFlags` are printed as names, `failsafePhase` as the phase name (`--unit-flags raw` gives numbers back). The headers of these three columns end in `(flags)`: `flightModeFlags (flags)`, `stateFlags (flags)`, `failsafePhase (flags)`, so look a column up by the start of its name.
+Units in the CSV headers:
+- `time (us)`
+- `vbat (V)`
+- `amperage (A)`
+- `BaroAlt (cm)`
+- `GPS_speed (m/s)`
+Accelerations and angular rates are printed as logged by default (`--unit-rotation` and `--unit-acceleration` change that). `flightModeFlags` and `stateFlags` are printed as names, `failsafePhase` as the phase name (`--unit-flags raw` gives numbers back). The headers of these three columns end in `(flags)`: `flightModeFlags (flags)`, `stateFlags (flags)`, `failsafePhase (flags)`, so look a column up by the start of its name.
 
 Three limits of the decoder, visible in its source:
 - it does not know the `FLIGHTMODE` (30) and `IMU_FAILURE` (40) events, so they are not in the `.event` file: follow mode changes through the S-frames in the CSV;
@@ -206,7 +259,12 @@ Each point of the analysis is a field, a time and a number. "Vibration is high" 
 7. `WARN battery: 4S, lowest 3.24 V per cell at 71.7 s, 547 mAh used, impedance up to 58 mOhm`: sag at full throttle during the climb; the resistance doubled over the flight.
 8. `WARN gps: satellites min 5 ... 52.0-56.0 s`, `FAIL gps: navEPH max 1150 cm ... 52.6-55.4 s`, `WARN nav: POS_TRUSTED cleared 53.5-57.0 s`, `position error ... max 8.6 m at 54.4 s`: at 52–56 s the receiver lost satellites, the estimator stopped trusting the position, and the vehicle left the track by 8.6 m.
 
-The conclusion in five lines: the prop or motor 3 from 40 s (`accVib` ×3.5, motor 3 9 % above the others); poor GPS at 52–56 s, 5 satellites, `navEPH` 11.5 m, `POS_TRUSTED` cleared, 8.6 m off the track; signal lost at 70.0 s, RTH by failsafe 0.6 s later, landing at home; during the RTH climb motor 3 at the limit for 4.3 s and sag down to 3.24 V per cell; a 304 ms logging gap at 63 s, so format or replace the card.
+The conclusion in five lines:
+- the prop or motor 3 from 40 s (`accVib` ×3.5, motor 3 9 % above the others)
+- poor GPS at 52–56 s, 5 satellites, `navEPH` 11.5 m, `POS_TRUSTED` cleared, 8.6 m off the track
+- signal lost at 70.0 s, RTH by failsafe 0.6 s later, landing at home
+- during the RTH climb motor 3 at the limit for 4.3 s and sag down to 3.24 V per cell
+- a 304 ms logging gap at 63 s, so format or replace the card
 
 ### Place in the system
 - **Receives:** fields from stabilisation and filters (`inav-mc-tuning`), navigation and GPS (`inav-gps`, `inav-missions`), failsafe and the receiver (`inav-setup-scratch`), power; field groups and `blackbox_device` are set in the CLI (`inav-cli-backup`).
@@ -231,9 +289,16 @@ python make_bbcsv.py LOG00001.01.csv                  # defects from 40 s, plus 
 python make_bbcsv.py clean.01.csv --clean             # the same mission without defects, RTH by switch
 python bb_report.py LOG00001.01.csv --acc1g 4096; echo rc=$?   # rc=1, there is a FAIL
 python bb_report.py clean.01.csv --acc1g 4096; echo rc=$?      # rc=0
-python -m pytest -q tests                             # 5 passed
+python -m pytest -q tests                             # 7 passed
 ```
-Compare the output with the worked example above. Then change one threshold (`--set vibe_ratio_fail=4`) and see which line changed status. Open the CSV in a spreadsheet or PlotJuggler and find by eye what the script found: the rise of `accVib` at 40 s, `motor[2]` above the others, the drop of `GPS_numSat` at 52 s, the `failsafePhase` change at 70.6 s.
+
+**Where to run it.** `examples/inav-blackbox-report` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder (on Linux, macOS or WSL). The two scripts use only the Python standard library; the last line needs pytest (`python3 -m pip install pytest`, in a virtual environment if pip answers `externally-managed-environment`, as in `tools-overview`). No board or simulator is needed: `make_bbcsv.py` writes a made-up 104 s flight in the same CSV format that `blackbox_decode --merge-gps` prints, with planted defects or, with `--clean`, without them, and `bb_report.py` reads such a CSV and prints one line per check. On Linux, type `python3` where the block says `python`. Each report line starts with `info`, `WARN` or `FAIL`, then the check and what it found, with the times in seconds; `rc=1` after the first report means at least one FAIL, `rc=0` after the clean one means none. Checked while writing this text: the log with defects gives 3 FAIL lines (rx, vibration, gps) and `rc=1`, the clean flight only `info` lines and `rc=0`, and the tests print `7 passed`.
+
+Compare the output with the worked example above. Then change one threshold (`--set vibe_ratio_fail=4`) and see which line changed status. Open the CSV in a spreadsheet or PlotJuggler and find by eye what the script found:
+- the rise of `accVib` at 40 s
+- `motor[2]` above the others
+- the drop of `GPS_numSat` at 52 s
+- the `failsafePhase` change at 70.6 s
 
 A question for this step: the clean flight also has an RTH, yet the report does not say `RTH by failsafe`. Why? The answer is in the clean flight's `flightModeFlags` after 70.6 s.
 
@@ -250,17 +315,31 @@ A question for this step: the clean flight also has an RTH, yet the report does 
 2. Decode the log. In the CSV find the time when `rxSignalReceived` became 0, and the first time when `failsafePhase` stopped being `IDLE`. The difference should be close to 200 ms + `failsafe_delay` × 100 ms.
 3. Write down which phase the failsafe went to and which disarm reason `grep -a "End of log"` gave. Explain both with the "Failsafe in time" section and your own `failsafe_procedure` and `failsafe_throttle_low_delay`.
 
-What you are looking for: the moment of the signal loss, the trigger delay, the chosen procedure and how the disarm happened. The exact numbers depend on your settings and receiver; on the bench without GPS the RTH procedure cannot run.
+What you are looking for:
+- the moment of the signal loss
+- the trigger delay
+- the chosen procedure
+- how the disarm happened
+The exact numbers depend on your settings and receiver; on the bench without GPS the RTH procedure cannot run.
 
 ### Step 4. A real flight
 Set `blackbox_arm_control` back to 5–10 s, fly your usual plan (hover, POSHOLD, a short mission or RTH by switch) and run the same script. Check each WARN and FAIL line by eye in Explorer: the script is a first pass, not a verdict. For a plane, raise the vibration and motor thresholds with `--set`, or read only navigation and power.
 
 ### Step 5. A five-line analysis
-Five points, each with a field, a time and a number: (1) log integrity: gaps, the end, the disarm reason; (2) modes and failsafe: who changed the mode and when; (3) mechanics and control: `accVib`, `axisRate` against `gyroADC`, motors; (4) power; (5) navigation and the conclusion: what to change. Save the analysis next to the log, in the vehicle's folder, with the date.
+Five points, each with a field, a time and a number:
+1. log integrity: gaps, the end, the disarm reason
+2. modes and failsafe: who changed the mode and when
+3. mechanics and control: `accVib`, `axisRate` against `gyroADC`, motors
+4. power
+5. navigation and the conclusion: what to change.
+Save the analysis next to the log, in the vehicle's folder, with the date.
 
 Self-check: the lab is done when on the synthetic log the report ended with exit code 1 and shows the 304 ms gap, RTH by failsafe at 70.6 s with a 0.6 s delay, vibration from 40 s, motor 3 above the others and at the limit, 3.24 V per cell, 5 satellites, `navEPH` 1150 and `POS_TRUSTED` cleared, and on the clean flight exit code 0 with no WARN or FAIL; in your own bench log the firmware version, `looptime` and the disarm reason are found with `grep -a`, and in the failsafe log the time of the signal loss, the time of the phase change and the difference between them; a real log is run through the script and each WARN and FAIL line is checked in Explorer; for every log a five-point analysis with a field, a time and a number is written.
 
-**Reference for the self-check.** A correct result: every statement of the analysis can be found in the CSV by field and time, as in the worked example. The answer to the question for step 1: in the clean flight after 70.6 s `NAVRTH` is among the switches, so the pilot started RTH. Typical wrong results: (1) "the pilot started RTH" because `navState` went to RTH: `navState` does not say who started it, the difference between `flightModeFlags` and `activeFlightModeFlags` does; (2) "the failsafe triggered late" because the `RX_LOSS_DETECTED` phase is not visible: it is not supposed to be visible; (3) "the GPS is broken" because at 54 s it left the point: the receiver lost satellites for 4 s, after 57 s the position is trusted again, and what needs fixing is the antenna installation and interference (`inav-gps`).
+**Reference for the self-check.** A correct result: every statement of the analysis can be found in the CSV by field and time, as in the worked example. The answer to the question for step 1: in the clean flight after 70.6 s `NAVRTH` is among the switches, so the pilot started RTH. Typical wrong results:
+1. "the pilot started RTH" because `navState` went to RTH: `navState` does not say who started it, the difference between `flightModeFlags` and `activeFlightModeFlags` does
+2. "the failsafe triggered late" because the `RX_LOSS_DETECTED` phase is not visible: it is not supposed to be visible
+3. "the GPS is broken" because at 54 s it left the point: the receiver lost satellites for 4 s, after 57 s the position is trusted again, and what needs fixing is the antenna installation and interference (`inav-gps`).
 
 ## diagnostics
 - **Symptom:** after an arm and a disarm there is no new log at all

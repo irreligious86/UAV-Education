@@ -23,7 +23,7 @@ related:
 next:
   - per-visual-nav
 source: i18n/en/content/estimation/nav-indoor.md
-source_hash: b488e27063a1
+source_hash: 204bca171596
 ---
 
 ## summary
@@ -43,7 +43,13 @@ GNSS дає EKF позицію, швидкість, іноді висоту й �
 {{diagram:nav-indoor-sources|Чотири шляхи в EKF3 сходяться в одному місці — наборі EK3_SRC1_*: у кожного джерела свій драйвер, своя затримка і свої значення POSXY / VELXY / YAW; переплутати рядок — отримати «Need Position Estimate».}}
 
 ### EK3_SRC: хто за що відповідає
-Значення (`AP_NavEKF_Source.cpp`, однакові в 4.6.3 і 4.7.3): `EK3_SRC1_POSXY` — 0 None, 3 GPS, 4 Beacon, 6 ExternalNav; `EK3_SRC1_VELXY` — ті самі плюс 5 OpticalFlow і 7 WheelEncoder; `EK3_SRC1_POSZ` — 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav; `EK3_SRC1_VELZ` — 0, 3, 4, 6; `EK3_SRC1_YAW` — 0, 1 Compass, 2 GPS, 3 GPS з відкатом на компас, 6 ExternalNav, 8 GSF. `EK3_SRC_OPTIONS`: біт 0 FuseAllVelocities (у 4.7 типово знято, `EK3_SRC_OPTIONS = 0`; у 4.6 був увімкнений, значення 1), біт 1 AlignExtNavPosWhenUsingOptFlow, біт 3 UsePerCoreEKFSources (з 4.7: кожному ядру EKF свій набір джерел). Три набори й тумблер `RCx_OPTION = 90` — в est-alt-sources.
+Значення (`AP_NavEKF_Source.cpp`, однакові в 4.6.3 і 4.7.3):
+- `EK3_SRC1_POSXY` — 0 None, 3 GPS, 4 Beacon, 6 ExternalNav
+- `EK3_SRC1_VELXY` — ті самі плюс 5 OpticalFlow і 7 WheelEncoder
+- `EK3_SRC1_POSZ` — 0, 1 Baro, 2 RangeFinder, 3 GPS, 4 Beacon, 6 ExternalNav
+- `EK3_SRC1_VELZ` — 0, 3, 4, 6
+- `EK3_SRC1_YAW` — 0, 1 Compass, 2 GPS, 3 GPS з відкатом на компас, 6 ExternalNav, 8 GSF
+`EK3_SRC_OPTIONS`: біт 0 FuseAllVelocities (у 4.7 типово знято, `EK3_SRC_OPTIONS = 0`; у 4.6 був увімкнений, значення 1), біт 1 AlignExtNavPosWhenUsingOptFlow, біт 3 UsePerCoreEKFSources (з 4.7: кожному ядру EKF свій набір джерел). Три набори й тумблер `RCx_OPTION = 90` — в est-alt-sources.
 
 | Сценарій | POSXY | VELXY | POSZ | VELZ | YAW |
 |---|---|---|---|---|---|
@@ -55,7 +61,12 @@ GNSS дає EKF позицію, швидкість, іноді висоту й �
 Компас у приміщенні бреше від арматури на десятки градусів: із mocap курс беруть із нього ж (`EK3_SRC1_YAW = 6`, `COMPASS_USE = 0`), з потоком і UWB компас лишається слабким місцем.
 
 ### Оптичний потік як джерело швидкості
-Датчик видає кутову швидкість картинки (рад/с); швидкість над підлогою `v = (flow − ω_gyro) · h` (est-alt-sources), тому без далекоміра потоку немає. Параметри: `FLOW_TYPE` (1 PX4Flow, 2 Pixart, 4 CXOF, 5 MAVLink, 6 DroneCAN, 7 MSP, 8 UPFLOW, 10 SITL), `FLOW_ORIENT_YAW` (сантиградуси), `FLOW_POS_X/Y/Z`, масштаб `FLOW_FXSCALER` / `FLOW_FYSCALER` у тисячних: потік множиться на `1 + FXSCALER/1000`, діапазон ±800. В EKF: `EK3_FLOW_USE` (1 — навігація, 2 — лише оцінка рельєфу), `EK3_FLOW_DELAY` (типово 10 мс, 0–250), `EK3_FLOW_M_NSE` (0.25 рад/с), `EK3_FLOW_I_GATE` (300 = 3σ), `EK3_FLOW_MAX` (2.5 рад/с; до 4.7 — `EK3_MAX_FLOW`).
+Датчик видає кутову швидкість картинки (рад/с); швидкість над підлогою `v = (flow − ω_gyro) · h` (est-alt-sources), тому без далекоміра потоку немає. Параметри: `FLOW_TYPE` (1 PX4Flow, 2 Pixart, 4 CXOF, 5 MAVLink, 6 DroneCAN, 7 MSP, 8 UPFLOW, 10 SITL), `FLOW_ORIENT_YAW` (сантиградуси), `FLOW_POS_X/Y/Z`, масштаб `FLOW_FXSCALER` / `FLOW_FYSCALER` у тисячних: потік множиться на `1 + FXSCALER/1000`, діапазон ±800. В EKF:
+- `EK3_FLOW_USE` (1 — навігація, 2 — лише оцінка рельєфу)
+- `EK3_FLOW_DELAY` (типово 10 мс, 0–250)
+- `EK3_FLOW_M_NSE` (0.25 рад/с)
+- `EK3_FLOW_I_GATE` (300 = 3σ)
+- `EK3_FLOW_MAX` (2.5 рад/с; до 4.7 — `EK3_MAX_FLOW`)
 
 Два наслідки. EKF обмежує шляхову швидкість: `ekfGndSpdLimit = (EK3_FLOW_MAX − 1) · h` — 1.5 м/с на висоті 1 м. І позиції потік не дає (`POSXY = 0`): EKF інтегрує швидкість, точка утримання повзе, а Loiter не підніметься вище за `RNGFND1_MAX` (метри; до 4.7 — `RNGFND1_MAX_CM`, сантиметри).
 
@@ -65,7 +76,12 @@ GNSS дає EKF позицію, швидкість, іноді висоту й �
 - **AP_DDS (ROS 2).** Топік `/ap/tf` (`tf2_msgs/TFMessage`), береться лише трансформ `odom → base_link`; конверсія в коді `x, −y, −z` — тобто вісь X твого `odom` мусить дивитися на «північ» EKF. Джитер-корекції немає (у коді TODO), похибка 0, скидань немає. Під'єднання AP_DDS — у ros2-ardupilot. Через MAVROS: `/mavros/vision_pose/pose` (ENU) → `VISION_POSITION_ESTIMATE` (NED), конверсію робить плагін.
 
 ### Пастка 1: системи координат
-ArduPilot чекає позицію в NED відносно origin та орієнтацію «ніс–право–низ» (FRD). ROS і майже всі mocap віддають ENU / FLU, OptiTrack типово — Y угору. Перехід ENU → NED: `N = y`, `E = x`, `D = −z`, `yaw_NED = π/2 − yaw_ENU`. Помилку в осях не видно на землі: у точці (0, 0, 0) будь-які осі збігаються, pre-arm проходить (крок 5). Перевірка до пропелерів одна: пронести апарат руками на 1 м уперед по «півночі» зали, на 1 м управо й підняти на 0.5 м — у `LOCAL_POSITION_NED` мають вийти `x +1`, `y +1`, `z −0.5`, а поворот за годинниковою стрілкою згори — зростання yaw.
+ArduPilot чекає позицію в NED відносно origin та орієнтацію «ніс–право–низ» (FRD). ROS і майже всі mocap віддають ENU / FLU, OptiTrack типово — Y угору. Перехід ENU → NED:
+- `N = y`
+- `E = x`
+- `D = −z`
+- `yaw_NED = π/2 − yaw_ENU`
+Помилку в осях не видно на землі: у точці (0, 0, 0) будь-які осі збігаються, pre-arm проходить (крок 5). Перевірка до пропелерів одна: пронести апарат руками на 1 м уперед по «півночі» зали, на 1 м управо й підняти на 0.5 м — у `LOCAL_POSITION_NED` мають вийти `x +1`, `y +1`, `z −0.5`, а поворот за годинниковою стрілкою згори — зростання yaw.
 
 ### Пастка 2: час і затримка
 EKF зливає вимірювання зі станом того моменту, коли його знято. Час вимірювання він рахує так: `t = t_приймання(після джитер-корекції) − VISO_DELAY_MS − пів кроку фільтра`. Поле `usec` повідомлення використовується **лише щоб прибрати джитер** (`JitterCorrection`: найшвидший пакет вважається таким, що прийшов із нульовою затримкою). Сталу затримку камера → трекінг → мережа → UART польотний контролер із міток не дізнається навіть за ідеально синхронних годинників — її цілком пишуть у `VISO_DELAY_MS` (типово 10 мс). Межа жорстка: під час ініціалізації EKF бере `min(VISO_DELAY_MS, 250)` і під нього виділяє буфер IMU (горизонт злиття), тому 250 мс — максимум. Сам параметр віднімається від часу кожного пакета одразу, без перезавантаження, але мітка не може піти глибше за горизонт, виділений під час завантаження (`MAX(timeStamp_ms, imuDataDelayed.time_ms)`), — тому після збільшення `VISO_DELAY_MS` перезавантажуйся. Нескомпенсований залишок Δτ дає відставання оцінки `e ≈ v · Δτ` і, що гірше, фазовий лаг у контурі позиції.
@@ -81,6 +97,8 @@ SLAM після замикання петлі або mocap після перек
 
 ### Mocap через ROS 2
 Ланцюжок: камери → ПЗ трекінгу (Motive, Tracker) → мережа (NatNet / VRPN) → ROS 2-вузол, який публікує `PoseStamped` твердого тіла → MAVROS `vision_pose` або AP_DDS `/ap/tf` → польотний контролер. На кожній ланці своя затримка (оцінки автора, крім камери): камера і трекінг 5–10 мс (в OptiTrack PrimeX 22 за паспортом 2.8 мс на камеру, плюс реконструкція в ПЗ), Wi-Fi 5–50 мс із викидами, UART 921600 — близько 1.4 мс на пакет (`VISION_POSITION_ESTIMATE` MAVLink 2 ≈ 130 байтів × 10 бітів). Wi-Fi-викид у 300 мс для EKF означає «джерело нездорове»; міст мусить припиняти публікацію, коли mocap втратив тіло, а не повторювати останню позу (per-visual-nav, відмова джерела). Центр твердого тіла ставлять в IMU або задають `VISO_POS_X/Y/Z`.
+
+{{fw:px4}}
 
 ### PX4 коротко
 EKF2 (1.18): `EKF2_EV_CTRL` — бітова маска (0 — горизонтальна позиція, 1 — вертикальна, 2 — швидкість, 3 — yaw; типово 0 — вимкнено, потрібні біти ставлять самі; в 1.15 типове значення було 15), `EKF2_HGT_REF` (0 баро, 1 GPS, 2 далекомір, 3 vision), `EKF2_EV_DELAY` (типово 0 мс, максимум 300) за загального `EKF2_DELAY_MAX` 200 мс, `EKF2_GPS_CTRL = 0` вимикає GNSS. Потік: `EKF2_OF_CTRL = 1` (типове значення з 1.16; в 1.15 — 0), `EKF2_OF_DELAY` 20 мс, далекомір обов'язковий. Приймаються `VISION_POSITION_ESTIMATE` і `ODOMETRY` (`frame_id` пози `MAV_FRAME_LOCAL_NED` або `LOCAL_FRD`; `LOCAL_ENU`/`LOCAL_FLU` приймач перераховує сам, але коваріацію не повертає) на 30–50 Гц; `VICON_POSITION_ESTIMATE` і `GLOBAL_VISION_POSITION_ESTIMATE` не підтримуються.
@@ -99,7 +117,13 @@ EKF2 (1.18): `EKF2_EV_CTRL` — бітова маска (0 — горизонт�
 | Межі датчика | `SENS_FLOW_MINHGT` / `SENS_FLOW_MAXHGT`, `SENS_FLOW_MAXR` | 0.08 м / 100 м, 8 рад/с | за паспортом: під час навігації за потоком уставка висоти не підніметься вище за `MAXHGT`, вище за `MAXR` потік не зливається |
 | Злиття в EKF2 | `EKF2_OF_CTRL`; `EKF2_RNG_CTRL` | 1 (з 1.16, до цього 0); 1 (умовний режим) | на 1.15 — поставити 1 руками; на 1.16+ потік зливається, щойно він є |
 
-Параметра `SENS_EN_*` немає у QGC — драйвера немає у збірці плати: наприклад, у default-збірках fmu-v5, fmu-v6c і fmu-v6x v1.18.0 немає жодного драйвера потоку (у v1.17.0 у fmu-v6c і fmu-v5 вони були), тоді — потік по CAN, MAVLink або своя збірка. Правило: вхід — датчик і шина; рішення — рядок таблиці; перевірка після перезавантаження — `listener vehicle_optical_flow` і `listener distance_sensor` дають свіжі повідомлення, а в `listener estimator_status_flags` стоїть `cs_opt_flow: True`. На 1.16+ є зворотний бік типового значення `EKF2_OF_CTRL` = 1: потік, під'єднаний «на пробу» до апарата з GPS, теж почне зливатися — не потрібен, став 0. Масштаб `SENS_FLOW_SCALE` правлять останнім: спершу `SENS_FLOW_ROT` і висота за далекоміром — помилка повороту виглядає як похибка масштабу по одній осі.
+Параметра `SENS_EN_*` немає у QGC — драйвера немає у збірці плати: наприклад, у default-збірках fmu-v5, fmu-v6c і fmu-v6x v1.18.0 немає жодного драйвера потоку (у v1.17.0 у fmu-v6c і fmu-v5 вони були), тоді — потік по CAN, MAVLink або своя збірка. Правило:
+- вхід — датчик і шина
+- рішення — рядок таблиці
+- перевірка після перезавантаження — `listener vehicle_optical_flow` і `listener distance_sensor` дають свіжі повідомлення, а в `listener estimator_status_flags` стоїть `cs_opt_flow: True`
+На 1.16+ є зворотний бік типового значення `EKF2_OF_CTRL` = 1: потік, під'єднаний «на пробу» до апарата з GPS, теж почне зливатися — не потрібен, став 0. Масштаб `SENS_FLOW_SCALE` правлять останнім: спершу `SENS_FLOW_ROT` і висота за далекоміром — помилка повороту виглядає як похибка масштабу по одній осі.
+
+{{/fw}}
 
 ### Місце в системі
 
@@ -131,6 +155,23 @@ ARMING_CHECK 1         FS_EKF_ACTION 1
 ```
 
 Скрипт `examples/sitl-nav-labs/extnav_feed.py` (pymavlink, 185 рядків; там само `indoor.parm`, `analyze.py`, `timeline.py`, `truth_at.py` і команди запуску в README) відіграє роль mocap-моста: читає `SIM_STATE` на 50 Гц (поля `lat_int/lon_int`: float-поля втрачають близько метра), переводить у NED від першої точки, додає гауссів шум 2 см, тримає вибірку в черзі `--lag` мс за годинником польотного контролера і шле `VISION_POSITION_ESTIMATE` на 30 Гц із `covariance[0] = NaN`. Далі автомат: `SET_GPS_GLOBAL_ORIGIN` → 25 с очікування → Loiter, арм → Guided, зліт на 2 м → зависання 15 с → квадрат 4 × 4 м на 1.5 м/с → Loiter 10 с → Land. Потрібен `MAVLINK20=1`: `covariance` і `reset_counter` — поля-розширення MAVLink 2. `analyze.py` читає `.BIN` через `pymavlink.DFReader` і порівнює `XKF1.PN/PE` з істиною `SIM.Lat/Lng`.
+
+**Як запустити п'ять кроків.** Потрібні ArduCopter SITL, зібраний з тегу `Copter-4.6.3` як у `ap-sitl`, pymavlink (`python3 -m pip install pymavlink`) і тека `examples/sitl-nav-labs` з репозиторію курсу; команди запускай з цієї теки. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби в цій теці віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. `run_lab.sh` запускає той самий `arducopter` з `copter.parm` плюс `indoor.parm` (екземпляром 3, TCP 5790, і передає цей порт скрипту), ганяє `extnav_feed.py` і зупиняє SITL, коли скрипт закінчив; `MAVLINK20=1` скрипт ставить сам. Запускай `extnav_feed.py` лише із SITL: ніколи не давай йому адресу реального польотного контролера, бо він армить і злітає. По прогону на крок, як у README теки:
+
+```bash
+export ARDUPILOT=~/ardupilot          # checkout at Copter-4.6.3 with build/sitl/bin/arducopter
+export HOME_LOC=-35.363261,149.165230,584,353 LAB_TIMEOUT=400
+./run_lab.sh in_noorigin indoor.parm "" extnav_feed.py --no-origin               # step 1
+./run_lab.sh in_50_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 50     # step 2
+./run_lab.sh in_150_50 indoor.parm "VISO_DELAY_MS 50" extnav_feed.py --lag 150   # step 3, one table row
+./run_lab.sh in_jump indoor.parm "" extnav_feed.py --jump 2                      # step 4
+./run_lab.sh in_jump_reset indoor.parm "" extnav_feed.py --jump 2 --jump-reset   # step 4, with the reset
+./run_lab.sh in_swap indoor.parm "" extnav_feed.py --swap-xy                     # step 5
+python3 analyze.py sitl-run/in_50_50/logs/00000001.BIN
+unset HOME_LOC LAB_TIMEOUT            # when done: the ros2-nav oa runs expect heading 0
+```
+
+Прогін триває 1–2 хвилини реального часу (`--speedup 1`). Рядки з часом у квадратних дужках, наприклад `[   29.9s] …`, друкує `extnav_feed.py`, час — це час польотника від завантаження; вони ж зберігаються в `sitl-run/<ім'я>/feed.log`. Підсумкові рядки під ними (`XKF1 vs truth…`, `XKF3…`, `XKF4…`, `VISP…`) беруться з логу через `analyze.py`, останню команду вище. Для таблиці кроку 3 дай кожному прогону своє ім'я і вистав `--lag` і `VISO_DELAY_MS` за парою з рядка таблиці. Посекундні таблиці кроків 4 і 5 — це `python3 timeline.py <log.BIN> <t0> <t1>` за секунди навколо події, а рядки з правдою кроку 5 — `python3 truth_at.py <log.BIN> 48 100`. Числа від прогону до прогону гуляють на кілька відсотків.
 
 ### Крок 1. Армінг без GPS і без origin
 Запуск із `--no-origin`:
@@ -249,7 +290,10 @@ t=100.0  truth N +435.44 E -480.68   XKF1 PN -481.69 PE +436.38
 3. **Прохід руками, пропелери знято.** `EK3_SRC1_VELXY = 5`, `POSXY = 0`, `POSZ = 1`, `YAW = 1`, origin задано з GCS. Пронеси апарат на висоті 1 м по прямій 3 м і назад: на карті він має зміститися на 3 ± 0.3 м у той самий бік і повернутися в ±0.3 м.
 4. **Пропелери ставляться лише тут.** Перший підліт — AltHold, `EK3_SRC1_VELXY = 0`: 30 с на 0.5–1.5 м, у лозі `XKF5.rng` іде за висотою, `OF.bodyX/Y` повторюють гіроскоп. Потім `VELXY = 5`, зліт у Loiter на 1 м, палець на тумблері AltHold; вільне місце навколо (сітчаста клітка, усі зовні сітки, або нікого ближче ніж 15 м (для 7″ і більших — 30 м)): апарат на поганому потоці набирає максимальний нахил без попередження. Переривання: знесення більше ніж на 1 м, гойдання, будь-який `EKF variance`.
 
-Приймання: Loiter 60 с на 1 м без стіків, знесення не більше ніж 0.5 м; `XKF5.FIX/FIY` без систематичного зсуву; після квадрата 2 × 2 м повернення в ±0.5 м.
+Приймання:
+- Loiter 60 с на 1 м без стіків, знесення не більше ніж 0.5 м
+- `XKF5.FIX/FIY` без систематичного зсуву
+- після квадрата 2 × 2 м повернення в ±0.5 м
 
 **Б. UWB або mocap — що вважати готовим.**
 - UWB (4 якорі, тег на UART): на землі через хвилину позиція стрибає в `BCN_LATITUDE/LONGITUDE` і стоїть у межах ±0.3 м; `BCN.D0…D3` збігаються з рулеткою до 0.2 м у чотирьох точках майданчика; прохід руками по периметру повторює форму на карті; `XKF4.SP < 0.5`. Політ: на прив'язі або в сітці, усі зовні, AltHold → Loiter на 1–1.5 м, палець на тумблері AltHold, утримання ±0.5 м. Переривання: AltHold і посадка в разі знесення більше ніж на 1 м, розгойдування або будь-якого `EKF variance`.

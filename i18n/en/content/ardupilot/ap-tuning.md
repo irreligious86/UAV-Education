@@ -26,7 +26,16 @@ Tuning ArduCopter does not mean "run AutoTune". It means seven steps in the righ
 
 ## theory
 ### Step 1. Parameters before the first flight
-The starting values depend on the prop size (the "Setting the Aircraft Up for Tuning" page): `INS_GYRO_FILTER` (80 Hz for 5", 40 for 10", 20 for 20" and larger), `ATC_RAT_*_FLTD/FLTE/FLTT` (the D, error and target filters of the rate controllers; for D use half the gyro filter), `MOT_THST_EXPO` (0.65 for 10", 0.55 for 5"), `MOT_SPIN_ARM/MIN`, `MOT_THST_HOVER` (it is learned with `MOT_HOVER_LEARN = 2`), `ATC_THR_MIX_MAN`, `PSC_D_ACC_P/I` (before 4.7 these were `PSC_ACCZ_P/I`; the scaling in 4.7 is 10 times smaller: 0.1 and 0.2 of the hover throttle instead of 1 and 2) matched to the hover throttle, `ATC_INPUT_TC` (stick feel). For large or heavy vehicles start with reduced PID gains (`ATC_RAT_RLL_P/I` 0.05–0.1 instead of 0.135, D 0.002–0.004).
+The starting values depend on the prop size (the "Setting the Aircraft Up for Tuning" page):
+- `INS_GYRO_FILTER` (80 Hz for 5", 40 for 10", 20 for 20" and larger)
+- `ATC_RAT_*_FLTD/FLTE/FLTT` (the D, error and target filters of the rate controllers; for D use half the gyro filter)
+- `MOT_THST_EXPO` (0.65 for 10", 0.55 for 5")
+- `MOT_SPIN_ARM/MIN`
+- `MOT_THST_HOVER` (it is learned with `MOT_HOVER_LEARN = 2`)
+- `ATC_THR_MIX_MAN`
+- `PSC_D_ACC_P/I` (before 4.7 these were `PSC_ACCZ_P/I`; the scaling in 4.7 is 10 times smaller: 0.1 and 0.2 of the hover throttle instead of 1 and 2) matched to the hover throttle
+- `ATC_INPUT_TC` (stick feel)
+For large or heavy vehicles start with reduced PID gains (`ATC_RAT_RLL_P/I` 0.05–0.1 instead of 0.135, D 0.002–0.004).
 
 ### Steps 2–3. First flight and evaluation
 Fly Stabilize or AltHold at minimum weight with a full battery (the "most agile configuration"). In the log: `RATE.RDes` vs `RATE.R` (desired vs achieved rate) should track without oscillation; compare `ATT.DesRoll` with `ATT.Roll`; `VIBE.VibeX/Y/Z` < 15–30 m/s² (30 is the general limit in the documentation, 15 is the goal for large props), `Clip` = 0; `CTUN.ThO` (hover throttle; a learned `MOT_THST_HOVER` of 0.2–0.5). If it oscillates right away, cut P and D by 30–50% and do not fly on.
@@ -44,7 +53,17 @@ Motor noise gets into the D term and heats the motors; a low-pass filter with a 
 This is mandatory before AutoTune: AutoTune starts from the current gains and aborts when the signal is noisy. QuikTune (the Lua applet `VTOL-quicktune.lua`, enabled with `QUIK_ENABLE`, with the switch set by `RCx_OPTION = 300` or `QUIK_RC_FUNC`) raises P and D until the first oscillation and backs them off by `QUIK_GAIN_MARGIN` %. By hand: raise D until it oscillates → −30%, raise P until it oscillates → −30%, I = P on roll and pitch.
 
 ### Step 6. AutoTune
-What it does: in AltHold or Loiter it commands a series of short twitches on one axis, measures the response, and looks for the highest rate D, then rate P (I = P on roll and pitch, I = 0.1·P on yaw), then angle P that still give the target overshoot. Parameters: `AUTOTUNE_AXES` (bitmask: 1 roll, 2 pitch, 4 yaw, 8 yaw D; on large vehicles tune one axis per flight), `AUTOTUNE_AGGR` (0.05–0.10, default 0.075 since 4.6 (0.1 in 4.5 and earlier); higher is more aggressive and more tolerant of noise, lower gives a softer tune), `AUTOTUNE_MIN_D` (the lower bound for D, so it does not go to zero on a noisy vehicle), `AUTOTUNE_GMBK` (new in 4.7, default 0.25: the tuned P and D gains are reduced by this fraction for extra stability margin, so the result on 4.7 is softer than on 4.6; 0 applies no reduction). Conditions: wind < 3 m/s, 20+ m of altitude and clear space, a full battery, the notch already set up. The result is saved only if you disarm with the switch on or in AUTOTUNE mode (the message is "AutoTune: Saved gains for …"); `RCx_OPTION = 180` lets you switch between the original and the tuned gains to compare them. The `ATUN` (summary) and `ATDE` (detail of every twitch) log messages show where it stopped; the GCS progress messages, such as "AutoTune: Roll Rate D Up 25%", are in the log too. A sign of success: the final `ATC_RAT_*_D` values are above `AUTOTUNE_MIN_D` × (1 − `AUTOTUNE_GMBK`) (0.000375 by default), because the saved D is already reduced by GMBK.
+What it does: in AltHold or Loiter it commands a series of short twitches on one axis, measures the response, and looks for the highest rate D, then rate P (I = P on roll and pitch, I = 0.1·P on yaw), then angle P that still give the target overshoot. Parameters:
+- `AUTOTUNE_AXES` (bitmask: 1 roll, 2 pitch, 4 yaw, 8 yaw D; on large vehicles tune one axis per flight)
+- `AUTOTUNE_AGGR` (0.05–0.10, default 0.075 since 4.6 (0.1 in 4.5 and earlier); higher is more aggressive and more tolerant of noise, lower gives a softer tune)
+- `AUTOTUNE_MIN_D` (the lower bound for D, so it does not go to zero on a noisy vehicle)
+- `AUTOTUNE_GMBK` (new in 4.7, default 0.25: the tuned P and D gains are reduced by this fraction for extra stability margin, so the result on 4.7 is softer than on 4.6; 0 applies no reduction)
+Conditions:
+- wind < 3 m/s
+- 20+ m of altitude and clear space
+- a full battery
+- the notch already set up
+The result is saved only if you disarm with the switch on or in AUTOTUNE mode (the message is "AutoTune: Saved gains for …"); `RCx_OPTION = 180` lets you switch between the original and the tuned gains to compare them. The `ATUN` (summary) and `ATDE` (detail of every twitch) log messages show where it stopped; the GCS progress messages, such as "AutoTune: Roll Rate D Up 25%", are in the log too. A sign of success: the final `ATC_RAT_*_D` values are above `AUTOTUNE_MIN_D` × (1 − `AUTOTUNE_GMBK`) (0.000375 by default), because the saved D is already reduced by GMBK.
 
 ### Step 7. Input shaping
 `ATC_INPUT_TC` (0.15 is smooth → 0.05 is sharp; the Copter 4.7 default is 0.10, in 4.6 it was 0.15), `ATC_ACC_R/P/Y_MAX` (deg/s²; before 4.7 these were `ATC_ACCEL_R/P/Y_MAX` in cdeg/s²), `ATC_RATE_R/P/Y_MAX`, `ATC_ANG_*_P` (AutoTune sets them; you can soften them). None of this is about stability. It is about feel.
@@ -91,7 +110,10 @@ Only after steps 2–3, wind < 3 m/s, a full battery, AltHold steady for 1 min. 
 
 Self-check: the lab is done when AutoTune on roll has run twice in SITL, with the default `AUTOTUNE_AGGR` and with 0.05, `ATC_RAT_RLL_P/I/D` and `ATC_ANG_RLL_P` are recorded before and after and the D gain came out lower with 0.05, the notch is set up from before/after spectra with the hover motor frequency, the peak height in dB before and after and `INS_HNTCH_MODE` recorded and the peak lower afterwards, the manual tune has the value where the oscillation started and the chosen value 20–30% below it recorded, and in the check flight `RATE.R` follows `RATE.RDes` with no oscillation and no more than 10–15% overshoot, with the maximum overshoot before and after recorded on identical maneuvers.
 
-**Reference for the self-check.** A correct result: after every step you have a "before and after" pair of numbers, and "after" is better. Typical wrong results: (1) the gains did not change after AutoTune, because the result is saved only if you land and disarm with the switch in the on position; (2) the peak is still in the spectrum after the notch, because it is a frame resonance and not a motor, or a harmonic outside `INS_HNTCH_HMNCS`; (3) AutoTune does not start or aborts because of wind, high vibration, or a poor initial tune.
+**Reference for the self-check.** A correct result: after every step you have a "before and after" pair of numbers, and "after" is better. Typical wrong results:
+1. the gains did not change after AutoTune, because the result is saved only if you land and disarm with the switch in the on position
+2. the peak is still in the spectrum after the notch, because it is a frame resonance and not a motor, or a harmonic outside `INS_HNTCH_HMNCS`
+3. AutoTune does not start or aborts because of wind, high vibration, or a poor initial tune.
 
 ## diagnostics
 - **Symptom:** AutoTune aborts with "AutoTune: Failed to level, please tune manually" or does not start

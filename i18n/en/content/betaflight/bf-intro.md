@@ -199,7 +199,34 @@ The update procedure and its pitfalls:
 | the IST8310 compass, I2C address 0x0C | 0x0E | if the compass “disappeared” after the update, use `set mag_i2c_address = 12` | 2025.12 |
 | Betaflight Configurator 10.10 | Betaflight App 2025.12 | a web application and PWA; the version matches the firmware | 2025.12 |
 
-Unaffected and carried over as is: `aux`, `adjrange` (function numbers 0–30), `rxrange`, `map`, `vtxtable`, `led`, `color`, `mode_color`, the rates (`rates_type`, `*_rc_rate`, `*_srate`, `*_expo`), the filters (`gyro_lpf*`, `dterm_lpf*`, `rpm_filter_*`, `dyn_notch_*` except the upper bound of the notch count), `failsafe_delay`, `failsafe_procedure`, `failsafe_throttle`, `vbat_*`, `ibata_*`. The 2026.6 differences are not covered in the course, except for the ones people trip over: ELRS 4 for SPI receivers, the corrected range of the IIM-42652 gyro (per the 2026.6 release notes the PIDs are effectively doubled after the update) and the “in 2026.6” notes in the table above (from the source of tag 2026.6.2). A `diff all` from 2025.12 will not load completely into 2026.6: `set` answers `INVALID NAME` to removed names (`cli/cli.c`). 15 variables were removed: `gps_rescue_velocity_p/i/d`, `gps_rescue_max_angle`, `gps_rescue_roll_mix`, `gps_rescue_pitch_cutoff`, `gps_rescue_imu_yaw_gain`, `gps_rescue_use_mag`, `gps_rescue_disarm_threshold`, `pos_hold_without_mag`, `abs_control_gain/limit/error_limit/cutoff`, `transient_throttle_limit`. The new arming flag `AUTOPILOT_SW` moves `ARM_SWITCH` to bit 29 (`bf-arming-safety`).
+Unaffected and carried over as is:
+- `aux`
+- `adjrange` (function numbers 0–30)
+- `rxrange`
+- `map`
+- `vtxtable`
+- `led`
+- `color`
+- `mode_color`
+- the rates (`rates_type`, `*_rc_rate`, `*_srate`, `*_expo`)
+- the filters (`gyro_lpf*`, `dterm_lpf*`, `rpm_filter_*`, `dyn_notch_*` except the upper bound of the notch count)
+- `failsafe_delay`
+- `failsafe_procedure`
+- `failsafe_throttle`
+- `vbat_*`
+- `ibata_*`
+The 2026.6 differences are not covered in the course, except for the ones people trip over: ELRS 4 for SPI receivers, the corrected range of the IIM-42652 gyro (per the 2026.6 release notes the PIDs are effectively doubled after the update) and the “in 2026.6” notes in the table above (from the source of tag 2026.6.2). A `diff all` from 2025.12 will not load completely into 2026.6: `set` answers `INVALID NAME` to removed names (`cli/cli.c`). 15 variables were removed:
+- `gps_rescue_velocity_p/i/d`
+- `gps_rescue_max_angle`
+- `gps_rescue_roll_mix`
+- `gps_rescue_pitch_cutoff`
+- `gps_rescue_imu_yaw_gain`
+- `gps_rescue_use_mag`
+- `gps_rescue_disarm_threshold`
+- `pos_hold_without_mag`
+- `abs_control_gain/limit/error_limit/cutoff`
+- `transient_throttle_limit`
+The new arming flag `AUTOPILOT_SW` moves `ARM_SWITCH` to bit 29 (`bf-arming-safety`).
 
 {{diagram:bf-migrate-line-tree|A line of an old diff all is carried over only if the name, the meaning and the units are the same; the dangerous lines are those with the old name and a new meaning — they are accepted silently.}}
 
@@ -249,6 +276,7 @@ Before making any changes: the **CLI** tab → enter the command below → **Sav
 ```text
 diff all
 ```
+**Where to type this.** Into the input line at the bottom of the CLI tab; then press Enter. The command changes nothing on the board: it only prints. The window fills with text: a header with the firmware version and the board name, then command lines such as `set …`, one for each setting that differs from the defaults. **Save to File** writes that text to a plain `.txt` file on your computer; put the aircraft's name and the date into the file name and keep the file. Restoring settings from such a file is covered in `bf-cli`.
 
 `diff all` saves only the **differences from the defaults**, which is convenient for restoring. `dump all` is for deep diagnostics; it is not recommended for moving a config **between major versions**.
 
@@ -317,7 +345,12 @@ For every mode: **Add Range** → select the channel and the range of the switch
 - **OSD**: voltage, timer, mode (if you use a video link).
 
 ### Step 12. An exercise without hardware: carrying a `diff` from 4.5.3 to 2025.12
-No board is needed, only the table “The 4.5.3 → 2025.12 transition” from the theory. Below are 13 lines from the backup of an aircraft on 4.5.3 (a training example, put together by hand). For each line, write down one of four decisions and, where needed, the new line for 2025.12: **as is**; **rename**; **convert**; **do not carry over** (with the reason). Then count how many lines would give `INVALID NAME` if the block were pasted whole, and how many would silently get a different meaning.
+No board is needed, only the table “The 4.5.3 → 2025.12 transition” from the theory. Below are 13 lines from the backup of an aircraft on 4.5.3 (a training example, put together by hand). For each line, write down one of four decisions and, where needed, the new line for 2025.12:
+- **as is**
+- **rename**
+- **convert**
+- **do not carry over** (with the reason)
+Then count how many lines would give `INVALID NAME` if the block were pasted whole, and how many would silently get a different meaning.
 
 | No. | Line from `diff all` on 4.5.3 |
 |---|---|
@@ -361,7 +394,11 @@ Self-check: the lab is complete when:
 | 12 | as is | `set failsafe_delay = 10` |
 | 13 | do not carry over: the setting was removed | — |
 
-Common wrong answers: leaving line 1 as is makes the base D 44 instead of 33, and this is the main trap of the transition; carrying line 6 over as the number 50 makes a failsafe landing last 50 s instead of 5; classifying line 3 as `INVALID NAME` is wrong, because the name `iterm_windup` exists and the CLI will accept it silently; writing line 11 as `serial UART2 …` forgets that port numbers are counted from zero, and 2 is UART3.
+Common wrong answers:
+- leaving line 1 as is makes the base D 44 instead of 33, and this is the main trap of the transition
+- carrying line 6 over as the number 50 makes a failsafe landing last 50 s instead of 5
+- classifying line 3 as `INVALID NAME` is wrong, because the name `iterm_windup` exists and the CLI will accept it silently
+- writing line 11 as `serial UART2 …` forgets that port numbers are counted from zero, and 2 is UART3
 
 ## diagnostics
 - **Symptom:** The configurator does not see the controller, the port does not appear

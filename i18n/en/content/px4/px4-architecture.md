@@ -33,7 +33,11 @@ PX4 is not one program but a set of independent modules that exchange messages o
 6. **Control allocation** turns torques and thrust into commands for specific motors and servos from the frame geometry (`CA_AIRFRAME`, `CA_ROTOR*`).
 7. Output drivers: PWM/DShot.
 
-**Commander** is the arbiter: arming and disarming, mode changes, readiness checks, failsafes.
+**Commander** is the arbiter:
+- arming and disarming
+- mode changes
+- readiness checks
+- failsafes
 
 ### uORB
 Each module publishes topics and subscribes to other modules' topics. A topic is defined by a `.msg` file (CamelCase file name → snake_case topic: `VehicleAttitude.msg` → `vehicle_attitude`), and the `uint64 timestamp` field is mandatory. One `.msg` can define several topics (`# TOPICS ...`). The bus is asynchronous: a subscriber wakes up when new data arrives, so the publisher sets the module's rate.
@@ -49,7 +53,22 @@ Modules are separate tasks (threads with priorities on NuttX; threads of one pro
 - ULog logs are just recorded topics; when you analyze them you read the same messages.
 
 ### Modules by name (where to look in the code)
-`src/modules/`: `sensors` (sensor aggregation, `sensor_combined`), `ekf2` (state estimation), `commander` (arming, modes, failsafes, preflight checks), `navigator` (missions, RTL, geofence, `position_setpoint_triplet`), `mc_pos_control` (position → attitude + thrust), `mc_att_control` (attitude → angular rate), `mc_rate_control` (rate → torques, `vehicle_torque_setpoint`/`vehicle_thrust_setpoint`), `control_allocator` (torques → `actuator_motors`/`actuator_servos`), `logger`, `mavlink`, `uxrce_dds_client`, `land_detector`, `battery_status`, `mc_autotune_attitude_control`. Drivers are in `src/drivers/` (imu, gps, barometer, dshot, pwm_out). The IMU → motor path: `sensors` → `ekf2` → `mc_pos_control` → `mc_att_control` → `mc_rate_control` → `control_allocator` → `dshot`/`pwm_out`.
+`src/modules/`:
+- `sensors` (sensor aggregation, `sensor_combined`)
+- `ekf2` (state estimation)
+- `commander` (arming, modes, failsafes, preflight checks)
+- `navigator` (missions, RTL, geofence, `position_setpoint_triplet`)
+- `mc_pos_control` (position → attitude + thrust)
+- `mc_att_control` (attitude → angular rate)
+- `mc_rate_control` (rate → torques, `vehicle_torque_setpoint`/`vehicle_thrust_setpoint`)
+- `control_allocator` (torques → `actuator_motors`/`actuator_servos`)
+- `logger`
+- `mavlink`
+- `uxrce_dds_client`
+- `land_detector`
+- `battery_status`
+- `mc_autotune_attitude_control`
+Drivers are in `src/drivers/` (imu, gps, barometer, dshot, pwm_out). The IMU → motor path: `sensors` → `ekf2` → `mc_pos_control` → `mc_att_control` → `mc_rate_control` → `control_allocator` → `dshot`/`pwm_out`.
 
 ### Execution: work queues and priorities
 On NuttX most modules are not separate threads but items on a **work queue** with a priority (`wq:rate_ctrl` is higher; `wq:nav_and_controllers`, `wq:hp_default`, `wq:lp_default` are lower): fast tasks (rate control) wake up when gyro data arrives and run first; `work_queue status` lists them. Logger and mavlink are separate tasks; EKF2 also runs on a work queue (ScheduledWorkItem). `top` in the console shows CPU load per task; overload shows up as growing latency and warnings. The firmware has one hard limit: with the load above `COM_CPU_MAX` (95 %) for more than 2 s, arming is denied; the source defines no other load "norm", so judge the headroom for your build from `top` on the ground and from the log.
@@ -107,6 +126,7 @@ pxh> uorb top
 pxh> listener vehicle_attitude
 pxh> listener sensor_combined -n 1
 ```
+**Where to type this.** The first line goes into a Linux terminal, in the `PX4-Autopilot` folder you set up in `px4-intro`; it starts the simulator, and a `pxh>` prompt appears in the same terminal. That prompt is the PX4 console. The other four lines are typed there one at a time, without the `pxh>` prefix: it only marks where they go. `work_queue status` prints its list once. `uorb top` redraws its table every second until you press any key. `listener vehicle_attitude` prints one message of the topic and returns to the prompt; `-n 1` in the last line asks for one message explicitly, and a larger number prints that many. What each output shows is described under "What you should get and what to write down" below. To stop the simulator, type `shutdown` or press Ctrl+C.
 
 ### Step 2. Trace the chain
 In `uorb top`, find the rates of `sensor_combined`, `vehicle_attitude`, `vehicle_local_position`, `actuator_motors`. Map them onto the chain above: which is faster, which is slower, and why.

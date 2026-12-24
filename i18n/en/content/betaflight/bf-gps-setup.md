@@ -113,7 +113,11 @@ More consequences of the code. Galileo is switched only with the old UBX-CFG-GNS
 - On arming NAV-SAT is turned off until reboot: the satellite list on the GPS tab “freezes”, and that is normal.
 
 ### Heading without a compass, and the compass itself
-Without a magnetometer yaw is integrated by the gyro from power-up. `imu.c` corrects it from the GPS course over ground with a fix, more than 4 satellites and after the speed has first exceeded 1 m/s. The weight: 0 at 0 m/s, ∝ v² up to 1 m/s, linear up to ×10 at 10 m/s; it is multiplied by the forward pitch tilt (0 when level or tilted back, ×1 at 45°); a roll of more than 12° and the yaw stick suppress it. The home arrow is drawn as `direction to home − yaw`, so until the first straight pass it lies. The documentation says: fly 30–50 m straight at more than 1–2 m/s, then trust the arrow.
+Without a magnetometer yaw is integrated by the gyro from power-up. `imu.c` corrects it from the GPS course over ground with a fix, more than 4 satellites and after the speed has first exceeded 1 m/s. The weight:
+- 0 at 0 m/s, ∝ v² up to 1 m/s, linear up to ×10 at 10 m/s
+- it is multiplied by the forward pitch tilt (0 when level or tilted back, ×1 at 45°)
+- a roll of more than 12° and the yaw stick suppress it
+The home arrow is drawn as `direction to home − yaw`, so until the first straight pass it lies. The documentation says: fly 30–50 m straight at more than 1–2 m/s, then trust the arrow.
 
 The compass is a build option (selected separately in Cloud Build; this is so in both 4.5 and 2025.12). On a 5″ it is usually not fitted: the field from tens of amps in the power wires and ESCs gets in the way more than the compass helps; the documentation advises against enabling it without a log of a “square” with clean 90° turns. If there is one, you need `align_mag`, calibration from Betaflight App (15 s to start rotating, then 30 s in all axes), `mag_declination` in 0.1°, and a comparison with a phone (true north) within 10°. A healthy compass turns off the GPS course correction; Rescue itself turns the compass off if it does not get closer to home for 30 s.
 
@@ -128,7 +132,12 @@ The compass is a build option (selected separately in Cloud Build; this is so in
 | Altitude | `osd_altitude_pos` | a blend of baro and GPS (`position.c`) |
 | Warnings | `osd_warnings_pos` | `RESCUE N/A` (Rescue is configured but unavailable), `RESCUE OFF` |
 
-The minimum: satellites, the home arrow and distance, coordinates, warnings. The coordinates from the last frame of the goggles recording are the best way to find a crashed aircraft.
+The minimum:
+- satellites
+- the home arrow and distance
+- coordinates
+- warnings
+The coordinates from the last frame of the goggles recording are the best way to find a crashed aircraft.
 
 CRSF/ELRS telemetry (question No. 47): the GPS frame is sent with `feature GPS` unless all four of `telemetry_disabled_lat_long`, `_ground_speed`, `_heading`, `_altitude` are ON; the sensors in EdgeTX come through “Discover new”. In 4.5 the mode on the radio is `WAIT` while the aircraft is not armed and there is no fix or home. 2025.12 has no `WAIT`: while disarmed the mode gets a suffix, `!` while arming is blocked (with GPS Rescue configured and no fix that is the GPS arming flag, unless `gps_rescue_allow_arming_without_fix = ON`), `?` when arming is allowed but there is no 3D fix and fewer than `gps_rescue_min_sats` satellites, `*` when ready (`telemetry/crsf.c`, `fc/core.c`). Home does not change the suffix. There is no home before the first arm, and with `gps_set_home_point_once = OFF` it is erased on every disarm, so `WAIT` (4.5) on the ground is normal; in 2025.12 expect `!` until the fix and satellites are there.
 
@@ -161,6 +170,14 @@ The `gps_*` variables are the same in 4.5 and 2025.12 (according to `cli/setting
 > - **Safety:** propellers off for items 1–5, GPS Rescue only after this procedure; first flight with Rescue off: nobody along the 100 m path, 5–10 m high; abort (turn back, land) on: arrow unsettled after 80 m, under 8 satellites, `RESCUE N/A`, hover speed over 1 m/s in calm air
 
 ### Step 1. A UBX parser following the 4.5 rules and a check on a real recording
+**What this lab is.** The GPS module of a quad sends its position to the flight controller as binary UBX messages. `gps_lab.py` is a Python program that reads those messages exactly the way Betaflight 4.5 does, so on your computer, with no drone, you see what the flight controller would see:
+- how many satellites
+- how precise the position is
+- how long the first fix takes
+- how loaded the serial port is
+
+**Where to put it and what to install.** Create a folder, for example `gps-lab`, and paste the four code blocks of this lab one after another into one file there, `gps_lab.py`. It needs Python 3 and numpy (`python3 -m pip install numpy`; on Windows, `py -m pip install numpy`). Download the test recording with the `curl` command below into the same folder and run `python3 gps_lab.py out pygpsdata-MIXED.log`: `out` is the folder where the script writes its synthetic files, and the second argument is the real recording to check. If pip answers `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), make a virtual environment in that folder first, as in `tools-overview`: `python3 -m venv .venv`, then `source .venv/bin/activate`, and install again.
+
 The script and the output of the whole lab were captured from `io/gps.c` of 4.5-maintenance; the frame parsing in 2025.12 was not re-checked line by line (phase 2 will rerun the lab). The Betaflight 4.5 SITL has no GPS (2025.12 has a virtual one), so the lab is Python that reads UBX the same way as `UBLOX_parse_gps()`. The file `gps_lab.py` is the four blocks of this module one after another. Block 1: frames with the checksum, the NAV-PVT and NAV-SAT fields, DOP from the geometry.
 
 ```python
@@ -260,6 +277,8 @@ real capture pygpsdata-MIXED.log: HW UBX-M8030 00080000, NAV-PVT 39, NAV-SAT 28,
      473645  13 {'G': 6, 'R': 7}    0.96 /  0.97 /  1.02              1.68 /  1.68 /  1.74
      473648  14 {'G': 7, 'R': 7}    0.94 /  0.94 /  1.00              1.66 /  1.66 /  1.73
 ```
+
+**How to read it.** The first line says what is in the recording: the receiver model and how many messages of each kind were read, with no damaged ones. `Betaflight view` is what the flight controller would show: a 3D fix in every message, 13–15 satellites, the PDOP (how good the satellite geometry is; lower is better), the accuracy the receiver claims (`hAcc`) and how far the position wandered while the receiver stood still. In the table each row is one moment (`epoch`): how many satellites of each system were used, and the HDOP and PDOP reported by the receiver (`rx`) next to the same values the script computed in two ways: with one common receiver clock, and with a separate clock for each satellite system.
 
 5 of the 14 epochs are shown; the rest are the same. The “single clock” model reproduces the receiver's DOP to within 0.02; “a clock per system” with 13–14 satellites gives 5–23 % more, so the reported DOP of the M8 in this recording is computed with a single clock. The receiver estimates hAcc at 6–7 m, while over 38 s the position moved by 0.88 m: a short recording does not measure accuracy; the error changes over minutes. That is why on hardware we record 10 minutes.
 
@@ -394,6 +413,8 @@ M10 default, hot start                   998    0.5    0.6  28   28  0.87  0.46 
 
 {{diagram:chart-bf-gps-cold-sats|A cold start from the synthetic logs: GPS+GLONASS and the M10 pass the 8-satellite threshold 1–2 s after the fix, GPS only — after 6 s. VTX noise of +10 dB leaves 9 satellites in the solution out of 28 visible.}}
 
+**How to read it.** The header lists the assumptions of the made-up sky. Each row of the table is one scenario: a receiver and settings, or a disturbance such as VTX noise. Read it from left to right: `TTFF s` is the seconds from power-on to the first 3D fix, `8sat s` is when the receiver reaches 8 satellites, the `gps_rescue_min_sats = 8` threshold used in this lab, `trk` is how many satellites are heard and `sats` how many are used, `PDOP` and `HDOP` describe the geometry (lower is better), `CEP50` and `R95` are the radii in metres that hold half and 95 % of the positions, `v95` is the false speed shown while standing still (cm/s), and `bad` counts damaged frames. The line under the table repeats these definitions.
+
 What the table shows (the numbers are properties of the model, the causes are physical):
 1. **Constellations.** GPS only: 10 satellites, PDOP 1.57, R95 2.6 m; with GLONASS, 16 and 1.38; with Galileo, 24 and 1.06, R95 0.9 m versus 1.3 m. An M10 out of the box has better geometry than an M8 out of the box. TTFF is 25–29 s for all of them: it is set by the ephemeris decoding, not by the number of satellites.
 2. **The GPS flag.** “GPS only” reaches 8 satellites 6 s after the fix (32.8 versus 26.7 s), with two systems, after 1 s.
@@ -407,6 +428,8 @@ UART load, 10 Hz NAV-PVT + NAV-SAT 1:5 (disarmed):
   28 SVs in NAV-SAT:  17040 bit/s -> 9600: 177.5%  19200:  88.8%  38400:  44.4%  57600:  29.6%  115200:  14.8%
   32 SVs in NAV-SAT:  18000 bit/s -> 9600: 187.5%  19200:  93.8%  38400:  46.9%  57600:  31.2%  115200:  15.6%
 ```
+
+**How to read it.** Each line is one amount of satellite data (10, 28 or 32 satellites in NAV-SAT): how many bits per second the GPS sends, and what share of the port that is at each baud rate. Anything near or above 100 % means messages are lost.
 
 At 9600 with 10 Hz even NAV-PVT does not fit. At 19200 (the SoftSerial limit) the load is 89–94 % before arming, so frames will be lost. 57600 (the default) is 30 %; at 115200 the documentation notes packet loss and advises 57600.
 
