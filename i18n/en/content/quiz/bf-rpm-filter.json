@@ -36,7 +36,7 @@
       "explain": "Frequency = RPM/60. Large props — slow motors — a low frequency."
     },
     {
-      "q": "In the viking10 case rpm_filter_min_hz was 100, and the median motor frequency was 91 Hz. The consequence?",
+      "q": "In the Viking C case rpm_filter_min_hz was 100, and the median motor frequency was 91 Hz. The consequence?",
       "options": [
         "Everything worked",
         "The filter did not see the motors",
