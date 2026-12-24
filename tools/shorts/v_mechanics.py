@@ -1,7 +1,7 @@
 """Video T3: mechanics before PID — reading motor balance from the log (centre of gravity, weak motor, yaw imbalance).
 
 Facts: Betaflight Quad X motor numbering (1 rear right, 2 front right, 3 rear left, 4 front left; log motor[0..3]),
-yaw comes from the diagonal pairs 1+4 vs 2+3 (reaction torque). Case numbers (viking10: steady yaw imbalance 6–8 %,
+yaw comes from the diagonal pairs 1+4 vs 2+3 (reaction torque). Case numbers (Viking C: steady yaw imbalance 6–8 %,
 traced to centre of gravity and a weak motor) come from the owner's own tuning logs as recorded in the series plan.
 Thresholds marked «ориентир» are course rules of thumb, not firmware values. Silent.
 usage: python3 v_mechanics.py [preview|render]"""
