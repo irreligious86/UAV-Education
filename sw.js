@@ -3625,7 +3625,15 @@ const SHARED = {
 "assets/widgets/vswr-calc.js":
 "99d4c08626",
 "assets/widgets/wire-drop.js":
-"b0fe084a27"
+"b0fe084a27",
+"lib/ground-control-ui/dist/fonts.css":
+"495d880bf5",
+"lib/ground-control-ui/dist/ground-control.css":
+"5b062634eb",
+"lib/ground-control-ui/dist/ground-control.js":
+"8f178a04cc",
+"lib/ground-control-ui/dist/tokens.css":
+"84c41f8596"
 };
 const TREES = {
 "ru": {
