@@ -25,15 +25,17 @@ next:
 ---
 
 ## summary
-“It got softer with the new D” is a hypothesis, not a result. This module turns the comparison of two settings into an experiment: one change, one flight program, the ABBA order within one window of conditions, log metrics with exact definitions and a minimum of statistics: the spread, the ratio of the effect to the standard error, and a permutation test. It covers what Betaflight 4.5 can switch in flight: the rate profile, yes; the PID profile, not by any standard means; a single PID gain, yes, with an absolute `adjrange` slot. The lab is a Python script: the CSV from `blackbox_decode` → maneuvers → five metrics → a verdict with p. On synthetic data with a known effect (−15 % propwash) one pair of flights decides nothing, five pairs in ABBA order find the effect, and the same amount flown in blocks AAAAA BBBBB loses it.
+“It got softer with the new D” is a hypothesis, not a result. After this lesson you can compare two tunes fairly: plan the experiment (one change, one flight program, flights in ABBA order), fly it, and let the numbers from the log decide instead of your impressions. The lab is a small Python program, and its main path needs no drone: on invented flights with a known effect, one pair of flights decides nothing, five pairs in ABBA order find the effect, and the same number of flights flown in blocks loses it.
 
 ## theory
 ### Why one flight proves nothing
-The propwash metric from two flights with the very same setting differs by 5–15 % (a course guideline; in the lab model CV ≈ 8 %): a different gust, a different pack, the pilot caught the throttle earlier. One flight of A against one flight of B gives no estimate of the spread within an arm, and a difference of 13 % cannot be told from noise. In the lab one pair of flights shows −32 % in overshoot and −33 % in motor headroom, although B does not change them at all.
+The propwash metric from two flights with the very same setting differs by 5–15 % (a course guideline): a different gust, a different pack, the pilot caught the throttle earlier. The flight-to-flight spread as a percentage of the mean is called the **coefficient of variation** (CV); in the lab model CV ≈ 8 %.
+
+All the flights with one setting form an **arm**: arm A and arm B. One flight of A against one flight of B gives no estimate of the spread within an arm, and a difference of 13 % cannot be told from noise. In the lab one pair of flights shows −32 % in overshoot and −33 % in motor headroom, although B does not change them at all.
 
 Impressions are a source of hypotheses, not a decision. A pilot who knows that the “new, better” profile is on flies and judges differently (placebo). In the `bf-pid` case (one flight per profile) the log supported “sharper” for SHARP and showed its price of +45 % motor noise, which cannot be felt by hand; by the standards of this module that is a hypothesis for an A/B test with 4–5 flights per arm.
 
-Confounders change together with the setting and shift the metric by themselves:
+Confounders change together with the setting and shift the metric by themselves. For example, propwash grows on a more discharged pack, so if B always gets such a pack, B looks worse for a reason that has nothing to do with the setting. The main confounders and how to control each:
 
 | Factor | How it distorts | How to control it |
 |---|---|---|
@@ -70,9 +72,11 @@ The first and last 3 s of the log are discarded (takeoff and landing), as in `bf
 ### How to switch between A and B in Betaflight 4.5
 The best conditions are A and B in one flight: one pack, one wind. What the firmware can do (verified against the source):
 
-- **There is no standard way to switch the PID profile in flight.** There is no such function in `fc/rc_adjustments.h` and no such mode in `fc/rc_modes.h` (4.5.3 and 2025.12); `MSP_SELECT_SETTING` silently ignores the PID profile while armed (`msp/msp.c`), and the stick commands and entering the OSD menu with the sticks work only while disarmed. On the ground you switch it with the sticks (throttle down + yaw left + roll left / pitch forward / roll right → profiles 1/2/3 in the App numbering, that is, `profile 0`/`1`/`2`, `fc/rc_controls.c`), the OSD menu, Betaflight App or `profile N` (N = 0–3; the fourth profile is available only through the CLI, the OSD or the App). Comparing PID profiles means separate flights. The gains themselves can be written over MSP in flight (`MSP_SET_PID`, `MSP_SET_PID_ADVANCED`, `MSP_SET_SIMPLIFIED_TUNING`, for example by a Lua script on the radio), but only to RAM and with no Blackbox event, so this is not a method for A/B. 4.5.3 also has a hole: the OSD menu opened through CRSF telemetry does not check the arm state and allows the profile to be changed in the air (closed in 2025.12); this is dangerous and is not a method.
-- **The rate profile with a switch:** function 12 RATE_PROFILE, select mode, 3 positions (6 with `rate_6pos_switch = ON`, but there are 4 rate profiles, and positions 5–6 do nothing): `adjrange 0 0 3 900 2100 12 3 0 0` for a 3-position AUX4. It covers only rates, expo and the throttle curve: there is no PID in it.
-- **A single PID gain with an absolute slot.** If a step function has `center` set, the value is taken straight from the channel: `center + (rc − 1500) · scale / 500`, where C division truncates the fraction toward zero (`processContinuosAdjustments`). A two-position switch gives exactly two values:
+- **There is no standard way to switch the PID profile in flight.** So comparing PID profiles means separate flights, and you choose the profile on the ground: with the sticks (throttle down + yaw left + roll left / pitch forward / roll right → profiles 1/2/3 in the App numbering, that is, `profile 0`/`1`/`2`, `fc/rc_controls.c`), the OSD menu, Betaflight App or `profile N` (N = 0–3; the fourth profile is available only through the CLI, the OSD or the App). The gains themselves can be written over MSP in flight (`MSP_SET_PID`, `MSP_SET_PID_ADVANCED`, `MSP_SET_SIMPLIFIED_TUNING`, for example by a Lua script on the radio), but only to RAM and with no Blackbox event, so this is not a method for A/B. Where this comes from: there is no such function in `fc/rc_adjustments.h` and no such mode in `fc/rc_modes.h` (4.5.3 and 2025.12); `MSP_SELECT_SETTING` silently ignores the PID profile while armed (`msp/msp.c`), and the stick commands and entering the OSD menu with the sticks work only while disarmed. 4.5.3 also has a hole: the OSD menu opened through CRSF telemetry does not check the arm state and allows the profile to be changed in the air (closed in 2025.12); this is dangerous and is not a method.
+- **The rate profile with a switch:** it does switch in flight, but it covers only rates, expo and the throttle curve, and there is no PID in it. The line for a 3-position AUX4 is `adjrange 0 0 3 900 2100 12 3 0 0`: function 12 RATE_PROFILE, select mode, 3 positions (6 with `rate_6pos_switch = ON`, but there are 4 rate profiles, and positions 5–6 do nothing).
+- **A single PID gain with an absolute slot.** This is the way to get A and B in one flight: a two-position switch gives exactly two values of the gain. If a step function has `center` set, the value is taken straight from the channel: `center + (rc − 1500) · scale / 500`, where C division truncates the fraction toward zero (`processContinuosAdjustments`).
+
+The two lines below are typed in the CLI tab of Betaflight App. The numbers of the first line, in order: slot 0; the second number is always 0; range channel 3 (AUX4); the range from 900 to 2100; function 20; adjustment channel 3 (the same AUX4, which sets the value); `center` 43 and `scale` 3 from the formula above. The names of these fields, in the same order, are in the `adjrange` row of the reference table below.
 
 ```
 # AUX4 (index 3), 2-position switch: down = A, up = B (Betaflight 4.5)
@@ -80,9 +84,17 @@ adjrange 0 0 3 900 2100 20 3 43 3      # ROLL_D:  1000 -> 40, 2000 -> 46
 adjrange 1 0 3 900 2100 17 3 49 3      # PITCH_D: 1000 -> 46, 2000 -> 52
 ```
 
-20 and 17 are the CLI numbers of the functions ROLL_D and PITCH_D (the CLI number is the position in `defaultAdjustmentConfigs[]` plus 1, `bf-adjustments`). The combined 8 PITCH_ROLL_D would set both axes to one value, while the defaults differ (40 and 46). Endpoints of 988 and 2012 µs give −3.07 → −3 and +3.07 → +3, that is, 40 and 46; a switch at 1100 µs will give −2.4 → −2 and `d_roll` = 41. The 900–2100 range is “always active”, and the value is set by the switch position already at power-up. After the experiment remove the slots and enter the chosen value with `set`.
+20 and 17 are the CLI numbers of the functions ROLL_D and PITCH_D (the CLI number is the position in `defaultAdjustmentConfigs[]` plus 1, `bf-adjustments`). The combined 8 PITCH_ROLL_D would set both axes to one value, while the defaults differ (40 and 46). The 900–2100 range is “always active”, and the value is set by the switch position already at power-up.
 
-Changes are logged as the `INFLIGHT_ADJUSTMENT` event (code 13, `blackbox/blackbox.h`). In absolute mode the event is written on every change of the channel value, even if D did not change: a jittering channel (988 ↔ 989) fills `.event` with repeats, and the A/B boundary is the first event with a new `value`. `blackbox_decode` puts the events into `LOG00001.01.event` as JSON lines: `{"name":"Inflight adjustment", "time":…, "data":{"adjustmentFunction":"ROLL_D","value":46}}`, where the time is the same microsecond counter as `time (us)` in the CSV. That is how the boundaries of the A and B segments are found. The effective D in 4.5 is shown by `debug_mode = D_MIN`: `debug[2]` is roll and `debug[3]` is pitch, both ×10 (`flight/pid.c`). In 2025.12 the mode is called `D_MAX`, and the fields are different: `debug[2]` is the effective D ×10 only on the axis `gyro_filter_debug_axis`, and `debug[3]` is the multiplier ×100. There `d_roll` is the base (30) and the top is `d_max_roll` (40), and the slot moves the base: a center of 43 would raise the base to 40/46 ≥ `d_max`, and dynamic D would turn off (it works only while `d_max` > D, `flight/pid_init.c`). For 2025.12 compute the center from the base: `adjrange 0 0 3 900 2100 20 3 33 3` (30/36) and `adjrange 1 0 3 900 2100 17 3 37 3` (34/40); the top `d_max_*` is not changed by a slot (`bf-adjustments`).
+The value depends on the end positions of the channel. Endpoints of 988 and 2012 µs give −3.07 → −3 and +3.07 → +3, that is, 40 and 46; a switch at 1100 µs will give −2.4 → −2 and `d_roll` = 41.
+
+After the experiment remove the slots and enter the chosen value with `set`.
+
+Every change made by the slot is written to the log as an event; Step 4 of the practice shows how to find the boundary between A and B from it.
+
+The effective D in 4.5 is shown by `debug_mode = D_MIN`: `debug[2]` is roll and `debug[3]` is pitch, both ×10 (`flight/pid.c`).
+
+In 2025.12 the mode is called `D_MAX`, and the fields are different: `debug[2]` is the effective D ×10 only on the axis `gyro_filter_debug_axis`, and `debug[3]` is the multiplier ×100. There `d_roll` is the base (30) and the top is `d_max_roll` (40), and the slot moves the base: a center of 43 would raise the base to 40/46 ≥ `d_max`, and dynamic D would turn off (it works only while `d_max` > D, `flight/pid_init.c`). For 2025.12 compute the center from the base: `adjrange 0 0 3 900 2100 20 3 33 3` (30/36) and `adjrange 1 0 3 900 2100 17 3 37 3` (34/40); the top `d_max_*` is not changed by a slot (`bf-adjustments`).
 
 The log header has neither the number nor the name of the profile; the profile is recognized by its values: `rollPID:45,80,40`, `d_min:…` (`grep -a rollPID LOG00001.BFL`). Before takeoff check the profile in the OSD (`osd_pid_profile_name_pos`; the name is `profile_name`, up to 8 characters).
 
@@ -103,12 +115,18 @@ The value for a flight is the median over the maneuvers: one bad snap does not s
 {{lesson:bf-pid|The five impression metrics, the “good/tolerable/problem” guidelines for a 5" and the case with four profiles are there.}}
 
 ### A minimum of statistics
-The unit of replication is a flight (or a segment when switching with a switch), not a maneuver: the maneuvers of one flight share the battery and the wind.
+We need the answer to one question: is the difference between A and B larger than the ordinary spread between two identical flights? To answer it we compute the difference itself, the typical spread, their ratio and one more number, p, from the permutation test. The unit of replication is a flight (or a segment when switching with a switch), not a maneuver: the maneuvers of one flight share the battery and the wind.
 
-- **The effect** Δ = x̄_B − x̄_A, in percent of x̄_A.
-- **The pooled spread** s_p = √[((n_A − 1)s_A² + (n_B − 1)s_B²) / (n_A + n_B − 2)], where s is the standard deviation of an arm. With one flight per arm s is undefined.
-- **The standard error of the difference** SE = s_p · √(1/n_A + 1/n_B). **A course guideline:** the effect is real if |Δ|/SE > 2 and the permutation test gave p < 0.05. At n = 5 the “2 SE” rule by itself corresponds to a level of about 0.08, so the deciding criterion is usually p < 0.05.
-- **The permutation test.** If B changes nothing, the labels “A” and “B” are random. Enumerate all the splits of the n_A + n_B numbers into two groups: p is the share of splits where |the difference of the means| is no less than the observed one. Normality is not required, but there is a limit: the minimum p = 2 / C(2n, n) with n flights per arm.
+The idea of the test: if B changes nothing, the labels “A” and “B” are random. Then handing the labels to the flights in another way gives a difference no smaller than the real one fairly often; if that happens rarely, chance does not explain the difference.
+
+{{lesson:math-prob-est|The mean, the standard deviation and why the mean of N measurements is more precise than one measurement are covered there; here they are applied to flights.}}
+
+Notation: n_A and n_B are the numbers of flights in arm A and arm B; x̄_A and x̄_B are the mean values of the metric over those flights; s_A and s_B are the standard deviations, that is, the spread of the values within an arm.
+
+- **The effect**: how far the mean of B is from the mean of A, Δ = x̄_B − x̄_A, in percent of x̄_A.
+- **The pooled spread**: the typical flight-to-flight spread, one value for both arms, s_p = √[((n_A − 1)s_A² + (n_B − 1)s_B²) / (n_A + n_B − 2)]. With one flight per arm s is undefined.
+- **The standard error of the difference**: the spread of the difference of the means itself from series to series, SE = s_p · √(1/n_A + 1/n_B). The ratio |Δ|/SE shows how many times the effect is larger than this error.
+- **The permutation test.** Enumerate all the splits of the n_A + n_B numbers into two groups: p is the share of splits where |the difference of the means| is no less than the observed one. Normality is not required, but there is a limit: the minimum p = 2 / C(2n, n) with n flights per arm.
 
 | n per arm | splits C(2n, n) | minimum p |
 |---|---|---|
@@ -120,6 +138,10 @@ The unit of replication is a flight (or a segment when switching with a switch),
 | 6 | 924 | 0.0022 |
 
 With three flights per arm p < 0.05 is unattainable even with perfect separation, and with four all the B flights must turn out better than all the A flights.
+
+**A course guideline:** the effect is real if |Δ|/SE > 2 and the permutation test gave p < 0.05. At n = 5 the “2 SE” rule by itself corresponds to a level of about 0.08, so the deciding criterion is usually p < 0.05.
+
+An example with the lab's numbers (the ABBA series, 5 + 5 flights, propwash): the mean of A is 21.68 °/s, the mean of B is 17.23 °/s, and the effect is −20.5 %. The pooled spread is s_p = 1.88 and |Δ|/SE = 3.73: the difference is 3.73 times its standard error, so the threshold of 2 is passed. p = 0.016 is below 0.05: with random labels such a difference comes up rarely. Both conditions hold, so B is accepted.
 
 - **The plan:** n ≈ 16 · (CV/Δ)², where CV is the flight-to-flight spread and Δ the expected effect, both as fractions of the mean. That is about an 80 % chance of catching the effect with the “2 SE” rule (16 ≈ 2 · (2 + 0.84)²), but no fewer than 4. CV 8 %, Δ 15 % → 4.6 → 5 flights. CV 12 %, Δ 10 % → 23.04 → 24: such an effect cannot be caught in a session; take a larger step.
 
@@ -167,17 +189,15 @@ The correct design is a crossover: each aircraft flies both profiles in its own 
 > - **Typical errors:** deciding on one pair when the difference was noise or wind; “three flights, p = 0.10, almost significant”, which is the test limit; `nan`: a maneuver was not recognized; the profile changed by itself: `auto_profile_cell_count` ≠ 0
 > - **Safety:** at home, props off; in the field, nobody within 30 m, punch-outs and dives from 15 m up, wind up to 5 m/s; abort on new oscillation, a wrong OSD profile or a motor too hot to hold for 5 s; after a hit, restart the session
 
-The main path needs no hardware. The script cuts the CSV from `blackbox_decode` into maneuvers by the rules from the program table, computes the metrics and prints a verdict. Without logs of your own it generates synthetic flights with a known truth: B reduces the propwash amplitude by 15 % and raises the gyro noise by 6 %. The spread: the propwash of a flight ×e^N(0, 0.05), of each descent ×e^N(0, 0.08), the noise ×e^N(0, 0.08); in the sessions the wind adds +3 % of propwash for every subsequent flight. Python 3.8+ is needed (`math.comb`), the standard library only.
+The main path needs no hardware. The script cuts the CSV from `blackbox_decode` into maneuvers by the rules from the program table, computes the metrics and prints a verdict. Without logs of your own it generates synthetic flights with a known truth: B reduces the propwash amplitude by 15 % and raises the gyro noise by 6 %. Python 3.8+ is needed (`math.comb`), the standard library only.
 
 ### Step 1. The limit of the test and the plan
 Work it out by hand before the flights. The minimum p = 2 / C(2n, n): n = 4 → 2/70 = 0.0286, n = 3 → 2/20 = 0.100. The plan n ≈ 16 · (CV/Δ)²: CV 8 %, Δ 15 % → 4.55 → 5 flights; CV 10 %, Δ 20 % → 4.0 → 4. With this test, fewer than 4 flights per arm make no sense whatever the effect.
 
 ### Step 2. The script
-**What this file is.** `ab_compare.py` is a small Python program that runs on your computer, not on the quad. It does the bookkeeping of the experiment for you: it reads the logs of the flights with tune A and with tune B, finds the same maneuvers in every flight, measures each one and says whether B is really better or the difference is noise. You don't need to understand every line to use it; the paragraph after the next one says what its parts do.
+**What this file is.** `ab_compare.py` is a small Python program that runs on your computer, not on the quad. It does the bookkeeping of the experiment for you: it reads the logs of the flights with tune A and with tune B, finds the same maneuvers in every flight, measures each one and says whether B is really better or the difference is noise. You don't need to understand every line to use it; the end of Step 3 says what its parts do.
 
 **Where to put it and what to install.** Create an empty folder, for example `ab-test`. Open a plain-text editor (VS Code, Notepad++ or gedit, not Word), paste the whole block below and save it in that folder as `ab_compare.py`. You need Python 3.8 or newer: `python3 --version` in a terminal shows the version (on Windows the command is `py --version`); if there is no such command, install Python from python.org. The script uses only the standard library, so there is nothing to install with `pip`.
-
-`make_flight` writes a CSV with the `blackbox_decode` columns (`time (us)`, `rcCommand[3]`, `setpoint[0..3]`, `gyroADC[0..2]`, `motor[0..3]`), 1 kHz. The gyro response is a second-order system (16 Hz, a damping ratio of 0.55), and propwash is a 30–45 Hz sine that builds up after the throttle chop and decays with a 0.2 s time constant, starting 0.3 s after the catch. The band-pass filter is a biquad run forward and backward, with no phase shift.
 
 ```python
 #!/usr/bin/env python3
@@ -471,7 +491,9 @@ if __name__ == "__main__":
 ### Step 3. A run on synthetic data
 **How to run it.** Open a terminal in the `ab-test` folder (`cd ab-test`) and type the command below (on Windows, `py` instead of `python3`). `--demo` tells the script to invent the flights itself: it generates a session of ten flights in ABBA order, ten more flights flown in blocks (AAAAABBBBB), and three pools of 30 flights (A, B and a second A) for the power estimate, 110 flights in all, all with a true effect of B known in advance (that is why the run takes about a minute), so you can watch the method find it before you trust it with your own logs.
 
-`python3 ab_compare.py --demo`. The generator is deterministic (`random.Random(seed)`), the run takes about a minute, and the output must match to the hundredths:
+`python3 ab_compare.py --demo`
+
+Every run gives the same numbers (the generator is deterministic: `random.Random(seed)`), so your output must match the output below to the hundredths. This is what the program prints; you do not type it:
 
 ```text
 Synthetic truth: B = propwash x0.85 (-15 %), gyro noise x1.06; flight-to-flight scatter as in real sessions
@@ -515,16 +537,39 @@ session 1, order ABBAABBAAB, wind rising +3 % propwash per flight:
       8             100.0 %        -16.7 %     -21.0 ..  -11.6 %                         7.8 %
 ```
 
-**How to read it.** The first lines describe the invented session: what B truly does, how many maneuvers of each kind the script found in a flight, and the propwash of each of the ten flights in the order they were flown. Each line that starts with `==` opens one comparison. In its table a row is one metric: `A mean` and `B mean` are the averages over the flights of each tune, `B-A` is the change in percent, `s_p` is the spread from flight to flight, `|d|/SE` is the change measured in standard errors, and `p` is the chance of seeing such a change if B did nothing. A change counts only when `|d|/SE` is above 2 and `p` is below 0.05. The `verdict` column says it in words (higher is better for headroom, lower for the other metrics), and the `DECISION` line is the answer for the target metric. The last block, `power`, shows how often a series of n flights per tune finds the true effect at all, and how often it raises a false alarm when both tunes are the same.
+**How to read it.** The first lines describe the invented session: what B truly does, how many maneuvers of each kind the script found in a flight, and the propwash of each of the ten flights in the order they were flown. Each line that starts with `==` opens one comparison. In its table a row is one metric: `A mean` and `B mean` are the averages over the flights of each tune, `B-A` is the change in percent, `s_p` is the spread from flight to flight, `|d|/SE` is the change measured in standard errors, and `p` is the chance of seeing such a change if B did nothing.
 
-Analysis. **One pair**: propwash −13.2 %, which looks like the truth, but next to it are overshoot −31.7 % and headroom −33.0 %, which B does not change. Without the spread within an arm these numbers cannot be told apart, p = 1.000. **ABBA, 5 + 5**: propwash −20.5 %, |Δ|/SE = 3.73, p = 0.016, B is accepted. The +6 % of noise built into B stayed “within noise”, and it is covered by the rule about motor temperature. −20.5 % against a truth of −15 % is the ordinary spread of a series: at n = 5, 90 % of the estimates lie between −22.3 and −10.1 %. **Blocks** with the same wind: −3.1 %, p = 0.595, the effect is lost: the drift is +6 % for A and +21 % for B. **Power**: at n ≤ 3 there are 0 % detections (the limit of the test), 67 % at n = 4 and 92.5 % at n = 5. The false alarm rate of A against A2 is about 5 % (3–8.5 %), the price of the p < 0.05 threshold. Even pools of 30 flights give a median of −16…−17 %, not exactly −15 %.
+A change counts only when `|d|/SE` is above 2 and `p` is below 0.05. The `verdict` column says it in words (higher is better for headroom, lower for the other metrics), and the `DECISION` line is the answer for the target metric. The last block, `power`, shows how often a series of n flights per tune finds the true effect at all, and how often it raises a false alarm when both tunes are the same.
+
+Analysis, block by block:
+
+- **One pair**: propwash −13.2 %, which looks like the truth, but next to it are overshoot −31.7 % and headroom −33.0 %, which B does not change. Without the spread within an arm these numbers cannot be told apart, p = 1.000.
+- **ABBA, 5 + 5**: propwash −20.5 %, |Δ|/SE = 3.73, p = 0.016, B is accepted. The +6 % of noise built into B stayed “within noise”, and it is covered by the rule about motor temperature. −20.5 % against a truth of −15 % is the ordinary spread of a series: at n = 5, 90 % of the estimates lie between −22.3 and −10.1 %.
+- **Blocks** with the same wind: −3.1 %, p = 0.595, the effect is lost: the drift is +6 % for A and +21 % for B.
+- **Power**: at n ≤ 3 there are 0 % detections (the limit of the test), 67 % at n = 4 and 92.5 % at n = 5. The false alarm rate of A against A2 is about 5 % (3–8.5 %), the price of the p < 0.05 threshold. Even pools of 30 flights give a median of −16…−17 %, not exactly −15 %.
+
+The bottom line: one pair of flights decides nothing, five pairs in ABBA order find the effect, and the same number of flights flown in blocks loses it.
+
+**How it works inside.** `make_flight` writes a CSV with the `blackbox_decode` columns (`time (us)`, `rcCommand[3]`, `setpoint[0..3]`, `gyroADC[0..2]`, `motor[0..3]`), 1 kHz. The gyro response is a second-order system (16 Hz, a damping ratio of 0.55), and propwash is a 30–45 Hz sine that builds up after the throttle chop and decays with a 0.2 s time constant, starting 0.3 s after the catch. The band-pass filter is a biquad run forward and backward, with no phase shift. The spread: the propwash of a flight ×e^N(0, 0.05), of each descent ×e^N(0, 0.08), the noise ×e^N(0, 0.08); in the sessions the wind adds +3 % of propwash for every subsequent flight.
 
 ### Step 4. Your own logs
 {{lesson:bf-blackbox|Recording a log, the rate, the `blackbox_disable_*` fields and decoding to CSV are covered there: without the `setpoint` and `motor` fields the script has nothing to compute.}}
 
-**What to do with your own flights.** Fly the session from the next section, copy the `.BFL` log files from the flight controller into the `ab-test` folder and convert each one to CSV with `blackbox_decode` (a program from Betaflight's blackbox-tools). Then give the script the CSV files of tune A after `--a` and those of tune B after `--b`, as in the commands below. It prints the same kind of table as in Step 3, and you read it the same way: if the `DECISION` line says to accept B, keep B; if it says the effect is not shown, keep A or fly more pairs; if it says trade-off, B improves the target but worsens another metric, and you choose by what matters more for your flying.
+**What to do with your own flights.** Fly the session from the next section, copy the `.BFL` log files from the flight controller into the `ab-test` folder and convert each one to CSV with `blackbox_decode` (a program from Betaflight's blackbox-tools). Then give the script the CSV files of tune A after `--a` and those of tune B after `--b`, as in the commands below.
 
-`blackbox_decode LOG00001.BFL` gives `LOG00001.01.csv` and `LOG00001.01.event`. If `grep -a blackbox_high_resolution LOG00001.BFL` = 1, run with `--hires`; the motor range comes from `grep -a motorOutput LOG00001.BFL` → `--motor-range`. Separate flights: `python3 ab_compare.py --a A1.csv A4.csv A5.csv A8.csv A9.csv --b B2.csv B3.csv B6.csv B7.csv B10.csv`. A switch in one flight: the event time from `.event` minus the first `time (us)` of the CSV, divided by 10⁶, gives the seconds from the start of the log, and you pass them as windows: `--a LOG.01.csv@40-75 LOG.01.csv@110-145 --b LOG.01.csv@75-110 …`; every window holds the whole program. A `segments h/m/d/p` line with a zero means that a maneuver was not recognized and its metric will be `nan`.
+It prints the same kind of table as in Step 3, and you read it the same way: if the `DECISION` line says to accept B, keep B; if it says the effect is not shown, keep A or fly more pairs; if it says trade-off, B improves the target but worsens another metric, and you choose by what matters more for your flying.
+
+Type the commands in a terminal in the `ab-test` folder, in this order:
+
+1. Decode the log: `blackbox_decode LOG00001.BFL` gives `LOG00001.01.csv` and `LOG00001.01.event`.
+2. Check whether high-resolution logging is on: if `grep -a blackbox_high_resolution LOG00001.BFL` = 1, run the script with `--hires`.
+3. Find the motor range: `grep -a motorOutput LOG00001.BFL` prints it, and you pass it to the script in `--motor-range`.
+4. If A and B were separate flights, compare them like this: `python3 ab_compare.py --a A1.csv A4.csv A5.csv A8.csv A9.csv --b B2.csv B3.csv B6.csv B7.csv B10.csv`.
+5. If A and B were switched with a switch in one flight, pass the segments as windows: `--a LOG.01.csv@40-75 LOG.01.csv@110-145 --b LOG.01.csv@75-110 …`; every window holds the whole program. The numbers in a window are seconds from the start of the log: the event time from `.event` minus the first `time (us)` of the CSV, divided by 10⁶.
+
+A `segments h/m/d/p` line with a zero means that a maneuver was not recognized and its metric will be `nan`.
+
+**How to find the moment you flipped the switch.** The changes made by an `adjrange` slot are logged as the `INFLIGHT_ADJUSTMENT` event (code 13, `blackbox/blackbox.h`). In absolute mode the event is written on every change of the channel value, even if D did not change: a jittering channel (988 ↔ 989) fills `.event` with repeats, and the A/B boundary is the first event with a new `value`. `blackbox_decode` puts the events into `LOG00001.01.event` as JSON lines: `{"name":"Inflight adjustment", "time":…, "data":{"adjustmentFunction":"ROLL_D","value":46}}`, where the time is the same microsecond counter as `time (us)` in the CSV. That is how the boundaries of the A and B segments are found.
 
 ### Moving to real hardware
 **At home, props off.** `diff all` is saved to a dated file; the mechanics (`bf-motor-balance`) and the spectrum (`bf-filters`) are in order; the hypothesis, the metric, the threshold and the plan n are written in the log. Separate flights: B in the neighboring PID profile, `profile_name` “A” and “B”, the profile name in the OSD. A switch: the two `adjrange` slots from the theory, endpoints of 1000/2000 in the Receiver tab, `get d_roll` in both positions (40 and 46), `debug_mode = D_MIN`. The log is at no less than 1 kHz, and the flash is erased.
@@ -549,7 +594,12 @@ Self-check: the lab is complete when:
 - **Calculation:** you wrote down in your own words why the blocks lost the effect and ABBA did not, and compared it with the reference below.
 - **Hardware:** a session of 5 + 5 flights in ABBA order with the log filled in. The script found all the segments in every flight of your logs (h/m/d/p ≥ 1/1/1/1), the verdict is written down together with |Δ|/SE and p, and the motor temperature in B is no higher than in A.
 
-**Reference for self-check.** In the blocks, arm B flew later and got 15 % more propwash from the wind than A (+21 % against +6 %), almost exactly as much as the effect (1.21/1.06 = +14.2 %, 0.85 · 1.142 = 0.97). In ABBA the drift of the arms is +13.2 % and +13.8 %, and the effect remains. Typical mistakes. “−13 % on one pair, so it works”: without the spread this cannot be told apart from the −33 % in motor headroom, which B does not change. “Three flights, p = 0.10, almost significant”: at n = 3 there is nothing below 0.10; that is the limit of the test. “The noise did not grow, since it is within noise”: +6 % is built into B, and five pairs simply do not see it.
+**Reference for self-check.** In the blocks, arm B flew later and got 15 % more propwash from the wind than A (+21 % against +6 %), almost exactly as much as the effect (1.21/1.06 = +14.2 %, 0.85 · 1.142 = 0.97). In ABBA the drift of the arms is +13.2 % and +13.8 %, and the effect remains.
+
+Typical mistakes:
+- “−13 % on one pair, so it works”: without the spread this cannot be told apart from the −33 % in motor headroom, which B does not change.
+- “Three flights, p = 0.10, almost significant”: at n = 3 there is nothing below 0.10; that is the limit of the test.
+- “The noise did not grow, since it is within noise”: +6 % is built into B, and five pairs simply do not see it.
 
 ## diagnostics
 - **Symptom:** yesterday's “best” profile is no better today
