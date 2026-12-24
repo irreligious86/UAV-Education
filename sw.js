@@ -67,7 +67,7 @@ const SHARED = {
 "m/bf-arming-safety.html":
 "c51a2c3a88",
 "m/bf-blackbox.html":
-"4d1a503ae5",
+"70dfea095c",
 "m/bf-cli-automation.html":
 "dc0e77bef7",
 "m/bf-cli.html":
@@ -93,7 +93,7 @@ const SHARED = {
 "m/bf-motor-balance.html":
 "676335cf89",
 "m/bf-pid-reg-in-bf.html":
-"0091ce3b89",
+"b1a443e812",
 "m/bf-pid.html":
 "23bf1ed99b",
 "m/bf-ports.html":
@@ -3743,7 +3743,7 @@ const TREES = {
 "uk/m/bf-arming-safety.html":
 "cd966c05e6",
 "uk/m/bf-blackbox.html":
-"fd5140466d",
+"76a99a2dd2",
 "uk/m/bf-cli-automation.html":
 "ccea47d335",
 "uk/m/bf-cli.html":
@@ -3769,7 +3769,7 @@ const TREES = {
 "uk/m/bf-motor-balance.html":
 "198923c3e6",
 "uk/m/bf-pid-reg-in-bf.html":
-"16920eb77d",
+"b4905952a0",
 "uk/m/bf-pid.html":
 "388ae95a99",
 "uk/m/bf-ports.html":
@@ -4949,7 +4949,7 @@ const TREES = {
 "en/m/bf-arming-safety.html":
 "bec2531553",
 "en/m/bf-blackbox.html":
-"7074e844a2",
+"82fb34eac2",
 "en/m/bf-cli-automation.html":
 "ec2989ccfa",
 "en/m/bf-cli.html":
@@ -4975,7 +4975,7 @@ const TREES = {
 "en/m/bf-motor-balance.html":
 "1050f99020",
 "en/m/bf-pid-reg-in-bf.html":
-"017ed29517",
+"aba0c33586",
 "en/m/bf-pid.html":
 "3e52878c38",
 "en/m/bf-ports.html":
