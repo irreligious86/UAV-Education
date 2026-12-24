@@ -537,5 +537,5 @@ verified: 12
 - bf-modes-osd: HD canvas sizes "50×18/60×22" — not traced to a source.
 - bf-cli: sample "Options" JSON contents — endpoint verified in configurator BuildApi.ts, payload contents not.
 - bf-custom: ArduPilot build/hwdef claims — out of the Betaflight scope of this check.
-- bf-rpm-filter / bf-pid: case-study numbers (viking10, 7" profiles) — user data, not verifiable.
+- bf-rpm-filter / bf-pid: case-study numbers (Viking C, 7" profiles) — user data, not verifiable.
 - Note: the betaflight.com failsafe page could not be web-fetched (permission timeout); the same content was read from the docs repo clone. That page still contains the stale "3 seconds / 30 seconds" and "1.0s in 4.4" lines that the source code contradicts.
