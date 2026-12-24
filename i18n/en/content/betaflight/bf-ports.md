@@ -187,7 +187,14 @@ The devices: ELRS (CRSF), GPS, a digital VTX (DisplayPort), ESC telemetry, a Sma
 - USB VCP: MSP
 Separately, write down the mask of an HD system's port (MSP + VTX) and of an external Blackbox logger's port.
 
-Part B. Decode the masks in the table, count the ports with MSP and find all the violations (a teaching example, assembled by hand; the baud rates are omitted). Then write down the corrected masks, knowing what is physically connected: UART1: a Bluetooth bridge for setup from a phone; UART2: the ELRS receiver; UART3: GPS; UART4: the ESC telemetry wire; UART5: empty; UART6: an HD system with OSD. There is no analog VTX on the aircraft.
+Part B. Decode the masks in the table, count the ports with MSP and find all the violations (a teaching example, assembled by hand; the baud rates are omitted). Then write down the corrected masks, knowing what is physically connected:
+- UART1: a Bluetooth bridge for setup from a phone
+- UART2: the ELRS receiver
+- UART3: GPS
+- UART4: the ESC telemetry wire
+- UART5: empty
+- UART6: an HD system with OSD
+There is no analog VTX on the aircraft.
 
 | `diff` line | Mask |
 |---|---|

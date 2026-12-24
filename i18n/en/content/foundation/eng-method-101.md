@@ -270,6 +270,8 @@ for label, skip in [("measure all four motors on the stand", "motor/prop"), ("me
     print(f"next experiment: {label:<38s} -> U(k=2) = {2*c*TW:.3f}, lower bound {TW-2*c*TW:.3f}")
 ```
 
+**How to run it.** Create a folder, for example `tw-budget`, and save the block there as `tw_budget.py` in a plain-text editor such as VS Code or Notepad++, not Word. It needs Python 3 and the NumPy library: `python3 -m pip install numpy` (on Windows, `py -m pip install numpy`); if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. Open a terminal in the folder and type `python3 tw_budget.py`. No stand and no motor are needed: the measured numbers of the example are already in the line that starts with `T1, V0, V`. In under a second the program prints the two corrections, the thrust-to-weight ratio at the requirement's conditions, a table of how much each source of doubt contributes, the interval, the decision, the Monte Carlo check and what each next experiment would change. The random part uses a fixed seed, so your output must match the block below digit for digit; the paragraph after it reads the numbers. Then put your own stand measurement and mass into that line.
+
 Output (run as is, unedited):
 
 ```text

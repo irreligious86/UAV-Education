@@ -225,7 +225,8 @@ T1000 Y1000 P1000 R2000 armed=True -&gt; ignored: armed
 T1000 Y1000 P1060 R2000 armed=False -&gt; PID profile 3</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>The gesture works only while disarmed and only if the pitch stick is ≤ <code>min_check</code>. Check in Receiver that the stick endpoints are below 1050 and above 1900.</p>
 <h4 id="shag-7-konfig-dlya-svoego-apparata" class="md-subheading">Step 7. A config for your own aircraft</h4>
-<p>The radio: AUX2 is a 3-position selector, AUX4 a momentary 3-position switch, AUX5 a pot, AUX6 a 3-position switch, and AUX7 a 3-position switch for the VTX.</p>
+<p>The radio:</p>
+<ul><li>AUX2 is a 3-position selector</li><li>AUX4 a momentary 3-position switch</li><li>AUX5 a pot</li><li>AUX6 a 3-position switch</li><li>AUX7 a 3-position switch for the VTX</li></ul>
 <div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Code · lines: 9 · expand to read, or copy</summary><pre class="cli-block"><code>adjrange 0 0 1 900 1300 18 3 0 0
 adjrange 1 0 1 1300 1700 20 3 0 0
 adjrange 2 0 5 900 2100 12 5 0 0

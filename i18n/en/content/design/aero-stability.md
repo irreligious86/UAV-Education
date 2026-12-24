@@ -171,6 +171,8 @@ if __name__ == "__main__":
     print(f" glide 10.5 at 12 m/s -> C_D0 = {cd0_from_glide(2.7, s, b, 0.80, 12.0, 10.5):.3f}")
 ```
 
+**How to run it and what it prints.** Create a folder, for example `aero-lab`, and save the block there as `aero_stability.py` in a plain-text editor such as VS Code or Notepad++, not Word. Open a terminal in that folder and type `python3 aero_stability.py` (on Windows, `py aero_stability.py`); no airplane and no libraries are needed. The program does three calculations and prints three groups of lines. The first takes the Skywalker numbers of step 1 and, for five values of V_h (the horizontal tail volume coefficient from the theory), prints where the neutral point NP is, in mm behind the wing leading edge, and the static margin SM with the CG at 90 mm and at 100 mm; a negative margin means an unstable airplane. The second does the same job for a swept flying wing, the training example. The third builds the polar: the stall speed V_s, the speeds for the longest time and for the longest distance, the electric power at both, and C_D0 recalculated from a glide test. Your output must match the block below line for line; step 3 then reads it number by number. After that, put the span, area, mass and CG of your own airplane into the lines under `if __name__ == "__main__":`.
+
 Output:
 
 ```text
