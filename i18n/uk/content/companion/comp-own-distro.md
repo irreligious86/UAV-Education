@@ -18,7 +18,7 @@ related:
 next:
   - ap-companion
 source: i18n/en/content/companion/comp-own-distro.md
-source_hash: 3c59bed25c46
+source_hash: 4ea5e76bfdee
 ---
 
 ## summary
