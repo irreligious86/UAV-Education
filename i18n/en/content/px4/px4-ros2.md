@@ -144,6 +144,8 @@ class Offboard(Node):
 
 rclpy.init(); rclpy.spin(Offboard())
 ```
+Run this node only against SITL: never start it while the uXRCE-DDS agent is connected to a real flight controller, because it switches to Offboard, arms and takes off.
+
 The safeguards from the "Tracking" module (limits, watchdog, the `COM_OF_LOSS_T` = 1 s timeout and the `COM_OBL_RC_ACT` action) are mandatory here too. The `timestamp` here comes from the node's clock; that works as long as timesync has converged and the node is not on simulation time (see the timestamps section above).
 
 {{diagram:px4-offboard-seq|Offboard from ROS 2: OffboardControlMode and TrajectorySetpoint stream before the mode switch, then the mode and arm commands; on a link break, the failsafe.}}

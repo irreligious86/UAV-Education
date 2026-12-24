@@ -16,7 +16,7 @@ related:
 next:
   - px4-companion-jetson
 source: i18n/en/content/px4/px4-ros2.md
-source_hash: 73fa6d21d78b
+source_hash: 27742233402a
 ---
 
 ## summary
@@ -146,6 +146,8 @@ class Offboard(Node):
 
 rclpy.init(); rclpy.spin(Offboard())
 ```
+Запускай этот узел только с SITL: никогда не запускай его, когда агент uXRCE-DDS подключён к реальному полётному контроллеру, потому что он включает Offboard, армит и взлетает.
+
 Защиты из модуля «Слежение» (лимиты, watchdog, таймауты `COM_OF_LOSS_T` = 1 с и действие `COM_OBL_RC_ACT`) обязательны и здесь. Метка `timestamp` здесь — часы узла; это работает, пока timesync сошёлся и узел не на симуляционном времени (раздел о метках времени выше).
 
 {{diagram:px4-offboard-seq|Offboard из ROS 2: поток OffboardControlMode и TrajectorySetpoint до переключения режима, затем команды режима и арма; при обрыве — failsafe.}}

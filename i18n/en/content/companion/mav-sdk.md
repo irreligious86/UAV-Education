@@ -97,6 +97,8 @@ async def main():
 asyncio.run(main())
 ```
 
+As printed, run this example only against SITL: it arms and starts the mission by itself.
+
 In 4.x the `MissionItem` constructor takes keyword arguments with defaults (NaN for "not set"), so the long positional call from the gRPC version is no longer needed. This is the path for PX4; for ArduPilot this code is not enough, see the next section.
 
 ### MAVSDK and ArduPilot 4.7: five pitfalls
@@ -297,7 +299,7 @@ async def main():
 asyncio.run(main())
 ```
 
-**How to run it and how to read it.** Save the block as `mavsdk_lab.py` next to the `venv` folder from step 1, start SITL in another terminal and run `./venv/bin/python mavsdk_lab.py`. Without an argument it connects to `tcpout://127.0.0.1:5830`, SITL instance 7 as above; for a SITL started without `-I`, give the address yourself: `./venv/bin/python mavsdk_lab.py tcpout://127.0.0.1:5760` for a bare `arducopter`, or port 5762 under `sim_vehicle.py`, where MAVProxy already holds 5760. Each output line starts with the seconds since the script started, then one step:
+**How to run it and how to read it.** Save the block as `mavsdk_lab.py` next to the `venv` folder from step 1, start SITL in another terminal and run `./venv/bin/python mavsdk_lab.py`. Without an argument it connects to `tcpout://127.0.0.1:5830`, SITL instance 7 as above; for a SITL started without `-I`, give the address yourself: `./venv/bin/python mavsdk_lab.py tcpout://127.0.0.1:5760` for a bare `arducopter`, or port 5762 under `sim_vehicle.py`, where MAVProxy already holds 5760. As printed, run it only against SITL: it arms and takes off by itself; what to remove before hardware is in "Moving to real hardware" below. Each output line starts with the seconds since the script started, then one step:
 - connection
 - health
 - arming
