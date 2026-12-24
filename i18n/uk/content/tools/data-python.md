@@ -18,7 +18,7 @@ related:
 next:
   - ctl-signals
 source: i18n/en/content/tools/data-python.md
-source_hash: 8519dc615235
+source_hash: 374e3b59a659
 ---
 
 ## summary
@@ -268,7 +268,7 @@ print(f"wrong fs: peak at {f[np.argmax(p)]:.0f} Hz")
 ### Крок 2. Згенерувати лог у SITL
 Скрипт запускає `arducopter` 4.7.2 (зібраний SITL, `build/sitl/bin/arducopter`) з типовими параметрами `Tools/autotest/default_params/copter.parm` і своїми параметрами, злітає в GUIDED на 30 м, переходить в ACRO, робить шість пар сходинок через RC override і сідає в LAND. `FS_THR_ENABLE = 0` тут лише тому, що RC приходить з MAVLink override, а не з пульта; для поля така конфігурація не годиться — це спіймає CI в модулі «CI і версіонування конфігів». Instance 23 (TCP 5990) обрано, щоб не зіткнутися з іншим SITL на машині. Запуск: `python3 -I make_log.py <arducopter> <copter.parm> run`, близько 1.5 хв.
 
-**Звідки береться `arducopter`.** Це польотна програма ArduPilot, зібрана для запуску на твоєму комп'ютері замість польотного контролера (SITL). Збирання розібрано в `ap-sitl`; після нього програма лежить у `build/sitl/bin/arducopter` у теці з сирцями ArduPilot. Збережи скрипт нижче туди ж як `make_log.py` і запусти, як написано в його перших рядках: `python3 -I make_log.py build/sitl/bin/arducopter Tools/autotest/default_params/copter.parm run`. Він сам пролітає весь сценарій і лишає лог `run/logs/00000001.BIN`, який читає крок 3.
+**Звідки береться `arducopter`.** Це польотна програма ArduPilot, зібрана для запуску на твоєму комп'ютері замість польотного контролера (SITL). Збирання розібрано в `ap-sitl`; після нього програма лежить у `build/sitl/bin/arducopter` у теці з сирцями ArduPilot. Збережи скрипт нижче туди ж як `make_log.py` і запусти, як написано в його перших рядках: `python3 -I make_log.py build/sitl/bin/arducopter Tools/autotest/default_params/copter.parm run`. Він сам пролітає весь сценарій і лишає лог `run/logs/00000001.BIN`, який читає крок 3. Запускай `make_log.py` лише із SITL: ніколи не спрямовуй його на реальний польотний контролер, бо він армить і злітає.
 
 {{lesson:ap-sitl|Звідки беруться сирці ArduPilot і як збирається програма SITL: крок 1 практики й розділ «Як влаштований SITL» там.}}
 
