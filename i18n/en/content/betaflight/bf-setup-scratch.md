@@ -123,6 +123,8 @@ make TARGET=SITL            # -> obj/main/betaflight_SITL.elf
 mkdir -p ~/bfsitl && cd ~/bfsitl && ~/betaflight/obj/main/betaflight_SITL.elf
 ```
 
+**Where to type this.** In a terminal on Linux (Ubuntu, or Ubuntu under WSL on Windows), one line at a time. The build needs `git`, `make`, `gcc` and `curl`: `sudo apt install git build-essential curl`. Line 1 downloads the Betaflight source code into a new folder `betaflight` and enters it. Line 2 downloads the ARM compiler into that folder; it is a large download and takes a few minutes. Line 3 builds the simulator: the same Betaflight code compiled as an ordinary program for your computer, with no board and no motors behind it. Line 4 makes a working folder `~/bfsitl` and starts the simulator in it; the simulator keeps its settings there in the file `eeprom.bin`, the way a board keeps them in its flash memory. This last command does not return: the simulator runs in this terminal until you press Ctrl+C. Leave it running and open a second terminal for the commands that follow.
+
 Without the ARM toolchain `make` stops with `arm-none-eabi-gcc not in the PATH`. This compiler is not used for SITL, so a dummy `arm-none-eabi-gcc` script in the PATH that prints `10.3.1` is enough. That is how I built it:
 
 ```text
@@ -130,12 +132,16 @@ Without the ARM toolchain `make` stops with `arm-none-eabi-gcc not in the PATH`.
  291764	  16456	  73832	 382052	  5d464	./obj/main/betaflight_SITL.elf
 ```
 
+**What this block is.** The last lines that `make` prints after a successful build, not something to type. It is the size table of the file it built: `text`, `data` and `bss` are the sizes of the code and of two kinds of data in bytes, `dec` is their sum, and `hex` is the same sum in hexadecimal. Your numbers will differ with another compiler or another tag. If the build fails, `make` ends with an `Error` line and prints no such table.
+
 The official way to connect is Betaflight App 2025.12 (the web version) through websockify. Turn on “Enable manual connection mode” in Options and enter `ws://127.0.0.1:6761` in the port field:
 
 ```bash
 pip3 install --user websockify
 python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761
 ```
+
+**Where to type this.** In the second terminal, while the simulator from the first block keeps running. Betaflight App works in a browser, and a browser page cannot open the simulator's plain TCP port 5761. `websockify` is a small relay program: it accepts the browser's WebSocket connection on port 6761 and passes the bytes on to port 5761. Line 1 installs it once; if pip answers `externally-managed-environment`, make and activate a virtual environment first, as in `tools-overview`, and run line 1 in it without `--user` (inside a virtual environment pip refuses that option). Line 2 starts the relay, and it does not return either: leave it running, press Connect in the app, and stop the relay with Ctrl+C when you have finished.
 
 I checked the bridge with MSP requests over the websocket: `MSP_API_VERSION` returned 1.46 (that is 4.5; SITL from the branch calls itself 4.5.6), and `MSP_FC_VARIANT` returned `BTFL`. The CLI is available without the application too: send `#` to TCP 5761. The first thing to do is run `diff all` and save the result. On a real board this is the backup of the old config before flashing.
 
@@ -175,6 +181,8 @@ print(f"ibata_scale: 400 -> {new_i}; same flight would read {mah_after:.0f} mAh 
       f"({(mah_after/1032-1)*100:+.1f} % vs charger)")
 ```
 
+**How to run it and how to read it.** This small Python program only does arithmetic: it needs no simulator and no board, only Python 3. Save the block as `battery_cal.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word) and run `python3 battery_cal.py` in a terminal opened in that folder (on Windows, `py battery_cal.py`). It prints the four lines of the block below. Line 1 is the new `vbat_scale` and the voltage the FC would show with it. Line 2 is how much one step of `vbat_scale` changes the reading, which is why a small error remains. Line 3 is the new `ibata_offset`. Line 4 is the new `ibata_scale` and what the same flight would read with it. For your own aircraft, put your numbers in place of the example's in the lines below the three functions (`24.42` and `1032` each stand there twice) and run the program again; you enter the results on the bench, in item 8 below (voltage and current).
+
 ```text
 vbat_scale: 110 -> 112; FC would show 24.48 V; error 10 mV/cell
 one vbat_scale step = 0.89 % = 36 mV/cell on a full 6S
@@ -210,6 +218,8 @@ failsafe_switch_mode set to STAGE2
 Rebooting
 SITL exit code after save: 0
 ```
+
+**What this block is.** A record of one CLI session for you to repeat. A line that starts with `# ` is a command: the `#` is the CLI prompt, and you type only what follows it. The lines without it are the simulator's answers; `status` prints more lines than the two kept here. Type the commands in the CLI tab of Betaflight App, one per line. `status` and `mixer` only print, the rest change settings. An `aux` line reads: the slot number, the mode id (0 is ARM, 1 is ANGLE, 27 is FAILSAFE), the AUX channel counted from 0, the start and the end of the range in µs, and two more fields left at 0. `save` writes the settings to `eeprom.bin` and reboots; in SITL a reboot ends the program, so start the simulator again with line 4 of the first block of step 1 and press Connect again. The last line, `SITL exit code after save`, is not CLI output: the script that recorded this session added it.
 
 Five arming disable flags are five reasons why the aircraft will not arm:
 - no RC
@@ -280,6 +290,8 @@ rc[4]=1800; time.sleep(0.5); show("re-arm")
 sitl.terminate()
 ```
 
+**How to run it and how to read it.** This Python program plays the pilot's radio and the airframe for the simulator: it starts SITL itself, feeds it stick and switch positions, and prints what the simulated flight controller does. It talks only to that simulator on your own computer (the address `127.0.0.1`), so nothing real can spin; the same test on real hardware is item 10 below, with the props off. Save the block as `arm_check.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word); it needs only Python 3. First press Disconnect in the app and stop your own simulator with Ctrl+C in its terminal: the program starts its own copy, and two copies cannot share the same ports. Then run `python3 arm_check.py ~/betaflight/obj/main/betaflight_SITL.elf ~/bfsitl`: the first argument is the simulator built in step 1, the second is the folder with the `eeprom.bin` saved in step 5. It runs for about 10 seconds and prints the 10 lines of the block below. Each line shows the time since the start, what the program has just done, `armed` (1 means armed: the motors may spin), the four motor outputs on a scale from 0 to 1, and `disable`, the list of reasons that forbid arming at that moment.
+
 ```text
 t=  1.0s boot: RC + FDM, arm switch low     armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=['BOOTGRACE']
 t=  4.0s after gyro calibration             armed=0 motors=[0.0, 0.0, 0.0, 0.0] disable=[]
@@ -313,6 +325,8 @@ set motor_pwm_protocol = PWM
 set failsafe_switch_mode = STAGE2
 set craft_name = SCRATCH5
 ```
+
+**What this block is.** What the simulator answers to `diff all` typed in the CLI: one CLI command per line, only for the settings that differ from the defaults. The program of step 6 stopped its copy of the simulator, so first start yours again as in step 1 and reconnect the app. Your output is longer: it also has more comment lines that start with `#` and service lines such as `batch start`. The three `aux` lines and the three `set` lines are the ones entered in step 5; a `feature -NAME` line switches a feature off. Copy the whole text from the CLI window into a plain-text file, for example `sitl-scratch.txt`, and commit it to your repository: the lab card asks for it.
 
 The restore check: delete `eeprom.bin`, paste the diff into the CLI of a new SITL (`batch start`, `defaults nosave`, the commands, `save`) and run `diff all` again. For me the `set`/`aux`/`feature` lines matched completely. That is exactly how you will restore the aircraft after reflashing.
 

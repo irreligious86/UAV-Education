@@ -104,6 +104,8 @@ RAUC's own documentation recommends a service that runs `rauc status mark-good` 
   result: default slot A = v1 good
 ```
 
+**How to run it and how to read it.** The program is a model in plain Python: it touches no hardware and needs neither a Raspberry Pi nor extra libraries, only Python 3.9 or newer. Run the command on any computer, in a terminal opened in the root folder of the course repository (the folder that contains `examples/`). To compare the report with the saved one without reading both by eye, run `python3 examples/ab-update/ab_lab.py | diff - examples/ab-update/ab_lab_output.txt` (Linux, macOS or WSL): no output means that the two are identical. Each scenario is a numbered title, then the events in order, one per line, then a `result:` line that names the slot the Pi will boot from next time and what that slot holds.
+
 Scenarios 1 to 4 (a good update, a hanging kernel, a broken onboard app, a power cut while writing) all end on a working slot. Scenario 5 takes the same hanging update and switches the default at install time: the result is a slot that hangs on every boot. That is the bricked drone the three parts of the theory exist to prevent.
 
 ### Step 2. Read the boot state
@@ -114,6 +116,8 @@ for v in tryboot partition; do
   printf "%s=%d\n" $v "0x$(od /proc/device-tree/chosen/bootloader/$v -v -An -t x1 | tr -d ' ')"
 done
 ```
+
+**Where to type this.** In a terminal on the Raspberry Pi (over SSH, or with a keyboard and a monitor): paste the three lines together and press Enter. They change nothing. The bootloader leaves the two values for the system as raw 4-byte numbers, which is why `cat` shows nothing readable. Here `od` prints the four bytes as hexadecimal digits, `tr` removes the spaces between them, and `printf` turns the result into an ordinary decimal number. Keep these three lines at hand: steps 3 to 5 use them again.
 
 A normal boot prints `tryboot=0` and the partition it booted from (1 on a standard Raspberry Pi OS card). Write both down.
 
@@ -129,6 +133,8 @@ sync
 sudo reboot '0 tryboot'
 ```
 
+**Where to type this.** On the Pi, one line at a time. `/boot/firmware` is the boot partition, from which the bootloader reads its files. Line 2 copies the normal configuration to `tryboot.txt`, the file a trial boot reads instead of `config.txt`. Line 3 writes `cmdline-try.txt`: the kernel command line from `cmdline.txt` with `uav.slot=try` added at the end; the system has no use for that word, it only serves as a visible marker. Line 4 adds a line to `tryboot.txt` that tells the trial boot to take this second file. `sync` makes sure that everything has reached the SD card. The last line reboots the Pi at once with the one-time trial flag; the quotes are needed so that `0 tryboot` reaches `reboot` as one argument. An SSH session drops at this moment: log in again when the Pi is back. `config.txt` and `cmdline.txt` stay untouched, so a normal boot is the same as before.
+
 After the boot, step 2 must print `tryboot=1`, and `cat /proc/cmdline` must contain `uav.slot=try`. Now `sudo reboot` (a plain one): `tryboot=0`, and the marker is gone. Nothing was edited between the two boots: the flag cleared itself. Time both boots.
 
 ### Step 4. A hung trial rolled back by the watchdog
@@ -138,6 +144,8 @@ Add the firmware watchdog to the trial configuration only: `echo "kernel_watchdo
 sudo sysctl -w kernel.panic=0        # no panic reboot: the watchdog alone must act
 echo c | sudo tee /proc/sysrq-trigger
 ```
+
+**Where to type this.** On the Pi, in the trial boot, after you have seen the marker. The first line changes a kernel setting until the next reboot: with `kernel.panic=0` a crashed kernel does not restart by itself and stays hung, so only the watchdog can bring the Pi back. The second line crashes the kernel on purpose, at once: the terminal freezes, nothing is shut down properly, and a file that is being written at that moment can be lost. That is why the lab card tells you to keep nothing on the SD card that you cannot lose and to have a second SD card ready. Do this only on the bench, with the props off, as the lab card says.
 
 Start the stopwatch. The Pi must reset by itself within about 10 s and come back in a normal boot: `tryboot=0`, no `uav.slot=try`. That is scenario 2 of the simulation on real hardware: the trial ended without a single file changed, because the reset cleared the trial. Write down the time from the crash to the first heartbeat in the GCS.
 
@@ -157,6 +165,8 @@ ExecStart=/home/pilot/uav/bin/python3 /opt/uav/health_commit.py
 [Install]
 WantedBy=multi-user.target
 ```
+
+**What this block is.** The text of a systemd unit: a small settings file that tells the system to start a program at boot. Create it with `sudo nano /etc/systemd/system/uav-health-commit.service` (the path is in the first line of the block), paste the text, save with Ctrl+O and Enter, and leave with Ctrl+X. To put the script in place, run `sudo mkdir -p /opt/uav` and then `sudo cp examples/ab-update/health_commit.py /opt/uav/` in the root folder of the course repository on the Pi. `After=` starts the check after the router and the logger. `Type=oneshot` means that the program runs once and exits. `ExecStart=` is the command itself: the Python of the `~/uav` environment, which has the pymavlink library that the script needs. `WantedBy=multi-user.target` puts the unit into every normal start of the system after the `enable` command below. Keep in mind what the script does in a trial boot that fails its check: it reboots the Pi by itself. In a normal boot it reboots nothing.
 
 `sudo systemctl enable uav-health-commit` (`pilot` is the user from `comp-raspberry`). The script reads the router's TCP port 5760 and counts only a heartbeat from an autopilot, not one from the GCS, so keep `TcpServerPort=5760` in the router config. In a normal boot the script logs `normal boot: nothing to decide`. Start a trial boot with the FC connected: `journalctl -u uav-health-commit -b` must show a healthy trial (on this file-level setup it has nothing to commit). Now break the trial on purpose: add ` systemd.mask=uav-telemetry.service` to the end of the line in `cmdline-try.txt`, `sync`, start a trial boot. The script must find the logger inactive, log `NOT healthy`, and reboot; the Pi comes back in a normal boot with the logger running. Remove the mask afterwards.
 
