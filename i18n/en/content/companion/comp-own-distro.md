@@ -85,8 +85,10 @@ Whichever you pick, the same rules hold: the configuration is in git, the build 
 > - **Typical errors:** building from Buildroot's `master` instead of a release; changing the toolchain and running only `make`; editing `output/target` by hand; mixing Yocto layers from different release series; accepting a license flag without reading it; writing the image to the wrong device with `dd`
 > - **Safety:** no props, no FC power needed in this lab; check the SD card's device name twice with `lsblk` before writing an image, because `dd` or `bmaptool` overwrites whatever it is given; keep the flight card aside and use a spare one
 
+**Not verified on hardware.** The commands of this lab were checked against the documentation and source code listed in the references; nobody has run the lab on a Raspberry Pi 5 for this course yet. If a step behaves differently, trust what you see and write it down.
+
 ### Step 1. The stock Pi 5 image
-Install the mandatory packages the Buildroot manual lists (on Debian or Ubuntu `sudo apt install build-essential bc cpio file rsync unzip wget`; the rest are usually there already), then build from a release (a tarball from the download page, or the Git repository at the tag `2026.11`), not from `master`:
+Install the mandatory packages the Buildroot manual lists (on Debian or Ubuntu `sudo apt install build-essential bc cpio file rsync unzip wget`; the rest are usually there already) and `libncurses-dev`, which `make menuconfig` in step 3 needs, then build from a release (a tarball from the download page, or the Git repository at the tag `2026.11`), not from `master`:
 
 ```
 wget https://buildroot.org/downloads/buildroot-2026.11.tar.gz
@@ -112,7 +114,7 @@ Write down the build time and both sizes. The first build downloads every source
 
 - System configuration → untick "remount root filesystem read-write during boot" (`BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW`);
 - Target packages → Interpreter languages and scripting → `python3`;
-- System configuration → Root password: set one, since this image will sit on a network.
+- System configuration → Root password: set one, since this image will sit on a network. Type a hash and not the password itself: Buildroot saves this field as you typed it, and later in this step the file goes to git. `openssl passwd -6` on the PC asks for the password and prints the hash; double every `$` in it (`$6$ab` becomes `$$6$$ab`). A short password can be guessed from its hash, so keep the repository private.
 
 `mkdir -p $HOME/uav-br/configs && make savedefconfig BR2_DEFCONFIG=$HOME/uav-br/configs/uav_rpi5_defconfig` writes only the options that differ from the defaults; commit that file to git. Adding a package needs a rebuild of what depends on it, and the manual's rules say when that is a full one; after this change run `make clean all` once to be sure, and time it. Write the new image, boot, and check: `grep ' / ' /proc/mounts` shows `ro` in the options (BusyBox has no `findmnt`), `python3 --version` answers, `touch /x` fails with a read-only error. Then prove the configuration is the description: in a fresh copy of the same release, `make BR2_DEFCONFIG=$HOME/uav-br/configs/uav_rpi5_defconfig defconfig && make` must give an image that behaves the same.
 
@@ -133,12 +135,12 @@ cat >> conf/local.conf <<'EOF'
 MACHINE = "raspberrypi5"
 DISTRO = "poky"
 INIT_MANAGER = "systemd"
-EXTRA_IMAGE_FEATURES += "read-only-rootfs"
+EXTRA_IMAGE_FEATURES += "read-only-rootfs allow-empty-password empty-root-password allow-root-login"
 EOF
 time bitbake core-image-minimal
 ```
 
-**Where to type this.** In a terminal on the Linux PC, as an ordinary user without `sudo`; first install the host packages that the Yocto documentation lists for your distribution. The four `git clone` lines download BitBake, the program that runs the build, and three sets of recipes that Yocto calls layers. The line that starts with a dot prepares this terminal for the build, creates the `build` folder and moves you into it; in every new terminal repeat it from `~/yocto` before you call `bitbake`. `bitbake-layers add-layer` connects the layers to the build. The lines from `cat` to the lone `EOF` are one command, so paste them together: it adds the four settings between them to the end of `conf/local.conf`. Run it once, because a second run adds them again. The last line builds the image; read the next paragraph before you run it.
+**Where to type this.** In a terminal on the Linux PC, as an ordinary user without `sudo`; first install the host packages that the Yocto documentation lists for your distribution. The four `git clone` lines download BitBake, the program that runs the build, and three sets of recipes that Yocto calls layers. The line that starts with a dot prepares this terminal for the build, creates the `build` folder and moves you into it; in every new terminal repeat it from `~/yocto` before you call `bitbake`. `bitbake-layers add-layer` connects the layers to the build. The lines from `cat` to the lone `EOF` are one command, so paste them together: it adds the four settings between them to the end of `conf/local.conf`. Run it once, because a second run adds them again. The last three words of the fourth setting let you log in as `root` without a password, which you need for the measurements; without them the image has no account you can log in to. They are for the bench only: remove them from an image that flies. The last line builds the image; read the next paragraph before you run it.
 
 Before the build, read `meta-raspberrypi/docs/ipcompliance.md` and decide about the `synaptics-killswitch` flag (theory). The image is a `.wic.bz2` with a `.bmap` in `tmp/deploy/images/raspberrypi5/`; write it with `bmaptool copy <image>.wic.bz2 /dev/sdX` after the same `lsblk` check. A second `bitbake core-image-minimal` with nothing changed finishes in a fraction of the first build's time: that is the shared state cache.
 
@@ -148,12 +150,12 @@ Before the build, read `meta-raspberrypi/docs/ipcompliance.md` and decide about 
 git clone https://github.com/raspberrypi/rpi-image-gen.git
 cd rpi-image-gen
 sudo ./install_deps.sh
-./rpi-image-gen build -c ./config/trixie-minbase.yaml
+./rpi-image-gen build -c ./config/trixie-minbase.yaml -- IGconf_device_user1pass='<password>'
 ```
 
-**Where to type this.** In a terminal on the Raspberry Pi itself, one line at a time. Line 1 downloads the tool, and line 2 enters its folder. Line 3 installs the packages the tool depends on, so it needs `sudo`. Line 4 builds the image as an ordinary user, without `sudo`; the file after `-c` is the description of the image in YAML format, and you can open it in a text editor to see what goes into the image. The result is a file in the `work` folder: the card the Pi is running from is not replaced, and you write the new image to the spare card yourself.
+**Where to type this.** In a terminal on the Raspberry Pi itself, one line at a time. Line 1 downloads the tool, and line 2 enters its folder. Line 3 installs the packages the tool depends on, so it needs `sudo`. Line 4 builds the image as an ordinary user, without `sudo`; the file after `-c` is the description of the image in YAML format, and you can open it in a text editor to see what goes into the image. The part after `--` sets the password of the user `pi`: replace `<password>` with your own, at least 8 characters with an upper-case letter, a lower-case letter, a digit and one of `@$!%*?&`. It stays in the history of your terminal, so use one for the bench only. The result is a file in the `work` folder: the card the Pi is running from is not replaced, and you write the new image to the spare card yourself.
 
-The image is in `./work/image-deb13-arm64-min/deb13-arm64-min.img`; the project notes that this image has login passwords disabled.
+The image is in `./work/image-deb13-arm64-min/deb13-arm64-min.img`; without the password setting the account is locked, and you could boot the image but not log in to measure it.
 
 Boot the second image and measure it the same way as in step 2.
 
