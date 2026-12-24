@@ -1500,7 +1500,7 @@
  "v_max 4.1 м/с (пример)": "v_max 4.1 m/s (example)",
  "vcgencmd get_throttled: биты 0–3 — «сейчас», биты 16–19 — то же «было с загрузки»": "vcgencmd get_throttled: bits 0–3 are “now”, bits 16–19 the same “since boot”",
  "vehicle_angular_velocity идёт с частотой": "does vehicle_angular_velocity run at",
- "viking10: гармоники моторов против нижней границы RPM-фильтра": "viking10: motor harmonics vs RPM filter lower bound",
+ "Viking C: гармоники моторов против нижней границы RPM-фильтра": "Viking C: motor harmonics vs RPM filter lower bound",
  "vs эталон": "vs golden",
  "vtx_low_power_disarm = ON: в дизарме — уровень 1 (25 мВт во всех трёх);": "vtx_low_power_disarm = ON: disarmed — level 1 (25 mW on all three);",
  "vtx_power — номер уровня, а не милливатты: одна строка, три передатчика": "vtx_power is a level number, not milliwatts: one line, three transmitters",
