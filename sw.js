@@ -101,7 +101,7 @@ const SHARED = {
 "m/bf-rates-rc.html":
 "0292ff41ec",
 "m/bf-rpm-filter.html":
-"653d5c162c",
+"acebd8de1b",
 "m/bf-servos-pwm.html":
 "40ce706c54",
 "m/bf-setup-scratch.html":
@@ -383,7 +383,7 @@ const SHARED = {
 "m/tools-gazebo.html":
 "1f9afe30ce",
 "m/tools-overview.html":
-"f829a1755f",
+"1bda1c2fc9",
 "m/tx-lua-firmware.html":
 "57bea69290",
 "m/tx-lua-widgets.html":
@@ -569,7 +569,7 @@ const SHARED = {
 "quiz/bf-rates-rc.json":
 "4222eb6c2b",
 "quiz/bf-rpm-filter.json":
-"4304e09de1",
+"bc7d3a3dd2",
 "quiz/bf-servos-pwm.json":
 "7a0493221f",
 "quiz/bf-setup-scratch.json":
@@ -1511,7 +1511,7 @@ const SHARED = {
 "assets/diagrams/chart-reliability.svg":
 "9f04c0a433",
 "assets/diagrams/chart-rpm-harmonics.svg":
-"35f968e68a",
+"1d279f5a16",
 "assets/diagrams/chart-rtk-fix-hacc.svg":
 "51d4c57f03",
 "assets/diagrams/chart-scurve.svg":
@@ -1893,7 +1893,7 @@ const SHARED = {
 "assets/diagrams/en/chart-reliability.svg":
 "127f00564e",
 "assets/diagrams/en/chart-rpm-harmonics.svg":
-"bb2f4301ee",
+"40d7c48211",
 "assets/diagrams/en/chart-rtk-fix-hacc.svg":
 "7ebcd893ac",
 "assets/diagrams/en/chart-scurve.svg":
@@ -3019,7 +3019,7 @@ const SHARED = {
 "assets/diagrams/uk/chart-reliability.svg":
 "197c794b57",
 "assets/diagrams/uk/chart-rpm-harmonics.svg":
-"7d4876ca93",
+"48c6dc2960",
 "assets/diagrams/uk/chart-rtk-fix-hacc.svg":
 "dc225b2935",
 "assets/diagrams/uk/chart-scurve.svg":
@@ -3777,7 +3777,7 @@ const TREES = {
 "uk/m/bf-rates-rc.html":
 "1dde895372",
 "uk/m/bf-rpm-filter.html":
-"6cec895dfd",
+"c940fb711b",
 "uk/m/bf-servos-pwm.html":
 "92b4cd3398",
 "uk/m/bf-setup-scratch.html":
@@ -4059,7 +4059,7 @@ const TREES = {
 "uk/m/tools-gazebo.html":
 "8d47ad2bf2",
 "uk/m/tools-overview.html":
-"b496dc8912",
+"cfe0962ea2",
 "uk/m/tx-lua-firmware.html":
 "8112f1c004",
 "uk/m/tx-lua-widgets.html":
@@ -4235,7 +4235,7 @@ const TREES = {
 "uk/quiz/bf-rates-rc.json":
 "d12a3c61a4",
 "uk/quiz/bf-rpm-filter.json":
-"d4ea1fe82d",
+"69dd43303d",
 "uk/quiz/bf-servos-pwm.json":
 "8eb071dda2",
 "uk/quiz/bf-setup-scratch.json":
@@ -4983,7 +4983,7 @@ const TREES = {
 "en/m/bf-rates-rc.html":
 "97da86ec73",
 "en/m/bf-rpm-filter.html":
-"40ba6d2b56",
+"df87613104",
 "en/m/bf-servos-pwm.html":
 "0749a2cf54",
 "en/m/bf-setup-scratch.html":
@@ -5265,7 +5265,7 @@ const TREES = {
 "en/m/tools-gazebo.html":
 "7b452cbf51",
 "en/m/tools-overview.html":
-"aa25ff7826",
+"ec90bd19a6",
 "en/m/tx-lua-firmware.html":
 "5d0f9668a3",
 "en/m/tx-lua-widgets.html":
@@ -5441,7 +5441,7 @@ const TREES = {
 "en/quiz/bf-rates-rc.json":
 "c2d2706ec7",
 "en/quiz/bf-rpm-filter.json":
-"24c75043d6",
+"940f69ecc3",
 "en/quiz/bf-servos-pwm.json":
 "ccfc7a38fe",
 "en/quiz/bf-setup-scratch.json":

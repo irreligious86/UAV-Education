@@ -36,7 +36,7 @@ the manifest, the nav-vtrn quiz length rule, and a missing nav-vtrn diagram.
 | 24 | 8 | `bf-pid-reg-in-bf.md` diagnostics "Bounce-back" | cause "низкий P, высокий D", action "увеличить P" → cause under-damping / I-relax off / D-filter delay; action Damping +0.1–0.15, `iterm_relax = RP`, D filters | as above |
 | 25 | 10 | `content/betaflight/bf-modes-osd.md` OSD HD | "канва 50×18/60×22" → default 53×20 (`OSD_HD_COLS/ROWS`); the HD system reports its own canvas over MSP (`MSP_SET_OSD_CANVAS`) and the firmware adapts `osd_canvas_width/height`; sizes are vendor-specific | `osd/osd.h` L89–90, `osd/osd.c` L418, L537–541, `msp/msp.c` L4327 |
 | 26 | 11 | `bf-modes-osd.md` `aux` paragraph | "`adjrange` … (PID, рейты, профили)" → profiles = rate/OSD/LED only; no PID-profile adjustment in 4.5 | `fc/rc_adjustments.h` enum |
-| 27 | diff sweep | `content/betaflight/bf-cli-automation.md` lab Шаг 3 | "после — новый diff" → "новый `diff all` (`viking2_after_diff.txt`)" + one sentence: plain `diff` saves only the current PID and rate profile | `cli/cli.c` `printConfig`: profile loop only under `DUMP_ALL` (L6201, L6335) |
+| 27 | diff sweep | `content/betaflight/bf-cli-automation.md` lab Шаг 3 | "после — новый diff" → "новый `diff all` (`viking_after_diff.txt`)" + one sentence: plain `diff` saves only the current PID and rate profile | `cli/cli.c` `printConfig`: profile loop only under `DUMP_ALL` (L6201, L6335) |
 
 Structure: headings and `{{…}}` directives are unchanged in every file. Code fences are unchanged except in `bf-pid-reg-in-bf.md`
 (0 → 4 fence lines, i.e. 0 → 2 blocks). This was deliberate (#20, #21): the old blocks had lost their fences, which left the
