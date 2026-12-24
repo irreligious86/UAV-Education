@@ -109,7 +109,7 @@ RAUC's own documentation recommends a service that runs `rauc status mark-good` 
 Scenarios 1 to 4 (a good update, a hanging kernel, a broken onboard app, a power cut while writing) all end on a working slot. Scenario 5 takes the same hanging update and switches the default at install time: the result is a slot that hangs on every boot. That is the bricked drone the three parts of the theory exist to prevent.
 
 ### Step 2. Read the boot state
-If the overlay from `comp-resilient-linux` is on, turn it off in `raspi-config` and reboot first: the files of the next steps have to survive a reboot. Then read what the bootloader reports:
+If the overlay from `comp-resilient-linux` is on, turn it off as in step 3 of that lesson and reboot first: the files of the next steps have to survive a reboot. Then read what the bootloader reports:
 
 ```
 for v in tryboot partition; do
