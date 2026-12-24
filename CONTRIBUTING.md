@@ -54,7 +54,7 @@ new and changed Ukrainian text is translated from the English when the source is
 
 ```bash
 git submodule update --init          # once, after cloning
-python scripts/publish.py            # diagrams, validation, site, i18n, links, rendering, JS, activity
+python scripts/publish.py            # diagrams, validation, site, i18n, links, rendering, JS
 ```
 
 `publish.py` must end with no errors before a commit. CI (`.github/workflows/ci.yml`) also runs

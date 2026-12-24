@@ -41,3 +41,22 @@ jobs:
           fi
           git push origin "$SHA:refs/heads/production"
           echo "production -> $SHA"
+
+  # Growth data for curriculum/growth.html. It is rebuilt from git history after every green commit and lives
+  # outside main: the `activity` branch holds one commit with these files only, replaced on every run.
+  activity:
+    needs: promote
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish the growth data to the activity branch
+        run: |
+          set -euo pipefail
+          python3 scripts/build_activity.py
+          git add -f docs/activity
+          tree=$(git write-tree --prefix=docs/activity/)
+          commit=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit-tree "$tree" -m "Growth data up to $(git rev-parse --short HEAD)")
+          git push -f origin "$commit:refs/heads/activity"
