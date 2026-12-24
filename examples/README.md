@@ -29,5 +29,7 @@ Each folder is self-contained; copy it out of this repository to begin a project
 | `elrs-uid/` | ExpressLRS 4.1 binding phrase → UID → FHSS/CRC seeds, hop sequences per domain, Model Match outcomes, margin → range; standard library only, saved reference output | link-elrs |
 | `bf-custom/` | An old `diff all` played into a trimmed Betaflight 4.5.3 build (tables read from the source: commands, settings, value lists, `cliFeature`), batch and `save` behaviour, `FLASH1` budget from the linker scripts; 8 tests | bf-custom |
 | `bf-led-buzzer/` | Betaflight LED strip and beeper logic read from the 4.5 / 2025.12 sources: `led` parsing and STATUS colours, strip current, beeper and beacon masks, RX_LOST / DShot beacon timeline, `rxfail`, "who beeps after a crash" on both versions; 9 tests | bf-led-buzzer |
+| `bf-rates-rc/` | Betaflight 4.5 rates, RC smoothing, throttle and 4.5.3 feedforward as Python ports: rate converter, PT3 delay per packet rate, jitter filter, duplicate packets, RX-rate estimator; the tests compare the output with the lesson | bf-rates-rc |
+| `sitl-setup/` | The setup lessons flown in the simulator by a script: ArduCopter from backup to failsafes and log summary, PX4 on loss of the joystick; CI flies both | ap-setup-scratch, px4-setup-scratch |
 
 Goal: a simulation on screen in 15 minutes, not an afternoon of dependencies.

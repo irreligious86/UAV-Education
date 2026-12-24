@@ -1,4 +1,6 @@
 build/
+# growth data: built by .github/workflows/promote.yml into the activity branch
+docs/activity/
 __pycache__/
 *.pyc
 *.pyo
