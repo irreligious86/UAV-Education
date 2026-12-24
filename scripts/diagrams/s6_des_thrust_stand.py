@@ -41,5 +41,5 @@ def build(D: dict) -> None:
          Box("pc", ["ПК: CSV →", "г/Вт, C_T, U"], 560, 150, 150)],
         [("cell", "hx", "мВ"), ("hx", "esp", "", True), ("shunt", "ina", "мВ"), ("ina", "esp"),
          ("mark", "tach"), ("tach", "esp"), ("esp", "esc", "газ", True), ("esp", "pc", "USB")],
-        720, 250, notes=[(380, 200, "ПК шлёт команду ≥ 2 Гц;", "m t", "start"),
+        720, 250, notes=[(380, 200, "ПК шлёт команду ≥ 5 Гц;", "m t", "start"),
                          (380, 214, "молчит — газ 0.", "m t", "start")])
