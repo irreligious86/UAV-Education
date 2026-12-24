@@ -1,0 +1,148 @@
+From 3a58530a8299b58253d6d6c90d52e960d1301b89 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 16:44:57 +0000
+Subject: [PATCH 1/3] Register: audit of digital video, telemetry radios and
+ FPV footage
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ docs/audit/REGISTER.md | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/docs/audit/REGISTER.md b/docs/audit/REGISTER.md
+index 977fd7760..f8e4d0c41 100644
+--- a/docs/audit/REGISTER.md
++++ b/docs/audit/REGISTER.md
+@@ -578,3 +578,6 @@ it did not cover the other criteria, so those lessons start here as not yet audi
+ | tools-overview | 2026-12-24 | full audit: read against bf-intro, bf-cli and the release notes of the configurator; not run: the SITL lab `tools_lab.py` (ArduCopter is not built here), the version table after November 26 | lesson audit (one agent) | A-432 fixed |
+ | tx-lua-firmware | 2026-12-24 | full audit: the three Lua files compile, `fm_harness.lua` run on Lua 5.3 (22 of 22, sessions match), the code in the text equals the files; Betaflight strings against `telemetry/crsf.c` 2025.12.5, TX Lua 1.8.0 README; not run: a radio, INAV, Yaapu | lesson audit (one agent) | A-433 fixed |
+ | tx-lua-widgets | 2026-12-24 | full audit: `harness.lua` run on Lua 5.3 (all 14 frames match in en/ru/uk), the code in the text equals the file; limits against EdgeTX 2.12.5 sources (name lengths, 50 ms cycle, CPU limit); not run: a radio, Companion | lesson audit (one agent) | no findings |
++| link-digital-video | 2026-12-24 | full audit: Betaflight, INAV and ArduPilot OSD settings against the course's OSD lessons, the quiz; not run: hardware, the goggles compatibility table was not re-read at the manufacturers | lesson audit (one agent) | no findings |
++| link-telemetry-radios | 2026-12-24 | full audit: margins, download times and throughput, the quiz and the tasks recomputed; not run: a SiK pair, the pymavlink script on a radio | lesson audit (one agent) | no findings |
++| per-fpv-footage | 2026-12-24 | full audit: exposure, card, tilt and hover-time numbers, the quiz and the tasks recomputed; not run: a camera, Gyroflow; camera prices and masses not re-read | lesson audit (one agent) | no findings |
+-- 
+2.43.0
+
+
+From 8d7290436a8d11e0c7c3730008031397038372af Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 16:45:22 +0000
+Subject: [PATCH 2/3] Audit: live links in bf-rates-rc
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ content/betaflight/bf-rates-rc.md         | 8 ++++----
+ i18n/en/content/betaflight/bf-rates-rc.md | 6 +++---
+ i18n/uk/content/betaflight/bf-rates-rc.md | 8 ++++----
+ 3 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/content/betaflight/bf-rates-rc.md b/content/betaflight/bf-rates-rc.md
+index eb1b48b8f..5e05bcefd 100644
+--- a/content/betaflight/bf-rates-rc.md
++++ b/content/betaflight/bf-rates-rc.md
+@@ -26,7 +26,7 @@ related:
+ next:
+   - bf-pid
+ source: i18n/en/content/betaflight/bf-rates-rc.md
+-source_hash: 3fb72b7dab26
++source_hash: dd15f2914692
+ ---
+ 
+ ## summary
+@@ -661,11 +661,11 @@ save
+ - Betaflight `flight/pid_init.c`, тег 4.5.3 (коэффициенты FF, Kf) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/flight/pid_init.c | primary | A
+ - Betaflight `rx/rx.c`, тег 4.5.3 (rxGetFrameDelta) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/rx/rx.c | primary | A
+ - Betaflight `build/debug.c`, тег 4.5.3 (имена debug_mode) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/build/debug.c | primary | A
+-- Betaflight Debug Modes (раскладка FEEDFORWARD 4.3) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Debug-Modes.md | primary | B
++- Betaflight Debug Modes (раскладка FEEDFORWARD 4.3) | https://betaflight.com/docs/wiki/guides/current/Debug-Modes | primary | B
+ - Betaflight `fc/rc.c`, тег 2025.12.5 (сглаживание, FF, кривая газа) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/rc.c | primary | A
+ - Betaflight `flight/pid_init.c`, тег 2025.12.5 (нормировка feedforward_smooth_factor, yaw hold) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/pid_init.c | primary | A
+-- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Гц) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/tuning/4-3-Tuning-Notes.md | primary | A
+-- Betaflight Rate Calculator (типы рейтов, конвертеры) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Rate-Calculator.md | primary | B
++- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Гц) | https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes | primary | A
++- Betaflight Rate Calculator (типы рейтов, конвертеры) | https://betaflight.com/docs/wiki/guides/current/Rate-Calculator | primary | B
+ - EdgeTX `pulses/crossfire.cpp` (crossfireSetupMixerScheduler: период микшера по packet rate модуля) | https://raw.githubusercontent.com/EdgeTX/edgetx/main/radio/src/pulses/crossfire.cpp | primary | B
+ - ExpressLRS `common.cpp` (интервалы и повторы пакетов по режимам) | https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/master/src/src/common.cpp | primary | B
+ 
+diff --git a/i18n/en/content/betaflight/bf-rates-rc.md b/i18n/en/content/betaflight/bf-rates-rc.md
+index 681094546..bfa71e316 100644
+--- a/i18n/en/content/betaflight/bf-rates-rc.md
++++ b/i18n/en/content/betaflight/bf-rates-rc.md
+@@ -659,11 +659,11 @@ Self-check: the lab is complete when:
+ - Betaflight `flight/pid_init.c`, tag 4.5.3 (the FF coefficients, Kf) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/flight/pid_init.c | primary | A
+ - Betaflight `rx/rx.c`, tag 4.5.3 (rxGetFrameDelta) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/rx/rx.c | primary | A
+ - Betaflight `build/debug.c`, tag 4.5.3 (the debug_mode names) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/build/debug.c | primary | A
+-- Betaflight Debug Modes (the 4.3 FEEDFORWARD layout) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Debug-Modes.md | primary | B
++- Betaflight Debug Modes (the 4.3 FEEDFORWARD layout) | https://betaflight.com/docs/wiki/guides/current/Debug-Modes | primary | B
+ - Betaflight `fc/rc.c`, tag 2025.12.5 (smoothing, FF, the throttle curve) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/rc.c | primary | A
+ - Betaflight `flight/pid_init.c`, tag 2025.12.5 (the normalization of feedforward_smooth_factor, yaw hold) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/pid_init.c | primary | A
+-- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Hz) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/tuning/4-3-Tuning-Notes.md | primary | A
+-- Betaflight Rate Calculator (the rate types, converters) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Rate-Calculator.md | primary | B
++- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Hz) | https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes | primary | A
++- Betaflight Rate Calculator (the rate types, converters) | https://betaflight.com/docs/wiki/guides/current/Rate-Calculator | primary | B
+ - EdgeTX `pulses/crossfire.cpp` (crossfireSetupMixerScheduler: the mixer period from the module's packet rate) | https://raw.githubusercontent.com/EdgeTX/edgetx/main/radio/src/pulses/crossfire.cpp | primary | B
+ - ExpressLRS `common.cpp` (the packet intervals and repeats by mode) | https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/master/src/src/common.cpp | primary | B
+ 
+diff --git a/i18n/uk/content/betaflight/bf-rates-rc.md b/i18n/uk/content/betaflight/bf-rates-rc.md
+index f75c2e3a5..563e394f0 100644
+--- a/i18n/uk/content/betaflight/bf-rates-rc.md
++++ b/i18n/uk/content/betaflight/bf-rates-rc.md
+@@ -26,7 +26,7 @@ related:
+ next:
+   - bf-pid
+ source: i18n/en/content/betaflight/bf-rates-rc.md
+-source_hash: 3fb72b7dab26
++source_hash: dd15f2914692
+ ---
+ 
+ ## summary
+@@ -661,11 +661,11 @@ save
+ - Betaflight `flight/pid_init.c`, тег 4.5.3 (коефіцієнти FF, Kf) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/flight/pid_init.c | primary | A
+ - Betaflight `rx/rx.c`, тег 4.5.3 (rxGetFrameDelta) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/rx/rx.c | primary | A
+ - Betaflight `build/debug.c`, тег 4.5.3 (імена debug_mode) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/build/debug.c | primary | A
+-- Betaflight Debug Modes (розкладка FEEDFORWARD 4.3) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Debug-Modes.md | primary | B
++- Betaflight Debug Modes (розкладка FEEDFORWARD 4.3) | https://betaflight.com/docs/wiki/guides/current/Debug-Modes | primary | B
+ - Betaflight `fc/rc.c`, тег 2025.12.5 (згладжування, FF, крива газу) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/rc.c | primary | A
+ - Betaflight `flight/pid_init.c`, тег 2025.12.5 (нормування feedforward_smooth_factor, yaw hold) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/pid_init.c | primary | A
+-- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Гц) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/tuning/4-3-Tuning-Notes.md | primary | A
+-- Betaflight Rate Calculator (типи рейтів, конвертери) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Rate-Calculator.md | primary | B
++- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Гц) | https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes | primary | A
++- Betaflight Rate Calculator (типи рейтів, конвертери) | https://betaflight.com/docs/wiki/guides/current/Rate-Calculator | primary | B
+ - EdgeTX `pulses/crossfire.cpp` (crossfireSetupMixerScheduler: період мікшера за packet rate модуля) | https://raw.githubusercontent.com/EdgeTX/edgetx/main/radio/src/pulses/crossfire.cpp | primary | B
+ - ExpressLRS `common.cpp` (інтервали й повтори пакетів за режимами) | https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/master/src/src/common.cpp | primary | B
+ 
+-- 
+2.43.0
+
+
+From 489aac0d19348e0dd24c99671fffebd103a17898 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 16:45:22 +0000
+Subject: [PATCH 3/3] Register: audit of bf-rates-rc
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ docs/audit/REGISTER.md | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/docs/audit/REGISTER.md b/docs/audit/REGISTER.md
+index f8e4d0c41..352105208 100644
+--- a/docs/audit/REGISTER.md
++++ b/docs/audit/REGISTER.md
+@@ -286,6 +286,8 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
+ | A-431 | ctl-sysid | Steps 3–4 in SITL are one paragraph: no commands, no program that reads the log, no expected numbers (ru, en, uk) | explanation, labs | medium | the owner's rule of 2026-12-23 | confirmed; needs a run on ArduCopter SITL, not done here | commands, a reading script and its captured output | open |
+ | A-432 | tools-overview | Betaflight App is described as a desktop program for Windows/macOS/Linux, with the advice not to flash from the browser; from 2025.12 it is a web application (PWA), as bf-intro says (ru, en, uk) | currency | medium | release notes of betaflight-configurator 2025.12 («the release is now a PWA»); bf-intro | confirmed; whether 2026.6.2 also ships desktop builds was not checked | how it runs and installs, Configurator 10.10 for 4.5, WinUSB for DFU | fixed c4c080de |
+ | A-433 | tx-lua-firmware | The path to the EdgeTX version goes through the Model menu (ru, en, uk) | fact | low | EdgeTX: the Version page is in the radio (SYS) settings | confirmed by knowledge of the menu, not on a radio | the SYS key, the Version page | fixed c4c080de |
++| A-434 | bf-rates-rc | Three links to the Betaflight docs repository return 404 (ru, en, uk) | sources | low | as A-425 | confirmed | links to the live pages of betaflight.com | fixed 8d729043 |
++| A-435 | bf-rates-rc | The blind flight asks for rolls and flips «from 5 m up» on a profile the pilot does not know, while bf-pid-reg-in-bf and bf-blackbox ask for at least 15 m for sharp inputs and nobody within 30 m (lab card and item 4; ru, en, uk) | safety, consistency | medium | bf-pid-reg-in-bf (lab card), bf-blackbox (lab card) | confirmed | 15 m and the 30 m radius here too; a stricter safety instruction, waits for the owner's word | open |
+ 
+ ## Audit log
+ 
+@@ -581,3 +583,4 @@ it did not cover the other criteria, so those lessons start here as not yet audi
+ | link-digital-video | 2026-12-24 | full audit: Betaflight, INAV and ArduPilot OSD settings against the course's OSD lessons, the quiz; not run: hardware, the goggles compatibility table was not re-read at the manufacturers | lesson audit (one agent) | no findings |
+ | link-telemetry-radios | 2026-12-24 | full audit: margins, download times and throughput, the quiz and the tasks recomputed; not run: a SiK pair, the pymavlink script on a radio | lesson audit (one agent) | no findings |
+ | per-fpv-footage | 2026-12-24 | full audit: exposure, card, tilt and hover-time numbers, the quiz and the tasks recomputed; not run: a camera, Gyroflow; camera prices and masses not re-read | lesson audit (one agent) | no findings |
++| bf-rates-rc | 2026-12-24 | full audit: `rates_lab.py` and `ff_lab.py` run, the 10 tests that compare the output with the lesson in three languages pass; rate formulas, smoothing, feedforward and the variable table read against 4.5.3 and 2025.12.5; quiz and tasks; not run: hardware, the blind flight | lesson audit (one agent) | A-434 fixed, A-435 waits for a decision |
+-- 
+2.43.0
+

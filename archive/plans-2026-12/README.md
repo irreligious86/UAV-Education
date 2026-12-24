@@ -15,6 +15,7 @@ inside these files are as they were at the time and may no longer resolve.
 | `AUDIT-2026-12-16.md` | audit and staged plan to the ready tag, on 180 lessons | numbers outdated; its definition of ready and versioning rule now live in `docs/PLAN.md` §8 |
 | `OPTIMIZATION-PLAN.md`, `optimization-drafts/` | token and workflow optimization ideas, "saved, not adopted" | the parts that mattered happened anyway (`CLAUDE.md`, fresh sessions per step) |
 | `GRAPHIC-STYLE-PLAN.md` | rollout plan for lesson hero images made by Claude | images are now made by local neural networks; the format reference stays in `docs/LESSON-IMAGES.md` |
+| `PLAN-2026-12-22.md` | the plan of 22 Dec, queue Q1 to Q16 | replaced on 24 Dec by numbered one-hour steps in `docs/PLAN.md`; its log says where each item went |
 
 Not archived, because they are references and not plans: the course design (`docs/COURSE-PLAN*.md`), the accounts
 specification (`docs/MULTIUSER-PLAN.md`), the interactivity proposal (`docs/proposals/`), the audit register and
