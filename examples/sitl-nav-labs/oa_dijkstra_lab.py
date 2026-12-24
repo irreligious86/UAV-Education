@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ros2-nav lab: ArduCopter 4.7.2 SITL, OA_TYPE=2 (Dijkstra) around an exclusion polygon fence.
-
+SITL only: never point this script at a real flight controller, it arms and takes off by itself.
 Uploads a 20 x 20 m exclusion square centred 40 m north of home, takes off to 10 m in GUIDED
 (GUID_OPTIONS=64: position targets go through WPNav, so object avoidance applies), sends a target
 80 m north (the straight line crosses the square) and records the track from LOCAL_POSITION_NED.
