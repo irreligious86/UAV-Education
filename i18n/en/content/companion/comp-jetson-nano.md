@@ -415,6 +415,8 @@ NVAL rows: 34
 What this gives you: the companion's temperature and GPU clock sit in the same log as `ATT` and `CTUN`, on the common `TimeUS` axis, so after the flight you can see whether a tracking dropout coincided with throttling. `TimeBootMS` is the script's time, not the flight controller's; use `TimeUS` to line things up. In PX4 the same message lands in the uORB topic `debug_key_value`; it is written to the ULog when bit 5 (Debug) of `SDLOG_PROFILE` is set, and reaches the ground station with `MAV_1_FORWARD = 1` (not tested on PX4 SITL).
 
 ### Step 4. A unit with a watchdog
+The script needs pymavlink and Python 3.8 or newer, and the Nano's own Python is 3.6. Make a virtual environment on the board first. Nano: `sudo apt install python3.8 python3.8-venv`, `python3.8 -m venv ~/uav`. Orin Nano: `sudo apt install python3-venv`, `python3 -m venv ~/uav`. Then on both: `~/uav/bin/pip install -U pip`, `~/uav/bin/pip install --only-binary :all: pymavlink`. `--only-binary :all:` makes pip take ready-made packages for this Python instead of building the newest ones from source.
+
 `/etc/systemd/system/cc-health.service` (syntax checked with `systemd-analyze verify`; not run on a board):
 
 ```ini
@@ -426,16 +428,17 @@ Wants=mavlink-router.service
 [Service]
 Type=notify
 NotifyAccess=main
-ExecStart=/usr/bin/python3 /opt/uav/cc_health.py --link tcp:127.0.0.1:5760
+ExecStart=/home/pilot/uav/bin/python3 /opt/uav/cc_health.py --link tcp:127.0.0.1:5760
 WatchdogSec=10
 Restart=always
 RestartSec=2
+User=pilot
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-**What this file is and how to use it.** A systemd unit, like the agent's in `px4-companion-jetson`: it starts the bridge at boot and restarts it. `Type=notify` with `WatchdogSec=10` means systemd waits for the script's `READY=1` and restarts it if `WATCHDOG=1` stops coming for 10 s. Make the folder and copy the script there (`sudo mkdir -p /opt/uav`, then `sudo cp cc_health.py /opt/uav/`; that is the path in `ExecStart`), create the unit with `sudo nano /etc/systemd/system/cc-health.service`, then run `sudo systemctl daemon-reload` and `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` shows its output. TCP 5760 in `ExecStart` is `mavlink-router`'s port, so that service has to be set up first.
+**What this file is and how to use it.** A systemd unit, like the agent's in `px4-companion-jetson`: it starts the bridge at boot and restarts it. `Type=notify` with `WatchdogSec=10` means systemd waits for the script's `READY=1` and restarts it if `WATCHDOG=1` stops coming for 10 s. Make the folder and copy the script there (`sudo mkdir -p /opt/uav`, then `sudo cp cc_health.py /opt/uav/`; that is the path in `ExecStart`), create the unit with `sudo nano /etc/systemd/system/cc-health.service`, then run `sudo systemctl daemon-reload` and `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` shows its output. TCP 5760 in `ExecStart` is `mavlink-router`'s port, so that service has to be set up first. `/home/pilot/uav/bin/python3` in `ExecStart` is the Python of that environment, and `User=pilot` runs the bridge as that user instead of root: put your own user name in place of `pilot` in both lines. NVIDIA's guide does not say whether `tegrastats` prints every field without root, and we have not checked it on a board: compare one line of `tegrastats` with one of `sudo tegrastats`. The script simply does not send a field that is missing.
 
 `READY=1` goes out after the first flight controller heartbeat, `WATCHDOG=1` on every `tegrastats` line: if `tegrastats` or the port hangs, systemd restarts the service after 10 s. Record in your notes the table of the three lines from step 2 and the `NVAL` count from your own log.
 
@@ -445,7 +448,7 @@ Props off until the last item; the flight controller on the desk, the Jetson pow
 1. **Flashing.** Nano: a JetPack 4.6.x image on a microSD ≥ 32 GB, first setup over micro-USB (`/dev/ttyACM0`), power into the barrel jack with jumper J48. Orin Nano: JetPack 6.2 (the course's version) per the devkit guide, then `sudo nvpmodel -q`. Right away: `sudo systemctl set-default multi-user.target`, and record the free memory before and after (`free -m`).
 2. **Power and heat per mode.** For each `nvpmodel` mode (Nano: 0 and 1; Orin: 0, 1, 2): `sudo nvpmodel -m N`, `tegrastats --interval 1000 --logfile mode_N.log`, 20 minutes of the detector (the Ultralytics container, `yolo predict` on a video file with an FP16 engine) in the enclosure the board will fly in. Measure the voltage on header pins 2/6 under load with a multimeter. Record in the table: fps in the first and the twentieth minute, average and peak input power, maximum temperature, minimum GPU clock, minimum voltage.
 3. **UART loopback.** Flight controller disconnected, a jumper between pins 8 and 10, `nvgetty` disabled: a line sent to `/dev/ttyTHS1` at 921600 baud must come back (the loopback script is in the "PX4 + Jetson Orin" module, step 2).
-4. **MAVLink to the flight controller.** TX→RX, RX→TX, GND; do not connect the 5 V from TELEM. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, reboot the flight controller. `python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60`, this time with the real `tegrastats`; then mavlink-router and the unit from step 4.
+4. **MAVLink to the flight controller.** TX→RX, RX→TX, GND; do not connect the 5 V from TELEM. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, reboot the flight controller. `~/uav/bin/python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60` (the environment from step 4), this time with the real `tegrastats`; then mavlink-router and the unit from step 4.
 5. **Failures.** Freeze the service (`sudo kill -STOP <PID>`), and it restarts after 10 s. Pull the Jetson's power: the flight controller keeps working, and the ground station sees the heartbeat of component 191 disappear. Ten cold starts in a row: the service comes up by itself every time.
 6. **With props**: only a tethered or netted hover at 1–2 m, 5 minutes, with the detector under load, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net. Abort: land if the vehicle oscillates or drifts, a `CC hot` STATUSTEXT appears, or the battery reaches its landing reserve. Afterwards, check `NVAL` in the log.
 

@@ -24,7 +24,7 @@ related:
 next:
   - per-edge-ml
 source: i18n/en/content/companion/comp-jetson-nano.md
-source_hash: a0c836344ec3
+source_hash: 4ab41dae7d4f
 ---
 
 ## summary
@@ -417,6 +417,8 @@ NVAL rows: 34
 Что это даёт: температура и частота GPU companion лежат в одном логе с `ATT` и `CTUN` на общей оси `TimeUS` — после полёта видно, совпал ли срыв слежения с троттлингом. `TimeBootMS` — время скрипта, а не полётника; для привязки бери `TimeUS`. В PX4 то же сообщение попадает в uORB-топик `debug_key_value`; в ULog он пишется при включённом бите 5 (Debug) в `SDLOG_PROFILE`, а до наземки доходит при `MAV_1_FORWARD = 1` (на PX4 SITL не проверялось).
 
 ### Шаг 4. Юнит со сторожевым таймером
+Скрипту нужны pymavlink и Python 3.8 или новее, а у Nano свой Python — 3.6. Сначала создай на плате виртуальное окружение. Nano: `sudo apt install python3.8 python3.8-venv`, `python3.8 -m venv ~/uav`. Orin Nano: `sudo apt install python3-venv`, `python3 -m venv ~/uav`. Затем на обеих: `~/uav/bin/pip install -U pip`, `~/uav/bin/pip install --only-binary :all: pymavlink`. С `--only-binary :all:` pip берёт готовые пакеты для этого Python, а не собирает самые новые из исходников.
+
 `/etc/systemd/system/cc-health.service` (синтаксис проверен `systemd-analyze verify`; на плате не запускался):
 
 ```ini
@@ -428,16 +430,17 @@ Wants=mavlink-router.service
 [Service]
 Type=notify
 NotifyAccess=main
-ExecStart=/usr/bin/python3 /opt/uav/cc_health.py --link tcp:127.0.0.1:5760
+ExecStart=/home/pilot/uav/bin/python3 /opt/uav/cc_health.py --link tcp:127.0.0.1:5760
 WatchdogSec=10
 Restart=always
 RestartSec=2
+User=pilot
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-**Что это за файл и как им пользоваться.** Юнит systemd, как у агента в `px4-companion-jetson`: он запускает мост при загрузке и перезапускает его. `Type=notify` с `WatchdogSec=10` значит, что systemd ждёт от скрипта `READY=1` и перезапускает его, если `WATCHDOG=1` не приходит 10 с. Создай папку и скопируй туда скрипт (`sudo mkdir -p /opt/uav`, затем `sudo cp cc_health.py /opt/uav/`; это путь из `ExecStart`), создай юнит командой `sudo nano /etc/systemd/system/cc-health.service`, затем выполни `sudo systemctl daemon-reload` и `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` показывает его вывод. TCP 5760 в `ExecStart` — порт `mavlink-router`, так что этот сервис надо настроить раньше.
+**Что это за файл и как им пользоваться.** Юнит systemd, как у агента в `px4-companion-jetson`: он запускает мост при загрузке и перезапускает его. `Type=notify` с `WatchdogSec=10` значит, что systemd ждёт от скрипта `READY=1` и перезапускает его, если `WATCHDOG=1` не приходит 10 с. Создай папку и скопируй туда скрипт (`sudo mkdir -p /opt/uav`, затем `sudo cp cc_health.py /opt/uav/`; это путь из `ExecStart`), создай юнит командой `sudo nano /etc/systemd/system/cc-health.service`, затем выполни `sudo systemctl daemon-reload` и `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` показывает его вывод. TCP 5760 в `ExecStart` — порт `mavlink-router`, так что этот сервис надо настроить раньше. `/home/pilot/uav/bin/python3` в `ExecStart` — это Python того окружения, а `User=pilot` запускает мост от этого пользователя, а не от root: в обеих строках вместо `pilot` подставь своё имя пользователя. В руководстве NVIDIA не сказано, все ли поля `tegrastats` печатает без root, и на плате мы это не проверяли: сравни одну строку `tegrastats` с одной строкой `sudo tegrastats`. Поле, которого нет, скрипт просто не отправляет.
 
 `READY=1` уходит после первого heartbeat полётника, `WATCHDOG=1` — на каждой строке `tegrastats`: зависнет `tegrastats` или порт — через 10 с systemd перезапустит сервис. Запиши в свои заметки таблицу трёх строк из шага 2 и число `NVAL` из своего лога.
 
@@ -447,7 +450,7 @@ WantedBy=multi-user.target
 1. **Прошивка.** Nano: образ JetPack 4.6.x на microSD ≥ 32 ГБ, первая настройка по micro-USB (`/dev/ttyACM0`), питание в гнездо с перемычкой J48. Orin Nano: JetPack 6.2 (версия курса) по руководству devkit, затем `sudo nvpmodel -q`. Сразу — `sudo systemctl set-default multi-user.target`, запиши свободную память до и после (`free -m`).
 2. **Питание и тепло по режимам.** Для каждого режима `nvpmodel` (Nano: 0 и 1; Orin: 0, 1, 2): `sudo nvpmodel -m N`, `tegrastats --interval 1000 --logfile mode_N.log`, 20 минут детектора (контейнер Ultralytics, `yolo predict` на видеофайле с engine FP16) в том корпусе, в котором плата полетит. Мультиметром — напряжение на пинах 2/6 гребёнки под нагрузкой. В таблицу: к/с в первую и на двадцатой минуте, средняя и пиковая мощность на входе, максимум температуры, минимум частоты GPU, минимум напряжения.
 3. **UART-петля.** Полётник не подключён, перемычка между пинами 8 и 10, `nvgetty` выключен: отправленная на `/dev/ttyTHS1` строка на 921600 бод должна вернуться (скрипт петли — в модуле «PX4 + Jetson Orin», шаг 2).
-4. **MAVLink к полётнику.** TX→RX, RX→TX, GND; 5 В с TELEM не подключать. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, перезагрузка полётника. `python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60` — уже с настоящим `tegrastats`; затем mavlink-router и юнит из шага 4.
+4. **MAVLink к полётнику.** TX→RX, RX→TX, GND; 5 В с TELEM не подключать. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, перезагрузка полётника. `~/uav/bin/python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60` (окружение из шага 4) — уже с настоящим `tegrastats`; затем mavlink-router и юнит из шага 4.
 5. **Отказы.** Заморозь сервис (`sudo kill -STOP <PID>`) — через 10 с перезапуск. Выдерни питание Jetson: полётник продолжает работать, наземка видит пропажу heartbeat компонента 191. Десять холодных стартов подряд — сервис поднимается сам.
 6. **С пропеллерами** — только висение на привязи или в сетке на 1–2 м, 5 минут, с детектором под нагрузкой, никого ближе 15 м (для 7″ и крупнее — 30 м) или все снаружи сетки. Прерывание: посадка, если аппарат раскачивается или сносит, появился STATUSTEXT `CC hot` или батарея дошла до резерва на посадку. После — `NVAL` в логе.
 
