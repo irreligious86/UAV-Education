@@ -224,7 +224,8 @@ T1000 Y1000 P1000 R2000 armed=True -&gt; ignored: armed
 T1000 Y1000 P1060 R2000 armed=False -&gt; PID profile 3</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>Жест работает только в дизарме и только если стик тангажа ≤ <code>min_check</code>. Проверь в Receiver, что крайние значения стиков — ниже 1050 и выше 1900.</p>
 <h4 id="shag-7-konfig-dlya-svoego-apparata" class="md-subheading">Шаг 7. Конфиг для своего аппарата</h4>
-<p>Пульт: AUX2 — 3-позиционный селектор, AUX4 — самовозвратный 3-позиционный, AUX5 — крутилка, AUX6 — 3-позиционный, AUX7 — 3-позиционный под VTX.</p>
+<p>Пульт:</p>
+<ul><li>AUX2 — 3-позиционный селектор</li><li>AUX4 — самовозвратный 3-позиционный</li><li>AUX5 — крутилка</li><li>AUX6 — 3-позиционный</li><li>AUX7 — 3-позиционный под VTX</li></ul>
 <div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Код · строк: 9 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>adjrange 0 0 1 900 1300 18 3 0 0
 adjrange 1 0 1 1300 1700 20 3 0 0
 adjrange 2 0 5 900 2100 12 5 0 0
