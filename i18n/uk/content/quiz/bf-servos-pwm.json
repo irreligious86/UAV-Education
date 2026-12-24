@@ -1,5 +1,5 @@
 {
- "source_hash": "026520d33592",
+ "source_hash": "1431c17f6f70",
  "module": "bf-servos-pwm",
  "pass": 80,
  "questions": [
@@ -15,7 +15,7 @@
    "explain": "Канал задає лише ширину (CCR), база часу спільна на таймер. timerAllocate() сусідній канал не блокує, а servoDevInit() іде після моторів і перепише базу — DShot на M3/M4 зламається. Серві DMA не потрібен."
   },
   {
-   "q": "У CLI набрали `resource SERVO 1 NONE` і `resource SERVO 2 B10`, увімкнули `feature CHANNEL_FORWARDING`, зберегли. Що буде на паді B10?",
+   "q": "У CLI Betaflight 4.5 набрали `resource SERVO 1 NONE` і `resource SERVO 2 B10`, увімкнули `feature CHANNEL_FORWARDING`, зберегли. Що буде на паді B10?",
    "options": [
     "AUX1: forwarding починається з першої створеної серви, а нею стане SERVO 2 на паді B10",
     "AUX2: номер ресурсу SERVO 2 відповідає другому AUX-каналу за channel_forwarding_start = 4",
@@ -23,7 +23,7 @@
     "Постійні 1500 мкс із servo_center_pulse, бо SERVO 1 не призначено і forwarding зсувається"
    ],
    "answer": 2,
-   "explain": "Цикл у servoDevInit() робить break на першому порожньому ioTag. Серви призначають поспіль, починаючи з SERVO 1."
+   "explain": "Цикл у servoDevInit() робить break на першому порожньому ioTag. Betaflight 2025.12 на STM32 порожній пропускає, і SERVO 2 отримав би AUX2. Призначай серви поспіль, починаючи з SERVO 1: так в обох версіях однаково."
   },
   {
    "q": "Квадрик QUADX, увімкнено SERVO_TILT. Пілот додав `smix 0 0 5 100 0 0 100 0`, щоб тілт підвісу йшов зі стіка тангажа. Що зміниться?",
