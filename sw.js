@@ -343,7 +343,7 @@ const SHARED = {
 "m/px4-console-params.html":
 "b404b95e97",
 "m/px4-control.html":
-"5acb5e15f6",
+"eb14a99f41",
 "m/px4-hardware-peripherals.html":
 "e39487b632",
 "m/px4-intro.html":
@@ -353,7 +353,7 @@ const SHARED = {
 "m/px4-outputs-servos.html":
 "1eac6d1b3b",
 "m/px4-rc-tuning.html":
-"b5a55680b7",
+"c6157f4c24",
 "m/px4-ros2.html":
 "a543132d59",
 "m/px4-safety-return.html":
@@ -361,7 +361,7 @@ const SHARED = {
 "m/px4-setup-scratch.html":
 "81d8e8dc8a",
 "m/px4-setup-vtol.html":
-"bbe8da3523",
+"51ad82b5f8",
 "m/rf-antennas.html":
 "969e3c0635",
 "m/rf-link-budget.html":
@@ -821,7 +821,7 @@ const SHARED = {
 "quiz/px4-outputs-servos.json":
 "34432db335",
 "quiz/px4-rc-tuning.json":
-"b0aa32d02e",
+"ebe9b5333e",
 "quiz/px4-ros2.json":
 "b63af5d0f8",
 "quiz/px4-safety-return.json":
@@ -4019,7 +4019,7 @@ const TREES = {
 "uk/m/px4-console-params.html":
 "82b621914c",
 "uk/m/px4-control.html":
-"59b7aee8b0",
+"348ff6e089",
 "uk/m/px4-hardware-peripherals.html":
 "78159faa56",
 "uk/m/px4-intro.html":
@@ -4029,7 +4029,7 @@ const TREES = {
 "uk/m/px4-outputs-servos.html":
 "476c02ac55",
 "uk/m/px4-rc-tuning.html":
-"e8c8600e5d",
+"620e5cbd76",
 "uk/m/px4-ros2.html":
 "40010963c8",
 "uk/m/px4-safety-return.html":
@@ -4037,7 +4037,7 @@ const TREES = {
 "uk/m/px4-setup-scratch.html":
 "f75b5c043b",
 "uk/m/px4-setup-vtol.html":
-"b0f5c67cb8",
+"2203c2cbc8",
 "uk/m/rf-antennas.html":
 "340f4faba0",
 "uk/m/rf-link-budget.html":
@@ -4487,7 +4487,7 @@ const TREES = {
 "uk/quiz/px4-outputs-servos.json":
 "84fd674c74",
 "uk/quiz/px4-rc-tuning.json":
-"1d58441ef9",
+"03533922f5",
 "uk/quiz/px4-ros2.json":
 "cc5c6895a6",
 "uk/quiz/px4-safety-return.json":
@@ -5225,7 +5225,7 @@ const TREES = {
 "en/m/px4-console-params.html":
 "15154bd4cf",
 "en/m/px4-control.html":
-"0489c0404d",
+"7826e38b09",
 "en/m/px4-hardware-peripherals.html":
 "cfa8cdefa8",
 "en/m/px4-intro.html":
@@ -5235,7 +5235,7 @@ const TREES = {
 "en/m/px4-outputs-servos.html":
 "6985588989",
 "en/m/px4-rc-tuning.html":
-"56042f4b26",
+"11f087995d",
 "en/m/px4-ros2.html":
 "3b96681b10",
 "en/m/px4-safety-return.html":
@@ -5243,7 +5243,7 @@ const TREES = {
 "en/m/px4-setup-scratch.html":
 "e07cfd54b5",
 "en/m/px4-setup-vtol.html":
-"c02cfa52cc",
+"2054cbe3e0",
 "en/m/rf-antennas.html":
 "f314f9d88e",
 "en/m/rf-link-budget.html":
@@ -5693,7 +5693,7 @@ const TREES = {
 "en/quiz/px4-outputs-servos.json":
 "e7193af275",
 "en/quiz/px4-rc-tuning.json":
-"5ffc4dac5a",
+"1657aa88d2",
 "en/quiz/px4-ros2.json":
 "e988efac32",
 "en/quiz/px4-safety-return.json":

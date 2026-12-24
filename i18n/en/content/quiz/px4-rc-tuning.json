@@ -25,7 +25,7 @@
    "explain": "Below TRIM the lower segment applies: (1100 − 1500)/(1500 − 988) = −400/512 = −0.781. −0.8 comes out if you compute from 1000/1500/2000, −0.4 if you divide by 1000."
   },
   {
-   "q": "A two-position Return switch gives 988 µs in its \"down\" working position and 2012 µs up. Which `RC_RETURN_TH` threshold turns Return on only in the low position?",
+   "q": "A three-position Return switch gives 988 µs down, 1500 µs in the middle and 2012 µs up. Which `RC_RETURN_TH` threshold turns Return on only in the low position?",
    "options": [
     "0.25",
     "−0.75",
@@ -33,7 +33,7 @@
     "0.75"
    ],
    "answer": 2,
-   "explain": "Travel fraction p = 0.5·v + 0.5: 0 at the bottom, 1 at the top. A negative threshold turns the function on when p < |threshold|. −0.25: on when p < 0.25, only at the bottom. −0.75 would turn the function on in the middle of the travel too (p < 0.75), and positive thresholds turn it on at the top."
+   "explain": "Travel fraction p = 0.5·v + 0.5: 0 at the bottom, 1 at the top. A negative threshold turns the function on when p < |threshold|. −0.25: on when p < 0.25, only at the bottom. −0.75 would turn the function on in the middle position too (p = 0.5 < 0.75; a two-position switch would not show the difference), and positive thresholds turn it on at the top."
   },
   {
    "q": "Kill is assigned to a momentary button. The pilot pressed it in a hover and released it a second later. What does PX4 1.18 do with default settings?",
@@ -96,12 +96,12 @@
    "fragment": "RC_MAP_FLTMODE    6\nCOM_FLTMODE1      8\nCOM_FLTMODE6      2\nRC_MAP_ARM_SW     6\nRC_ARMSWITCH_TH   0.75\nCOM_ARM_SWISBTN   0",
    "options": [
     "`COM_FLTMODE1` = 8: no such mode in 1.18",
-    "Arm sits on the mode channel: switching to Position arms, going back to Stabilized disarms",
+    "Arm sits on the mode channel: switching to Position arms, and going back to Stabilized is a disarm request",
     "The 0.75 threshold is too high: the arm switch will not trigger in any position",
     "With `COM_ARM_SWISBTN` = 0 the arm switch is ignored: for it to work as a switch you need value 1"
    ],
    "answer": 1,
-   "explain": "The top position of channel 6 gives p = 1 > 0.75, which is both slot 6 and arm. The reverse flick is a disarm request, and in Stabilized (manual throttle) a disarm from the transmitter is carried out in the air (always in 1.18; before 1.18 with `COM_DISARM_MAN` = 1). 8 is Stabilized, and `COM_ARM_SWISBTN` = 0 is an ordinary switch."
+   "explain": "The top position of channel 6 gives p = 1 > 0.75, which is both slot 6 and arm. The reverse flick is a disarm request. On the ground it stops the motors. In the air PX4 1.18 usually rejects it (\"Disarming denied: not landed\"), because it checks the request while the control mode is still Position, and the vehicle stays armed with the switch off; if the request arrives after Stabilized is on, the motors stop. 8 is Stabilized, and `COM_ARM_SWISBTN` = 0 is an ordinary switch."
   },
   {
    "q": "How is autotune started from the transmitter in PX4 1.18?",

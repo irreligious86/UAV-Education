@@ -53,7 +53,7 @@ Next, `manual_control` picks the source (the RC or a MAVLink joystick, `COM_RC_I
 Three properties of this chain explain the "strange" behavior:
 
 - **Switches act on edges.** A command goes out only when the position changes. The first packet received is only remembered: an arm switch left on when power is applied does not arm. The mode from the slot is applied at once, though, but only while the vehicle is disarmed.
-- **After a link loss and recovery** the positions are remembered again without any action: in the air the mode stays whatever the failsafe chose until you flick a switch.
+- **After a link loss and recovery** the positions are remembered again without any action: in the air the mode stays whatever the failsafe chose until you flick a switch or, on a multirotor, move a stick sharply (`MAN_OVERRIDE_SPD`), which selects Position.
 - **Protection against garbage.** Positions are published when two packets in a row gave the same result; the first 100 ms after the signal returns are ignored; the signal counts as lost if there are fewer than four channels.
 
 Switches are processed only when the active control source is the RC. When you fly with the QGC joystick, the slots, kill and the transmitter's arm switch stay silent.
@@ -124,7 +124,7 @@ The `COM_FLTMODEn` value list is the same for all vehicle types; the columns on 
 | 8 | Stabilized | yes | yes | manual throttle |
 | 6 | Acro | yes | yes | rates, manual throttle |
 | 1 | Altitude | yes | yes | needs altitude |
-| 16 | Altitude Cruise | yes | no | added in 1.17 |
+| 16 | Altitude Cruise | yes | yes | added in 1.17; on a plane it is Altitude whose RC-loss failsafe can be turned off (`COM_RCL_EXCEPT`) |
 | 2 | Position | yes | yes | needs position |
 | 9 | Position Slow | yes | no | — |
 | 3 | Mission | yes | yes | — |
@@ -163,12 +163,12 @@ The default for all of them is 0.75, that is, on in the top quarter of travel (v
 | `RC_MAP_ENG_MOT` | `RC_ENG_MOT_TH` | helicopter main rotor on | off |
 | `RC_MAP_PAY_SW` | `RC_PAYLOAD_TH`, `RC_PAYLOAD_MIDTH` (1.17, 0.25) | payload power on | off (in the middle position too) |
 
-`RC_MAP_PAY_SW` works only on boards that define `PAYLOAD_POWER_EN` (in the 1.17 tree, ark/fpv). Since 1.18, if the channel is assigned, payload power is off after boot until the switch explicitly turns it on (`ManualControl.cpp`, v1.18.0). `RC_MAP_FLAPS` is not a switch but a proportional channel: a plane takes `max(flaps, 0)`, so the lower half of travel means "flaps retracted".
+`RC_MAP_PAY_SW` works only on boards that define `PAYLOAD_POWER_EN` (in the 1.17 tree, ark/fpv). Since 1.18, if the channel is assigned, payload power is off after boot until the switch explicitly turns it on (`ManualControl.cpp`, v1.18.0). `RC_MAP_FLAPS` is not a switch but a proportional channel: a plane reads it only with `FW_FLAPS_MAN` = 6 (the default 0 turns manual flaps off) and takes `max(flaps, 0)`, so the lower half of travel means "flaps retracted".
 
 Dangerous assignments, at the point of use:
 
 - `RC_MAP_ARM_SW` starts the motors; `RC_MAP_KILL_SW` and `RC_MAP_TERM_SW` stop them in the air; `RC_MAP_TRANS_SW` puts a VTOL into plane mode (this request is not blocked in Land and RTL, see `px4-setup-vtol`); `RC_MAP_GEAR_SW` moves the landing gear; the Return switch makes the vehicle fly home.
-- Functions that act "both ways" (arm, kill, transition, gear) must not go on a momentary button or on a channel shared with something else.
+- Functions that act "both ways" (arm, kill, transition, gear) must not go on a momentary button (arm is the exception, with `COM_ARM_SWISBTN` = 1) or on a channel shared with something else.
 
 ### Arm, kill and termination from the transmitter
 The full arming sequence and the motor state table are in `px4-safety-return`. Here is only the transmitter behavior.
@@ -178,7 +178,7 @@ The full arming sequence and the motor state table are in `px4-safety-return`. H
 - **Arming conditions from the transmitter.** In modes with manual throttle the throttle must be below −0.8, in altitude-holding modes no higher than +0.2; otherwise "Arming denied: throttle not in safe position". Before 1.18 the messages differed ("high throttle", "throttle above center"), and in automatic modes arming from the transmitter was rejected ("switch to manual mode first"); 1.18 has no such separate check (`Commander.cpp`, v1.18.0).
 - **Disarm in the air.** Rejected ("Disarming denied: not landed"), except on a multirotor in a manual-throttle mode when the command came from the transmitter (switch, button, gesture). In 1.18 this cannot be turned off: the `COM_DISARM_MAN` parameter (before 1.18, default 1) was removed, and the condition is hard-coded in `Commander.cpp`. So in Stabilized and Acro a bumped arm switch stops the motors in flight.
 - **Kill.** The outputs go to disarmed at once, and the vehicle stays armed. Flip the switch back within 5 s and the motors start again, including on the ground next to your hands. Later, it disarms. In 1.18 these 5 s are hard-coded (`Commander.cpp`); before 1.18 `COM_KILL_DISARM` set them.
-- **Kill by gesture.** `MAN_KILL_GEST_T` (−1 disabled, up to 15 s): the left stick to the lower left and the right stick to the lower right, held for the set time. Since 1.18, while the gesture is held, all four sticks are zeroed (throttle to −1), and during the arm gesture throttle and yaw are: holding a gesture sends no false commands to the controller.
+- **Kill by gesture.** `MAN_KILL_GEST_T` (−1 disabled, up to 15 s): the left stick to the lower left and the right stick to the lower right, held for the set time. Since 1.18, while this gesture is held, all four sticks are zeroed (throttle to −1), so it sends no false commands to the controller; the arm gesture zeroes nothing. Releasing the sticks does not cancel a kill made by gesture.
 - **Termination.** `RC_MAP_TERM_SW` appeared in 1.17: the outputs go to their failsafe values, the parachute is commanded, and only a reboot cancels it.
 
 The rule: arm and kill are two different two-position latching switches; kill sits under a guard or on a switch you do not touch when changing modes.
@@ -235,7 +235,7 @@ Example: `MC_ROLLRATE_K`, value0 = 1.0, scale = 0.3, min = 0.6, max = 1.3. Knob 
 How it works over time:
 
 - recalculation happens no more than **once a second**, and only if the knob moved; armed or not does not matter;
-- at the moment of binding the knob value is compared with zero: if the knob is not centered, within a second the parameter **jumps** to `value0 + scale·rc`. Center the knob before pressing Set RC to Param;
+- at the moment of binding the knob value is compared with the last one used, and after boot that is zero: if the knob is not centered, within a second the parameter **jumps** to `value0 + scale·rc`. Center the knob before pressing Set RC to Param;
 - the source is only `input_rc` (the receiver or `RC_CHANNELS_OVERRIDE`). The QGC joystick (`MANUAL_CONTROL`) gives no tuning knobs;
 - a noisy potentiometer causes a parameter write every second.
 
@@ -254,7 +254,7 @@ Limitations that follow from the code:
 |---|---|---|---|
 | Overall rate loop gain | `MC_ROLLRATE_K`, `MC_PITCHRATE_K` | 1.0 (0.01…5) | value0 = current, scale 0.3, min 0.6, max 1.4 |
 | Rate loop P | `MC_ROLLRATE_P`, `MC_PITCHRATE_P` | 0.15 (0.01…0.5 / 0.6) | scale 0.05, min 0.08, max 0.25 |
-| Rate loop D | `MC_ROLLRATE_D`, `MC_PITCHRATE_D` | 0.003 (0…0.01) | scale 0.002, min 0.001, max 0.006 |
+| Rate loop D | `MC_ROLLRATE_D`, `MC_PITCHRATE_D` | 0.003 (roll 0…0.01; pitch from 0, no upper limit) | scale 0.002, min 0.001, max 0.006 |
 | Yaw rate loop P | `MC_YAWRATE_P` | 0.2 (0…0.6) | scale 0.1, min 0.1, max 0.35 |
 
 The selection rule: with a knob, only a coefficient whose smooth change gives a smooth change in behavior, and one axis at a time; start with `K`, which scales P, I and D together. Never `CA_*`, the `PWM_*` output parameters, `SYS_*`, `EKF2_*`, `IMU_*CUTOFF`: some need a reboot, and others drop the vehicle instantly with a wrong value. After the session write down the value you found, remove the binding and set `RC_MAP_PARAMn` back to 0.
@@ -299,7 +299,7 @@ Selection rules. Always leave `MPC_THR_CURVE` = 0, except on vehicles with very 
 | Modes (`RC_MAP_FLTMODE`), slots 1 / 4 / 6 | Altitude / Stabilized / Acro | Altitude / Position / Mission | Stabilized / Position / Mission |
 | Kill | `RC_MAP_KILL_SW`, latching | `RC_MAP_KILL_SW`, under a guard | `RC_MAP_KILL_SW` |
 | Return | `RC_MAP_RETURN_SW`, if there is GPS | `RC_MAP_RETURN_SW` | `RC_MAP_RETURN_SW` |
-| Special | knob → `RC_MAP_PARAM1` while tuning | knob → `RC_MAP_AUX1` (gimbal) | `RC_MAP_TRANS_SW`, `RC_MAP_FLAPS`, `FW_AT_MAN_AUX` while tuning |
+| Special | knob → `RC_MAP_PARAM1` while tuning | knob → `RC_MAP_AUX1` (gimbal) | `RC_MAP_TRANS_SW`, `RC_MAP_FLAPS` with `FW_FLAPS_MAN` = 6, `FW_AT_MAN_AUX` while tuning |
 | `COM_RC_IN_MODE` | 0 | 0 or 5 | 0 or 5 |
 | `MC_AIRMODE` | 1 (or 2) | 0 | — |
 
@@ -327,7 +327,7 @@ What to check afterwards, without propellers:
 > - **Goal:** calculate channel normalization, mode slots and switch states, the value of a knob-tuned parameter and the Acro rate, build a safe switch layout and find three dangerous assignments
 > - **Equipment and software:** paper or an editor and a calculator; for hardware, a transmitter with switches and a knob, a PX4 flight controller, QGC
 > - **Input data:** in the lab text: a parameter excerpt and channel pulses at moments A, B, C; the knob binding to `MC_ROLLRATE_K`; `MC_ACRO_R_MAX` = 720, `MC_ACRO_EXPO` = 0.6, `MC_ACRO_SUPEXPO` = 0.7
-> - **Steps:** 1–4 are paper (normalization and switches, knob parameter, Acro rate, layout and three errors); moving to hardware, items 1–4 are bench work without props and 5 is field work
+> - **Steps:** 1–4 are paper (normalization and switches, knob parameter, Acro rate, layout and three errors); moving to hardware, items 1–5 are bench work without props and 6 is field work
 > - **Expected result:** normalized values, slots, modes and arm, kill and Return states at three moments; four knob parameter values; Acro rates; the task A layout and the three task B errors
 > - **Pass criteria:** normalization ±0.005, slots and switches exact; parameter ±0.005; rates ±0.5 °/s; the same three assignments in task B; on hardware `mode_slot` matches the calculation, no arming after a reboot with the arm switch on, the knob value changes at most once a second within min and max; in full in the self-check at the end
 > - **Typical errors:** slot 3 at moment B comes from splitting the range into six parts, while the center always gives slot 4; Return “off” at moment C means the threshold sign or the reverse was lost; 0.71 instead of 0.708 means the knob was computed from 1500, not from its `TRIM` = 1480
@@ -438,7 +438,8 @@ The propellers stay off until the last item.
 2. Fill in the layout from task A. Go through the five checks from the end of the "Switch layout" section.
 3. Capture the mode switch pulses with `listener input_rc` and compute the slots with the formula: they must match `mode_slot`.
 4. Knob: assign `RC_MAP_PARAM1`, center the knob, bind `MC_ROLLRATE_K` with min and max, turn it and check `param show MC_ROLLRATE_K` once a second. Reboot: the value stayed, the knob does nothing.
-5. Fit the propellers only after kill has been checked twice. Arm for the first time in an open area, with nobody within 15 m (30 m for 7″ and larger), and take off away from yourself. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation return the knob to center and land.
+5. Failsafe, still without propellers: arm, switch the transmitter off and check that the vehicle reacts the way you set it up (`px4-safety-return`, the stages are in `f-safety`). If it does not, do not fit the propellers.
+6. Fit the propellers only after kill has been checked twice and item 5 has passed. Arm for the first time in an open area, with nobody within 15 m (30 m for 7″ and larger), and take off away from yourself. In-flight tuning: hover in Altitude at 3–5 m, move the knob slowly, and at any oscillation return the knob to center and land.
 
 Hardware criteria:
 - `mode_slot` matched the calculation in every position
@@ -472,9 +473,9 @@ Step 2: 1000 → rc = −1 → 0.5 → clipped to **0.7**; 1200 → rc = −0.58
 Step 3: x = 0.25 → **28.6**; 0.75 → **251.5**; 1.0 → **720**; factory settings, x = 0.5 → 0.5·100 = **50**; expo 0.6 without superexpo → 0.275·720 = **198**.
 
 Step 4, task B:
-1. `RC_MAP_ARM_SW` = `RC_MAP_FLTMODE` = 6: the top position (p = 1 > 0.75) is both slot 6 and arm; leaving Position downward is a disarm request, and in slot 1 (Stabilized) disarming in the air is allowed. The fix: arm on a separate channel.
+1. `RC_MAP_ARM_SW` = `RC_MAP_FLTMODE` = 6: the top position (p = 1 > 0.75) is both slot 6 and arm, so selecting Position on the ground starts the motors. Leaving Position is a disarm request: on the ground it stops the motors, in the air it is usually rejected ("Disarming denied: not landed"), and the vehicle stays armed with the switch in the "off" position; but if the request arrives when Stabilized is already on, the motors stop in the air. The fix: arm on a separate channel.
 2. Kill on a momentary button: release it and kill is cleared, so the motors start again as long as 5 s have not passed. The fix: a latching switch.
-3. `RC_RETURN_TH` = −0.75: on when p < 0.75, and in the low position p = 0, so Return is permanently on. The fix: +0.75 (on when up) or −0.25 (on when down).
+3. `RC_RETURN_TH` = −0.75: on when p < 0.75. In the low position p = 0, so Return is on with the switch down and off with it up. With the switch down arming is refused ("RTL switch engaged"), and moving it down in flight starts a return. The fix: +0.75 (on when up). −0.25 changes nothing here: a two-position switch gives only p = 0 and p = 1, and both thresholds act the same on them.
 
 Typical wrong results and their cause:
 
@@ -490,7 +491,7 @@ Typical wrong results and their cause:
 - **Symptom:** the transmitter switches do nothing, the sticks work
   - Possible cause: the active source is a MAVLink joystick (`COM_RC_IN_MODE` = 3 picked it first), and switches are processed only with the RC as the source.
   - What to do: `COM_RC_IN_MODE` = 0 or 5, turn off the virtual joystick in QGC, reboot.
-- **Symptom:** arming is rejected, QGC shows "Kill engaged", or the vehicle goes into Return by itself
+- **Symptom:** arming is rejected, QGC shows "Kill switch engaged" or "RTL switch engaged", or the vehicle goes into Return by itself
   - Possible cause: a wrong sign or value of the `RC_*_TH` threshold, or a reversed channel (`RCn_REV`).
   - What to do: compute p = 0.5·v + 0.5 for both positions and compare with the threshold; the mirror of 0.75 is −0.25.
 - **Symptom:** the motors cut out in flight in Stabilized or Acro
