@@ -127,12 +127,23 @@ mmix 3  1.000  1.000 -1.000 -1.000      # 4: front left, CW
 
 **Where you see this.** You do not type these lines. Press Load and apply for Quad X on the Mixer tab, then open the CLI tab, type `mmix` and press Enter: the CLI prints the current mixer, and it must match these four lines. Each line is one motor: its number, then how much it reacts to throttle, roll, pitch and yaw. Next, compare the numbers with the motor diagram on the Mixer tab; on the bench, with the props off, the motor test must spin the motor that sits in the same place.
 
-The columns: throttle, roll, pitch, yaw. The sign of yaw shows the direction of rotation: on a “yaw clockwise” command, motor 1 has to slow down (−1), so it spins clockwise (CW). This is the “props in” layout; for “props out” set `motor_direction_inverted = ON`.
+The columns:
+- throttle
+- roll
+- pitch
+- yaw
+The sign of yaw shows the direction of rotation: on a “yaw clockwise” command, motor 1 has to slow down (−1), so it spins clockwise (CW). This is the “props in” layout; for “props out” set `motor_direction_inverted = ON`.
 
 The ports are set with the command `serial <n> <functions> <msp> <gps> <telem> <periph>`, and the functions are a bitmask: MSP = 1, GPS = 2, RX_SERIAL = 64, BLACKBOX = 128, MSP_OSD (DisplayPort) = 33554432. In SITL I enabled MSP on UART3 (`serial 2 1 115200 115200 0 115200`), and after a reboot the port `Bind TCP 0.0.0.0:5762 to UART3` appeared. On a real board it is usually this: `serial 1 64 …` for the receiver on UART2 and `serial 2 2 …` for GPS on UART3. The other bits, the rules for combining two functions on one UART and the ports for telemetry and a ground station are in `inav-telemetry-gcs`.
 
 ### Step 4–5. Receiver and channel map: a check in SITL
-In SITL the receiver is connected through `receiver_type = MSP`. A Python script sends `MSP_SET_RAW_RC` (code 200) to port 5762 50 times a second in AETR order: roll 1500, pitch 1500, throttle 1000, yaw 1500, AUX1 1000. It reads back `MSP_RC` (105): the channels after `map` has been applied, in INAV's internal order: roll, pitch, yaw, throttle.
+In SITL the receiver is connected through `receiver_type = MSP`. A Python script sends `MSP_SET_RAW_RC` (code 200) to port 5762 50 times a second in AETR order:
+1. roll 1500
+2. pitch 1500
+3. throttle 1000
+4. yaw 1500
+5. AUX1 1000
+It reads back `MSP_RC` (105): the channels after `map` has been applied, in INAV's internal order: roll, pitch, yaw, throttle.
 
 The output of both blocks of this step was captured on 8.0.1; in 9.1.0 the MSP codes 200 and 105 and the flag names (`CAL`, `NAV`, `ACC`, `RX`, `CLI`, `THR`) are the same.
 
@@ -244,7 +255,12 @@ Safety: the props stay off until the “First hover” step. Apply power for the
 | Roll, pitch, yaw center | 1500 ± 5 | subtrim on the radio, trims at 0 |
 | AUX1 (ARM) | two positions: < 1300 and > 1700 | the radio mixer |
 
-**3. Protocol and motors.** For BLHeli_S, BLHeli_32 and AM32: `motor_pwm_protocol = DSHOT300`, `throttle_idle` = 8 % (the 9.1 default, unchanged since 8.0; 15 % in 7.1; for a 5" 5–8 % is usually enough). PWM ESCs: STANDARD or ONESHOT125 plus calibration (item 4). The test: connect the battery, Outputs → enable the motor test, raise each motor in turn to ~1100. The motor that responds must be in the place with the same number on the Quad X diagram: 1 is rear right CW, 2 is front right CCW, 3 is rear left CCW, 4 is front left CW. Watch the rotation with a strip of tape on the bell. A wrong order is fixed by the Motor Mixer Wizard on the Mixer tab: you click the position of each motor that responds. For a wrong direction, reverse it in the ESC configurator or swap two phase wires.
+**3. Protocol and motors.** For BLHeli_S, BLHeli_32 and AM32: `motor_pwm_protocol = DSHOT300`, `throttle_idle` = 8 % (the 9.1 default, unchanged since 8.0; 15 % in 7.1; for a 5" 5–8 % is usually enough). PWM ESCs: STANDARD or ONESHOT125 plus calibration (item 4). The test: connect the battery, Outputs → enable the motor test, raise each motor in turn to ~1100. The motor that responds must be in the place with the same number on the Quad X diagram:
+- 1 is rear right CW
+- 2 is front right CCW
+- 3 is rear left CCW
+- 4 is front left CW
+Watch the rotation with a strip of tape on the bell. A wrong order is fixed by the Motor Mixer Wizard on the Mixer tab: you click the position of each motor that responds. For a wrong direction, reverse it in the ESC configurator or swap two phase wires.
 
 **4. ESC calibration (PWM/OneShot only).** Props off, battery disconnected. Outputs → enable the test, move the Master slider to maximum (2000). Connect the battery, wait for the maximum tone, then move the Master slider to minimum (1000), wait for the confirmation tone, disconnect the battery. After that all the motors must start moving at the same time, and the spread at ~1050 is no more than one or two ticks. DShot ESCs need no calibration: the command is digital.
 
