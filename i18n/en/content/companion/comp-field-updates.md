@@ -92,6 +92,8 @@ RAUC's own documentation recommends a service that runs `rauc status mark-good` 
 > - **Typical errors:** editing `config.txt` instead of `tryboot.txt`; a watchdog timeout above 15 s; reading the device-tree values with `cat`; leaving the overlay from `comp-resilient-linux` on, so `tryboot.txt` vanishes at reboot; a health check that only checks that the Pi booted; a write-protected EEPROM on an old Pi 4
 > - **Safety:** props off for the whole lab, the FC on the bench; keep a second SD card with a known-good image ready; the kernel crash test reboots the Pi without a shutdown, so nothing you cannot lose may be on the card; never start an update on a vehicle that is armed or in the air
 
+**Not verified on hardware.** The commands of this lab were checked against the documentation and source code listed in the references; nobody has run the lab on a Raspberry Pi 5 for this course yet. If a step behaves differently, trust what you see and write it down.
+
 ### Step 1. The simulation
 `python3 examples/ab-update/ab_lab.py` prints five scenarios; the report must match `ab_lab_output.txt`. The model follows the Raspberry Pi flow: `autoboot.txt` with slot A on partition 2 as the default and slot B on partition 3 for the trial, a one-shot trial flag, and a commit that swaps the two. Scenario 2 is the one to read twice:
 
@@ -109,7 +111,7 @@ RAUC's own documentation recommends a service that runs `rauc status mark-good` 
 Scenarios 1 to 4 (a good update, a hanging kernel, a broken onboard app, a power cut while writing) all end on a working slot. Scenario 5 takes the same hanging update and switches the default at install time: the result is a slot that hangs on every boot. That is the bricked drone the three parts of the theory exist to prevent.
 
 ### Step 2. Read the boot state
-If the overlay from `comp-resilient-linux` is on, turn it off in `raspi-config` and reboot first: the files of the next steps have to survive a reboot. Then read what the bootloader reports:
+If the overlay from `comp-resilient-linux` is on, turn it off as in step 3 of that lesson and reboot first: the files of the next steps have to survive a reboot. Then read what the bootloader reports:
 
 ```
 for v in tryboot partition; do

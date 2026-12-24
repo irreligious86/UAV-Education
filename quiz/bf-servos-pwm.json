@@ -14,7 +14,7 @@
    "explain": "Канал задаёт только ширину (CCR), база времени общая на таймер. timerAllocate() соседний канал не блокирует, а servoDevInit() идёт после моторов и перепишет базу — DShot на M3/M4 сломается. Серве DMA не нужен."
   },
   {
-   "q": "В CLI набрали `resource SERVO 1 NONE` и `resource SERVO 2 B10`, включили `feature CHANNEL_FORWARDING`, сохранили. Что будет на паде B10?",
+   "q": "В CLI Betaflight 4.5 набрали `resource SERVO 1 NONE` и `resource SERVO 2 B10`, включили `feature CHANNEL_FORWARDING`, сохранили. Что будет на паде B10?",
    "options": [
     "AUX1: forwarding начинается с первой созданной сервы, а ею станет SERVO 2 на паде B10",
     "AUX2: номер ресурса SERVO 2 соответствует второму AUX-каналу при channel_forwarding_start = 4",
@@ -22,7 +22,7 @@
     "Постоянные 1500 мкс из servo_center_pulse, потому что SERVO 1 не назначен и forwarding сдвигается"
    ],
    "answer": 2,
-   "explain": "Цикл в servoDevInit() делает break на первом пустом ioTag. Сервы назначают подряд, начиная с SERVO 1."
+   "explain": "Цикл в servoDevInit() делает break на первом пустом ioTag. Betaflight 2025.12 на STM32 пустой пропускает, и SERVO 2 получил бы AUX2. Назначай сервы подряд, начиная с SERVO 1: так в обеих версиях одинаково."
   },
   {
    "q": "Квадрик QUADX, включена SERVO_TILT. Пилот добавил `smix 0 0 5 100 0 0 100 0`, чтобы тилт подвеса шёл со стика тангажа. Что изменится?",

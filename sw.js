@@ -79,7 +79,7 @@ const SHARED = {
 "m/bf-features-tour.html":
 "b835d4c785",
 "m/bf-filters.html":
-"4950f20112",
+"7cdecfa9b4",
 "m/bf-gps-setup.html":
 "cb5d4365e3",
 "m/bf-hd-osd-video.html":
@@ -91,7 +91,7 @@ const SHARED = {
 "m/bf-modes-osd.html":
 "b08adcef82",
 "m/bf-motor-balance.html":
-"4e2f52ff32",
+"c38d067183",
 "m/bf-pid-reg-in-bf.html":
 "09f3e977c0",
 "m/bf-pid.html":
@@ -103,7 +103,7 @@ const SHARED = {
 "m/bf-rpm-filter.html":
 "ee850bef88",
 "m/bf-servos-pwm.html":
-"a33f8e8561",
+"a764a252ef",
 "m/bf-setup-scratch.html":
 "607667b93a",
 "m/bf-tuning-method.html":
@@ -111,7 +111,7 @@ const SHARED = {
 "m/comp-esp32.html":
 "22b86a6570",
 "m/comp-field-updates.html":
-"81fd728936",
+"0a9f9940c9",
 "m/comp-intro.html":
 "fad8d5c15e",
 "m/comp-jetson-nano.html":
@@ -119,11 +119,11 @@ const SHARED = {
 "m/comp-mavlink.html":
 "3147021dc9",
 "m/comp-own-distro.html":
-"6d0998e520",
+"3263dd8e96",
 "m/comp-raspberry.html":
 "c1f9948e90",
 "m/comp-resilient-linux.html":
-"9c1c31b80a",
+"a7a3317566",
 "m/ctl-allocation.html":
 "3b6d1efba5",
 "m/ctl-guidance.html":
@@ -139,7 +139,7 @@ const SHARED = {
 "m/des-sizing.html":
 "293898bef8",
 "m/des-thrust-stand.html":
-"3369e12e46",
+"760f5a6685",
 "m/diag-logs.html":
 "244de542aa",
 "m/diag-troubleshooting.html":
@@ -149,7 +149,7 @@ const SHARED = {
 "m/el-bench-power.html":
 "c6d45ab4fe",
 "m/el-dronecan.html":
-"eedb086ca1",
+"d170ddd92a",
 "m/el-emi.html":
 "398bacd6c9",
 "m/el-kicad.html":
@@ -571,7 +571,7 @@ const SHARED = {
 "quiz/bf-rpm-filter.json":
 "bc7d3a3dd2",
 "quiz/bf-servos-pwm.json":
-"7a0493221f",
+"fb87da3965",
 "quiz/bf-setup-scratch.json":
 "cd496e54a1",
 "quiz/bf-tuning-method.json":
@@ -617,7 +617,7 @@ const SHARED = {
 "quiz/el-bench-power.json":
 "c511cf76ec",
 "quiz/el-dronecan.json":
-"28b9a3aa38",
+"f712e46962",
 "quiz/el-emi.json":
 "db90e58602",
 "quiz/el-kicad.json":
@@ -2337,7 +2337,7 @@ const SHARED = {
 "assets/diagrams/en/sortie-flow.svg":
 "d6ddd1ca0a",
 "assets/diagrams/en/stand-signal-chain.svg":
-"8634e0f4da",
+"29438e2d8f",
 "assets/diagrams/en/starter-kit-order.svg":
 "c014496046",
 "assets/diagrams/en/step-metrics-anatomy.svg":
@@ -2725,7 +2725,7 @@ const SHARED = {
 "assets/diagrams/sortie-flow.svg":
 "493a712676",
 "assets/diagrams/stand-signal-chain.svg":
-"a72df11d45",
+"781b151344",
 "assets/diagrams/starter-kit-order.svg":
 "7bbf15bff1",
 "assets/diagrams/step-metrics-anatomy.svg":
@@ -3463,7 +3463,7 @@ const SHARED = {
 "assets/diagrams/uk/sortie-flow.svg":
 "5b7dce280f",
 "assets/diagrams/uk/stand-signal-chain.svg":
-"121e71ce07",
+"d8c7eace9d",
 "assets/diagrams/uk/starter-kit-order.svg":
 "f01d5dd787",
 "assets/diagrams/uk/step-metrics-anatomy.svg":
@@ -3755,7 +3755,7 @@ const TREES = {
 "uk/m/bf-features-tour.html":
 "72f52921c4",
 "uk/m/bf-filters.html":
-"849ae1adaf",
+"c88ec355e7",
 "uk/m/bf-gps-setup.html":
 "b29930d167",
 "uk/m/bf-hd-osd-video.html":
@@ -3767,7 +3767,7 @@ const TREES = {
 "uk/m/bf-modes-osd.html":
 "535c1d8a28",
 "uk/m/bf-motor-balance.html":
-"923f04e5b6",
+"d4eb7c4ccc",
 "uk/m/bf-pid-reg-in-bf.html":
 "9577db97f0",
 "uk/m/bf-pid.html":
@@ -3779,7 +3779,7 @@ const TREES = {
 "uk/m/bf-rpm-filter.html":
 "a078adfba7",
 "uk/m/bf-servos-pwm.html":
-"533b60a2ed",
+"c6842b69c9",
 "uk/m/bf-setup-scratch.html":
 "23ab301f04",
 "uk/m/bf-tuning-method.html":
@@ -3787,7 +3787,7 @@ const TREES = {
 "uk/m/comp-esp32.html":
 "6022800244",
 "uk/m/comp-field-updates.html":
-"67dd3ac983",
+"4e4a539dc5",
 "uk/m/comp-intro.html":
 "ae0a495fc9",
 "uk/m/comp-jetson-nano.html":
@@ -3795,11 +3795,11 @@ const TREES = {
 "uk/m/comp-mavlink.html":
 "205ed9603d",
 "uk/m/comp-own-distro.html":
-"9f22ee7ff8",
+"8659cd95dc",
 "uk/m/comp-raspberry.html":
 "f91bb9ca1f",
 "uk/m/comp-resilient-linux.html":
-"0e4e5fc1b8",
+"8ef5f1615a",
 "uk/m/ctl-allocation.html":
 "ea9085f19e",
 "uk/m/ctl-guidance.html":
@@ -3815,7 +3815,7 @@ const TREES = {
 "uk/m/des-sizing.html":
 "12d2bb5e84",
 "uk/m/des-thrust-stand.html":
-"f4286a205e",
+"a6ea813114",
 "uk/m/diag-logs.html":
 "2803402f9a",
 "uk/m/diag-troubleshooting.html":
@@ -3825,7 +3825,7 @@ const TREES = {
 "uk/m/el-bench-power.html":
 "9a84b49482",
 "uk/m/el-dronecan.html":
-"3f1a4f2b3d",
+"ebb440c94a",
 "uk/m/el-emi.html":
 "8fac653243",
 "uk/m/el-kicad.html":
@@ -4237,7 +4237,7 @@ const TREES = {
 "uk/quiz/bf-rpm-filter.json":
 "69dd43303d",
 "uk/quiz/bf-servos-pwm.json":
-"8eb071dda2",
+"051ab71723",
 "uk/quiz/bf-setup-scratch.json":
 "8e924947a8",
 "uk/quiz/bf-tuning-method.json":
@@ -4283,7 +4283,7 @@ const TREES = {
 "uk/quiz/el-bench-power.json":
 "2f5d82bedc",
 "uk/quiz/el-dronecan.json":
-"45d174eb87",
+"87bf3126b1",
 "uk/quiz/el-emi.json":
 "d6590455f0",
 "uk/quiz/el-kicad.json":
@@ -4961,7 +4961,7 @@ const TREES = {
 "en/m/bf-features-tour.html":
 "e7c9c356b2",
 "en/m/bf-filters.html":
-"b38b1d3749",
+"02348a3725",
 "en/m/bf-gps-setup.html":
 "8c61152d34",
 "en/m/bf-hd-osd-video.html":
@@ -4973,7 +4973,7 @@ const TREES = {
 "en/m/bf-modes-osd.html":
 "c389af6346",
 "en/m/bf-motor-balance.html":
-"6362a159ec",
+"6fb1332b89",
 "en/m/bf-pid-reg-in-bf.html":
 "aea04df8cb",
 "en/m/bf-pid.html":
@@ -4985,7 +4985,7 @@ const TREES = {
 "en/m/bf-rpm-filter.html":
 "b3a3016cca",
 "en/m/bf-servos-pwm.html":
-"10a57b554c",
+"d7e665a1f8",
 "en/m/bf-setup-scratch.html":
 "25cfedde80",
 "en/m/bf-tuning-method.html":
@@ -4993,7 +4993,7 @@ const TREES = {
 "en/m/comp-esp32.html":
 "fe8f7fc700",
 "en/m/comp-field-updates.html":
-"eecdd7c25b",
+"15a0d29642",
 "en/m/comp-intro.html":
 "11c43003d8",
 "en/m/comp-jetson-nano.html":
@@ -5001,11 +5001,11 @@ const TREES = {
 "en/m/comp-mavlink.html":
 "24b27f22ff",
 "en/m/comp-own-distro.html":
-"c6d19bd6a1",
+"9e9b3c301e",
 "en/m/comp-raspberry.html":
 "b1c90fb5f0",
 "en/m/comp-resilient-linux.html":
-"ce6e6eaed0",
+"35fa915825",
 "en/m/ctl-allocation.html":
 "4529cce6fb",
 "en/m/ctl-guidance.html":
@@ -5021,7 +5021,7 @@ const TREES = {
 "en/m/des-sizing.html":
 "70fa8e6588",
 "en/m/des-thrust-stand.html":
-"1015c3d47a",
+"896b5e0740",
 "en/m/diag-logs.html":
 "53e3fed407",
 "en/m/diag-troubleshooting.html":
@@ -5031,7 +5031,7 @@ const TREES = {
 "en/m/el-bench-power.html":
 "298f1eaff9",
 "en/m/el-dronecan.html":
-"a220ceacfb",
+"ca4eb94921",
 "en/m/el-emi.html":
 "49eef86a70",
 "en/m/el-kicad.html":
@@ -5443,7 +5443,7 @@ const TREES = {
 "en/quiz/bf-rpm-filter.json":
 "940f69ecc3",
 "en/quiz/bf-servos-pwm.json":
-"ccfc7a38fe",
+"ce2eb30949",
 "en/quiz/bf-setup-scratch.json":
 "93cb795cd1",
 "en/quiz/bf-tuning-method.json":
@@ -5489,7 +5489,7 @@ const TREES = {
 "en/quiz/el-bench-power.json":
 "393a0d1230",
 "en/quiz/el-dronecan.json":
-"9c27f42caf",
+"2d8e21c444",
 "en/quiz/el-emi.json":
 "9e9e8d47ab",
 "en/quiz/el-kicad.json":
