@@ -1,0 +1,961 @@
+date,sha,kind,section,subject,modules_touched,modules_added,content_lines_added,content_lines_removed,fc_errors,fc_imprecise,fc_nits,modules
+2026-12-24T21:25:28+02:00,e9ff3f1a,deepen,betaflight,Merge pull request #209 from irreligious86/audit/autonomy-1,31,0,407,268,0,0,0,ap-heavy ap-missions ap-quadplane ap-tuning ap-vtol-modes bf-blackbox bf-cli bf-cli-automation bf-features-tour bf-intro bf-motor-balance bf-pid bf-pid-reg-in-bf bf-rpm-filter bf-tuning-method comp-jetson-nano comp-raspberry ctl-signals data-python nav-resilience px4-camera-gimbal px4-companion-jetson px4-console-params px4-logs px4-ros2 ros2-ardupilot ros2-basics ros2-nav ros2-px4 tools-overview tx-lua-firmware
+2026-12-24T21:04:40+02:00,b53300a9,deepen,companion,Merge pull request #215 from irreligious86/audit/perception-1,9,0,369,55,0,0,0,el-redundancy eng-systems nav-vtrn ops-maintenance per-cv per-depth-avoid per-landing per-mapping per-tracking
+2026-12-24T20:46:26+02:00,50124d63,infra,,Merge pull request #51 from irreligious86/a209-i18n-source-note,0,0,0,0,0,0,0,
+2026-12-24T20:34:55+02:00,dff8ecd2,fix,px4,Merge pull request #211 from irreligious86/claude/project-thread-wa9g5v,3,0,36,35,0,0,0,px4-control px4-rc-tuning px4-setup-vtol
+2026-12-24T19:02:29+02:00,5c328de9,fix,companion,Merge pull request #214 from irreligious86/claude/project-thread-08dgea,3,0,22,16,0,0,0,comp-field-updates comp-own-distro comp-resilient-linux
+2026-12-24T18:53:17+02:00,b8032ac3,fix,electronics,Merge pull request #213 from irreligious86/claude/project-thread-icmkwt,2,0,22,21,0,0,0,des-thrust-stand el-dronecan
+2026-12-24T18:42:31+02:00,5b4850c9,fix,betaflight,Merge pull request #208 from irreligious86/claude/project-thread-67syau,3,0,22,13,0,0,0,bf-filters bf-motor-balance bf-servos-pwm
+2026-12-24T18:32:02+02:00,b0ce14e3,fix,betaflight,Merge pull request #212 from irreligious86/claude/project-thread-ppv1js,3,0,31,25,0,0,0,ap-setup-scratch bf-rates-rc px4-setup-scratch
+2026-12-24T18:21:36+02:00,e9fa0639,infra,,Merge pull request #210 from irreligious86/claude/project-thread-08dgea,0,0,0,0,0,0,0,
+2026-12-24T18:09:46+02:00,8992084a,fix,betaflight,Merge pull request #175 from irreligious86/claude/project-thread-icmkwt,2,0,7,7,0,0,0,bf-rpm-filter tools-overview
+2026-12-24T17:49:44+02:00,ed8ff1d8,deepen,ardupilot,Merge pull request #207 from irreligious86/claude/project-thread-wa9g5v,1,0,57,32,0,0,0,ap-sitl
+2026-12-24T17:39:34+02:00,cca9809e,deepen,betaflight,Merge pull request #206 from irreligious86/claude/project-thread-wa9g5v,6,0,499,203,0,0,0,bf-blackbox bf-cli-automation bf-pid est-kalman px4-ros2 tools-overview
+2026-12-24T16:30:17+02:00,5f7494dd,deepen,betaflight,Merge pull request #205 from irreligious86/claude/project-thread-ppv1js,2,0,40,2,0,0,0,bf-cli bf-rates-rc
+2026-12-24T16:20:41+02:00,9f56a950,infra,,Merge pull request #204 from irreligious86/claude/project-thread-08dgea,0,0,0,0,0,0,0,
+2026-12-24T16:12:07+02:00,e55d9722,deepen,px4,Merge pull request #203 from irreligious86/claude/project-thread-ppv1js,3,0,52,3,0,0,0,comp-raspberry px4-setup-scratch px4-setup-vtol
+2026-12-24T16:02:58+02:00,e59ce318,deepen,ardupilot,Merge pull request #201 from irreligious86/claude/project-thread-ppv1js,2,0,40,2,0,0,0,ap-setup-scratch ap-sitl
+2026-12-24T15:53:49+02:00,e4d4c836,fix,tools,Merge pull request #202 from irreligious86/claude/project-thread-08dgea,2,0,4,4,0,0,0,ap-missions data-python
+2026-12-24T15:46:00+02:00,b119f126,deepen,betaflight,Merge pull request #200 from irreligious86/claude/project-thread-08dgea,5,0,351,146,0,0,0,bf-cli bf-motor-balance bf-rates-rc bf-tuning-method data-python
+2026-12-24T15:37:25+02:00,a131b652,fix,ardupilot,Merge pull request #199 from irreligious86/claude/project-thread-ppv1js,5,0,32,5,0,0,0,ap-ekf ap-logs ap-vtol-anatomy bf-pid-reg-in-bf bf-rpm-filter
+2026-12-24T15:27:56+02:00,1744a8fa,deepen,ardupilot,Merge pull request #198 from irreligious86/claude/project-thread-08dgea,9,0,105,19,0,0,0,ap-missions ap-plane-tuning ap-sensors ap-setup-scratch ap-tuning ap-vtol-anatomy bf-adjustments bf-ports bf-servos-pwm
+2026-12-24T15:18:43+02:00,78c98d4b,fix,foundation,Merge pull request #197 from irreligious86/claude/project-thread-ppv1js,5,0,16,5,0,0,0,aero-stability diag-logs el-bench-power eng-method-101 eng-systems
+2026-12-24T15:08:00+02:00,e1118146,fix,companion,Merge pull request #196 from irreligious86/claude/project-thread-08dgea,3,0,13,7,0,0,0,ap-sitl mav-sdk px4-ros2
+2026-12-24T14:59:21+02:00,28736602,fix,companion,Merge pull request #195 from irreligious86/claude/project-thread-ppv1js,3,0,21,4,0,0,0,comp-own-distro f-remote-id-security ros2-basics
+2026-12-24T14:47:35+02:00,aabc64b8,fix,ardupilot,Merge pull request #194 from irreligious86/claude/project-thread-08dgea,10,0,21,19,0,0,0,ap-ahrs-choice ap-companion ap-lua ap-vtol-modes eng-ci-configs nav-indoor nav-vtrn per-visual-nav ros2-nav tools-gazebo
+2026-12-24T14:37:12+02:00,2ad35e0f,fix,companion,Merge pull request #193 from irreligious86/claude/project-thread-ppv1js,2,0,26,2,0,0,0,bf-setup-scratch comp-field-updates
+2026-12-24T14:27:43+02:00,09640565,fix,companion,Merge pull request #192 from irreligious86/claude/project-thread-08dgea,2,0,16,2,0,0,0,ap-companion comp-resilient-linux
+2026-12-24T14:07:54+02:00,ee73502d,fix,foundation,Merge pull request #191 from irreligious86/claude/project-thread-ppv1js,4,0,14,7,0,0,0,bf-intro f-micro-whoop link-telemetry-radios ops-pilot-training
+2026-12-24T13:51:56+02:00,f45510bd,fix,foundation,Merge pull request #190 from irreligious86/claude/project-thread-08dgea,3,0,21,3,0,0,0,bf-arming-safety f-safety tx-lua-firmware
+2026-12-24T13:40:54+02:00,e0077224,fix,link,Merge pull request #189 from irreligious86/claude/project-thread-ppv1js,6,0,14,6,0,0,0,eng-career eng-docs link-edgetx link-protocols link-vtx ops-applications
+2026-12-24T13:31:10+02:00,de5a3290,fix,betaflight,Merge pull request #188 from irreligious86/claude/project-thread-08dgea,6,0,26,6,0,0,0,ap-heavy bf-failsafe bf-filters nav-terrain px4-rc-tuning px4-safety-return
+2026-12-24T13:22:22+02:00,9a95b7d5,fix,companion,Merge pull request #170 from irreligious86/claude/project-thread-ppv1js,6,0,14,6,0,0,0,comp-intro mav-multi-vehicle mav-routing px4-architecture px4-intro ros2-basics
+2026-12-24T12:58:24+02:00,82f9c65f,deepen,inav,Merge pull request #187 from irreligious86/claude/project-thread-08dgea,4,0,73,15,0,0,0,eng-ci-configs inav-mixer-vtol inav-setup-scratch inav-setup-wing
+2026-12-24T12:49:16+02:00,a12b9def,fix,ardupilot,Merge pull request #186 from irreligious86/claude/project-thread-08dgea,4,0,26,4,0,0,0,ap-aux-tune ap-osd-video ap-outputs ap-setup-plane
+2026-12-24T12:35:42+02:00,5e08e966,fix,px4,Merge pull request #169 from irreligious86/claude/project-thread-08dgea,6,0,28,6,0,0,0,ap-notify ap-payload ap-sensors px4-camera-gimbal px4-hardware-peripherals px4-outputs-servos
+2026-12-23T22:48:10+02:00,ca41dbe0,i18n,,Merge pull request #184 from irreligious86/claude/diagram-zoom-fit,0,0,0,0,0,0,0,
+2026-12-23T22:37:55+02:00,cfcd79be,i18n,,Merge pull request #183 from irreligious86/claude/course-3d-upgrade,0,0,0,0,0,0,0,
+2026-12-23T22:25:05+02:00,119119ce,i18n,,Merge pull request #182 from irreligious86/claude/diagram-zoom,0,0,0,0,0,0,0,
+2026-12-23T22:14:14+02:00,f783a334,i18n,,Merge pull request #181 from irreligious86/claude/width-home,0,0,0,0,0,0,0,
+2026-12-23T22:04:51+02:00,a3367d65,i18n,,Merge pull request #180 from irreligious86/claude/fw-apply-button,0,0,0,0,0,0,0,
+2026-12-23T21:54:01+02:00,91e65968,i18n,,Merge pull request #179 from irreligious86/claude/about-structure,0,0,0,0,0,0,0,
+2026-12-23T21:42:55+02:00,0e15d77b,i18n,,Merge pull request #178 from irreligious86/claude/about-structure,0,0,0,0,0,0,0,
+2026-12-23T21:20:09+02:00,ae9503b1,i18n,,Merge pull request #177 from irreligious86/claude/fw-foreign-grey,0,0,0,0,0,0,0,
+2026-12-23T21:10:48+02:00,1d8341ec,i18n,,Merge pull request #176 from irreligious86/claude/fw-choice,0,0,0,0,0,0,0,
+2026-12-23T20:53:00+02:00,16b2ffec,i18n,,Merge pull request #174 from irreligious86/claude/nav-fails-search,0,0,0,0,0,0,0,
+2026-12-23T20:46:47+02:00,0083b2aa,deepen,betaflight,Merge pull request #168 from irreligious86/claude/project-thread-67syau,11,0,83,36,0,0,0,ap-notify ap-osd-video ap-outputs ap-setup-plane bf-arming-safety bf-hd-osd-video bf-intro bf-led-buzzer bf-motor-balance bf-servos-pwm bf-tuning-method
+2026-12-23T20:37:22+02:00,f060d5af,fix,tools,Merge pull request #162 from irreligious86/claude/project-thread-icmkwt,3,0,6,3,0,0,0,ctl-guidance ctl-signals ctl-sysid
+2026-12-23T20:24:18+02:00,6ab9b37e,infra,,Merge pull request #173 from irreligious86/claude/glossary-even-cards,0,0,0,0,0,0,0,
+2026-12-23T20:11:38+02:00,0a3ec62d,i18n,,Merge pull request #172 from irreligious86/claude/soft-theme-paddings,0,0,0,0,0,0,0,
+2026-12-23T15:37:50+02:00,ed38d123,fix,companion,Merge pull request #151 from irreligious86/claude/explain-eng-ci-configs,1,0,38,28,0,0,0,eng-ci-configs
+2026-12-23T15:27:20+02:00,5e5ff803,deepen,estimation,Merge pull request #167 from irreligious86/claude/project-thread-ppv1js,27,0,459,98,0,0,0,ctl-sysid ctl-theory data-python est-alt-sources est-attitude est-gnss est-kalman est-sensors link-edgetx link-elrs link-elrs-start link-protocols link-vtx math-linalg-rot math-prob-est nav-indoor nav-resilience nav-rtk ros2-app-arch ros2-ardupilot ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview tx-lua-firmware tx-lua-widgets
+2026-12-23T15:15:35+02:00,de9d2216,fix,inav,Merge pull request #152 from irreligious86/claude/explain-inav-setup-scratch,1,0,13,1,0,0,0,inav-setup-scratch
+2026-12-23T15:04:42+02:00,57e24943,deepen,betaflight,Merge pull request #166 from irreligious86/claude/project-thread-67syau,21,0,354,68,0,0,0,bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-intro bf-led-buzzer bf-modes-osd bf-motor-balance bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch
+2026-12-23T14:55:32+02:00,bc0ee821,fix,inav,Merge pull request #154 from irreligious86/claude/explain-inav-mixer-vtol,1,0,7,1,0,0,0,inav-mixer-vtol
+2026-12-23T14:44:23+02:00,45a0f835,deepen,companion,Merge pull request #165 from irreligious86/claude/project-thread-08dgea,46,0,806,155,0,0,0,comp-esp32 comp-field-updates comp-jetson-nano comp-mavlink comp-own-distro diag-troubleshooting emb-basics emb-protocols eng-career eng-docs eng-method-101 eng-systems f-components-choice f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc fw-reading mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-vtrn per-camera per-fpv-footage per-landing per-mapping per-visual-nav per-yolo px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-logs px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol
+2026-12-23T14:35:12+02:00,c698b557,fix,inav,Merge pull request #153 from irreligious86/claude/explain-inav-setup-wing,1,0,9,1,0,0,0,inav-setup-wing
+2026-12-23T13:10:44+02:00,de2551e6,deepen,electronics,Merge pull request #163 from irreligious86/claude/project-thread-ppv1js,17,0,281,57,0,0,0,aero-stability aero-wing des-sizing des-thrust-stand el-battery-packs el-bench-power el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring rf-antennas rf-link-budget rf-link-quality
+2026-12-23T13:01:57+02:00,a2a8ac5a,deepen,ardupilot,Merge pull request #164 from irreligious86/claude/project-thread-67syau,13,0,462,92,0,0,0,ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-notify ap-osd-video ap-outputs ap-payload
+2026-12-23T12:52:53+02:00,a28b921e,deepen,inav,Merge pull request #160 from irreligious86/claude/project-thread-08dgea,13,0,416,72,0,0,0,inav-adjustments inav-blackbox inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-osd-hd inav-sensors-extra inav-telemetry-gcs inav-wing
+2026-12-23T12:44:10+02:00,89fa78b7,deepen,ardupilot,Merge pull request #159 from irreligious86/claude/project-thread-67syau,12,0,285,57,0,0,0,ap-plane-tuning ap-quadplane ap-quick-calib ap-quick-prearm ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-sitl ap-tuning ap-vtol-anatomy ap-vtol-modes
+2026-12-23T12:35:04+02:00,5c564b32,deepen,foundation,Merge pull request #161 from irreligious86/claude/project-thread-ppv1js,11,0,204,44,0,0,0,f-physics f-power f-regulations f-remote-id-security f-safety f-starter-kit ops-applications ops-case-studies ops-field ops-pilot-training ops-weather
+2026-12-23T12:14:07+02:00,5b40c163,fix,ardupilot,Merge pull request #150 from irreligious86/claude/explain-ap-lua,1,0,7,1,0,0,0,ap-lua
+2026-12-23T12:04:44+02:00,d988c09f,fix,inav,Merge pull request #149 from irreligious86/claude/explain-inav-gps,1,0,3,1,0,0,0,inav-gps
+2026-12-23T11:55:21+02:00,efb37058,fix,inav,Merge pull request #148 from irreligious86/claude/explain-inav-blackbox,1,0,5,2,0,0,0,inav-blackbox
+2026-12-23T11:46:25+02:00,b3966495,fix,betaflight,Merge pull request #155 from irreligious86/feat/eng-ci-samples,1,0,16,16,0,0,0,bf-cli-automation
+2026-12-23T11:35:29+02:00,1e990d96,fix,electronics,Merge pull request #145 from irreligious86/claude/project-thread-61leod,1,0,3,1,0,0,0,el-power-design
+2026-12-23T11:26:27+02:00,a45124b7,fix,electronics,Merge pull request #147 from irreligious86/claude/explain-el-emi,1,0,3,1,0,0,0,el-emi
+2026-12-23T11:06:19+02:00,3c6fff3b,fix,electronics,Merge pull request #146 from irreligious86/claude/explain-el-measure,1,0,3,1,0,0,0,el-measure
+2026-12-23T10:37:31+02:00,e4e17959,fix,betaflight,Merge pull request #140 from irreligious86/feat/bf-servo-lab,1,0,33,21,0,0,0,bf-servos-pwm
+2026-12-23T10:24:36+02:00,a584974c,fix,betaflight,Merge pull request #138 from irreligious86/feat/bf-osd-lab,1,0,13,3,0,0,0,bf-modes-osd
+2026-12-23T10:15:10+02:00,a5b700b5,deepen,betaflight,Merge pull request #135 from irreligious86/feat/bf-adj-lab,1,0,51,28,0,0,0,bf-adjustments
+2026-12-23T10:05:03+02:00,55beb03d,i18n,,Merge pull request #132 from irreligious86/feat/lab-files-zip,0,0,0,0,0,0,0,
+2026-12-23T09:51:35+02:00,a2399595,i18n,,Merge pull request #144 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-23T09:41:26+02:00,7a0436c3,fix,inav,Merge pull request #143 from irreligious86/claude/project-thread-61leod,3,0,16,3,0,0,0,inav-geozones-landing inav-mc-tuning payload-gimbal
+2026-12-23T09:28:46+02:00,aa281564,deepen,betaflight,Merge pull request #142 from irreligious86/claude/project-thread-npe86j,1,0,41,36,0,0,0,bf-led-buzzer
+2026-12-23T09:18:34+02:00,d39bef60,infra,,Merge pull request #141 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-23T09:09:18+02:00,55a736df,fix,inav,Merge pull request #139 from irreligious86/claude/project-thread-61leod,3,0,19,3,0,0,0,inav-adjustments inav-ipf inav-led-pinio-beeper
+2026-12-23T09:00:53+02:00,088ac930,fix,betaflight,Merge pull request #136 from irreligious86/claude/project-thread-npe86j,1,0,30,9,0,0,0,bf-custom
+2026-12-23T08:49:19+02:00,874e1373,i18n,,Merge pull request #134 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-23T08:39:20+02:00,e099a1c2,fix,inav,Merge pull request #137 from irreligious86/claude/project-thread-61leod,3,0,17,3,0,0,0,inav-cli-backup inav-osd-hd inav-telemetry-gcs
+2026-12-23T08:28:55+02:00,19d0fdaf,fix,companion,Merge pull request #133 from irreligious86/claude/project-thread-61leod,3,0,9,3,0,0,0,el-peripherals emb-basics emb-protocols
+2026-12-23T08:15:04+02:00,5f03f096,fix,ardupilot,Merge pull request #131 from irreligious86/feat/vtol-lab,1,0,8,8,0,0,0,ap-vtol-modes
+2026-12-23T08:04:09+02:00,08bde6d9,fix,betaflight,Merge pull request #130 from irreligious86/audit/explain-19,1,0,3,1,0,0,0,bf-hd-osd-video
+2026-12-23T07:52:10+02:00,a2f3a0fa,fix,companion,Merge pull request #116 from irreligious86/audit/explain-6,2,0,9,3,0,0,0,mav-protocol mav-sdk
+2026-12-23T07:34:57+02:00,8fc0779c,fix,px4,Merge pull request #111 from irreligious86/audit/explain-3,3,0,31,3,0,0,0,des-thrust-stand px4-companion-jetson ros2-from-ros1
+2026-12-23T07:24:13+02:00,f3d90035,fix,companion,Merge pull request #129 from irreligious86/feat/echo-lua,1,0,4,2,0,0,0,comp-esp32
+2026-12-23T07:24:05+02:00,c6a1740b,fix,,Merge pull request #115 from irreligious86/fix/fake-vehicle-seq,0,0,0,0,0,0,0,
+2026-12-23T07:01:29+02:00,ba5cc15b,fix,companion,Merge pull request #128 from irreligious86/audit/explain-18,3,0,31,3,0,0,0,inav-missions mav-services ops-maintenance
+2026-12-23T06:44:09+02:00,a5732105,fix,math,Merge pull request #127 from irreligious86/audit/explain-17,3,0,9,3,0,0,0,math-linalg-rot math-ode-dyn math-prob-est
+2026-12-23T06:29:06+02:00,dca76b69,fix,tools,Merge pull request #126 from irreligious86/audit/explain-16,3,0,11,3,0,0,0,ap-missions px4-logs tools-gazebo
+2026-12-23T06:05:25+02:00,7f3f2de5,fix,companion,Merge pull request #125 from irreligious86/audit/explain-15,3,0,9,3,0,0,0,per-cv per-edge-ml per-landing
+2026-12-23T05:43:32+02:00,d40001ac,fix,companion,Merge pull request #124 from irreligious86/audit/explain-14,3,0,9,3,0,0,0,ops-weather per-geometry per-tracking
+2026-12-23T05:27:59+02:00,72ff92ad,fix,ardupilot,Merge pull request #123 from irreligious86/audit/explain-13,3,0,8,4,0,0,0,ap-ahrs-choice ap-vtol-modes bf-features-tour
+2026-12-23T05:03:00+02:00,e607f0ab,fix,companion,Merge pull request #122 from irreligious86/audit/explain-12,3,0,10,4,0,0,0,ap-ahrs-choice per-vision-pipeline tools-overview
+2026-12-23T04:48:27+02:00,fb87fd32,fix,companion,Merge pull request #121 from irreligious86/audit/explain-11,3,0,22,4,0,0,0,nav-vtrn per-vision-pipeline per-visual-nav
+2026-12-23T03:55:53+02:00,8e1f934e,fix,estimation,Merge pull request #120 from irreligious86/audit/explain-10,3,0,27,4,0,0,0,nav-indoor nav-rtk ros2-nav
+2026-12-23T03:41:08+02:00,d1a6cc87,fix,companion,Merge pull request #119 from irreligious86/audit/explain-9,2,0,23,2,0,0,0,comp-esp32 nav-rtk
+2026-12-23T03:19:40+02:00,fc362dd1,fix,companion,Merge pull request #118 from irreligious86/audit/explain-8,2,0,10,4,0,0,0,mav-component px4-ros2
+2026-12-23T03:11:02+02:00,25e94231,fix,ros2,Merge pull request #117 from irreligious86/audit/explain-7,2,0,12,2,0,0,0,ros2-ardupilot ros2-px4
+2026-12-23T02:43:31+02:00,885e1dd6,fix,companion,Merge pull request #114 from irreligious86/audit/explain-venv,4,0,11,11,0,0,0,bf-gps-setup comp-mavlink ctl-allocation est-gnss
+2026-12-23T02:34:24+02:00,e31a19eb,fix,estimation,Merge pull request #113 from irreligious86/audit/explain-5,3,0,17,3,0,0,0,bf-cli-automation est-kalman ros2-app-arch
+2026-12-23T02:24:31+02:00,7775b090,fix,companion,Merge pull request #112 from irreligious86/audit/explain-4,3,0,27,3,0,0,0,comp-jetson-nano per-camera per-yolo
+2026-12-23T02:13:11+02:00,a1f5cbed,fix,betaflight,Merge pull request #109 from irreligious86/audit/explain-1,3,0,35,5,0,0,0,bf-tuning-method ctl-allocation data-python
+2026-12-23T01:46:37+02:00,701e4b45,fix,companion,Merge pull request #110 from irreligious86/audit/explain-2,3,0,28,3,0,0,0,bf-gps-setup comp-mavlink est-gnss
+2026-12-23T01:16:46+02:00,d99fe73a,i18n,,Merge pull request #108 from irreligious86/ui/code-folded,0,0,0,0,0,0,0,
+2026-12-23T00:52:58+02:00,5da72b4e,i18n,,Merge pull request #107 from irreligious86/i18n/default-en,0,0,0,0,0,0,0,
+2026-12-23T00:04:01+02:00,d518893f,fix,,Merge pull request #106 from irreligious86/fix/small-batch,0,0,0,0,0,0,0,
+2026-12-22T23:34:03+02:00,175f0581,infra,,Merge pull request #103 from irreligious86/ui/tabbar,0,0,0,0,0,0,0,
+2026-12-22T23:25:26+02:00,099a6f4f,infra,,Merge pull request #104 from irreligious86/ui/lab-collapsed,0,0,0,0,0,0,0,
+2026-12-22T23:08:38+02:00,6f3e92dd,fix,,Merge pull request #105 from irreligious86/fix/header-scroll,0,0,0,0,0,0,0,
+2026-12-22T22:52:07+02:00,17c66dc6,infra,,Merge pull request #102 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-22T22:35:18+02:00,68511a07,i18n,,Merge pull request #101 from irreligious86/ui/no-readiness,0,0,0,0,0,0,0,
+2026-12-22T22:19:38+02:00,919353c7,i18n,,Merge pull request #100 from irreligious86/ui/compact-nav,0,0,0,0,0,0,0,
+2026-12-22T22:07:16+02:00,e62b8e3c,infra,,Merge pull request #97 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-22T21:58:10+02:00,89d91373,infra,,Merge pull request #99 from irreligious86/ui/depth,0,0,0,0,0,0,0,
+2026-12-22T21:53:08+02:00,77d2b97e,i18n,,Merge pull request #98 from irreligious86/theme/soft-in-themes,0,0,0,0,0,0,0,
+2026-12-22T21:33:02+02:00,ed12c9fe,infra,,Merge pull request #95 from irreligious86/feat/settings-sync,0,0,0,0,0,0,0,
+2026-12-22T21:32:27+02:00,1b05cbc3,i18n,,Merge pull request #94 from irreligious86/feat/lesson-refs,0,0,0,0,0,0,0,
+2026-12-22T21:18:28+02:00,2e3c4c02,i18n,,Merge pull request #96 from irreligious86/claude/project-thread-kjjnv4,0,0,0,0,0,0,0,
+2026-12-22T21:08:24+02:00,f61a5054,i18n,,Merge pull request #93 from irreligious86/skin/soft,0,0,0,0,0,0,0,
+2026-12-22T20:53:28+02:00,ab6401ab,i18n,,Merge pull request #92 from irreligious86/fix/lesson-bar-icons,0,0,0,0,0,0,0,
+2026-12-22T19:47:03+02:00,3179a705,i18n,,Merge pull request #90 from irreligious86/redesign/sci-fi-hud,0,0,0,0,0,0,0,
+2026-12-22T19:31:38+02:00,7f600b6a,fix,electronics,Merge pull request #89 from irreligious86/claude/project-thread-a8t16d,2,0,14,2,0,0,0,el-dronecan link-telemetry-radios
+2026-12-22T19:03:36+02:00,efa2f9aa,deepen,companion,Merge pull request #88 from irreligious86/feat/firmware-filter-layer2,8,0,64,8,0,0,0,est-alt-sources nav-indoor nav-rtk payload-gimbal per-depth-avoid per-landing ros2-nav tx-lua-firmware
+2026-12-22T18:38:27+02:00,f147bac4,i18n,,Merge pull request #87 from irreligious86/feat/firmware-path-filter,0,0,0,0,0,0,0,
+2026-12-22T16:08:14+02:00,6e7d4eb0,infra,,Merge pull request #86 from irreligious86/docs/plan-2026-12-22,0,0,0,0,0,0,0,
+2026-12-22T15:48:48+02:00,d9fcbbd4,i18n,,Merge pull request #85 from irreligious86/redesign/ui-identity,0,0,0,0,0,0,0,
+2026-12-22T15:14:40+02:00,b67b1f11,i18n,,Merge pull request #84 from irreligious86/audit/batch-2026-12-22g,0,0,0,0,0,0,0,
+2026-12-22T13:47:06+02:00,6948d80b,fix,,Merge pull request #83 from irreligious86/audit/batch-2026-12-22e,0,0,0,0,0,0,0,
+2026-12-22T13:30:06+02:00,01c17e70,fix,,Merge pull request #82 from irreligious86/audit/batch-2026-12-22d,0,0,0,0,0,0,0,
+2026-12-22T13:16:30+02:00,afa1068d,fix,,Merge pull request #81 from irreligious86/audit/batch-2026-12-22c,0,0,0,0,0,0,0,
+2026-12-22T11:12:12+02:00,cb3ba5bf,fix,,Merge pull request #80 from irreligious86/audit/batch-2026-12-22b,0,0,0,0,0,0,0,
+2026-12-22T10:56:44+02:00,6b2cd49c,fix,betaflight,Merge pull request #79 from irreligious86/audit/a232-site-radius,3,0,9,9,0,0,0,bf-arming-safety bf-features-tour bf-setup-scratch
+2026-12-22T08:44:15+02:00,d040d017,fix,link,Merge pull request #78 from irreligious86/audit/batch-2026-12-22,1,0,3,3,0,0,0,link-elrs-start
+2026-12-22T08:09:58+02:00,14c9f0bb,fix,estimation,Merge pull request #77 from irreligious86/audit/est-sensors,1,0,2,2,0,0,0,est-sensors
+2026-12-22T07:21:15+02:00,f92643f9,fix,foundation,Merge pull request #76 from irreligious86/audit/diag-logs,1,0,6,4,0,0,0,diag-logs
+2026-12-22T07:13:17+02:00,7a13913d,fix,,Merge pull request #75 from irreligious86/audit/rf-link-budget,0,0,0,0,0,0,0,
+2026-12-21T23:51:28+02:00,a0b284a3,fix,,Merge pull request #74 from irreligious86/audit/f-micro-whoop,0,0,0,0,0,0,0,
+2026-12-21T23:43:28+02:00,8e412b5c,fix,,Merge pull request #73 from irreligious86/audit/f-starter-kit,0,0,0,0,0,0,0,
+2026-12-21T22:29:12+02:00,e8b25a61,fix,electronics,Merge pull request #72 from irreligious86/audit/rf-antennas,1,0,2,2,0,0,0,rf-antennas
+2026-12-21T22:20:33+02:00,55a66837,fix,,Merge pull request #71 from irreligious86/audit/el-redundancy,0,0,0,0,0,0,0,
+2026-12-21T22:12:42+02:00,c6341ff4,fix,,Merge pull request #69 from irreligious86/audit/el-measure,0,0,0,0,0,0,0,
+2026-12-21T22:04:32+02:00,fd6d0490,fix,electronics,Merge pull request #70 from irreligious86/audit/el-emi,1,0,4,4,0,0,0,el-emi
+2026-12-21T21:34:58+02:00,236fc6b0,fix,electronics,Merge pull request #68 from irreligious86/audit/el-wiring,1,0,2,2,0,0,0,el-wiring
+2026-12-21T21:27:38+02:00,759d4761,fix,foundation,Merge pull request #67 from irreligious86/claude/project-thread-9soi0p,2,0,15,3,0,0,0,f-power ops-weather
+2026-12-21T20:20:28+02:00,ff9c1db1,fix,electronics,Merge pull request #66 from irreligious86/audit/el-bench-power,1,0,1,1,0,0,0,el-bench-power
+2026-12-21T19:42:14+02:00,a056eff2,fix,betaflight,Merge pull request #65 from irreligious86/audit/bf-arming-safety,1,0,3,3,0,0,0,bf-arming-safety
+2026-12-21T19:34:34+02:00,3456b4ce,fix,,Merge pull request #64 from irreligious86/audit/px4-safety-return,0,0,0,0,0,0,0,
+2026-12-21T15:01:47+02:00,1bea2103,fix,,Merge pull request #63 from irreligious86/audit/ap-safety-fs,0,0,0,0,0,0,0,
+2026-12-21T14:53:34+02:00,291de1f0,fix,betaflight,Merge pull request #62 from irreligious86/audit/bf-failsafe,1,0,1,2,0,0,0,bf-failsafe
+2026-12-21T11:56:20+02:00,0a87f26f,fix,electronics,Merge pull request #60 from irreligious86/audit/el-battery-packs,1,0,7,6,0,0,0,el-battery-packs
+2026-12-21T11:45:25+02:00,3327ad3a,fix,electronics,Merge pull request #61 from irreligious86/audit/el-power-design,1,0,6,6,0,0,0,el-power-design
+2026-12-20T21:50:38+02:00,fa75378a,new,companion,Merge pull request #59 from irreligious86/claude/project-thread-ayrspj-own-distro,2,1,199,2,0,0,0,comp-field-updates comp-own-distro
+2026-12-20T21:50:05+02:00,4da717e3,new,companion,Merge pull request #58 from irreligious86/claude/project-thread-ayrspj,2,1,214,2,0,0,0,comp-field-updates comp-resilient-linux
+2026-12-20T21:02:17+02:00,46eadbc0,new,companion,Merge pull request #57 from irreligious86/claude/project-thread-ayrspj,1,1,246,0,0,0,0,comp-resilient-linux
+2026-12-20T20:10:16+02:00,973e30f8,infra,,Merge pull request #56 from irreligious86/claude/project-thread-ayrspj,0,0,0,0,0,0,0,
+2026-12-19T01:37:14+02:00,d12fbe97,fix,electronics,Merge pull request #55 from irreligious86/claude/project-thread-au6w2s,1,0,3,3,0,0,0,el-emi
+2026-12-18T19:05:55+02:00,931e416d,fix,betaflight,Merge pull request #54 from irreligious86/claude/project-thread-au6w2s,2,0,6,5,0,0,0,bf-setup-scratch el-power-design
+2026-12-17T23:57:32Z,5e80013b,infra,,Plan: record the 17 Dec merge run (24 PRs on main),0,0,0,0,0,0,0,
+2026-12-18T01:48:49+02:00,ca3d8a0d,deepen,companion,Merge pull request #44 from irreligious86/schematics-s3,2,0,41,5,0,0,0,el-kicad eng-docs
+2026-12-18T01:34:51+02:00,859c3af4,new,electronics,Merge pull request #53 from irreligious86/link-rf-quality,1,1,260,0,0,0,0,rf-link-quality
+2026-12-18T01:28:03+02:00,b2094530,infra,,Merge pull request #45 from irreligious86/stubs-cleanup,0,0,0,0,0,0,0,
+2026-12-18T01:18:51+02:00,d7725729,fix,betaflight,Merge pull request #50 from irreligious86/a214-bf-gps-wait,1,0,2,2,0,0,0,bf-gps-setup
+2026-12-18T01:10:16+02:00,7422038e,new,link,Merge pull request #49 from irreligious86/tx-lua-firmware,3,1,463,3,0,0,0,link-edgetx tx-lua-firmware tx-lua-widgets
+2026-12-18T00:56:30+02:00,dc964ede,new,link,Merge pull request #48 from irreligious86/elrs-start,1,1,252,0,0,0,0,link-elrs-start
+2026-12-18T00:42:07+02:00,a42cdb8a,new,companion,Merge pull request #47 from irreligious86/yolo-intro,1,1,275,0,0,0,0,per-yolo
+2026-12-18T00:29:18+02:00,192c3309,fix,foundation,Merge pull request #40 from irreligious86/slot26-dead-links,13,0,30,30,0,0,0,bf-intro bf-setup-scratch comp-intro des-sizing el-power-design eng-systems est-gnss f-mechanics f-power f-regulations link-vtx ops-weather per-camera
+2026-12-18T00:14:23+02:00,180193ff,infra,,Merge pull request #43 from irreligious86/proposal-interactivity,0,0,0,0,0,0,0,
+2026-12-18T00:00:42+02:00,bc3246a0,deepen,estimation,Merge pull request #42 from irreligious86/nav-accuracy-78-81,4,0,346,33,0,0,0,ap-ekf est-gnss nav-resilience nav-rtk
+2026-12-17T23:52:02+02:00,c4d66754,i18n,,Merge pull request #41 from irreligious86/px4-logs-task-bank,0,0,0,0,0,0,0,
+2026-12-17T23:38:31+02:00,b407ddfe,deepen,foundation,Merge pull request #35 from irreligious86/slot-73-74-sitl-bench,2,0,52,11,0,0,0,ap-sitl diag-troubleshooting
+2026-12-17T23:27:19+02:00,134643f0,i18n,,Merge pull request #52 from irreligious86/online-tools-mobile-fix,0,0,0,0,0,0,0,
+2026-12-17T23:10:48+02:00,40ee01e0,infra,,Merge pull request #34 from irreligious86/docs-structure-95,0,0,0,0,0,0,0,
+2026-12-17T23:03:18+02:00,0d54b158,fix,,Merge pull request #33 from irreligious86/el-audit-66,0,0,0,0,0,0,0,
+2026-12-17T22:49:36+02:00,2ce508a2,fix,foundation,Merge pull request #38 from irreligious86/diag-logs-abort-rule,1,0,2,2,0,0,0,diag-logs
+2026-12-17T22:41:28+02:00,0d2aa44f,new,electronics,Merge pull request #37 from irreligious86/el-bench-power-68-69-72,3,1,494,7,0,0,0,el-bench-power el-measure el-power-design
+2026-12-17T22:28:35+02:00,a62a9e87,fix,px4,Merge pull request #36 from irreligious86/audit-sample-20,16,0,100,98,0,0,0,ap-notify ap-plane-tuning ap-setup-plane bf-hd-osd-video bf-ports ctl-theory data-python emb-protocols inav-mixer-vtol ops-pilot-training px4-architecture px4-hardware-peripherals px4-intro px4-outputs-servos ros2-app-arch ros2-from-ros1
+2026-12-17T22:14:39+02:00,d8e3d382,i18n,,Merge pull request #46 from irreligious86/online-tools-bonus,0,0,0,0,0,0,0,
+2026-12-17T21:01:16+02:00,541febcb,infra,,Merge pull request #30 from irreligious86/platform-earned-badges,0,0,0,0,0,0,0,
+2026-12-17T20:46:55+02:00,0f2507ed,i18n,,Merge pull request #28 from irreligious86/platform-progress-backup,0,0,0,0,0,0,0,
+2026-12-17T20:35:25+02:00,1e5fa752,i18n,,Merge pull request #27 from irreligious86/platform-topic-navigation,0,0,0,0,0,0,0,
+2026-12-17T20:21:54+02:00,9b5c0e13,i18n,,Merge pull request #26 from irreligious86/platform-guest-issue-link,0,0,0,0,0,0,0,
+2026-12-17T20:07:33+02:00,fd8664e9,i18n,,Merge pull request #25 from irreligious86/platform-firmware-badges,0,0,0,0,0,0,0,
+2026-12-17T17:33:11Z,8525662e,fix,,"Plan: row 5 is on audit-sample-20, row 6 waits for row 1 (same el-* lessons)",0,0,0,0,0,0,0,
+2026-12-17T17:32:05Z,435b978c,infra,,"Plan: D3c on main (#29, #31, #32 merged); rows 1-4 and 1a to their threads; slot 70 gets the figures to verify",0,0,0,0,0,0,0,
+2026-12-17T19:24:14+02:00,eea9e562,i18n,,Merge pull request #32 from irreligious86/english-bank-hashes,0,0,0,0,0,0,0,
+2026-12-17T19:05:58+02:00,b44f334c,deepen,companion,Merge pull request #31 from irreligious86/english-source-hashes,183,0,366,0,0,0,0,aero-stability aero-wing ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-notify ap-osd-video ap-outputs ap-payload ap-plane-tuning ap-quadplane ap-quick-calib ap-quick-firmware ap-quick-prearm ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-sitl ap-tuning ap-vtol-anatomy ap-vtol-modes bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-modes-osd bf-motor-balance bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch bf-tuning-method comp-esp32 comp-intro comp-jetson-nano comp-mavlink comp-raspberry ctl-allocation ctl-guidance ctl-signals ctl-sysid ctl-theory data-python des-sizing des-thrust-stand diag-logs diag-troubleshooting el-battery-packs el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring emb-basics emb-protocols eng-career eng-ci-configs eng-docs eng-method-101 eng-systems est-alt-sources est-attitude est-gnss est-kalman est-sensors f-aero-props f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc f-physics f-power f-regulations f-remote-id-security f-safety f-starter-kit fw-reading inav-adjustments inav-blackbox inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-missions inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing inav-telemetry-gcs inav-wing link-digital-video link-edgetx link-elrs link-protocols link-telemetry-radios link-vtx math-linalg-rot math-ode-dyn math-prob-est mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-indoor nav-resilience nav-rtk nav-terrain nav-vtrn ops-applications ops-case-studies ops-field ops-maintenance ops-pilot-training ops-weather payload-gimbal per-camera per-cv per-depth-avoid per-edge-ml per-fpv-footage per-geometry per-landing per-mapping per-tracking per-vision-pipeline per-visual-nav px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-intro px4-logs px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol rf-antennas rf-link-budget ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview tx-lua-widgets
+2026-12-17T18:09:09+02:00,830753fb,fix,inav,Merge pull request #29 from irreligious86/fix-inav-rth-abort,1,0,1,1,0,0,0,inav-blackbox
+2026-12-17T15:53:02Z,80b688c2,fix,,"Audit: cold-reader task sample (stage 3), findings A-170…A-176",0,0,0,0,0,0,0,
+2026-12-17T15:43:24Z,80a31104,infra,,Plan: queue checked against open PRs; cadence 18–24 Dec per Alex's 17 Dec message,0,0,0,0,0,0,0,
+2026-12-17T15:07:51Z,1a7e218a,fix,,"Plan: economy cadence for 18–24 Dec (two steps a day, audit every other night)",0,0,0,0,0,0,0,
+2026-12-16T14:23:57+02:00,853e0a72,infra,,Merge pull request #24 from irreligious86/plans-stage0,0,0,0,0,0,0,0,
+2026-12-16T14:17:20+02:00,5bd65111,fix,foundation,Merge pull request #23 from irreligious86/lab-safety-new-lessons,2,0,2,2,0,0,0,diag-logs inav-blackbox
+2026-12-16T14:10:48+02:00,7c284e5a,fix,,Merge pull request #22 from irreligious86/fix-i18n-extract,0,0,0,0,0,0,0,
+2026-12-16T12:09:18+02:00,79810d6b,fix,,Merge pull request #21 from irreligious86/audit-completion-plan,0,0,0,0,0,0,0,
+2026-12-16T12:02:10+02:00,5de72dfb,infra,,Merge pull request #18 from irreligious86/lang-rule-en-primary,0,0,0,0,0,0,0,
+2026-12-16T11:55:40+02:00,2853e154,new,ardupilot,Merge pull request #20 from irreligious86/ap-quick-prearm,2,1,137,1,0,0,0,ap-quick-calib ap-quick-prearm
+2026-12-16T11:49:13+02:00,eabf84d8,new,ardupilot,Merge pull request #19 from irreligious86/ap-quick-calib,2,1,151,1,0,0,0,ap-quick-calib ap-quick-firmware
+2026-12-16T11:43:04+02:00,1d5a1d93,new,ardupilot,Merge pull request #17 from irreligious86/ap-quick-firmware,1,1,141,0,0,0,0,ap-quick-firmware
+2026-12-16T08:40:41+02:00,acfd2fca,i18n,,Merge pull request #16 from irreligious86/log-quizzes,0,0,0,0,0,0,0,
+2026-12-16T08:40:31+02:00,a5f1c520,new,foundation,Merge pull request #15 from irreligious86/diag-logs,4,1,304,1,0,0,0,ap-logs bf-blackbox diag-logs diag-troubleshooting
+2026-12-16T08:40:22+02:00,9feb7503,new,inav,Merge pull request #14 from irreligious86/inav-blackbox,1,1,311,0,0,0,0,inav-blackbox
+2026-12-16T08:40:12+02:00,8dc6311f,new,px4,Merge pull request #13 from irreligious86/px4-logs,1,1,287,0,0,0,0,px4-logs
+2026-12-16T08:39:56+02:00,eb769c3e,deepen,electronics,Merge pull request #12 from irreligious86/el-protection,1,0,57,5,0,0,0,el-power-design
+2026-12-16T01:00:26+02:00,1f6fa12f,i18n,,Merge pull request #11 from irreligious86/eng-docs-quiz,0,0,0,0,0,0,0,
+2026-12-16T01:00:13+02:00,f7070eee,deepen,companion,Merge pull request #10 from irreligious86/eng-docs-part2,1,0,156,7,0,0,0,eng-docs
+2026-12-16T01:00:01+02:00,4efb8ffb,fix,ardupilot,Merge pull request #9 from irreligious86/xref-review-2,1,0,1,1,0,0,0,ap-safety-fs
+2026-12-16T00:59:48+02:00,ea24e9bc,fix,companion,Merge pull request #8 from irreligious86/xref-review-1,1,0,2,2,0,0,0,per-vision-pipeline
+2026-12-16T00:59:35+02:00,ff9f5f2e,i18n,,Merge pull request #7 from irreligious86/quiz-task-review-2,0,0,0,0,0,0,0,
+2026-12-16T00:59:14+02:00,687801f0,i18n,,Merge pull request #6 from irreligious86/quiz-task-review-1,0,0,0,0,0,0,0,
+2026-12-16T00:59:01+02:00,8a4d1392,infra,,Merge pull request #5 from irreligious86/tasks-uppercase-params,0,0,0,0,0,0,0,
+2026-12-16T00:58:49+02:00,a1a26e3b,infra,,Merge pull request #4 from irreligious86/i18n-search-tags,0,0,0,0,0,0,0,
+2026-12-16T00:58:37+02:00,668674a2,i18n,,Merge pull request #3 from irreligious86/uk-eng-docs,0,0,0,0,0,0,0,
+2026-12-16T00:58:26+02:00,864f7b95,i18n,,Merge pull request #2 from irreligious86/uk-setup-cards,0,0,0,0,0,0,0,
+2026-12-15T21:17:21Z,b0c2bb33,infra,,Plan: queue row 1 is slot 64,0,0,0,0,0,0,0,
+2026-12-15T21:16:39Z,203541f3,new,companion,"Slot 63: new module eng-docs, part 1 (draft) — wiring schematic, connection table, BOM; template wiring.csv completed",1,1,98,0,0,0,0,eng-docs
+2026-12-15T15:09:57Z,f15c0dc5,fix,,"Slot 62: independent check of the worked example — four numbers fixed, ESC rule settled, A-164…A-166 logged",0,0,0,0,0,0,0,
+2026-12-15T09:12:26Z,3a270502,i18n,,"Slot 61: capstone worked example part 2 — bench protocols, compliance matrix, project page link",0,0,0,0,0,0,0,
+2026-12-15T03:09:32Z,77640e37,infra,,Slot 60: add the worked folder (examples/capstone/worked),0,0,0,0,0,0,0,
+2026-12-15T03:08:55Z,a7f22311,infra,,Slot 60: capstone worked example part 1 — stages 1–7 of the des-sizing quad,0,0,0,0,0,0,0,
+2026-12-14T22:01:34Z,5af86b09,infra,,"Day report, 14 December",0,0,0,0,0,0,0,
+2026-12-14T21:02:55Z,4e0e5019,i18n,,"rf-antennas polarization diagram matches its caption (A-120 leftover), three languages",0,0,0,0,0,0,0,
+2026-12-14T15:06:57Z,9ccab125,fix,,Register: five low findings marked fixed; plan re-planned,0,0,0,0,0,0,0,
+2026-12-14T15:06:18Z,02a4d898,fix,foundation,"Fix low findings A-107, A-109, A-110, A-112, A-115 and part of A-116 in all languages",6,0,18,18,0,0,0,f-components-choice f-micro-whoop f-safety link-edgetx link-protocols ops-case-studies
+2026-12-14T09:03:45Z,c8e5f069,fix,,"Register: A-111, A-114 marked fixed; plan re-planned",0,0,0,0,0,0,0,
+2026-12-14T09:03:12Z,91383660,fix,foundation,Fix A-111 (ops-weather step 3 at +30 °C) and A-114 (f-remote-id-security script on the direct SITL port) in all languages,2,0,3,3,0,0,0,f-remote-id-security ops-weather
+2026-12-14T03:05:13Z,82b8282a,infra,,"Plan documents made true: 6-hour schedule, D2/D7, proposed drops noted, inbox closed, languages regenerated, report for 8–13 Dec",0,0,0,0,0,0,0,
+2026-12-13T21:15:00+02:00,6289b1fa,deepen,companion,Add Z-Image headers to 11 lessons,11,0,88,0,0,0,0,ap-payload ap-quadplane comp-raspberry des-thrust-stand est-gnss nav-rtk per-depth-avoid per-fpv-footage per-landing per-mapping rf-link-budget
+2026-12-13T22:04:37Z,5d7c14f9,infra,,"Weekly review 13 Dec, day report; queue rebuilt for week-3 content",0,0,0,0,0,0,0,
+2026-12-13T21:03:04Z,1cdc02d7,infra,,"Production gate (D2, smallest form): CI promotes green main commits to production; the VPS script deploys production",0,0,0,0,0,0,0,
+2026-12-13T15:10:04Z,f1610c92,fix,,Register: 15 findings marked fixed; plan re-planned,0,0,0,0,0,0,0,
+2026-12-13T15:09:16Z,2b71b8b2,fix,electronics,Fix findings A-117…A-123 and A-156…A-163 in all languages,10,0,16,14,0,0,0,ap-ahrs-choice bf-blackbox bf-failsafe ctl-theory el-battery-packs el-power-design inav-ipf rf-antennas rf-link-budget tools-overview
+2026-12-13T09:15:51Z,f2b101c7,fix,,Register: A-124…A-155 marked fixed; plan re-planned,0,0,0,0,0,0,0,
+2026-12-13T09:15:00Z,718d0c31,fix,companion,"Russian slips re-found and logged (A-124…A-163); address form, list letters and a step reference fixed in all languages",25,0,104,104,0,0,0,ap-companion bf-cli bf-filters bf-intro bf-modes-osd bf-pid-reg-in-bf bf-ports bf-rpm-filter comp-intro comp-raspberry eng-ci-configs est-kalman f-motors-esc inav-missions link-digital-video mav-multi-vehicle mav-protocol per-camera per-edge-ml per-geometry per-mapping px4-companion-jetson ros2-app-arch ros2-ardupilot ros2-from-ros1
+2026-12-13T03:04:59Z,47a5d863,i18n,,"uk glossary sweep: load, readings, continuity test, settling time — Ukrainian closing check done",0,0,0,0,0,0,0,
+2026-12-12T22:01:59Z,8643fcc7,infra,,"Day report, 12 December",0,0,0,0,0,0,0,
+2026-12-12T21:05:18Z,db2ad3fa,i18n,,uk second reading: four ArduPilot setup lessons — the 26-lesson reading is complete,0,0,0,0,0,0,0,
+2026-12-12T15:04:37Z,3dc20ef0,i18n,,"uk second reading: three INAV and three ArduPilot lessons; GPU limits noted, plan re-planned",0,0,0,0,0,0,0,
+2026-12-12T09:07:03Z,8407659f,fix,ardupilot,Lesson image: aero-wing from the local GPU,1,0,8,0,0,0,0,aero-wing
+2026-12-12T09:04:32Z,4d86de0d,i18n,,"uk second reading: the seven tools lessons; plan re-planned, PCBs back to three.js",0,0,0,0,0,0,0,
+2026-12-12T07:23:05Z,eb3dcf01,infra,,Graphic plan: ops-case-studies approved,0,0,0,0,0,0,0,
+2026-12-12T07:18:30Z,2ec48d74,fix,foundation,Lesson image: ops-case-studies from the local GPU,1,0,8,0,0,0,0,ops-case-studies
+2026-12-12T03:04:43Z,4931b3a7,i18n,,"uk second reading: el-redundancy, el-kicad and four INAV lessons; plan re-planned",0,0,0,0,0,0,0,
+2026-12-12T03:03:17Z,44b69fff,fix,foundation,"Lesson image: ops-applications, first picture from the local GPU",1,0,8,0,0,0,0,ops-applications
+2026-12-11T22:02:52Z,0f2ea70a,infra,,"Day report, 11 December; CI: drop the runner's Microsoft apt repo before installing Chromium deps",0,0,0,0,0,0,0,
+2026-12-11T21:03:20Z,9015ac15,fix,betaflight,uk tools-gazebo: світ.sdf in lesson and quiz; bf-ports render; plan,1,0,8,0,0,0,0,bf-ports
+2026-12-11T17:37:13Z,792d54b3,infra,,"Plan: one step every 6 hours for the coming week (Alex, 11 Dec)",0,0,0,0,0,0,0,
+2026-12-11T17:21:34Z,9de33f0c,infra,,Record Alex's approval of the renders of 10-11 Dec (5),0,0,0,0,0,0,0,
+2026-12-11T15:16:19Z,884fed80,infra,,Plan: queue refilled to six rows,0,0,0,0,0,0,0,
+2026-12-11T15:15:47Z,f79e1fc8,i18n,,English banks re-check complete: 313/313 current and stamped; per-vision-pipeline task title fixed at the source (max altitude),0,0,0,0,0,0,0,
+2026-12-11T15:15:06Z,733cba43,i18n,,"English banks re-checked against the current Russian, batch 19 (25) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:14:37Z,7290d3a5,i18n,,"English banks re-checked against the current Russian, batch 18 (14) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:14:09Z,bab518fe,i18n,,"English banks re-checked against the current Russian, batch 17 (26) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:13:35Z,f3269129,i18n,,"English banks re-checked against the current Russian, batch 16 (22) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:13:05Z,ec5fbc06,i18n,,"English banks re-checked against the current Russian, batch 15 (16) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:12:21Z,01879fc1,i18n,,"English banks re-checked against the current Russian, batch 14 (15) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:11:51Z,daeb65f3,i18n,,"English banks re-checked against the current Russian, batch 13 (13) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:11:19Z,792a1eb7,i18n,,"English banks re-checked against the current Russian, batch 12 (12) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:10:30Z,f1260369,i18n,,"English banks re-checked against the current Russian, batch 11 (13) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:09:58Z,6e6d9b48,i18n,,"English banks re-checked against the current Russian, batches 9-10 (24) and stamped; mav-sdk quiz: Russian option fixed («не шли»), uk aligned",0,0,0,0,0,0,0,
+2026-12-11T15:09:03Z,393c2b32,i18n,,"English banks re-checked against the current Russian, batch 8 (10) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:08:22Z,9d74322d,i18n,,"English banks re-checked against the current Russian, batch 7 (13) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:07:50Z,938b4d61,i18n,,"English banks re-checked against the current Russian, batch 6 (14) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:07:16Z,606d0fee,i18n,,"English banks re-checked against the current Russian, batch 5 (15) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:06:13Z,12754ff2,i18n,,"English banks re-checked against the current Russian, batches 3-4 (24) and stamped; comp-intro, comp-jetson-nano brought to the Russian",0,0,0,0,0,0,0,
+2026-12-11T15:05:39Z,33dcae3c,i18n,,"English banks re-checked against the current Russian, batch 2 (12) and stamped",0,0,0,0,0,0,0,
+2026-12-11T15:03:38Z,dfc76e21,fix,betaflight,"bf-cli render; English banks re-checked against the current Russian, batches 0-1 (21) and stamped; English prereq-test task bank (137/137); register A-122, A-123",1,0,8,0,0,0,0,bf-cli
+2026-12-11T12:03:19Z,8cadaf79,fix,betaflight,"Banks carry a source hash: check_i18n reports banks current, stamp_bank_hash.py; uk 313/313 stamped; plan: English banks re-check; bf-setup-scratch render",1,0,8,0,0,0,0,bf-setup-scratch
+2026-12-11T10:30:14Z,ac15d486,infra,,"Plan and language register: Ukrainian L6, L7, L8b done",0,0,0,0,0,0,0,
+2026-12-11T10:29:21Z,720a30a4,i18n,,"Ukrainian re-check of old task banks, batch 7 (30): 22 untranslated tasks translated (el-measure, el-power-design, est-*, f-esc-firmware, link-elrs, link-vtx); stale payload-gimbal shots task; re-check complete",0,0,0,0,0,0,0,
+2026-12-11T10:28:03Z,c527c806,i18n,,"Ukrainian re-check of old quizzes and banks, batch 6 (26): untranslated ros2-nav questions and aero-wing tasks, stale ap-heavy flight-time solution, px4-architecture, px4-intro; every string read",0,0,0,0,0,0,0,
+2026-12-11T10:27:23Z,3dfe9926,i18n,,"Ukrainian re-check of old task banks, batch 8 (8): five untranslated tasks in rf-link-budget and ros2-nav translated; every string read",0,0,0,0,0,0,0,
+2026-12-11T10:25:39Z,58f9e6fa,i18n,,"Ukrainian re-check of old quizzes, batches 3-4 (31): untranslated questions in est-gnss, est-kalman, link-elrs; stale f-electricity-101 voltage thresholds, f-physics hover throttle, inav-ipf GVAR range; lesson link-elrs download direction",0,0,0,0,0,0,0,
+2026-12-11T10:24:55Z,3b7e8843,i18n,,"Ukrainian re-check of old quizzes, batch 5 (16): mav-routing and nav-resilience brought to the current Russian, 21 strings; every string read",0,0,0,0,0,0,0,
+2026-12-11T10:22:58Z,156c3e7c,i18n,,"Ukrainian re-check of old quizzes, batches 1-2 (31): stale strings brought to the current Russian (bf-filters, bf-pid, bf-ports, comp-mavlink), ~70 term fixes; every string read",0,0,0,0,0,0,0,
+2026-12-11T10:22:16Z,181d2641,i18n,,"Ukrainian re-check of old quizzes, batch 0 (15): stale strings brought to the current Russian (bf-cli dshotprog answer, ap-intro flash sizes, ap-logs, ap-lua, ap-heavy); every string read",0,0,0,0,0,0,0,
+2026-12-11T10:19:28Z,9321a9bb,i18n,,"Ukrainian task banks batch 5 (13) and fixes in their quizzes (two per-visual-nav questions left in Russian, a wrong px4-ros2 explanation); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T10:18:50Z,8f7d47a6,i18n,,Ukrainian: last quizzes (3) and task banks (6); every string read against the Russian,0,0,0,0,0,0,0,
+2026-12-11T10:16:27Z,1fc67428,i18n,,Ukrainian task banks batch 4 (13); every string read against the Russian; register A-121 (nav-rtk GPS_POS units),0,0,0,0,0,0,0,
+2026-12-11T10:14:29Z,cbb2841f,i18n,,"Ukrainian quizzes batch 7 (6, px4); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T10:13:41Z,bad4ae40,i18n,,Ukrainian quizzes batch 6 (7); every string read against the Russian,0,0,0,0,0,0,0,
+2026-12-11T10:11:35Z,222d889e,i18n,,Ukrainian task banks batch 3 (14) and their quizzes re-read; f-safety quiz: ARM_SWITCH question brought up to the current Russian,0,0,0,0,0,0,0,
+2026-12-11T10:09:02Z,ee366d13,i18n,,Ukrainian quizzes batch 5 (7); every string read against the Russian,0,0,0,0,0,0,0,
+2026-12-11T10:05:31Z,862bc1ef,i18n,,"Ukrainian quizzes batch 4 (7, iNav); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T10:03:50Z,6cc0191d,i18n,,Ukrainian quizzes batch 3 (8) and task banks batch 2 (15); every string read against the Russian,0,0,0,0,0,0,0,
+2026-12-11T10:03:05Z,ba011ca5,i18n,,"Ukrainian: link/bus load = навантаження (el-peripherals, el-dronecan, link-telemetry-radios, bf-gps-setup, data); plan: re-check old quizzes and banks",0,0,0,0,0,0,0,
+2026-12-11T10:02:22Z,e1484eaa,i18n,,"Ukrainian task banks, batch 1 (15) and fixes in their quizzes (three stale explanations updated to the current Russian); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T10:01:29Z,45fbe3fa,i18n,,Ukrainian: CPU/GPU load = навантаження in 5 more lessons and one data string,0,0,0,0,0,0,0,
+2026-12-11T10:00:38Z,3c8954b8,i18n,,Ukrainian lessons: CPU load = навантаження (6 lessons),0,0,0,0,0,0,0,
+2026-12-11T09:59:54Z,701098d9,i18n,,"Ukrainian quizzes, batch 2 (8, Betaflight); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:57:45Z,cae5e5f9,i18n,,"Ukrainian task banks, batch 0 (10); lesson ap-companion: навантаження каналу; every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:57:04Z,80610fb1,i18n,,"Ukrainian quizzes, batch 1 (7); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:56:27Z,a5bf1ca7,i18n,,"Ukrainian quizzes, batch 0 (6); lessons ap-ahrs-choice (EKF gate = поріг) and ap-outputs (download direction); every string read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:51:25Z,ddfa9fa0,infra,,Plan: Ukrainian lessons 176/176; queue now quizzes and task banks,0,0,0,0,0,0,0,
+2026-12-11T09:50:12Z,e1387d3e,i18n,,"Ukrainian lessons complete, 176 of 176: last five companion lessons, every line read against the Russian; diagram gate labels = поріг",0,0,0,0,0,0,0,
+2026-12-11T09:49:30Z,7cac0667,i18n,,"Ukrainian companion: per-cv, per-depth-avoid, per-edge-ml, per-fpv-footage, per-geometry; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:44:59Z,a224b5ce,i18n,,"Ukrainian companion: mav-sdk, nav-vtrn, per-camera; every line read against the Russian; EKF gate = поріг",0,0,0,0,0,0,0,
+2026-12-11T09:44:20Z,46fdbfc5,i18n,,"Ukrainian companion: mav-routing, mav-services, payload-gimbal; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:37:37Z,e021ba1e,i18n,,"Ukrainian companion: eng-career, eng-ci-configs, eng-systems, fw-reading, mav-component, mav-multi-vehicle, mav-protocol; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:37:02Z,2202f8a3,i18n,,"Ukrainian companion: mavlink, raspberry, emb-basics, emb-protocols; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:36:26Z,a663940f,i18n,,"Ukrainian companion: esp32, intro, jetson-nano; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:32:54Z,395483a9,i18n,,"Ukrainian ros2 complete, 6 of 6: app-arch, basics, px4; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:32:18Z,4ea02896,i18n,,"Ukrainian ros2: ardupilot, from-ros1, nav; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:25:05Z,82198067,i18n,,"Ukrainian estimation complete, 9 of 9: sensors, indoor, resilience, RTK, terrain; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:23:56Z,5fe3fa64,i18n,,"Ukrainian estimation: alt-sources, attitude, GNSS, Kalman; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:23:05Z,7482d5e9,i18n,,"Ukrainian px4 complete, 13 of 13: ros2, setup-scratch, setup-vtol; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-11T09:21:45Z,a26f4065,fix,betaflight,"Ukrainian px4: rc-tuning, safety-return (every line read against the Russian); bf-intro render",1,0,8,0,0,0,0,bf-intro
+2026-12-11T09:20:17Z,fb8a0ede,infra,,"Plan: one step every 3 hours with a lesson render each (Alex, 11 Dec)",0,0,0,0,0,0,0,
+2026-12-11T09:19:26Z,25a54783,infra,,"Plan: no Fable for any task (Alex, 11 Dec); helpers and weekly review on opus",0,0,0,0,0,0,0,
+2026-12-10T22:23:52Z,1d31275e,i18n,,"Ukrainian ardupilot complete, 24 of 24: tuning, VTOL anatomy, VTOL modes; every line read against the Russian",0,0,0,0,0,0,0,
+2026-12-10T22:22:56Z,d7b8fec4,i18n,,"Ukrainian px4: architecture, camera-gimbal, companion-jetson; every line read against the Russian by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T22:22:15Z,ea49be69,i18n,,"Ukrainian px4: console-params, control, intro; every line read against the Russian by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T22:21:43Z,7838b907,i18n,,"Ukrainian px4: hardware-peripherals, outputs-servos; every line read against the Russian by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T22:13:53Z,c1c3f9cc,i18n,,"Ukrainian ardupilot, batch D (4 lessons: sensors, plane setup, setup from scratch, SITL); checked by a fresh reader; plan: second reading owed",0,0,0,0,0,0,0,
+2026-12-10T22:07:51Z,afbb7976,i18n,,"Ukrainian ardupilot, batch C (6 lessons: OSD, outputs, payload, plane tuning, quadplane, failsafes); checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T22:05:31Z,b20116e5,i18n,,"Ukrainian ardupilot, batch B (6 lessons: heavy, intro, logs, Lua, missions, notify); checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T22:02:27Z,3fe62501,infra,,"Day report, 10 December: Ukrainian urgent, 99 of 176 lessons, two limit stops",0,0,0,0,0,0,0,
+2026-12-10T17:25:24Z,6de80a4d,i18n,,"Ukrainian ardupilot, batch A (5 lessons); checked by a fresh reader; catalogs: підлаштування",0,0,0,0,0,0,0,
+2026-12-10T17:24:47Z,41c77594,i18n,,"Ukrainian inav complete: batch C (5 lessons), 16 of 16; checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T17:16:34Z,c18b85fa,i18n,,"Ukrainian betaflight complete: batch E (4 lessons), 23 of 23; checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T17:09:36Z,b03e840a,i18n,,"Ukrainian inav, batches A and B (11 lessons); each checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T17:09:06Z,c37d89c2,i18n,,"Ukrainian betaflight, batch C (5 lessons: PID in BF, tuning method, filters, RPM filter, blackbox); checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T17:05:29Z,f6ffdc77,i18n,,"Ukrainian betaflight, batch D (4 lessons: motor balance, GPS, HD OSD, LED and buzzer); checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T17:01:44Z,dd8fea9c,infra,,"Plan inbox: limit note of 10 Dec, question on the translators' model",0,0,0,0,0,0,0,
+2026-12-10T16:23:40Z,eef0e642,i18n,,"Ukrainian betaflight, batch B (5 lessons: arming, failsafe, modes, rates, PID); checked by a fresh reader",0,0,0,0,0,0,0,
+2026-12-10T16:21:13Z,06ff7595,i18n,,"Ukrainian betaflight, batch A (5 lessons)",0,0,0,0,0,0,0,
+2026-12-10T16:18:44Z,e41eb667,fix,foundation,"Ukrainian: rest of electronics, all of tools (10 lessons); data strings complete",2,0,9,1,0,0,0,ctl-signals ops-pilot-training
+2026-12-10T15:20:32Z,23b14ae5,infra,,Plan rule: steps and helper agents run on this model (Alex),0,0,0,0,0,0,0,
+2026-12-10T15:05:37Z,9a2d251f,fix,foundation,ops-maintenance image; hourly cadence back; model rule from Alex,1,0,8,0,0,0,0,ops-maintenance
+2026-12-10T14:48:00Z,7e01f2e9,infra,,Record Alex's approval of the 8 renders of 9-10 Dec,0,0,0,0,0,0,0,
+2026-12-10T12:22:41Z,bd6ec1d1,fix,foundation,L7 batch 5: Ukrainian electronics (8 lessons); ops-field image,2,0,9,1,0,0,0,el-dronecan ops-field
+2026-12-10T09:20:54Z,bf85e15e,fix,foundation,L7 batch 4: Ukrainian link complete (7 lessons); ops-weather image,1,0,8,0,0,0,0,ops-weather
+2026-12-10T06:21:49Z,2b154fdd,fix,,Register: A-113 fixed in 2f26939,0,0,0,0,0,0,0,
+2026-12-10T06:21:18Z,2f269392,fix,foundation,L7 batch 3: Ukrainian foundation complete (23/23); f-components-choice image,2,0,9,1,0,0,0,f-components-choice f-esc-firmware
+2026-12-10T03:19:50Z,38e1ec75,fix,,Register: A-108 fixed in fc5afb5 (status needs the commit),0,0,0,0,0,0,0,
+2026-12-10T03:18:46Z,fc5afb56,fix,foundation,L7 batch 2: six Ukrainian foundation lessons; f-micro-whoop battery thresholds fixed,2,0,10,2,0,0,0,f-electricity-101 f-micro-whoop
+2026-12-10T00:20:38Z,3631032e,fix,foundation,L7 batch 1: nine Ukrainian foundation lessons; f-mechanics image,2,0,9,1,0,0,0,f-mechanics f-safety
+2026-12-09T22:01:12Z,7514be8a,infra,,"Day report, 9 December: pause, 3-hour cadence, Ukrainian diagrams complete",0,0,0,0,0,0,0,
+2026-12-09T21:09:14Z,84501b78,fix,foundation,L8a closed: all Ukrainian diagrams translated (383/383); f-physics image,1,0,8,0,0,0,0,f-physics
+2026-12-09T18:09:58Z,11322df7,fix,foundation,"L8a batch 5 (companion, estimation, tools, ros2, math diagrams); f-starter-kit image",1,0,8,0,0,0,0,f-starter-kit
+2026-12-09T15:09:26Z,686efcd0,fix,foundation,L8a batch 4 (the rest of ardupilot/inav/px4 diagrams); f-safety image,1,0,8,0,0,0,0,f-safety
+2026-12-09T13:14:33Z,e7481e03,infra,,"Plan inbox: resume at 17:00 Kyiv, one step every 3 hours until 17:00 on 10 Dec, then hourly",0,0,0,0,0,0,0,
+2026-12-08T22:01:55Z,f6ef79a2,infra,,"Day report, 8 December: English closed, Ukrainian measured, 281 diagrams, 13 renders approved",0,0,0,0,0,0,0,
+2026-12-08T21:17:39Z,6fcf8f86,i18n,,L8a batch 3: Ukrainian labels of 50 ardupilot/inav/px4 diagrams,0,0,0,0,0,0,0,
+2026-12-08T20:28:16Z,82c2e13a,infra,,Pause from midnight Kyiv for 24 h (Alex: limits); all lesson renders approved,0,0,0,0,0,0,0,
+2026-12-08T20:25:06Z,dd04d33c,i18n,,"L8a batch 2: Ukrainian labels of the electronics, betaflight and design diagrams",0,0,0,0,0,0,0,
+2026-12-08T20:13:14Z,289dd72f,fix,foundation,Hourly image: f-power render (charging bench); pages rebuilt with the next commit,1,0,8,0,0,0,0,f-power
+2026-12-08T19:21:46Z,51bd2f52,i18n,,L8a batch 1: Ukrainian labels of the foundation and link diagrams,0,0,0,0,0,0,0,
+2026-12-08T19:13:35Z,e41e4a09,fix,foundation,Hourly image: f-fc-sensors render (flight controller stack); pages rebuilt in the next commit,1,0,8,0,0,0,0,f-fc-sensors
+2026-12-08T18:28:01Z,3642b193,fix,design,L7 pilot part 2: Ukrainian design lessons; four Russian slips fixed,3,0,3,3,0,0,0,aero-stability ctl-allocation des-sizing
+2026-12-08T18:13:59Z,1819afe2,i18n,,"Ukrainian glossary: перерегулювання, похибка, типово; math lessons follow it",0,0,0,0,0,0,0,
+2026-12-08T18:13:19Z,83f6a71c,fix,foundation,Hourly image: f-frame-mech render (bare 5-inch carbon frame),1,0,8,0,0,0,0,f-frame-mech
+2026-12-08T17:18:59Z,e0a7c475,fix,math,L7 pilot part 1: Ukrainian math lessons from the current Russian,2,0,2,2,0,0,0,math-linalg-rot math-ode-dyn
+2026-12-08T17:13:38Z,53f6bb28,fix,electronics,Hourly image: el-measure render (multimeter on a power board),1,0,8,0,0,0,0,el-measure
+2026-12-08T16:16:23Z,1a06ae84,i18n,,"Light English pass, math and design: light-pass row closed",0,0,0,0,0,0,0,
+2026-12-08T16:13:50Z,eef2f834,fix,electronics,"Hourly image: el-wiring render (connectors, tinned wire, iron)",1,0,8,0,0,0,0,el-wiring
+2026-12-08T15:17:52Z,c6b8c9b5,i18n,,"Light English pass, estimation: section closed",0,0,0,0,0,0,0,
+2026-12-08T15:13:38Z,c8512340,fix,electronics,Hourly image: el-battery-packs render (LiPo and Li-Ion 4S2P),1,0,8,0,0,0,0,el-battery-packs
+2026-12-08T14:15:32Z,d1c0d643,i18n,,"Light English pass, px4 batch 2: section closed",0,0,0,0,0,0,0,
+2026-12-08T14:12:59Z,16b8e93e,fix,link,Hourly image: link-telemetry-radios render (ground and air radios),1,0,8,0,0,0,0,link-telemetry-radios
+2026-12-08T13:14:53Z,de8e7236,i18n,,"Light English pass, px4 batch 1: seven lessons",0,0,0,0,0,0,0,
+2026-12-08T13:13:22Z,77b40a7c,fix,link,Hourly image: link-edgetx render (handheld radio),1,0,8,0,0,0,0,link-edgetx
+2026-12-08T12:15:28Z,6f810aba,fix,link,"Light English pass, link section closed; link-digital-video image wired",1,0,8,0,0,0,0,link-digital-video
+2026-12-08T12:12:36Z,96a801e9,infra,,Hourly image: link-digital-video scene and render (not wired yet),0,0,0,0,0,0,0,
+2026-12-08T11:52:28Z,cb86d796,infra,,Plan: Ukrainian diagram translation (L8a) moved into the queue,0,0,0,0,0,0,0,
+2026-12-08T11:15:44Z,62172850,i18n,,"Light English pass, companion batch 5: section closed",0,0,0,0,0,0,0,
+2026-12-08T11:13:38Z,402d3750,fix,link,Hourly image: link-elrs render (TX module and receiver),1,0,8,0,0,0,0,link-elrs
+2026-12-08T10:17:50Z,17c8416a,fix,link,Lesson renders as duotones; link-vtx image,1,0,8,0,0,0,0,link-vtx
+2026-12-08T10:17:49Z,776b24ae,i18n,,"Light English pass, companion batch 4: six lessons",0,0,0,0,0,0,0,
+2026-12-08T10:08:30Z,7f3ec1ea,infra,,rf-antennas render approved by Alex,0,0,0,0,0,0,0,
+2026-12-08T09:55:16Z,8da35b11,fix,electronics,"Lesson images rendered in the container: three.js pipeline, rf-antennas first",1,0,8,0,0,0,0,rf-antennas
+2026-12-08T09:18:33Z,4a09f3f8,i18n,,"Light English pass, companion batch 3: six lessons",0,0,0,0,0,0,0,
+2026-12-08T08:56:43Z,019d3bc4,i18n,,"Account: no more freeze on ""Save password"", the header entry always drawn, password minimum 8",0,0,0,0,0,0,0,
+2026-12-08T08:41:01Z,8178f11a,infra,,check-db.sh: a read-only look at the live database,0,0,0,0,0,0,0,
+2026-12-08T08:16:44Z,ecb6fe94,i18n,,"Light English pass, companion batch 2: eight lessons",0,0,0,0,0,0,0,
+2026-12-08T08:08:07Z,d51f7c19,i18n,,"Usernames as people write them: case, Cyrillic, common name punctuation",0,0,0,0,0,0,0,
+2026-12-08T07:52:05Z,2f5f1b71,i18n,,"Account forms: a sent button goes grey, and the password manager can help",0,0,0,0,0,0,0,
+2026-12-08T07:46:13Z,b1eeb955,i18n,,"Letters: the link works, and the code has somewhere to go",0,0,0,0,0,0,0,
+2026-12-08T07:38:38Z,5c59a998,infra,,Mail works; D7 answered: Ukrainian is unfrozen,0,0,0,0,0,0,0,
+2026-12-08T07:24:36Z,0de9db35,infra,,Mail: the cause is Brevo — the SMTP account is not activated,0,0,0,0,0,0,0,
+2026-12-08T07:19:55Z,be77bbbf,infra,,test-mail.sh: ask the mail server itself why Auth cannot send,0,0,0,0,0,0,0,
+2026-12-08T07:16:44Z,9fbc76e0,infra,,Graphic styling: the rollout plan for lesson images,0,0,0,0,0,0,0,
+2026-12-08T07:15:39Z,27cae76c,i18n,,Light English pass: the four companion lessons the stopped batch had finished,0,0,0,0,0,0,0,
+2026-12-08T07:14:48Z,57a0ea58,fix,,"Register and queue after the out-of-turn run: A-007, A-008 fixed; styling plan queued",0,0,0,0,0,0,0,
+2026-12-08T07:14:11Z,f59f456a,i18n,,"Track structure: optional modules marked in Operator, Designer names its entry points",0,0,0,0,0,0,0,
+2026-12-08T06:17:15Z,842ce08f,i18n,,"Full pass check: three slips of the pass fixed, companion screened clean",0,0,0,0,0,0,0,
+2026-12-08T06:12:57Z,a70abbab,i18n,,Full English pass: link-vtx and per-vision-pipeline,0,0,0,0,0,0,0,
+2026-12-08T05:16:40Z,af9a8640,i18n,,"English sweep: one ""Place in the system"", US spelling, the course-wide strings",0,0,0,0,0,0,0,
+2026-12-08T04:17:43Z,c4566cec,i18n,,"English sampling: no section needs a full pass, and density was the wrong map",0,0,0,0,0,0,0,
+2026-12-08T03:12:26Z,e66b3ed2,fix,foundation,"T-42: one g/W band for a 7"", the one the course's own example supports",1,0,1,1,0,0,0,f-components-choice
+2026-12-08T02:19:03Z,a6abeb4a,fix,foundation,"L1 check, batch B: the foundation pass is closed, with a safety line fixed",3,0,3,3,0,0,0,f-starter-kit ops-field ops-pilot-training
+2026-12-08T01:20:28Z,6d064762,fix,foundation,"L1 check, batch A: two meaning changes the pass made, four content errors",3,0,4,4,0,0,0,diag-troubleshooting f-aero-props f-mechanics
+2026-12-08T00:18:37Z,61ea620c,i18n,,Ukrainian interface: the independent check's fixes,0,0,0,0,2,0,0,
+2026-12-08T00:16:48Z,11ef262b,i18n,,"Ukrainian catalogs made honest: 162 interface strings, and counted against English",0,0,0,0,0,0,0,
+2026-12-07T23:13:42Z,10307d28,infra,,"Documents made true: languages, contributing, register",0,0,0,0,0,0,0,
+2026-12-07T22:52:15Z,6f692ab5,i18n,,Invites send the letter: the roster row alone mailed nothing,0,0,0,0,0,0,0,
+2026-12-07T22:38:11Z,85e4bb49,infra,,"A-037 live: Auth limits per visitor, not per Cloudflare edge",0,0,0,0,0,0,0,
+2026-12-07T22:21:09Z,b8884767,infra,,"Weekly plan review: the first one, and the plan it leaves behind",0,0,0,0,0,0,0,
+2026-12-07T22:16:28Z,8eedc732,fix,foundation,"content: L1 content fixes in both languages (T-01, T-17, cross-references)",4,0,9,9,0,0,0,diag-troubleshooting f-components-choice f-motors-esc ops-pilot-training
+2026-12-07T22:11:05Z,fe5038e6,i18n,,Ukrainian diagrams: 117 more labels while the plan review runs,0,0,0,0,0,0,0,
+2026-12-07T22:05:25Z,acc9bd10,infra,,"Day report, 7 December: 46 commits, the whole foundation pass, and four hours of red CI",0,0,0,0,0,0,0,
+2026-12-07T22:02:13Z,9a097cad,infra,,"CI: install numpy and pillow for the mask test, and let it skip without them",0,0,0,0,0,0,0,
+2026-12-07T21:38:11Z,d2aa7eb7,i18n,,Lesson images get volume: a gated tonal wash under the line art,0,0,0,0,0,0,0,
+2026-12-07T21:25:16Z,4cd69660,i18n,,L1 part 4: foundation finishes the pass at 0.6 per 100 lines,0,0,0,0,0,0,0,
+2026-12-07T21:24:02Z,bc7a62c8,fix,foundation,"f-aero-props gets its picture, and the Ukrainian diagrams start speaking Ukrainian",1,0,8,0,0,0,0,f-aero-props
+2026-12-07T20:31:15Z,2c3765e7,infra,,"Re-plan after L1 part 3: one foundation batch left, then the check",0,0,0,0,0,0,0,
+2026-12-07T20:30:55Z,eed6c817,i18n,,"L1 part 3: the physics and electricity lessons, and foundation drops to 5.9",0,0,0,0,0,0,0,
+2026-12-07T19:34:30Z,e273fca4,infra,,"Re-plan after L1 part 2: two batches left in foundation, then the check",0,0,0,0,0,0,0,
+2026-12-07T19:34:11Z,f076a619,i18n,,L1 part 2: the legal and method lessons of foundation read as English,0,0,0,0,0,0,0,
+2026-12-07T18:40:12Z,df3c4496,infra,,"Re-plan after L1 part 1: three more foundation batches, then the check",0,0,0,0,0,0,0,
+2026-12-07T18:39:48Z,2e8bf425,i18n,,"L1 part 1: six foundation lessons read as English, and the metric stops lying",0,0,0,0,0,0,0,
+2026-12-07T18:13:48Z,0a17d6c4,i18n,,"Languages L5 and L2: the Ukrainian interface is complete, and the English style gets a floor",0,0,0,0,0,0,0,
+2026-12-07T17:47:10Z,70229aa5,fix,,"Language survey: where the three languages actually stand, and what to fix first",0,0,0,0,0,0,0,
+2026-12-07T17:38:27Z,50063100,infra,,"Lesson images: the mask build becomes a script, so the next one takes minutes",0,0,0,0,0,0,0,
+2026-12-07T17:34:43Z,c074079c,i18n,,Lesson image: the credit folds behind one letter in the corner,0,0,0,0,0,0,0,
+2026-12-07T17:17:22Z,0ea38940,infra,,Re-plan after slot 59: the worked example fills the templates,0,0,0,0,0,0,0,
+2026-12-07T17:17:05Z,c816db51,i18n,,"Slot 59: the capstone templates, and a checker that finds the holes by itself",0,0,0,0,0,0,0,
+2026-12-07T16:19:20Z,a9d61271,infra,,"Re-plan after slot 58: templates next, eng-docs pulled in behind them",0,0,0,0,0,0,0,
+2026-12-07T16:18:59Z,91e37051,i18n,,"Slot 58: the end-to-end project as a capstone, with its sixteen stages",0,0,0,0,0,0,0,
+2026-12-07T16:06:27Z,47859c6b,infra,,"Re-plan: the check is closed, week 3 back on top",0,0,0,0,0,0,0,
+2026-12-07T16:06:01Z,0c8f2a75,fix,,Audit register: the ten findings of today's two checks (A-096 … A-105),0,0,0,0,0,0,0,
+2026-12-07T16:05:08Z,9777c532,i18n,,"Invites: fix what the independent check found (0015), starting with three broken deletions",0,0,0,0,0,0,0,
+2026-12-07T15:40:01Z,0bcb2b94,infra,,"Re-plan: the check of the invite mechanism on top, two rows for Alex",0,0,0,0,0,0,0,
+2026-12-07T15:38:44Z,f21100b3,i18n,,"Superadmin adds a user: the roster row, and the server script that uses it",0,0,0,0,0,0,0,
+2026-12-07T15:16:45Z,fab96423,fix,foundation,"Registration: say what is wrong, and stop the form failing in silence",2,0,16,0,0,0,0,f-micro-whoop f-motors-esc
+2026-12-07T13:18:19Z,5d3c15b2,fix,,A-037: Auth rate limits per visitor behind Cloudflare; two upkeep script fixes,0,0,0,0,0,0,0,
+2026-12-07T13:16:54Z,eca0fe10,infra,,"WIP: Caddy passes the visitor address to Auth (A-037), for adapt test on the server",0,0,0,0,0,0,0,
+2026-12-07T13:15:14Z,f0051b8f,fix,,"Register A-095 (service worker cached the backend), fixed",0,0,0,0,0,0,0,
+2026-12-07T13:14:43Z,00d50266,i18n,,Service worker no longer caches the accounts backend; camera button for the profile photo,0,0,0,0,0,0,0,
+2026-12-07T13:10:58Z,c3035aea,fix,,"NEXT-STEPS: weekly plan review by a Fable agent in the Monday midnight audit (Alex, 7 Dec)",0,0,0,0,0,0,0,
+2026-12-07T13:04:53Z,96057cb0,infra,,Open sign-up on the site: SMTP works on the server since 2026-12-07,0,0,0,0,0,0,0,
+2026-12-07T12:50:00Z,964225a6,fix,,Slot 57: week 3 gap analysis (docs/audit/GAPS.md),0,0,0,0,0,0,0,
+2026-12-07T12:49:03Z,f7ff4e80,infra,,Remove the temporary public key file (installed on the VPS),0,0,0,0,0,0,0,
+2026-12-07T12:44:46Z,1c1c1f0f,infra,,Temporary: Alex's public SSH key for one-time install on the VPS (to be removed),0,0,0,0,0,0,0,
+2026-12-07T12:36:56Z,bb8515ac,i18n,,English second read against the Russian: bf-servos-pwm and five INAV lessons,0,0,0,0,0,0,0,
+2026-12-07T12:31:49Z,3ff74a7a,fix,betaflight,English second read against the Russian: six Betaflight lessons,1,0,1,1,0,0,0,bf-tuning-method
+2026-12-07T12:14:39Z,593fe721,i18n,,"Measure specs, round 3: a source for every field, 16 missing fields",0,0,0,0,0,0,0,
+2026-12-07T11:12:06Z,fca8764d,infra,,Slot 56: week 2 report,0,0,0,0,0,0,0,
+2026-12-07T10:23:29Z,53b995a3,fix,,NEXT-STEPS: correct two log times,0,0,0,0,0,0,0,
+2026-12-07T10:23:22Z,893b65ab,fix,,"Register A-093 (measure specs) and A-094 (exam option order), both fixed in c95bcf7",0,0,0,0,0,0,0,
+2026-12-07T10:22:43Z,c95bcf7f,i18n,,"Slot 55: independent check of week 2; exam options shuffled, measure-spec limits fixed",0,0,0,0,0,0,0,
+2026-12-07T10:16:38Z,ebe2b8aa,i18n,,Slot 54 part 3: English style pass for the last five INAV lessons; slot 54 done,0,0,0,0,0,0,0,
+2026-12-07T10:10:16Z,08a49fed,i18n,,"Slot 54 part 2: English style pass for inav-mixer-vtol, inav-mc-tuning, inav-sensors-extra, inav-cli-backup, inav-osd-hd",0,0,0,0,0,0,0,
+2026-12-07T10:03:40Z,d96f203d,i18n,,"Slot 54 part 1: English style pass for inav-intro, inav-gps, inav-setup-scratch, inav-setup-wing, inav-wing, inav-missions",0,0,0,0,0,0,0,
+2026-12-07T01:13:02Z,537cf6a8,i18n,,"Slot 53 part 5: English style pass for bf-features-tour, bf-gps-setup, bf-hd-osd-video, bf-led-buzzer, bf-servos-pwm; slot 53 done",0,0,0,0,0,0,0,
+2026-12-07T01:05:49Z,ed9e9bfd,i18n,,"Slot 53 part 4: English style pass for bf-pid-reg-in-bf, bf-motor-balance, bf-adjustments, bf-cli-automation, bf-custom",0,0,0,0,0,0,0,
+2026-12-07T00:17:37Z,b234efa4,i18n,,"Slot 53 part 3: English style pass for bf-blackbox, bf-filters, bf-rpm-filter, bf-rates-rc, bf-tuning-method",0,0,0,0,0,0,0,
+2026-12-06T23:18:14Z,23808cb7,i18n,,"Slot 53 part 2: English style pass for bf-failsafe, bf-modes-osd, bf-setup-scratch, bf-arming-safety, bf-cli",0,0,0,0,0,0,0,
+2026-12-06T22:17:36Z,256ec551,i18n,,"Slot 53 part 1: English style pass for bf-intro, bf-ports, bf-pid",0,0,0,0,0,0,0,
+2026-12-06T22:13:50Z,e4d7ae43,infra,,English style pass: rules (docs/EN-STYLE.md) and a guard that fails on any factual change,0,0,0,0,0,0,0,
+2026-12-06T22:01:17Z,9cf80469,fix,,Midnight audit 2026-12-06: daily report,0,0,0,0,0,0,0,
+2026-12-06T21:20:32Z,3335c9cc,i18n,,Slot 52: competence map page,0,0,0,0,0,0,0,
+2026-12-06T20:18:43Z,bd441a12,i18n,,Slot 51: competence map data,0,0,0,0,0,0,0,
+2026-12-06T19:19:29Z,f682e299,i18n,,Slot 50 part 2: qualification review page,0,0,0,0,0,0,0,
+2026-12-06T18:19:13Z,bd3df0af,i18n,,Slot 50 part 1: practical qualification per direction,0,0,0,0,0,0,0,
+2026-12-06T17:18:28Z,c94e736d,infra,,Slot 49: final exams per direction,0,0,0,0,0,0,0,
+2026-12-06T16:26:37Z,47e32d50,fix,,Register A-092 fixed; re-plan,0,0,0,0,0,0,0,
+2026-12-06T16:25:59Z,5f588532,i18n,,"Configuration checker: apply the independent review (A-092), 26 findings",0,0,0,0,0,0,0,
+2026-12-06T16:14:58Z,3c85c4a4,fix,,Slot 48: real Betaflight 4.5.6 SITL diffs as configuration checker fixtures,0,0,0,0,0,0,0,
+2026-12-06T15:19:15Z,3e932533,i18n,,Slot 48 part 1: configuration checker on real ArduCopter and INAV exports; three false alarms fixed,0,0,0,0,0,0,0,
+2026-12-06T14:15:10Z,0129b380,i18n,,Slot 47 part 2: configuration checker rules for INAV diff and PX4 params,0,0,0,0,0,0,0,
+2026-12-06T13:18:12Z,d9b8df54,i18n,,Slot 47 part 1: configuration checker page with Betaflight and ArduPilot rules,0,0,0,0,0,0,0,
+2026-12-06T12:14:13Z,085bb3c7,i18n,,"Measure specs, second batch: 12 criteria in ArduPilot, PX4, INAV and EdgeTX Lua labs",0,0,0,0,0,0,0,
+2026-12-06T11:15:32Z,dad9ecea,i18n,,"Practice control test, part 2: pages/control.html, links from tracks and progress, e2e",0,0,0,0,0,0,0,
+2026-12-06T10:13:16Z,5b4a3ee6,infra,,"Practice control test, part 1: draw and grade rules, blocks key in store and sync, migration 0011",0,0,0,0,0,0,0,
+2026-12-06T09:22:43Z,8968117c,fix,,Register A-091 fixed; re-plan,0,0,0,0,0,0,0,
+2026-12-06T09:21:34Z,e92e54e3,i18n,,"Find-the-error items: apply the independent check (A-091): 1 critical, 2 high, 7 medium, 2 low",0,0,0,0,0,0,0,
+2026-12-06T08:13:25Z,cea35b28,i18n,,"Slot 46: seven find-the-error items on estimation, navigation and the companion computer",0,0,0,0,0,0,0,
+2026-12-06T07:13:22Z,9055dad5,i18n,,Slot 45: seven find-the-error items on electronics and power calculations,0,0,0,0,0,0,0,
+2026-12-06T07:02:44Z,4e11ad38,i18n,,Account: plain message when the server database lags behind the site (missing column),0,0,0,0,0,0,0,
+2026-12-06T06:13:42Z,9d12962c,i18n,,Slot 44: six find-the-error items on ArduPilot and PX4 parameter files,0,0,0,0,0,0,0,
+2026-12-06T05:17:31Z,622c6f7d,i18n,,"Slot 43: nine find-the-error items for Betaflight and INAV quizzes (RU, EN, UK)",0,0,0,0,0,0,0,
+2026-12-06T04:11:55Z,cdb77d8d,infra,,Slot 42: block control tests specification; decision D6 for Alex; re-plan,0,0,0,0,0,0,0,
+2026-12-06T03:13:25Z,16b15735,i18n,,"First measure specs: value limits for 13 lab criteria, checked against the lesson text",0,0,0,0,0,0,0,
+2026-12-06T02:13:31Z,c95e80ff,infra,,Slot 41: end-to-end and store tests for the progress statuses; re-import of the same file works,0,0,0,0,0,0,0,
+2026-12-06T01:18:15Z,e22ecab8,i18n,,Slot 40 part 2: record forms for lab criteria and the four status labels,0,0,0,0,0,0,0,
+2026-12-06T00:18:43Z,17f95422,infra,,Slot 40 part 1: evidence per lab criterion and the four status levels (data layer),0,0,0,0,0,0,0,
+2026-12-05T23:12:58Z,3e9cc1b0,infra,,NEXT-STEPS: six queue rows,0,0,0,0,0,0,0,
+2026-12-05T23:12:52Z,ae5c2163,infra,,"Slot 39: progress statuses design (studied, performed, verified, credited); re-plan",0,0,0,0,0,0,0,
+2026-12-05T22:14:44Z,3a1611b6,infra,,NEXT-STEPS: backlog starts at slot 45,0,0,0,0,0,0,0,
+2026-12-05T22:14:37Z,5a47fe60,deepen,foundation,Step headings in 11 more labs; check_labs fails a practice without step headings or the self-check line,21,0,105,85,0,0,0,ap-safety-fs bf-blackbox bf-cli bf-intro bf-pid-reg-in-bf ctl-signals el-emi el-redundancy el-wiring est-alt-sources est-kalman est-sensors f-fc-sensors f-motors-esc f-physics f-power f-safety link-elrs link-vtx nav-resilience rf-antennas
+2026-12-05T22:01:04Z,c36a0daa,fix,,Midnight audit 2026-12-05: daily report,0,0,0,0,0,0,0,
+2026-12-05T21:19:09Z,986ba605,infra,,"Re-plan: step headings for 11 more labs, then a check rule",0,0,0,0,0,0,0,
+2026-12-05T21:19:09Z,9cf15e6f,deepen,ardupilot,"Self-check lines and step headings where labs lacked them (59 edits, RU and EN)",20,0,74,48,0,0,0,ap-ekf ap-intro ap-logs ap-quadplane bf-failsafe bf-filters bf-pid comp-intro el-battery-packs emb-basics f-aero-props f-frame-mech f-mechanics f-power inav-intro inav-ipf inav-missions link-protocols per-tracking tools-overview
+2026-12-05T20:24:42Z,7ff69036,fix,,Register A-090 fixed; re-plan,0,0,0,0,0,0,0,
+2026-12-05T20:24:41Z,60b7ea2e,fix,inav,"Lab cards, multi-stage re-check part B (A-090): 75 fixes in 51 lessons",51,0,75,75,0,0,0,ap-notify ap-osd-video ap-outputs bf-cli-automation data-python el-power-design el-redundancy est-attitude est-gnss f-electricity-101 f-frame-mech f-micro-whoop f-power f-safety inav-adjustments inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-led-pinio-beeper inav-mc-tuning inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing inav-telemetry-gcs inav-wing link-elrs link-vtx nav-indoor nav-rtk nav-terrain ops-field ops-pilot-training px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol ros2-app-arch ros2-ardupilot ros2-nav ros2-px4 tx-lua-widgets
+2026-12-05T19:22:50Z,f7e3f863,infra,,Re-plan: A-090 part B next,0,0,0,0,0,0,0,
+2026-12-05T19:22:50Z,b260685a,fix,betaflight,"Lab cards, multi-stage re-check part A (A-090): 56 fixes in 38 lessons",38,0,56,56,0,0,0,aero-stability ap-ahrs-choice ap-aux-tune ap-companion ap-heavy ap-lua ap-quadplane ap-sensors ap-setup-plane ap-setup-scratch ap-vtol-anatomy ap-vtol-modes bf-adjustments bf-arming-safety bf-blackbox bf-failsafe bf-features-tour bf-gps-setup bf-hd-osd-video bf-led-buzzer bf-motor-balance bf-pid-reg-in-bf bf-rates-rc bf-servos-pwm bf-setup-scratch bf-tuning-method comp-jetson-nano des-sizing des-thrust-stand el-battery-packs el-emi el-measure eng-ci-configs mav-sdk payload-gimbal per-fpv-footage per-vision-pipeline per-visual-nav
+2026-12-05T18:15:25Z,0fdbb7a2,infra,,"Register A-089, A-090; tick slot 38; re-plan: re-check of multi-stage lab cards",0,0,0,0,0,0,0,
+2026-12-05T18:15:24Z,7847b003,fix,ardupilot,Slot 38: spot check of 15 lab cards; 16 fixes (5 high) in both languages,10,0,16,16,0,0,0,ap-intro ap-payload ap-safety-fs ap-tuning el-kicad est-sensors inav-missions nav-vtrn ops-applications tools-overview
+2026-12-05T17:21:25Z,ea1bb398,deepen,electronics,Lab cards for the last 34 lessons; every lesson has one; the lab check is now an error,34,0,340,0,0,0,0,aero-stability ctl-allocation ctl-guidance ctl-signals ctl-sysid ctl-theory data-python des-sizing des-thrust-stand el-battery-packs el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring est-alt-sources est-attitude est-gnss est-kalman est-sensors math-linalg-rot math-ode-dyn math-prob-est nav-indoor nav-resilience nav-rtk nav-terrain rf-antennas rf-link-budget tools-gazebo tools-overview
+2026-12-05T16:21:16Z,42b6fb85,infra,,"Tick slot 35, re-plan",0,0,0,0,0,0,0,
+2026-12-05T16:21:16Z,5a507406,deepen,companion,Slot 35: lab cards for the 30 companion lessons (RU and EN),30,0,300,0,0,0,0,comp-esp32 comp-intro comp-jetson-nano comp-mavlink comp-raspberry emb-basics emb-protocols eng-career eng-ci-configs eng-systems fw-reading mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-vtrn payload-gimbal per-camera per-cv per-depth-avoid per-edge-ml per-fpv-footage per-geometry per-landing per-mapping per-tracking per-vision-pipeline per-visual-nav
+2026-12-05T15:21:00Z,2846c6aa,infra,,"Tick slot 34, re-plan",0,0,0,0,0,0,0,
+2026-12-05T15:21:00Z,bab3b57a,deepen,px4,"Slot 34: lab cards for PX4 (13) and ROS 2 (6), RU and EN",19,0,190,0,0,0,0,px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-intro px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4
+2026-12-05T14:23:47Z,78ff2c56,infra,,"Tick slot 33, re-plan",0,0,0,0,0,0,0,
+2026-12-05T14:23:47Z,c51e35e2,deepen,ardupilot,Slot 33: lab cards for the 24 ArduPilot lessons (RU and EN),24,0,240,0,0,0,0,aero-wing ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-notify ap-osd-video ap-outputs ap-payload ap-plane-tuning ap-quadplane ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-sitl ap-tuning ap-vtol-anatomy ap-vtol-modes
+2026-12-05T13:22:01Z,603a8ccf,infra,,"Tick slot 32, re-plan",0,0,0,0,0,0,0,
+2026-12-05T13:22:01Z,ab65b499,deepen,inav,"Slot 32: lab cards for INAV (16) and radio link (7), RU and EN",23,0,230,0,0,0,0,inav-adjustments inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-missions inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing inav-telemetry-gcs inav-wing link-digital-video link-edgetx link-elrs link-protocols link-telemetry-radios link-vtx tx-lua-widgets
+2026-12-05T12:20:54Z,f391226c,infra,,"Tick slot 31, re-plan",0,0,0,0,0,0,0,
+2026-12-05T12:20:54Z,889eaa5a,deepen,betaflight,Slot 31: lab cards for the 23 Betaflight lessons (RU and EN),23,0,230,0,0,0,0,bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-modes-osd bf-motor-balance bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch bf-tuning-method
+2026-12-05T11:20:39Z,92bcb2ca,infra,,"Tick slot 30, re-plan",0,0,0,0,0,0,0,
+2026-12-05T11:20:38Z,dc90d10d,deepen,foundation,Slot 30: lab cards for the 23 foundation lessons (RU and EN),23,0,230,0,0,0,0,diag-troubleshooting eng-method-101 f-aero-props f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc f-physics f-power f-regulations f-remote-id-security f-safety f-starter-kit ops-applications ops-case-studies ops-field ops-maintenance ops-pilot-training ops-weather
+2026-12-05T11:11:09Z,8fb5a1df,infra,,apply_lab_cards.py: insert or replace lab cards in RU and EN from a JSON file,0,0,0,0,0,0,0,
+2026-12-05T10:15:32Z,383a557c,infra,,"Slot 29: lab standard (docs/LABS.md), lab-card check in warning mode, baseline gap list",0,0,0,0,0,0,0,
+2026-12-05T09:19:39Z,986636d9,infra,,Re-plan: field scripts pass against ArduCopter SITL; week 2 next,0,0,0,0,0,0,0,
+2026-12-05T09:17:07Z,905e6b8e,infra,,"field-sitl: run SITL and the harness in one step, no wipe",0,0,0,0,0,0,0,
+2026-12-05T09:16:10Z,821de2b3,infra,,"field-sitl: start SITL once, show its log, diagnose the first message",0,0,0,0,0,0,0,
+2026-12-05T09:11:30Z,355b0339,infra,,CI: field scripts against ArduCopter SITL with a scripted pilot,0,0,0,0,0,0,0,
+2026-12-05T08:16:01Z,943da700,infra,,Re-plan: four dead links wait for page fetches Alex can approve; SITL run of field scripts next,0,0,0,0,0,0,0,
+2026-12-05T07:11:30Z,db9f065e,infra,,Week-1 report: exact sweep totals,0,0,0,0,0,0,0,
+2026-12-05T07:11:23Z,ae425107,infra,,Week-1 report (slot 28); re-plan,0,0,0,0,0,0,0,
+2026-12-05T06:23:50Z,9bdb4a94,fix,,Register A-088; audit-log rows for foundation; slots 26 (partial) and 27; re-plan,0,0,0,0,0,0,0,
+2026-12-05T06:23:36Z,769cc609,fix,foundation,"Foundation labs: safety sweep fixes (15 high, 19 medium, 3 low)",16,0,33,33,0,0,0,diag-troubleshooting eng-method-101 f-aero-props f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-physics f-power f-safety ops-field ops-maintenance ops-pilot-training ops-weather
+2026-12-05T06:22:21Z,7d8b65ca,fix,betaflight,Slot 26: external link check run; 7 dead links replaced,7,0,8,8,0,0,0,aero-stability bf-intro bf-setup-scratch ctl-sysid est-kalman f-regulations link-vtx
+2026-12-05T06:18:30Z,1eef5e4e,deepen,px4,Slot 26: PX4 references to v1.18 docs in 1.18 lessons; added date in 33 modules,49,0,99,66,0,0,0,aero-stability ap-plane-tuning ap-setup-plane ap-setup-scratch bf-arming-safety bf-blackbox bf-cli bf-filters bf-intro bf-pid-reg-in-bf bf-ports ctl-allocation ctl-guidance ctl-sysid ctl-theory des-thrust-stand el-dronecan el-kicad est-attitude est-kalman f-esc-firmware f-micro-whoop f-remote-id-security link-digital-video link-telemetry-radios math-prob-est mav-component mav-multi-vehicle nav-indoor nav-rtk nav-terrain ops-maintenance ops-weather payload-gimbal per-vision-pipeline px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-intro px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch ros2-nav tools-gazebo
+2026-12-05T06:16:29Z,d7d50694,infra,,check_number_parity.py: numbers in RU lines vs their EN translations,0,0,0,0,0,0,0,
+2026-12-05T06:12:32Z,6b93b2a0,infra,,Re-plan: foundation lab safety sweep first,0,0,0,0,0,0,0,
+2026-12-05T06:12:26Z,2f69dc77,fix,,Audit log: rows for the 153 lessons covered by the lab safety sweeps; two coverage numbers,0,0,0,0,0,0,0,
+2026-12-05T05:18:38Z,2535fa3d,infra,,"Register A-087, tick slot 25, re-plan",0,0,0,0,0,0,0,
+2026-12-05T05:18:37Z,a74fb470,fix,foundation,Numeric sweep (slot 25): 32 unsourced numbers get an origin or a course-guideline label,19,0,32,32,0,0,0,aero-stability des-sizing el-battery-packs el-dronecan el-emi el-measure el-redundancy el-wiring f-aero-props f-components-choice f-electricity-101 f-frame-mech f-micro-whoop f-physics f-power f-starter-kit ops-weather rf-antennas rf-link-budget
+2026-12-05T04:12:06Z,f2f1199f,infra,,"Re-plan: field variants done; numeric sweep next, SITL run of the field scripts queued",0,0,0,0,0,0,0,
+2026-12-05T04:12:06Z,b9a0f7ab,fix,px4,px4-ros2: the first hardware hover uses the course node's field mode (hold_s),1,0,1,1,0,0,0,px4-ros2
+2026-12-05T03:13:47Z,44de0635,infra,,Re-plan: last field variant (px4-ros2),0,0,0,0,0,0,0,
+2026-12-05T03:13:47Z,938b1806,fix,ardupilot,ap-companion: tested field script; the lesson points to it instead of hand edits,1,0,1,1,0,0,0,ap-companion
+2026-12-05T03:00:40Z,30411e6a,i18n,,Language switch is instant and never bounces back; theme reaches the account at once,0,0,0,0,0,0,0,
+2026-12-05T02:45:13Z,34d8389e,infra,,Re-plan: last two field variants,0,0,0,0,0,0,0,
+2026-12-05T02:45:13Z,486fc26d,fix,ros2,ROS 2 square nodes: tested field mode; ros2-px4 and ros2-app-arch point to it,2,0,2,2,0,0,0,ros2-app-arch ros2-px4
+2026-12-05T02:12:54Z,91c8a91c,infra,,Re-plan: field variants for the remaining script-driven labs,0,0,0,0,0,0,0,
+2026-12-05T02:12:54Z,f8a974c9,fix,companion,Vision pipeline: tested field variant follow_field.py; the follow lab points to it,1,0,1,1,0,0,0,per-vision-pipeline
+2026-12-05T01:24:48Z,be42e8f8,fix,,Register A-086 fixed; rule for code claims; re-plan: field variants of example scripts first,0,0,0,0,0,0,0,
+2026-12-05T01:24:39Z,1fcc8a4d,fix,ardupilot,Targeted re-check (A-086): lab text now matches what the scripts actually do; switch aborts assigned,14,0,17,17,0,0,0,ap-companion ap-heavy ap-lua ap-missions ap-quadplane eng-systems inav-mixer-vtol inav-setup-scratch per-vision-pipeline px4-control px4-ros2 ros2-app-arch ros2-nav ros2-px4
+2026-12-05T00:22:21Z,4f6cb0d7,infra,,"Register A-085, A-086, re-plan: targeted re-check of script-driven flights and switch aborts",0,0,0,0,0,0,0,
+2026-12-05T00:22:21Z,86e35e11,fix,inav,Fresh-eyes check of the safety inserts: 8 fixes in 5 lessons,5,0,7,7,0,0,0,ap-setup-scratch inav-ipf inav-mc-tuning per-vision-pipeline ros2-ardupilot
+2026-12-04T23:12:29Z,37a69edb,infra,,"Close slot 24 (all lab safety sweeps done), re-plan: fresh-eyes check next",0,0,0,0,0,0,0,
+2026-12-04T23:12:29Z,b7b8a3ed,fix,electronics,"Electronics, design, estimation, tools and math labs: medium and low safety fixes (A-084)",17,0,21,21,0,0,0,ctl-allocation ctl-theory data-python des-sizing des-thrust-stand el-emi el-kicad el-measure el-redundancy el-wiring est-alt-sources est-attitude est-gnss nav-indoor nav-terrain rf-antennas rf-link-budget
+2026-12-04T22:17:14Z,bb37c4c6,infra,,"Register A-082..A-084, re-plan: slot 24 mediums next, bilingual numbers check added",0,0,0,0,0,0,0,
+2026-12-04T22:17:11Z,d77f53f0,fix,electronics,"Electronics, design and estimation labs: props-on stand, battery charge and discharge, first-flight safety",10,0,15,15,0,0,0,aero-stability el-battery-packs el-dronecan el-emi el-measure el-power-design el-redundancy est-alt-sources nav-indoor nav-resilience
+2026-12-04T22:01:30Z,f401bd22,fix,,"Midnight audit 2026-12-04: daily report, queue re-ordered",0,0,0,0,0,0,0,
+2026-12-04T21:12:34Z,b96c3b26,infra,,"Close slot 23, re-plan: slot 24 sweep next",0,0,0,0,0,0,0,
+2026-12-04T21:12:34Z,d78d2f8e,fix,companion,Companion labs: medium and low safety fixes (A-081),13,0,15,15,0,0,0,comp-esp32 comp-jetson-nano comp-raspberry eng-systems mav-component mav-multi-vehicle nav-vtrn payload-gimbal per-cv per-fpv-footage per-geometry per-tracking per-visual-nav
+2026-12-04T20:19:23Z,0d4d8d29,infra,,"Register A-080, A-081, re-plan: companion mediums next",0,0,0,0,0,0,0,
+2026-12-04T20:19:17Z,a83e43e0,fix,companion,"Companion labs: safety rules for code that arms, scripted missions, follow and shadow-GNSS flights",7,0,7,6,0,0,0,comp-mavlink eng-ci-configs mav-multi-vehicle mav-sdk nav-vtrn payload-gimbal per-vision-pipeline
+2026-12-04T19:12:49Z,9d1289ae,infra,,"Close slot 22, re-plan: companion sweep next",0,0,0,0,0,0,0,
+2026-12-04T19:12:49Z,488546ce,fix,px4,PX4 and ROS 2 labs: medium and low safety fixes (A-079); PX4 SITL RC-loss method fixed in f-safety,9,0,12,12,0,0,0,f-safety px4-companion-jetson px4-control px4-hardware-peripherals px4-safety-return px4-setup-scratch ros2-ardupilot ros2-nav ros2-px4
+2026-12-04T18:21:33Z,978bd866,infra,,"Register A-077..A-079, re-plan: PX4/ROS 2 mediums and SITL RC-loss check next",0,0,0,0,0,0,0,
+2026-12-04T18:21:27Z,2e42d16e,fix,px4,"PX4 and ROS 2 labs: safety preconditions for VTOL transition, autotune, offboard and companion flights",9,0,14,14,0,0,0,px4-camera-gimbal px4-control px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol ros2-app-arch ros2-ardupilot
+2026-12-04T17:13:35Z,c4d8dd1d,infra,,"Close slot 21, re-plan: PX4 and ROS 2 sweep next",0,0,0,0,0,0,0,
+2026-12-04T17:13:28Z,e8425118,fix,ardupilot,ArduPilot labs: medium and low safety fixes (A-076),10,0,14,14,0,0,0,aero-wing ap-ahrs-choice ap-companion ap-lua ap-missions ap-payload ap-safety-fs ap-setup-scratch ap-tuning ap-vtol-modes
+2026-12-04T16:20:30Z,d09a9d62,infra,,"Register A-074..A-076, re-plan: ArduPilot mediums next, safety check step added",0,0,0,0,0,0,0,
+2026-12-04T16:20:24Z,5bb7cfdc,fix,ardupilot,"ArduPilot labs: safety preconditions for AutoTune, first AUTO, transitions, heavy lifters",9,0,22,21,0,0,0,ap-aux-tune ap-heavy ap-intro ap-plane-tuning ap-quadplane ap-setup-plane ap-setup-scratch ap-tuning ap-vtol-anatomy
+2026-12-04T15:14:06Z,38e92f90,infra,,"Close slot 20 in the register and plan, re-plan: ArduPilot sweep next",0,0,0,0,0,0,0,
+2026-12-04T15:13:56Z,4d72d688,fix,inav,INAV and radio link labs: medium and low safety fixes (A-073),15,0,19,18,0,0,0,inav-cli-backup inav-geozones-landing inav-ipf inav-led-pinio-beeper inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing link-digital-video link-edgetx link-elrs link-protocols link-telemetry-radios link-vtx
+2026-12-04T14:23:50Z,2ae06380,infra,,"Register A-071..A-073, keep the slot 20 review, re-plan",0,0,0,0,0,0,0,
+2026-12-04T14:20:20Z,719722eb,fix,inav,"INAV labs: safety preconditions for first RTH, hand launch, failsafe and nav tests",9,0,14,14,0,0,0,inav-adjustments inav-gps inav-intro inav-ipf inav-mc-tuning inav-missions inav-setup-scratch inav-setup-wing inav-wing
+2026-12-04T13:14:43Z,fc3178d9,fix,,Register A-070 fixed; plan slot 19 done; re-plan,0,0,0,0,0,0,0,
+2026-12-04T13:14:10Z,708f6b7d,fix,betaflight,"Betaflight lab safety, second part: medium and low findings",14,0,16,16,0,0,0,bf-adjustments bf-arming-safety bf-cli bf-failsafe bf-features-tour bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-modes-osd bf-motor-balance bf-rates-rc bf-servos-pwm bf-setup-scratch
+2026-12-04T12:17:15Z,5e7cb2a1,infra,,Register A-068 to A-070 (Betaflight lab safety); re-plan,0,0,0,0,0,0,0,
+2026-12-04T12:16:30Z,e18dd73b,fix,betaflight,"Plan slot 19: Betaflight lab safety sweep, critical and high findings fixed",8,0,13,13,0,0,0,bf-arming-safety bf-blackbox bf-features-tour bf-filters bf-pid bf-pid-reg-in-bf bf-rpm-filter bf-tuning-method
+2026-12-04T11:14:45Z,186422df,fix,,Publish batch C fixes; register A-062 to A-067 fixed; re-plan,0,0,0,0,0,0,0,
+2026-12-04T11:14:11Z,21ca9e76,fix,foundation,Plan slot 18: foundation batch C fixes from the source check,6,0,20,20,0,0,0,diag-troubleshooting eng-method-101 ops-case-studies ops-field ops-maintenance ops-weather
+2026-12-04T10:23:28Z,e754315f,infra,,Plan slot 17: foundation batch C checked against primary sources; re-plan,0,0,0,0,0,0,0,
+2026-12-04T09:14:59Z,74c05f3d,fix,,Publish batch B fixes; register A-058 to A-061 fixed; re-plan,0,0,0,0,0,0,0,
+2026-12-04T09:14:03Z,fd048157,fix,foundation,Plan slot 16: foundation batch B fixes from the source check,6,0,18,16,0,0,0,f-components-choice f-frame-mech f-power f-regulations f-remote-id-security f-safety
+2026-12-04T08:24:22Z,e24ed0a1,infra,,Plan slot 15: foundation batch B checked against primary sources; re-plan,0,0,0,0,0,0,0,
+2026-12-04T08:02:18Z,f0d30493,infra,,Save the token and workflow optimization plan (not adopted),0,0,0,0,0,0,0,
+2026-12-04T07:27:24Z,01b5ccd4,fix,,Publish batch A source fixes; register A-057; re-plan,0,0,0,0,0,0,0,
+2026-12-04T07:26:40Z,68a0d9e2,fix,foundation,Foundation batch A: web-only sources checked; wording and citations corrected,7,0,14,14,0,0,0,f-aero-props f-electricity-101 f-esc-firmware f-mechanics f-power f-safety ops-maintenance
+2026-12-04T07:22:57Z,80beea80,fix,,Publish batch A leftovers; register A-056 fixed,0,0,0,0,0,0,0,
+2026-12-04T07:22:20Z,5b9583d8,fix,foundation,Foundation batch A leftovers: four low findings,4,0,4,4,0,0,0,f-aero-props f-fc-sensors f-mechanics f-motors-esc
+2026-12-04T07:14:30Z,8d5baacb,i18n,,"Account area, second pass: wording, stuck status line; re-plan",0,0,0,0,0,0,0,
+2026-12-04T07:02:31Z,21be4cfd,infra,,Bookmark and note lists name a section in the page's language; standing notes,0,0,0,0,0,0,0,
+2026-12-04T06:47:02Z,ef7069f5,i18n,,Guest mode on lesson pages; re-plan,0,0,0,0,0,0,0,
+2026-12-04T06:41:53Z,857594be,i18n,,"Account area: tabs on every page, folded rename, portraits shown only while choosing",0,0,0,0,0,0,0,
+2026-12-04T06:31:18Z,e2abd356,infra,,Account e2e: look for the guest notice in the page body,0,0,0,0,0,0,0,
+2026-12-04T06:30:51Z,51488e54,fix,,Slot 14 published; register A-047 to A-055 fixed; re-plan,0,0,0,0,0,0,0,
+2026-12-04T06:27:57Z,284829fa,fix,foundation,Plan slot 14: foundation batch A fixes from the source check,7,0,18,18,0,0,0,f-aero-props f-electricity-101 f-esc-firmware f-fc-sensors f-mechanics f-motors-esc f-physics
+2026-12-04T06:26:24Z,fb92f795,i18n,,Language no longer bounces back; bookmarks one row per lesson; sync button gone,0,0,0,0,0,0,0,
+2026-12-04T06:18:49Z,5160e7da,i18n,,"Profile picture: six ready-made pictures, click or drop to upload; re-plan",0,0,0,0,0,0,0,
+2026-12-04T06:15:40Z,799ca19f,i18n,,Progress is shown to signed-in users only,0,0,0,0,0,0,0,
+2026-12-04T06:10:26Z,d96160d8,i18n,,"Header: language dropdown of its own, one entry «Кабинет», progress/exams/admin inside it",0,0,0,0,0,0,0,
+2026-12-04T05:55:31Z,8ee98783,infra,,Plan slot 13: foundation batch A checked against primary sources; re-plan,0,0,0,0,0,0,0,
+2026-12-04T05:41:38Z,d3286010,infra,,Rolling plan: every hourly run executes the top of NEXT-STEPS.md and re-plans it,0,0,0,0,0,0,0,
+2026-12-04T05:16:36Z,79b6f6ef,fix,,Audit register: A-013 (battery rules) fixed,0,0,0,0,0,0,0,
+2026-12-04T05:16:36Z,9b3468b6,fix,foundation,Plan slot 12: independent check of the SITL table and the battery rules applied,4,0,12,11,0,0,0,ap-sitl el-battery-packs f-components-choice f-power
+2026-12-04T04:13:23Z,d2b82abb,fix,electronics,Plan slot 11: where the battery rules come from and when they hold,1,0,7,0,0,0,0,el-battery-packs
+2026-12-04T03:16:37Z,aad168be,fix,,Audit register: A-012 (SITL limits) fixed,0,0,0,0,0,0,0,
+2026-12-04T03:16:37Z,25b504bb,fix,ardupilot,"Plan slot 10: what SITL proves and what needs a bench, sensors or a flight",1,0,17,0,0,0,0,ap-sitl
+2026-12-04T02:18:36Z,6ef27109,fix,,Audit register: A-011 (Kalman model limits) fixed,0,0,0,0,0,0,0,
+2026-12-04T02:18:36Z,831e616e,fix,estimation,Plan slot 9: independent check of the est-kalman two-state sections applied,1,0,8,8,0,0,0,est-kalman
+2026-12-04T02:16:08Z,e91c765d,i18n,,"est-kalman: quiz question and task on the two-state filter (slot 9, part 1)",0,0,0,0,0,0,0,
+2026-12-04T01:15:49Z,4e31310c,deepen,estimation,"Plan slot 8: est-kalman, where the scalar model stops and a two-state filter",1,0,45,1,0,0,0,est-kalman
+2026-12-04T00:18:49Z,e974b824,fix,,Audit register: A-046 theme contrast fixed,0,0,0,0,0,0,0,
+2026-12-04T00:18:49Z,7b79d100,i18n,,"Queue P7: light theme (GitHub Light), contrast check for every theme",0,0,0,0,0,0,0,
+2026-12-03T23:12:32Z,663862e7,infra,,Queue P6: documents catch up with the self-hosted go-live,0,0,0,0,0,0,0,
+2026-12-03T22:42:30Z,8e4ed691,infra,,"Plan: queue P5 static part done, live part waits for the review output",0,0,0,0,0,0,0,
+2026-12-03T22:42:22Z,46205890,fix,,Audit register: live backend review findings A-037 to A-042,0,0,0,0,0,0,0,
+2026-12-03T22:41:40Z,3df16e89,infra,,"Queue P5: API CORS only for the site; HSTS, framing and permissions headers; read-only backend review script",0,0,0,0,0,0,0,
+2026-12-03T22:34:00Z,eba21dc1,infra,,"Queue P4: server upkeep script (migrations after pull, verified nightly backups, health check)",0,0,0,0,0,0,0,
+2026-12-03T22:28:56Z,868c423b,infra,,Plan: queue P3 (responsive guard) done; CI green again,0,0,0,0,0,0,0,
+2026-12-03T22:24:34Z,a7afe918,infra,,Language e2e test tolerates an aborted-and-replaced navigation,0,0,0,0,0,0,0,
+2026-12-03T22:20:48Z,7b985e5d,infra,,Queue P3: responsive guard in CI; header links wrap on phones and tablets,0,0,0,0,0,0,0,
+2026-12-03T22:08:32Z,eb5be638,fix,,Audit register: A-010 (failsafe method) fixed; plan slot 7 and P1 done,0,0,0,0,0,0,0,
+2026-12-03T22:08:32Z,b47ac4d3,fix,px4,Plan slot 7 (queue P1): ArduPilot and PX4 failsafe labs follow the staged method,3,0,3,3,0,0,0,ap-safety-fs px4-safety-return px4-setup-scratch
+2026-12-03T22:06:53Z,43595754,infra,,Header on phones: settings and account no longer overlap; one way into the account,0,0,0,0,0,0,0,
+2026-12-03T21:43:41Z,af608e5c,i18n,,Settings for everyone: gear panel in the header; account page is only the account,0,0,0,0,0,0,0,
+2026-12-03T21:36:27Z,d0da67dc,fix,,Plan correction after day one: priority queue ahead of the slot tables,0,0,0,0,0,0,0,
+2026-12-03T21:33:43Z,1fb091cd,i18n,,Profile picture; phone and tablet fixes,0,0,0,0,0,0,0,
+2026-12-03T21:14:01Z,3597e196,fix,betaflight,Plan slot 6: Betaflight and INAV failsafe labs follow the staged method,4,0,5,3,0,0,0,bf-failsafe bf-intro bf-setup-scratch inav-setup-scratch
+2026-12-03T20:53:18Z,9871e4a1,infra,,"GitHub Pages copy forwards visitors to learn.voron-cloud.uk, with their progress",0,0,0,0,0,0,0,
+2026-12-03T20:48:42Z,1b64a5ea,i18n,,Themes from popular VS Code palettes; softer hover,0,0,0,0,0,0,0,
+2026-12-03T20:45:02Z,9403cd05,infra,,"Path cards: one internal layout, rows line up exactly",0,0,0,0,0,0,0,
+2026-12-03T20:42:32Z,6880cda9,infra,,Home: firmware path cards as a symmetric 2 x 2 block (Alex),0,0,0,0,0,0,0,
+2026-12-03T20:38:28Z,5aeff488,infra,,"Home: path cards sized by available width, wide layout without :has",0,0,0,0,0,0,0,
+2026-12-03T20:37:00Z,449ecaaf,infra,,"Service worker: network first for pages, scripts, styles and data",0,0,0,0,0,0,0,
+2026-12-03T20:31:58Z,1b8361a9,i18n,,"Tasks: «Show solution» explains the method on the numbers, then gives a new variant",0,0,0,0,0,0,0,
+2026-12-03T20:27:51Z,725761ab,infra,,"Livelier cards: lift, section-coloured glow and a light sweep on hover",0,0,0,0,0,0,0,
+2026-12-03T20:26:23Z,e32df5a0,i18n,,"Account page: messages at the top, network errors explained; layout and active link",0,0,0,0,0,0,0,
+2026-12-03T20:19:44Z,9779807f,i18n,,"Settings: colour themes (Ground Control, Blue Horizon, High contrast)",0,0,0,0,0,0,0,
+2026-12-03T20:15:21Z,9a1be8df,infra,,VPS: CORS for the accounts API in Caddy; refresh-web.sh,0,0,0,0,0,0,0,
+2026-12-03T20:12:57Z,f97f7823,fix,foundation,Plan slot 5: one staged failsafe test method in f-safety,1,0,10,0,0,0,0,f-safety
+2026-12-03T20:10:51Z,417ad273,infra,,Plan: one step every hour from 2026-12-03 20:10 UTC (Alex),0,0,0,0,0,0,0,
+2026-12-03T20:05:09Z,97395276,fix,,Audit register: mark A-009 fixed (0c2febce),0,0,0,0,0,0,0,
+2026-12-03T20:04:59Z,d9008f73,fix,,Audit register: A-009 fixed; plan slot 4 done,0,0,0,0,0,0,0,
+2026-12-03T20:04:20Z,0c2febce,fix,foundation,Plan slot 4: f-physics states where the T/W hover-throttle estimate stops,1,0,2,0,0,0,0,f-physics
+2026-12-03T20:02:07Z,ea3fb0cd,i18n,,Accounts on: site talks to the self-hosted backend on learn.voron-cloud.uk,0,0,0,0,0,0,0,
+2026-12-03T19:54:16Z,22744faf,fix,,Plan slot 3: audit register with a verdict on every review claim,0,0,0,0,0,0,0,
+2026-12-03T19:50:56Z,74790ff5,infra,,"VPS deployment: superadmin setup without SMTP, API routes in Caddy",0,0,0,0,0,0,0,
+2026-12-03T19:42:34Z,8be8d78d,infra,,VPS deployment: Brevo domain authenticated; SMTP key setup script,0,0,0,0,0,0,0,
+2026-12-03T19:30:43Z,90fb4ede,i18n,,"Plan slot 2: computed track and path-step counters, one source for each",0,0,0,0,0,0,0,
+2026-12-03T19:23:16Z,d8d05178,infra,,"Plan slot 1: remove stray root files, add CONTRIBUTING.md",0,0,0,0,0,0,0,
+2026-12-03T19:18:07Z,b5afab2b,infra,,VPS deployment: backend installed and verified on the server,0,0,0,0,0,0,0,
+2026-12-03T19:16:09Z,41437034,infra,,VPS backend installer: keep umask 077 to the secrets file only,0,0,0,0,0,0,0,
+2026-12-03T19:06:17Z,69f347f2,infra,,VPS deployment: accounts backend installer (not exposed yet),0,0,0,0,0,0,0,
+2026-12-03T18:20:28Z,a11c72c0,infra,,VPS deployment: site installed; read the checkout as its owner in the installer,0,0,0,0,0,0,0,
+2026-12-03T17:48:59Z,7472899a,infra,,"VPS deployment: static site installer, Caddy block and pull timer",0,0,0,0,0,0,0,
+2026-12-03T17:42:51Z,68ddd4c1,infra,,VPS deployment: course address learn.voron-cloud.uk,0,0,0,0,0,0,0,
+2026-12-03T17:35:23Z,ebc21c4a,infra,,"VPS deployment: record the server survey, native services instead of Docker",0,0,0,0,0,0,0,
+2026-12-03T17:29:23Z,7b5a939a,infra,,VPS deployment: read-only server survey script,0,0,0,0,0,0,0,
+2026-12-03T16:36:26Z,6429b10f,infra,,VPS deployment plan: size for 200 users,0,0,0,0,0,0,0,
+2026-12-03T16:31:16Z,cfa46714,infra,,VPS deployment plan: static site plus a minimal Supabase core next to Koss,0,0,0,0,0,0,0,
+2026-12-03T15:23:37Z,ef0efc5d,fix,,"Plan inbox for Alex's corrections, read by every scheduled run",0,0,0,0,0,0,0,
+2026-12-03T15:22:16Z,260c4baa,infra,,Development plan: describe the rolling schedule and how to restore it,0,0,0,0,0,0,0,
+2026-12-03T15:20:28Z,a2edb489,infra,,Add four-week development plan and the external reviews it answers,0,0,0,0,0,0,0,
+2026-11-28T08:14:04Z,6c337881,deepen,ros2,English source text: ROS 2 and design sections (10 modules),9,0,79,59,0,0,0,ctl-allocation des-sizing des-thrust-stand ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4
+2026-11-28T06:57:48Z,27b5d888,deepen,tools,English source text: tools and math sections (10 modules),11,0,44,44,5,9,12,ctl-guidance ctl-signals ctl-sysid ctl-theory data-python f-frame-mech math-linalg-rot math-ode-dyn math-prob-est tools-gazebo tools-overview
+2026-11-28T06:02:09Z,5b182398,fix,link,English source text: link section (7 modules),8,0,36,36,4,4,7,bf-hd-osd-video link-digital-video link-edgetx link-elrs link-protocols link-telemetry-radios link-vtx tx-lua-widgets
+2026-11-28T04:59:53Z,574e7ac8,deepen,estimation,English source text: estimation section (9 modules),10,0,80,74,6,13,0,ap-companion est-alt-sources est-attitude est-gnss est-kalman est-sensors nav-indoor nav-resilience nav-rtk nav-terrain
+2026-11-28T03:48:26Z,f4012d58,deepen,electronics,English source text: electronics section (11 modules),10,0,43,43,4,7,13,el-battery-packs el-dronecan el-emi el-measure el-peripherals el-power-design el-redundancy el-wiring rf-antennas rf-link-budget
+2026-11-28T02:50:37Z,cb8d20cc,deepen,companion,English source text: companion batch 3 (section complete),8,0,52,52,3,4,15,comp-esp32 comp-jetson-nano eng-ci-configs eng-systems fw-reading mav-sdk nav-vtrn per-vision-pipeline
+2026-11-28T01:21:25Z,de71582b,deepen,companion,English source text: companion batch 2 (perception),10,0,54,47,5,8,10,payload-gimbal per-camera per-cv per-depth-avoid per-edge-ml per-geometry per-landing per-mapping per-tracking per-visual-nav
+2026-11-28T00:25:21Z,bda3e798,deepen,companion,"English source text: companion batch 1 (MAVLink, onboard computers)",10,0,44,43,2,15,8,comp-intro comp-mavlink comp-raspberry emb-basics emb-protocols mav-component mav-multi-vehicle mav-protocol mav-routing mav-services
+2026-11-27T23:26:00Z,896a92c8,deepen,px4,English source text: PX4 section (13 modules),13,0,105,105,3,6,9,px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-intro px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol
+2026-11-27T21:37:49Z,a2e1ab2d,i18n,,Merge en-ui-coverage: no Russian on English pages outside untranslated lessons,0,0,0,0,0,0,0,
+2026-11-27T21:23:38Z,6c41f4cd,deepen,ardupilot,English source text: ArduPilot section (24 modules),20,0,50,50,6,11,18,aero-wing ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-missions ap-osd-video ap-outputs ap-payload ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-tuning ap-vtol-anatomy ap-vtol-modes f-power
+2026-11-27T21:01:23Z,54928d7b,infra,,Lesson pages: only a bookmark button in each section heading,0,0,0,0,0,0,0,
+2026-11-27T20:57:14Z,7b830a87,i18n,,English data catalog: fill the 183 empty strings,0,0,0,0,0,0,0,
+2026-11-27T20:49:36Z,d1e544be,i18n,,English UI: translate the 24 missing interface strings,0,0,0,0,0,0,0,
+2026-11-27T15:42:21Z,dfc11ad1,deepen,inav,English source text: INAV section (16 modules),12,0,43,43,2,6,0,inav-adjustments inav-cli-backup inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-missions inav-mixer-vtol inav-sensors-extra inav-setup-scratch inav-setup-wing inav-wing
+2026-11-27T09:35:30Z,b5a76a23,deepen,betaflight,English source text: Betaflight section (23) and 4 foundation modules,15,0,51,51,9,12,5,bf-arming-safety bf-cli bf-cli-automation bf-custom bf-failsafe bf-hd-osd-video bf-intro bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-setup-scratch f-micro-whoop ops-pilot-training
+2026-11-27T08:24:56Z,e642cc80,i18n,,"Remove experimental languages: keep English, Russian, Ukrainian",0,0,0,0,0,0,0,
+2026-11-27T08:19:27Z,dbb46bbe,i18n,,"I18N: English is authored from primary sources, not back-translated",0,0,0,0,0,0,0,
+2026-11-27T08:04:45Z,f8f193b3,i18n,,I18N: English becomes the source language (decision and migration plan),0,0,0,0,0,0,0,
+2026-11-27T08:04:24Z,3fad43da,fix,foundation,Foundation: fix four source-side inconsistencies found in translation review,3,0,4,4,0,0,0,f-electricity-101 f-fc-sensors f-micro-whoop
+2026-11-27T05:13:28Z,449c45a6,i18n,,English: re-translate the 19 foundation modules from current source,0,0,0,0,0,3,7,
+2026-11-27T04:30:48Z,b36c7a72,fix,foundation,Selection rules: fix 75 low findings and terminology rows,64,0,213,197,1,6,9,aero-stability ap-lua ap-quadplane ap-sitl bf-adjustments bf-cli bf-cli-automation bf-failsafe bf-filters bf-intro bf-led-buzzer bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-setup-scratch comp-mavlink ctl-allocation des-sizing des-thrust-stand diag-troubleshooting el-battery-packs el-emi el-peripherals el-power-design el-redundancy el-wiring eng-method-101 est-gnss est-sensors f-aero-props f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc f-physics f-power f-regulations f-remote-id-security f-safety f-starter-kit inav-gps inav-missions inav-setup-scratch inav-wing link-digital-video link-edgetx link-elrs link-protocols link-telemetry-radios link-vtx ops-field ops-pilot-training ops-weather px4-control rf-antennas rf-link-budget tx-lua-widgets
+2026-11-27T03:36:03Z,2389ded6,fix,foundation,Selection rules: fix 25 medium audit findings,23,0,96,33,1,9,10,bf-failsafe bf-filters bf-rates-rc bf-rpm-filter diag-troubleshooting el-battery-packs el-emi el-power-design el-wiring est-gnss f-aero-props f-components-choice f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc f-physics f-power link-edgetx link-vtx ops-case-studies
+2026-11-27T02:56:36Z,7ca39a09,deepen,betaflight,Connector ratings from Amass datasheets; 4.5-maintenance wording,13,0,62,47,2,8,6,bf-adjustments bf-arming-safety bf-features-tour bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-rates-rc bf-servos-pwm bf-setup-scratch el-power-design el-redundancy el-wiring
+2026-11-27T02:24:23Z,5d27f38b,infra,,Stable heading ids for lesson sections; migrate sec-N anchors,0,0,0,0,2,0,7,
+2026-11-27T01:56:13Z,58ad0cfa,deepen,px4,PX4 target v1.18.0: migration section and module updates,38,0,360,273,1,9,5,comp-jetson-nano ctl-allocation diag-troubleshooting el-dronecan el-measure el-peripherals el-redundancy est-attitude est-gnss f-safety link-telemetry-radios mav-multi-vehicle mav-protocol mav-sdk nav-indoor nav-rtk nav-terrain nav-vtrn payload-gimbal per-vision-pipeline per-visual-nav px4-architecture px4-camera-gimbal px4-companion-jetson px4-console-params px4-control px4-hardware-peripherals px4-intro px4-outputs-servos px4-rc-tuning px4-ros2 px4-safety-return px4-setup-scratch px4-setup-vtol ros2-app-arch ros2-nav ros2-px4 tools-overview
+2026-11-27T01:00:24Z,aa85ae5d,deepen,ardupilot,ArduPilot target 4.7.3; Betaflight 2026.6 notes from source,58,0,100,81,1,3,7,aero-stability aero-wing ap-ahrs-choice ap-aux-tune ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-notify ap-osd-video ap-outputs ap-payload ap-plane-tuning ap-quadplane ap-safety-fs ap-sensors ap-setup-plane ap-setup-scratch ap-sitl ap-tuning ap-vtol-anatomy ap-vtol-modes bf-arming-safety bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-pid-reg-in-bf comp-esp32 comp-jetson-nano comp-raspberry ctl-allocation data-python des-sizing el-dronecan el-kicad el-measure el-peripherals eng-ci-configs est-attitude est-gnss f-safety mav-multi-vehicle mav-sdk nav-indoor nav-rtk nav-terrain nav-vtrn ops-applications payload-gimbal per-vision-pipeline per-visual-nav ros2-ardupilot ros2-nav tools-overview
+2026-11-27T00:23:22Z,4b45a7d9,infra,,Plan: thin-module review complete,0,0,0,0,0,0,0,
+2026-11-27T00:22:53Z,9a61c649,deepen,companion,"Deepen ros2-nav, per-visual-nav, est-gnss to the theory target",3,0,610,56,5,10,11,est-gnss per-visual-nav ros2-nav
+2026-11-26T22:55:52Z,f6fcd38b,deepen,companion,"Deepen rf-link-budget, aero-wing, eng-systems to the theory target",3,0,612,27,2,8,8,aero-wing eng-systems rf-link-budget
+2026-11-26T22:06:23Z,e9644f9e,i18n,,"Accounts: notes, bookmarks, feedback, settings sync (phase A)",0,0,0,0,2,0,0,
+2026-11-26T21:18:40Z,276af250,deepen,ardupilot,"Deepen thin modules: ap-sitl, ap-lua, ap-missions (ArduPilot 4.7.2)",4,0,659,25,4,13,12,ap-lua ap-missions ap-safety-fs ap-sitl
+2026-11-26T20:05:50Z,36804904,infra,,Stronger section hues; all project entry points on one page,0,0,0,0,0,0,0,
+2026-11-26T20:03:36Z,fafe8712,infra,,"Remember where the reader stopped, for guests and accounts alike",0,0,0,0,0,0,0,
+2026-11-26T20:01:10Z,9d8bd1f5,infra,,Account page preview while accounts are off; settings block,0,0,0,0,0,0,0,
+2026-11-26T19:40:07Z,45227a8e,infra,,Section hues across the course site,0,0,0,0,0,0,0,
+2026-11-26T19:27:58Z,d24a39f9,i18n,,Add the course growth page with per-section colours,0,0,0,0,0,0,0,
+2026-11-26T19:07:29Z,88100fd9,infra,,Add course activity data for the growth dashboard,0,0,0,0,0,0,0,
+2026-11-26T18:57:54Z,1cdef955,deepen,px4,"Deepen thin modules: px4-ros2, px4-companion-jetson, el-peripherals",4,0,544,103,4,7,15,el-peripherals px4-companion-jetson px4-ros2 ros2-px4
+2026-11-26T18:46:36Z,1161e41e,deepen,electronics,"Deepen thin modules: est-attitude, el-measure, el-power-design",4,0,662,69,1,10,17,bf-setup-scratch el-measure el-power-design est-attitude
+2026-11-26T18:04:52Z,d3966275,deepen,foundation,"Deepen thin modules: f-safety, tools-overview, ros2-from-ros1",6,0,672,41,4,14,11,bf-arming-safety f-power f-safety ops-maintenance ros2-from-ros1 tools-overview
+2026-11-26T17:59:39Z,49ecb3d7,deepen,companion,"Deepen thin modules: eng-method-101, ros2-app-arch, per-camera",4,0,785,26,3,8,16,eng-method-101 per-camera per-geometry ros2-app-arch
+2026-11-25T23:49:05Z,818e93e1,deepen,betaflight,"Deepen thin modules: data-python, bf-cli-automation, eng-ci-configs",4,0,1151,215,4,15,9,bf-cli bf-cli-automation data-python eng-ci-configs
+2026-11-25T23:34:37Z,d2f8bc4f,deepen,ros2,"Deepen thin modules: mav-sdk, ap-companion, ros2-ardupilot",4,0,761,141,2,6,11,ap-companion mav-sdk ros2-ardupilot ros2-basics
+2026-11-25T20:53:43Z,b8b77f11,fix,betaflight,"Tuning plan wave 6: cross-links, consistency sweep, translation fixes",20,0,95,6,0,0,0,bf-adjustments bf-arming-safety bf-blackbox bf-custom bf-failsafe bf-features-tour bf-filters bf-hd-osd-video bf-modes-osd bf-motor-balance bf-pid bf-pid-reg-in-bf bf-rates-rc bf-rpm-filter f-esc-firmware f-micro-whoop f-motors-esc link-edgetx link-elrs ops-field
+2026-11-25T20:37:42Z,d729ed53,new,link,Add tx-lua-widgets lesson and the LinkBox EdgeTX widget,2,1,529,0,5,10,14,link-edgetx tx-lua-widgets
+2026-11-25T20:31:31Z,b3bce1b6,fix,,Validator: reject level-4 headings; fix two facts in the Lua widget short,0,0,0,0,0,0,0,
+2026-11-25T20:10:33Z,c548c653,deepen,betaflight,"Deepen OSD lessons: position bits, profiles on a switch, masks, boot logo",4,0,172,14,2,8,7,bf-adjustments bf-hd-osd-video bf-led-buzzer bf-modes-osd
+2026-11-25T19:56:29Z,0e437eae,deepen,betaflight,Deepen bf-led-buzzer and link failsafe to the buzzer,2,0,224,83,2,8,14,bf-failsafe bf-led-buzzer
+2026-11-25T19:38:31Z,4c2324ee,deepen,betaflight,"Deepen bf-custom (Cloud Build) and link-elrs (UID, model match, domains)",2,0,284,39,7,9,13,bf-custom link-elrs
+2026-11-25T19:20:05Z,b20a30c0,fix,foundation,"Deepen f-esc-firmware (Bluejay 0.21, AM32 2.22) and fix desync advice",2,0,125,12,2,10,0,f-esc-firmware f-motors-esc
+2026-11-25T18:48:32Z,d66a1429,fix,betaflight,Fix unrendered level-4 headings in bf-pid-reg-in-bf,1,0,6,6,0,0,0,bf-pid-reg-in-bf
+2026-11-25T18:45:58Z,4a1e3046,deepen,betaflight,Deepen throttle path and RPM filter lessons (Betaflight 4.5.3),3,0,372,28,3,10,11,bf-modes-osd bf-pid-reg-in-bf bf-rpm-filter
+2026-11-25T18:41:33Z,15cb34ce,new,betaflight,Add bf-tuning-method lesson (A/B tuning as an experiment),2,1,577,0,3,7,14,bf-pid bf-tuning-method
+2026-11-25T18:02:54Z,1a7e45a5,deepen,betaflight,"Deepen bf-rates-rc: Actual rates by code, feedforward 4.5.3 pipeline, RC smoothing",1,0,217,26,2,11,9,bf-rates-rc
+2026-11-25T17:57:41Z,13cf75e9,new,betaflight,Add bf-motor-balance lesson (mechanics before PID),3,1,438,0,0,0,0,bf-blackbox bf-motor-balance bf-pid
+2026-11-25T17:24:06Z,680c34e5,infra,,Add shorts renderer sources and tuning course plan,0,0,0,0,0,0,0,
+2026-11-23T22:12:57Z,c9fad726,new,ardupilot,"ArduPilot VTOL and estimator lessons (Plane/Copter 4.7.2, SITL-verified)",13,3,1245,15,0,0,0,ap-ahrs-choice ap-ekf ap-plane-tuning ap-quadplane ap-sensors ap-setup-plane ap-vtol-anatomy ap-vtol-modes est-gnss est-kalman est-sensors nav-resilience per-visual-nav
+2026-11-23T21:55:10Z,670b13a4,visual,inav,"Visual pass V7: 12 diagrams (INAV, ESC PWM, VTX, DroneCAN, estimation, gimbal)",12,0,25,1,0,0,0,el-dronecan est-alt-sources f-esc-firmware inav-gps inav-intro inav-ipf inav-missions inav-wing link-digital-video link-vtx nav-resilience payload-gimbal
+2026-11-23T21:27:17Z,8c4e34b2,visual,px4,"Visual pass V6: 9 diagrams (PX4, ROS 2)",8,0,27,9,0,0,0,px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 ros2-ardupilot ros2-from-ros1 ros2-nav
+2026-11-23T21:07:45Z,dfc31de5,visual,electronics,"Visual pass V5: 10 diagrams (electronics, math)",9,0,26,4,0,0,0,el-battery-packs el-emi el-kicad el-measure el-peripherals el-redundancy math-linalg-rot math-ode-dyn math-prob-est
+2026-11-23T21:01:06Z,b3cdef16,infra,,Content: {{lesson:id|why}} cards linking to a separate lesson,0,0,0,0,0,0,0,
+2026-11-23T20:54:18Z,1beedfe5,visual,companion,"Visual pass V4: 11 diagrams (perception, tools)",11,0,26,4,0,0,0,ctl-sysid data-python per-camera per-cv per-depth-avoid per-edge-ml per-landing per-tracking per-visual-nav tools-gazebo tools-overview
+2026-11-23T20:41:57Z,283d7875,visual,companion,"Visual pass V3: 13 diagrams (companion, embedded, MAVLink)",13,0,38,9,0,0,0,comp-esp32 comp-mavlink comp-raspberry emb-basics emb-protocols eng-ci-configs eng-systems fw-reading mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk
+2026-11-23T20:26:56Z,1b45eee4,fix,px4,PX4 audit 7.2 additions (PX4 1.17.0),9,0,156,10,0,0,0,el-dronecan link-telemetry-radios nav-indoor payload-gimbal px4-architecture px4-camera-gimbal px4-control px4-intro px4-setup-scratch
+2026-11-23T20:13:19Z,b5e93292,visual,betaflight,"Visual pass V2: 12 diagrams (Betaflight, wing, telemetry, sensors)",12,0,26,2,0,0,0,aero-wing bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-intro bf-modes-osd bf-ports est-gnss est-sensors link-telemetry-radios
+2026-11-23T20:00:15Z,fbce4815,fix,ardupilot,ArduPilot audit 7.2 additions (Copter 4.7.2),11,0,176,25,0,0,0,ap-heavy ap-intro ap-logs ap-lua ap-safety-fs ap-setup-scratch bf-hd-osd-video el-dronecan f-esc-firmware link-digital-video payload-gimbal
+2026-11-23T19:53:11Z,43e8a799,fix,inav,INAV audit 7.2 additions (INAV 9.1.0),13,0,250,24,0,0,0,bf-servos-pwm est-alt-sources inav-adjustments inav-cli-backup inav-gps inav-intro inav-ipf inav-mc-tuning inav-missions inav-setup-scratch inav-setup-wing inav-wing link-vtx
+2026-11-23T19:49:14Z,be6e0fc4,visual,foundation,Visual pass V1: 13 diagrams in 12 foundation modules,12,0,28,2,0,0,0,diag-troubleshooting eng-method-101 f-fc-sensors f-frame-mech f-motors-esc f-physics f-regulations f-remote-id-security f-safety ops-case-studies ops-field ops-maintenance
+2026-11-22T19:51:21Z,bb5abe63,deepen,ardupilot,"Additions 4.3 (community FAQ ranks 15-21), batch A",6,0,147,4,0,0,0,ap-intro ap-logs ap-plane-tuning ap-quadplane comp-esp32 link-digital-video
+2026-11-22T19:45:39Z,75726080,deepen,electronics,"Additions 4.3 (community FAQ ranks 22-25), batch B",6,0,144,3,0,0,0,el-wiring est-sensors f-components-choice link-protocols link-telemetry-radios rf-antennas
+2026-11-22T19:12:44Z,1af48881,new,foundation,Wave 7: ops-applications,1,1,238,0,0,0,0,ops-applications
+2026-11-22T18:42:07Z,1ec5bc6c,new,companion,Wave 7: per-fpv-footage and eng-career,3,2,504,0,0,0,0,eng-career f-esc-firmware per-fpv-footage
+2026-11-22T18:33:51Z,bcc49a0b,fix,ardupilot,"ap-intro: CTUN.ThO is thrust fraction, not stick position",1,0,1,1,0,0,0,ap-intro
+2026-11-22T18:27:19Z,7f293211,deepen,foundation,"Selection rules: failsafe landing time, battery thresholds, KV, C rating, hover throttle",16,0,231,40,0,0,0,ap-heavy bf-failsafe bf-modes-osd bf-setup-scratch el-battery-packs eng-method-101 f-aero-props f-components-choice f-electricity-101 f-mechanics f-micro-whoop f-motors-esc f-physics f-power link-edgetx ops-weather
+2026-11-22T18:01:30Z,6e6ce1f5,fix,,Add selection-rules audit of the foundation modules,0,0,0,0,0,0,0,
+2026-11-22T17:43:19Z,07656e85,i18n,,Sync the corrected payload-gimbal shots task into translated banks,0,0,0,0,0,0,0,
+2026-11-22T17:42:08Z,2f2cc8ae,new,px4,Theory wave 6: ArduPilot and PX4 priority B (seven modules),17,7,3393,25,0,0,0,ap-intro ap-notify ap-outputs ap-payload ap-safety-fs ap-sensors el-emi payload-gimbal per-mapping px4-architecture px4-camera-gimbal px4-console-params px4-hardware-peripherals px4-intro px4-rc-tuning px4-safety-return px4-setup-vtol
+2026-11-22T16:23:26Z,26e2b46c,fix,companion,Terminology: «цикл» and «контур» instead of «петля» for a loop,9,0,14,14,0,0,0,ap-tuning ctl-theory data-python el-measure emb-basics f-fc-sensors f-safety fw-reading nav-vtrn
+2026-11-22T03:38:57Z,0b3f920f,new,inav,Theory wave 5: INAV priority B (five modules),19,5,2031,14,0,0,0,bf-led-buzzer inav-adjustments inav-cli-backup inav-geozones-landing inav-gps inav-intro inav-ipf inav-led-pinio-beeper inav-mc-tuning inav-missions inav-mixer-vtol inav-osd-hd inav-sensors-extra inav-setup-scratch inav-setup-wing inav-telemetry-gcs inav-wing link-edgetx link-elrs
+2026-11-20T22:41:20Z,b901b7c6,deepen,foundation,"ESC PWM frequency: a rule for choosing it, with reasons",3,0,107,8,0,0,0,f-esc-firmware f-micro-whoop f-motors-esc
+2026-11-19T19:36:45Z,f96e5099,new,inav,"Theory wave 4: ap-setup-plane, inav-mc-tuning, px4-hardware-peripherals",16,3,1571,18,0,0,0,ap-aux-tune ap-intro ap-outputs ap-plane-tuning ap-setup-plane inav-cli-backup inav-intro inav-mc-tuning inav-mixer-vtol inav-setup-scratch inav-setup-wing px4-hardware-peripherals px4-intro px4-outputs-servos px4-safety-return px4-setup-scratch
+2026-11-19T18:29:39Z,35f999ab,new,ardupilot,"Theory wave 3: ap-outputs, ap-aux-tune, px4-outputs-servos, inav-cli-backup",12,4,1651,10,0,0,0,ap-aux-tune ap-intro ap-lua ap-osd-video ap-outputs inav-cli-backup inav-intro inav-missions px4-intro px4-outputs-servos px4-safety-return px4-setup-scratch
+2026-11-18T20:43:01Z,bcbd0c63,new,inav,"Theory wave 2: inav-osd-hd, ap-osd-video, px4-safety-return, inav-mixer-vtol",6,4,1459,1,0,0,0,ap-osd-video inav-intro inav-mixer-vtol inav-osd-hd px4-intro px4-safety-return
+2026-11-18T13:27:04Z,ae63ac29,fix,companion,Close small self-check gaps and refresh two stale diagrams,17,0,32,29,0,0,0,ap-plane-tuning ap-safety-fs ap-setup-scratch bf-rates-rc comp-intro ctl-sysid el-wiring eng-ci-configs est-gnss inav-missions link-vtx mav-multi-vehicle mav-routing ops-field per-landing per-visual-nav ros2-nav
+2026-11-18T13:16:59Z,28dd9feb,deepen,betaflight,Add self-check exercises to the eleven modules that had none,11,0,298,5,0,0,0,bf-blackbox bf-cli bf-intro bf-modes-osd bf-pid-reg-in-bf bf-ports f-safety inav-gps inav-wing link-elrs link-vtx
+2026-11-18T12:57:39Z,d6a7325b,deepen,estimation,Repair labs in math-ode-dyn and est-kalman,2,0,118,29,0,0,0,est-kalman math-ode-dyn
+2026-11-18T11:37:24Z,3a6aa833,infra,,Add wave 1 diagram files missing from the previous commit,0,0,0,0,0,0,0,
+2026-11-18T11:36:17Z,7163e0c1,new,companion,Theory wave 1 and self-study content pass,126,4,1591,167,0,0,0,aero-stability aero-wing ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-plane-tuning ap-quadplane ap-safety-fs ap-setup-scratch ap-sitl ap-tuning bf-adjustments bf-arming-safety bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-hd-osd-video bf-led-buzzer bf-pid bf-rates-rc bf-servos-pwm bf-setup-scratch comp-esp32 comp-intro comp-jetson-nano comp-mavlink comp-raspberry ctl-allocation ctl-guidance ctl-signals ctl-sysid ctl-theory data-python des-sizing diag-troubleshooting el-battery-packs el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring emb-basics emb-protocols eng-ci-configs eng-method-101 eng-systems est-alt-sources est-attitude est-gnss est-kalman est-sensors f-aero-props f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-micro-whoop f-motors-esc f-physics f-power f-regulations f-remote-id-security f-starter-kit fw-reading inav-ipf inav-missions inav-setup-scratch inav-setup-wing link-digital-video link-edgetx link-protocols link-telemetry-radios math-linalg-rot math-ode-dyn math-prob-est mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-indoor nav-resilience nav-terrain nav-vtrn ops-case-studies ops-field ops-maintenance ops-pilot-training ops-weather payload-gimbal per-camera per-cv per-depth-avoid per-edge-ml per-geometry per-landing per-mapping per-visual-nav px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 px4-setup-scratch rf-antennas rf-link-budget ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview
+2026-11-18T10:45:42Z,340194a7,fix,companion,Self-study wording; fix cross-module inconsistencies,108,0,160,166,0,0,0,aero-stability aero-wing ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-plane-tuning ap-quadplane ap-setup-scratch ap-sitl ap-tuning bf-adjustments bf-arming-safety bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-gps-setup bf-hd-osd-video bf-led-buzzer bf-modes-osd bf-rates-rc bf-servos-pwm bf-setup-scratch comp-esp32 comp-intro comp-jetson-nano comp-mavlink comp-raspberry ctl-allocation ctl-guidance ctl-sysid ctl-theory data-python des-sizing des-thrust-stand diag-troubleshooting el-dronecan el-kicad el-measure el-peripherals emb-protocols eng-method-101 eng-systems est-attitude est-gnss f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-motors-esc f-physics f-power f-regulations f-remote-id-security f-safety fw-reading inav-intro inav-setup-scratch inav-setup-wing link-digital-video link-protocols link-telemetry-radios math-linalg-rot math-ode-dyn math-prob-est mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-indoor nav-rtk nav-terrain nav-vtrn ops-case-studies ops-field ops-maintenance ops-weather payload-gimbal per-cv per-depth-avoid per-edge-ml per-geometry per-landing per-mapping per-tracking per-vision-pipeline px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 px4-setup-scratch rf-link-budget ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview
+2026-11-18T00:00:44Z,d156ca48,deepen,companion,Add «Место в системе» block to all 140 modules; validator requires it,140,0,842,2,0,0,0,aero-stability aero-wing ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-plane-tuning ap-quadplane ap-safety-fs ap-setup-scratch ap-sitl ap-tuning bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch comp-esp32 comp-intro comp-jetson-nano comp-mavlink comp-raspberry ctl-allocation ctl-guidance ctl-signals ctl-sysid ctl-theory data-python des-sizing des-thrust-stand diag-troubleshooting el-battery-packs el-dronecan el-emi el-kicad el-measure el-peripherals el-power-design el-redundancy el-wiring emb-basics emb-protocols eng-ci-configs eng-method-101 eng-systems est-alt-sources est-attitude est-gnss est-kalman est-sensors f-aero-props f-components-choice f-electricity-101 f-esc-firmware f-fc-sensors f-frame-mech f-mechanics f-motors-esc f-physics f-power f-regulations f-remote-id-security f-safety fw-reading inav-gps inav-intro inav-ipf inav-missions inav-setup-scratch inav-setup-wing inav-wing link-digital-video link-elrs link-protocols link-telemetry-radios link-vtx math-linalg-rot math-ode-dyn math-prob-est mav-component mav-multi-vehicle mav-protocol mav-routing mav-sdk mav-services nav-indoor nav-resilience nav-rtk nav-terrain nav-vtrn ops-case-studies ops-field ops-maintenance ops-weather payload-gimbal per-camera per-cv per-depth-avoid per-edge-ml per-geometry per-landing per-mapping per-tracking per-vision-pipeline per-visual-nav px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 px4-setup-scratch rf-antennas rf-link-budget ros2-app-arch ros2-ardupilot ros2-basics ros2-from-ros1 ros2-nav ros2-px4 tools-gazebo tools-overview
+2026-11-17T23:47:27Z,5f8c1f53,fix,px4,Fix findings of the migration fact-check; wave 0 complete,6,0,7,7,0,0,0,ap-intro bf-intro bf-pid-reg-in-bf link-elrs px4-architecture px4-intro
+2026-11-17T23:41:54Z,61a96d4e,deepen,inav,Migrate INAV to 9.1.0,13,0,103,51,0,0,0,aero-stability bf-hd-osd-video bf-servos-pwm est-gnss inav-gps inav-intro inav-ipf inav-missions inav-setup-scratch inav-setup-wing inav-wing link-digital-video link-elrs
+2026-11-17T23:27:03Z,b227dff9,deepen,betaflight,"Migrate ArduPilot to 4.7.2, Betaflight to 2025.12, PX4 to 1.17.0, ELRS to 4.1.0",90,0,1122,701,0,0,0,aero-stability aero-wing ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-plane-tuning ap-quadplane ap-safety-fs ap-setup-scratch ap-sitl ap-tuning bf-adjustments bf-arming-safety bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-features-tour bf-filters bf-gps-setup bf-hd-osd-video bf-intro bf-led-buzzer bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rates-rc bf-rpm-filter bf-servos-pwm bf-setup-scratch comp-intro comp-jetson-nano comp-mavlink comp-raspberry ctl-allocation ctl-guidance ctl-theory data-python des-sizing diag-troubleshooting el-dronecan el-kicad el-peripherals eng-ci-configs est-alt-sources est-attitude est-kalman f-esc-firmware f-fc-sensors f-mechanics f-physics f-safety fw-reading link-digital-video link-elrs link-telemetry-radios link-vtx math-prob-est mav-component mav-multi-vehicle mav-routing mav-sdk mav-services nav-indoor nav-resilience nav-rtk nav-terrain nav-vtrn payload-gimbal per-depth-avoid per-landing per-tracking per-vision-pipeline per-visual-nav px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 px4-setup-scratch ros2-basics ros2-nav ros2-px4 tools-gazebo
+2026-11-17T23:17:11Z,411ae492,infra,,Add systems-thinking criterion to project and capstone rubrics,0,0,0,0,0,0,0,
+2026-11-17T19:01:10Z,36d687e8,fix,foundation,"Immediate corrections: LiPo disposal, regulation to Nov 2026, in-flight disarm tree, lost-aircraft search",6,0,280,8,0,0,0,diag-troubleshooting f-power f-regulations f-remote-id-security ops-field ops-maintenance
+2026-11-17T18:38:17Z,5115b04e,infra,,Theory plan approved; wave 0 started,0,0,0,0,0,0,0,
+2026-11-17T18:34:25Z,85c65609,infra,,Community FAQ coverage study and the theory completion plan (proposal),0,0,0,0,0,0,0,
+2026-11-17T18:20:52Z,e6bdbdbc,infra,,"Plan: Betaflight target is 2025.12, with 4.5.3 as the significant previous release",0,0,0,0,0,0,0,
+2026-11-17T18:19:29Z,f9760c35,infra,,"Plan: firmware version policy — current stable releases, old-version fallback, renames shown",0,0,0,0,0,0,0,
+2026-11-15T08:12:44Z,d6d90f0f,fix,inav,"INAV, ArduPilot, PX4: fix factual errors found by the coverage audits",23,0,67,61,0,0,0,ap-intro ap-logs ap-lua ap-quadplane ap-safety-fs ap-setup-scratch bf-hd-osd-video bf-servos-pwm est-kalman inav-gps inav-intro inav-ipf inav-missions inav-setup-scratch inav-setup-wing inav-wing link-digital-video nav-resilience nav-rtk px4-architecture px4-control px4-intro px4-setup-scratch
+2026-11-15T08:05:36Z,29670200,fix,,"ArduPilot coverage audit: parameters, aux switches, TUNE, popular questions, hardware",0,0,0,0,0,0,0,
+2026-11-15T01:24:00Z,b29c3657,fix,,"PX4 coverage audit: console, parameters, QGC setup, RC tuning, popular questions, hardware",0,0,0,0,0,0,0,
+2026-11-15T01:18:50Z,32437bcc,fix,,"INAV coverage audit: CLI, settings, adjustments, popular questions, hardware integration",0,0,0,0,0,0,0,
+2026-11-15T00:24:23Z,64482885,new,betaflight,"Betaflight wave B: LED & buzzer, servos & PWM timers, GPS, features tour",4,4,1827,0,0,0,0,bf-features-tour bf-gps-setup bf-led-buzzer bf-servos-pwm
+2026-11-14T23:55:03Z,84608795,infra,,"e2e: language switch back waits for the URL commit, not page load (flaky on CI)",0,0,0,0,0,0,0,
+2026-11-14T23:51:47Z,bbb3be75,new,companion,"Stage 6 iteration 2: precision navigation, onboard vision, Jetson companion",6,6,1744,0,0,0,0,comp-jetson-nano nav-indoor nav-rtk nav-terrain nav-vtrn per-vision-pipeline
+2026-11-14T23:47:16Z,7d878181,fix,betaflight,Betaflight: audit additions to ten modules; per-tracking speed-limit fix,11,0,227,10,0,0,0,bf-blackbox bf-cli bf-failsafe bf-filters bf-intro bf-modes-osd bf-pid-reg-in-bf bf-ports bf-setup-scratch link-vtx per-tracking
+2026-11-14T23:23:36Z,21fef4d9,new,betaflight,"Betaflight: four reference lessons — adjustments, rates & RC, arming safety, HD video",4,4,1653,0,0,0,0,bf-adjustments bf-arming-safety bf-hd-osd-video bf-rates-rc
+2026-11-14T22:49:08Z,51a89837,fix,betaflight,Betaflight: fix errors found by the coverage audit,5,0,53,34,0,0,0,bf-cli-automation bf-intro bf-modes-osd bf-pid bf-pid-reg-in-bf
+2026-11-14T22:36:15Z,f7ad98d7,fix,,"Betaflight coverage audit: CLI, set variables, Adjustments, popular questions, hardware integration",0,0,0,0,0,0,0,
+2026-11-14T22:12:20Z,e48b5fe6,infra,,"Plan: Russian only while the course is being filled; uk and en after, dialects later",0,0,0,0,0,0,0,
+2026-11-14T22:09:24Z,fdd33bbc,infra,,Plan: main languages are Russian and Ukrainian; other languages frozen until content is final,0,0,0,0,0,0,0,
+2026-11-14T21:13:41Z,e31c7c08,i18n,,"ru-odessa: batches 5–6 (Betaflight, INAV, ap-intro); practice sections get no colour from now on",0,0,0,0,0,0,0,
+2026-11-14T21:13:14Z,d1b0c19b,i18n,,"cs: foundation batch 2 (method, case studies, troubleshooting, ESC firmware, Remote ID)",0,0,0,0,0,0,0,
+2026-11-14T21:12:28Z,a0d3ab4a,i18n,,"cs: foundation batch 1 (regulations, ops-field, mechanics, electricity-101, components-choice)",0,0,0,0,0,0,0,
+2026-11-14T21:11:59Z,a4600c2e,i18n,,"cs: foundation batch 0 (power, motors-esc, fc-sensors, aero-props, frame-mech)",0,0,0,0,0,0,0,
+2026-11-14T21:11:13Z,3c9e19ce,i18n,,"ru-odessa: ops-weather, ops-maintenance, bf-ports, bf-modes-osd, bf-filters",0,0,0,0,0,0,0,
+2026-11-14T21:10:41Z,12440fb4,i18n,,"ru-odessa: Betaflight batch (blackbox, cli, custom, pid-reg-in-bf, failsafe)",0,0,0,0,0,0,0,
+2026-11-14T21:09:24Z,3fb8ddcc,i18n,,ru-odessa: five more foundation modules; no colour in term definitions and recommendations,0,0,0,0,0,0,0,
+2026-11-14T21:08:55Z,9aab1d37,i18n,,ru-odessa: ten more modules (foundation); rulings after the first wave,0,0,0,0,0,0,0,
+2026-11-14T21:03:30Z,fc8a8f84,infra,,e2e: wait for the source-language URL itself after switching back,0,0,0,0,0,0,0,
+2026-11-14T21:02:42Z,24abdeb6,infra,,e2e: language switch clicks do not wait for navigation twice (flaky timeout),0,0,0,0,0,0,0,
+2026-11-14T20:56:53Z,7e966bb3,i18n,,"uk-zakarpat, ru-odessa: pilot review applied; rulings appended to both guides",0,0,0,0,0,0,0,
+2026-11-14T20:55:35Z,5e83005a,i18n,,cs: pilot review applied; translator rules from the review added to the guide,0,0,0,0,0,0,0,
+2026-11-14T20:48:54Z,eeea214c,i18n,,cs: pilot translation of five modules; pilot decisions added to the Czech guide,0,0,0,0,0,0,0,
+2026-11-14T20:48:07Z,1a941384,i18n,,uk-zakarpat: pilot rewrite of five modules,0,0,0,0,0,0,0,
+2026-11-14T20:45:24Z,c0f1ebf1,i18n,,ru-odessa: pilot rewrite of five modules,0,0,0,0,0,0,0,
+2026-11-14T20:38:59Z,28321618,infra,,Diagrams for the three new language trees,0,0,0,0,0,0,0,
+2026-11-14T20:37:41Z,44f53cbe,i18n,,"i18n: register Czech, Transcarpathian and Odessa versions; drop-down language picker",0,0,0,0,0,0,0,
+2026-11-14T20:30:14Z,903ba9d6,i18n,,i18n: Czech terminology guide and research notes; Czech diagnostics markers,0,0,0,0,0,0,0,
+2026-11-14T20:26:01Z,30a5b49c,i18n,,i18n research: Odessa speech guide (ru-odessa) and research notes,0,0,0,0,0,0,0,
+2026-11-10T22:07:17Z,b00d56da,infra,,"Stage 6 plan: iteration 2 adds nav-vtrn, per-vision-pipeline, comp-jetson-nano",0,0,0,0,0,0,0,
+2026-11-10T21:29:32Z,2c656be4,i18n,,Setup-from-scratch cards page (iteration 1b done),0,0,0,0,0,0,0,
+2026-11-10T21:18:05Z,4a4497c4,new,ardupilot,Stage 6 iteration 1b: setup from scratch for each firmware,7,5,1516,2,0,0,0,ap-intro ap-setup-scratch ap-sitl bf-setup-scratch inav-setup-scratch inav-setup-wing px4-setup-scratch
+2026-11-10T21:00:58Z,27954838,infra,,e2e: admin progress check reads the module count from grading.json,0,0,0,0,0,0,0,
+2026-11-10T20:58:00Z,2ece74ff,new,design,Stage 6 iteration 1: design track «Конструктор»,8,4,1324,10,0,0,0,aero-stability ap-heavy ctl-allocation des-sizing des-thrust-stand el-redundancy f-aero-props f-power
+2026-11-10T20:07:27Z,f4a942ce,fix,,"Stage 6 plan: setup-from-scratch audit per firmware (§2.8, iteration 1b)",0,0,0,0,0,0,0,
+2026-11-10T20:02:40Z,899606ad,visual,,"Stage 6: decisions recorded (order, exam banks, SITL-first labs, Russian-first); diagrams loader for per-module s6_*.py files",0,0,0,0,0,0,0,
+2026-11-10T19:54:26Z,bdf523db,fix,,docs: Stage 6 proposal — gap audit and 49 candidate modules in 9 iterations,0,0,0,0,0,0,0,
+2026-11-10T07:20:31Z,99fc7f0e,i18n,,i18n: back to the ISO 639 code: Ukrainian is UK at /uk/; /ua/ links redirect,0,0,0,0,0,0,0,
+2026-11-10T06:41:20Z,49040590,i18n,,i18n: Ukrainian is UA in the picker and at /ua/; old /uk/ links redirect,0,0,0,0,0,0,0,
+2026-11-10T06:23:35Z,2be334d4,i18n,,"i18n: apply the translation review (Ukrainian register, terminology, Galician flourishes)",0,0,0,0,0,0,0,
+2026-11-10T06:15:12Z,2686b78a,fix,estimation,"Source fixes from the translators' notes in all four languages (36 fixed, 9 not errors)",16,0,22,22,0,0,0,ctl-signals ctl-theory est-attitude est-sensors f-electricity-101 f-frame-mech inav-ipf link-vtx math-linalg-rot math-ode-dyn math-prob-est nav-resilience ops-case-studies px4-architecture px4-control px4-ros2
+2026-11-10T06:01:39Z,08a2b413,fix,foundation,Source fixes from translator notes (in progress; translations being synced),13,0,14,14,0,0,0,diag-troubleshooting el-measure el-peripherals el-power-design el-redundancy el-wiring est-alt-sources est-kalman f-aero-props f-components-choice f-esc-firmware f-fc-sensors per-mapping
+2026-11-10T05:48:26Z,e4832c3f,i18n,,"i18n: Galician dialect complete — all 117 modules, quizzes and task banks",0,0,0,0,0,0,0,
+2026-11-10T05:45:59Z,1a618033,i18n,,"i18n: Galician dialect foundation, ops, INAV and link modules",0,0,0,0,0,0,0,
+2026-11-10T05:45:34Z,2e1a4aa5,i18n,,"i18n: Galician dialect foundation, estimation and safety modules",0,0,0,0,0,0,0,
+2026-11-10T05:44:53Z,a974a4bb,i18n,,"i18n: Galician dialect electronics, RF and estimation modules",0,0,0,0,0,0,0,
+2026-11-10T05:43:25Z,17aa8a6f,i18n,,i18n: Galician dialect perception and electronics modules,0,0,0,0,0,0,0,
+2026-11-10T05:41:15Z,227e071e,i18n,,i18n: Galician dialect Betaflight modules,0,0,0,0,0,0,0,
+2026-11-10T05:40:41Z,eb24de60,i18n,,"i18n: more Galician dialect modules (ArduPilot, companion, MAVLink)",0,0,0,0,0,0,0,
+2026-11-10T05:40:16Z,d302d6aa,i18n,,"i18n: first Galician dialect modules (ArduPilot, Betaflight, companion)",0,0,0,0,0,0,0,
+2026-11-10T05:38:16Z,9b0922c7,i18n,,"i18n: Galician dialect data (203 goals, objectives and definitions differ from Ukrainian)",0,0,0,0,0,0,0,
+2026-11-10T05:36:53Z,aa41ce6e,i18n,,"i18n: Galician dialect interface (73 strings differ from Ukrainian, the rest inherited)",0,0,0,0,0,0,0,
+2026-11-10T05:35:57Z,02241766,infra,,"docs/I18N.md: fallback chains, dialects and regional variants",0,0,0,0,0,0,0,
+2026-11-10T05:34:39Z,eecebca7,i18n,,i18n: all 117 modules in uk and en; Galician dialect (uk-galych) as an experimental fourth language,0,0,0,0,0,0,0,
+2026-11-10T05:32:21Z,caa4318f,i18n,,"i18n: link, math, PX4, tools modules in uk/en",0,0,0,0,0,0,0,
+2026-11-10T05:29:30Z,a1905d1d,i18n,,"i18n: Ukrainian foundation, regulations, ops and INAV modules",0,0,0,0,0,0,0,
+2026-11-10T05:28:32Z,d18d0f5f,i18n,,"i18n: more Ukrainian and English modules (foundation, estimation, regulations, ops)",0,0,0,0,0,0,0,
+2026-11-10T05:27:35Z,2f00a0a8,i18n,,"i18n: English RF, estimation, foundation, ops and INAV modules",0,0,0,0,0,0,0,
+2026-11-10T05:26:28Z,8dbaf073,i18n,,"i18n: hand-written pages in uk and en, Ukrainian electronics modules",0,0,0,0,0,0,0,
+2026-11-10T05:25:16Z,3c66cd7e,i18n,,i18n: Ukrainian perception modules (batch 9),0,0,0,0,0,0,0,
+2026-11-10T05:24:24Z,88244f2d,fix,ardupilot,"Source fixes in ru: bf-custom quiz answer, ap-intro ARMING_CHECK, aero-wing landing into the wind",2,0,3,3,0,0,0,aero-wing ap-intro
+2026-11-10T05:23:45Z,f090630b,i18n,,i18n: more translated modules; task parameter labels for string values,0,0,0,0,0,0,0,
+2026-11-10T05:22:35Z,e3434727,i18n,,i18n: more translated modules; source fixes found by the translators,0,0,0,0,0,0,0,
+2026-11-10T05:19:01Z,cebc8a8e,i18n,,i18n: snapshot builds count only finished translation batches (UAV_I18N_ALLOW),0,0,0,0,0,0,0,
+2026-11-10T05:18:10Z,8ec08580,i18n,,"i18n: English diagram labels, more translated modules; fails journal reads every diagnostics shape",0,0,0,0,0,0,0,
+2026-11-10T05:15:12Z,02d18587,i18n,,"i18n: interface and data translated (uk, en), Ukrainian diagram labels, first modules",0,0,0,0,0,0,0,
+2026-11-10T05:10:30Z,7a6bdd58,i18n,,"i18n: diagrams per language, termbases for uk and en",0,0,0,0,0,0,0,
+2026-11-10T05:06:27Z,43f2942f,i18n,,"i18n: three languages (ru source, uk, en), picker, remembered and account language",0,0,0,0,0,0,0,
+2026-11-09T01:12:45Z,403b0049,fix,estimation,"Apply the fact-check of Stage 5 tasks, quizzes and glossary (17 findings)",1,0,1,1,0,0,0,nav-resilience
+2026-11-09T01:11:40Z,e8fc939f,infra,,"Exams: apply the security review (H1, M1, L1-L5)",0,0,0,0,0,0,0,
+2026-11-09T01:04:53Z,4eef3f63,fix,ros2,"ROS 2 image: Jazzy only in CI, document why Humble fails",1,0,1,1,0,0,0,ros2-basics
+2026-11-09T00:57:12Z,2eb3499f,infra,,"Cohorts: study groups for staff, filter and CSV per group",0,0,0,0,0,0,0,
+2026-11-09T00:52:24Z,90743d14,infra,,Glossary: 69 terms from the Stage 4-5 modules; every module has a term,0,0,0,0,0,0,0,
+2026-11-09T00:48:04Z,d8bb00bb,infra,,ROS 2 image: install the standalone XRCE agent into /opt/xrce,0,0,0,0,0,0,0,
+2026-11-09T00:47:30Z,c9e9d397,infra,,Quizzes: every module bank now has 8 questions (65 added),0,0,0,0,0,0,0,
+2026-11-09T00:44:14Z,d46d205b,infra,,Numeric task banks for 16 quantitative modules (31 tasks),0,0,0,0,0,0,0,
+2026-11-09T00:41:47Z,d8f4f126,infra,,"Exams UI: exam page, admin upload/publish/results, fake backend, e2e",0,0,0,0,0,0,0,
+2026-11-09T00:38:24Z,95c3566d,infra,,"Exams with private banks, database layer (migration 0002)",0,0,0,0,0,0,0,
+2026-11-09T00:35:54Z,c3231f6e,infra,,CI: build the course ROS 2 image for Jazzy and Humble,0,0,0,0,0,0,0,
+2026-11-09T00:35:27Z,46a73809,infra,,"Stage 5 continuation plan: Docker CI, private exams, tasks, quizzes, glossary, cohorts",0,0,0,0,0,0,0,
+2026-11-09T00:18:49Z,350e19e8,fix,ardupilot,Apply fact-check of the practice depth pass,7,0,10,10,0,0,0,ap-ekf ap-heavy ap-sitl ap-tuning comp-esp32 comp-intro comp-mavlink
+2026-11-09T00:08:03Z,63d44aaa,infra,,Validator: published modules need 150+ words of practice prose,0,0,0,0,0,0,0,
+2026-11-09T00:05:59Z,ac35d76b,deepen,companion,"Practice depth, batch 9: per-cv, bf-custom, ops-case-studies, aero-wing, emb-protocols",5,0,50,4,0,0,0,aero-wing bf-custom emb-protocols ops-case-studies per-cv
+2026-11-09T00:04:51Z,b57a6f8e,deepen,electronics,"Practice depth, batch 8: ap-companion, ap-ekf, eng-method-101, ros2-ardupilot, el-peripherals, el-measure",6,0,59,3,0,0,0,ap-companion ap-ekf el-measure el-peripherals eng-method-101 ros2-ardupilot
+2026-11-08T23:56:31Z,ff827772,deepen,companion,"Practice depth, batch 7: comp-intro, eng-systems, f-electricity-101, est-attitude, f-regulations",5,0,87,1,0,0,0,comp-intro eng-systems est-attitude f-electricity-101 f-regulations
+2026-11-08T23:55:10Z,fc6fe51d,deepen,ardupilot,"Practice depth, batch 6: ap-intro, ctl-theory, ap-heavy, ap-quadplane, rf-link-budget",5,0,47,2,0,0,0,ap-heavy ap-intro ap-quadplane ctl-theory rf-link-budget
+2026-11-08T23:54:00Z,2239578e,deepen,companion,"Practice depth, batch 5: px4-control, est-gnss, comp-esp32, f-fc-sensors",4,0,104,14,0,0,0,comp-esp32 est-gnss f-fc-sensors px4-control
+2026-11-08T23:51:57Z,306cbdbe,deepen,foundation,"Practice depth, batch 4: diag-troubleshooting, link-protocols, f-physics, fw-reading",4,0,58,1,0,0,0,diag-troubleshooting f-physics fw-reading link-protocols
+2026-11-08T23:50:35Z,67f6d7db,deepen,foundation,"Practice depth, batch 3: f-components-choice, px4-architecture, tools-overview, ap-tuning",4,0,49,1,0,0,0,ap-tuning f-components-choice px4-architecture tools-overview
+2026-11-08T23:49:35Z,33415431,deepen,foundation,"Practice depth, batch 2: px4-intro, data-python, f-motors-esc, ap-logs",4,0,55,1,0,0,0,ap-logs data-python f-motors-esc px4-intro
+2026-11-08T23:48:05Z,8d07102b,deepen,companion,"Practice depth, batch 1: comp-mavlink, bf-cli-automation, ap-sitl, ops-field",4,0,59,0,0,0,0,ap-sitl bf-cli-automation comp-mavlink ops-field
+2026-11-08T23:46:07Z,3da479cb,infra,,Accounts are self-created only; superadmin makes admins from registered users,0,0,0,0,0,0,0,
+2026-11-08T23:41:00Z,e8bbb718,fix,,Fix findings of the multi-user security review,0,0,0,0,0,0,0,
+2026-11-08T23:38:43Z,e154c40f,infra,,"Stage 5 plan: accounts go-live, server grading, practice depth pass",0,0,0,0,0,0,0,
+2026-11-08T23:37:59Z,499fbf6f,deepen,companion,Deepen comp-raspberry and per-tracking; PIDscope instead of PIDtoolbox,5,0,135,67,0,0,0,bf-blackbox bf-pid comp-raspberry per-tracking tools-overview
+2026-11-08T23:32:24Z,b5fb2a35,infra,,"Multi-user system, phase 2: accounts UI, server sync, admin page",0,0,0,0,0,0,0,
+2026-11-08T23:23:08Z,e36d8959,infra,,"Multi-user backend, phase 1: accounts, roles and RLS",0,0,0,0,0,0,0,
+2026-11-08T22:45:45Z,086b1a02,infra,,Rebuild curriculum page after plan update,0,0,0,0,0,0,0,
+2026-11-08T22:45:05Z,6780941d,fix,electronics,"Five interactive widgets in their modules (Stage 4, iteration 5)",5,0,10,0,0,0,0,bf-rpm-filter est-kalman per-mapping rf-antennas rf-link-budget
+2026-11-08T22:43:32Z,8049fd6f,fix,tools,Apply fact-check of Stage 4 wave 2,6,0,16,16,0,0,0,ctl-guidance ctl-sysid link-telemetry-radios mav-multi-vehicle mav-routing tools-gazebo
+2026-11-08T22:40:39Z,d06bbad4,fix,ros2,"ROS 2 Jazzy first, Humble as fallback",3,0,7,7,0,0,0,px4-ros2 ros2-app-arch ros2-basics
+2026-11-08T22:38:55Z,060879c4,fix,betaflight,Replace vendor and development-branch documentation links,6,0,18,23,0,0,0,bf-intro bf-pid bf-ports per-camera px4-intro tools-overview
+2026-11-08T22:32:48Z,b2644d16,infra,,Order tracks by prerequisites and enforce it in the validator,0,0,0,0,0,0,0,
+2026-11-08T22:31:37Z,72cc4b80,new,electronics,"New module el-kicad (Stage 4, iteration 4)",1,1,111,0,0,0,0,el-kicad
+2026-11-08T22:29:44Z,eebd0b2e,new,tools,"New module tools-gazebo (Stage 4, iteration 4)",1,1,143,0,0,0,0,tools-gazebo
+2026-11-08T22:27:41Z,16dac46e,new,tools,"New module ctl-sysid (Stage 4, iteration 4)",1,1,154,0,0,0,0,ctl-sysid
+2026-11-08T22:25:31Z,2aa500f9,fix,foundation,Apply fact-check of Stage 4 new modules,4,0,8,8,0,0,0,el-dronecan f-esc-firmware f-remote-id-security payload-gimbal
+2026-11-08T22:19:07Z,214fdcb9,new,tools,"New module ctl-guidance (Stage 4, iteration 4)",1,1,140,0,0,0,0,ctl-guidance
+2026-11-08T22:16:42Z,92bd17c9,new,companion,"New module mav-multi-vehicle (Stage 4, iteration 4)",2,1,140,1,0,0,0,link-telemetry-radios mav-multi-vehicle
+2026-11-08T22:13:58Z,bdfaf96a,new,link,"New module link-telemetry-radios (Stage 4, iteration 4)",1,1,136,0,0,0,0,link-telemetry-radios
+2026-11-08T22:11:16Z,7dec9af7,new,foundation,"New module ops-maintenance (Stage 4, iteration 4)",1,1,127,0,0,0,0,ops-maintenance
+2026-11-08T22:09:41Z,6634ee5b,new,foundation,"New module ops-weather (Stage 4, iteration 4)",1,1,133,0,0,0,0,ops-weather
+2026-11-08T22:07:40Z,bb76d8fd,infra,,Update article template to the current module standard,0,0,0,0,0,0,0,
+2026-11-08T22:06:45Z,e8090623,new,foundation,"New modules: payload-gimbal, f-esc-firmware, ap-plane-tuning, f-remote-id-security",4,4,491,0,0,0,0,ap-plane-tuning f-esc-firmware f-remote-id-security payload-gimbal
+2026-11-08T21:58:44Z,501fe611,new,link,"New module link-digital-video (Stage 4, iteration 3)",1,1,103,0,0,0,0,link-digital-video
+2026-11-08T21:55:45Z,3e7942db,new,electronics,"New module el-dronecan (Stage 4, iteration 3)",1,1,120,0,0,0,0,el-dronecan
+2026-11-08T21:53:11Z,be04c904,infra,,Generate the administration curriculum page from the repository,0,0,0,0,0,0,0,
+2026-11-08T21:34:14Z,0398a991,deepen,px4,Deepen px4-ros2: complete offboard node; Jazzy-first environment; plan status,1,0,49,1,0,0,0,px4-ros2
+2026-11-08T21:33:33Z,d5794acb,deepen,companion,Deepen per-cv and per-camera with worked metrics and measurement code,2,0,50,3,0,0,0,per-camera per-cv
+2026-11-08T21:32:47Z,51e1878a,fix,companion,Deepen eng-systems: worked FMEA with S/O/D/RPN and an ADR template,1,0,25,2,0,0,0,eng-systems
+2026-11-08T21:32:18Z,56d0159f,fix,companion,Deepen eng-ci-configs: working parameter invariant checker; firmware version sources fixed,1,0,37,1,0,0,0,eng-ci-configs
+2026-11-08T21:31:50Z,1558e978,deepen,ardupilot,Deepen ap-companion: companion code as a state machine with timeouts and pilot override,1,0,46,1,0,0,0,ap-companion
+2026-11-08T21:31:10Z,0b729c2a,deepen,inav,Deepen inav-ipf and inav-intro,2,0,47,5,0,0,0,inav-intro inav-ipf
+2026-11-08T20:50:58Z,af67c522,fix,inav,"Deepen inav-missions: failure behaviour in a mission, CLI generator, corrected survey example",1,0,25,5,0,0,0,inav-missions
+2026-11-08T20:49:51Z,6b24e78d,fix,ardupilot,Render Markdown tables (44 tables in 39 modules were shown as raw text) and guard against it,1,0,1,1,0,0,0,ap-safety-fs
+2026-11-08T20:43:48Z,f7591c10,infra,,Stage 4 plan: iteration 2 progress,0,0,0,0,0,0,0,
+2026-11-08T20:43:37Z,a24f7292,fix,tools,"Deepen ctl-signals: resolution trade-off, windowing, synthetic-signal drill",1,0,21,1,0,0,0,ctl-signals
+2026-11-08T20:42:38Z,cd9d8e88,deepen,px4,"Rewrite px4-companion-jetson for Jetson Orin (Stage 4, iteration 2)",1,0,127,97,0,0,0,px4-companion-jetson
+2026-11-08T20:40:44Z,0e8a96f0,deepen,electronics,"Deepen est-kalman, el-wiring, el-emi, rf-antennas (Stage 4, iteration 2)",4,0,134,6,0,0,0,el-emi el-wiring est-kalman rf-antennas
+2026-11-08T20:37:56Z,556f5132,fix,foundation,"Quantitative charts: plot toolkit and 13 charts in 12 modules (Stage 4, iteration 1)",12,0,26,0,0,0,0,bf-filters bf-rpm-filter ctl-signals ctl-theory est-kalman f-aero-props f-mechanics f-power per-geometry per-mapping rf-antennas rf-link-budget
+2026-11-08T20:19:17Z,8c793227,fix,betaflight,Remove dead PIDtoolbox repository links found by the link check,2,0,0,6,0,0,0,bf-blackbox bf-filters
+2026-11-08T20:18:08Z,ee68769a,fix,,"Stage 4 plan: coverage audit (depth, missing topics, graphics, links)",0,0,0,0,0,0,0,
+2026-11-08T20:17:04Z,52255a43,fix,betaflight,Replace stale documentation links; validate reference format,14,0,24,44,0,0,0,bf-blackbox bf-cli bf-failsafe bf-filters bf-intro bf-pid-reg-in-bf emb-basics eng-ci-configs link-protocols per-camera px4-companion-jetson ros2-app-arch ros2-basics ros2-from-ros1
+2026-11-08T19:49:10Z,1eebf41c,fix,companion,"Fact-check backlog: Pi 5 UART, lithium fire guidance, VTC6 rating, stator claim, ESP32 protocol",6,0,14,12,0,0,0,comp-esp32 comp-raspberry el-battery-packs f-motors-esc f-safety tools-overview
+2026-11-08T19:46:26Z,69aa4a83,infra,,"Project rubric, per-milestone checks and stretch tasks (Stage 3, iteration 5)",0,0,0,0,0,0,0,
+2026-11-08T19:44:03Z,759cc1b2,infra,,"Numeric tasks in 10 more modules (Stage 3, iteration 4)",0,0,0,0,0,0,0,
+2026-11-08T17:12:57Z,0c44f3cd,fix,,Fact-check summary and plan status; failsafe quiz aligned with the corrected module,0,0,0,0,125,83,0,
+2026-11-08T17:12:06Z,901b2698,fix,betaflight,Fact-check: Betaflight modules (82 fixes),12,0,78,78,0,0,0,bf-blackbox bf-cli bf-cli-automation bf-custom bf-failsafe bf-filters bf-intro bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rpm-filter
+2026-11-08T17:08:04Z,ca991abc,fix,px4,"Fact-check: INAV, radio link/VTX and PX4 modules (39 fixes)",13,0,38,38,0,0,0,inav-gps inav-intro inav-ipf inav-missions inav-wing link-elrs link-protocols link-vtx px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2
+2026-11-08T17:07:10Z,cf174820,fix,companion,"Fact-check: companion, MAVLink and embedded modules (30 fixes)",11,0,23,23,0,0,0,comp-esp32 comp-intro comp-mavlink comp-raspberry emb-basics emb-protocols eng-ci-configs fw-reading mav-component mav-protocol mav-services
+2026-11-08T17:06:44Z,d5896f48,fix,foundation,"Fact-check: foundation, electronics, estimation, math, tools (41 fixes)",23,0,39,39,0,0,0,ctl-theory data-python diag-troubleshooting el-emi el-peripherals el-power-design el-redundancy est-alt-sources est-attitude est-gnss est-kalman est-sensors f-fc-sensors f-mechanics f-physics f-regulations f-safety math-linalg-rot math-ode-dyn math-prob-est nav-resilience ops-case-studies ops-field
+2026-11-08T17:05:57Z,b5c25d54,fix,ardupilot,Fact-check: ArduPilot modules (48 fixes) and Copter 4.7 parameter renames across the course,17,0,59,56,0,0,0,aero-wing ap-companion ap-ekf ap-heavy ap-intro ap-lua ap-missions ap-quadplane ap-safety-fs ap-sitl ap-tuning diag-troubleshooting eng-ci-configs est-alt-sources est-gnss f-safety per-tracking
+2026-11-08T17:03:02Z,cfdd009f,fix,companion,Fact-check: perception and ROS 2 modules (13 fixes); dead reference links replaced,25,0,42,41,0,0,0,ap-ekf bf-blackbox bf-cli bf-cli-automation bf-failsafe bf-filters bf-intro bf-rpm-filter comp-esp32 el-peripherals el-wiring emb-protocols f-power link-vtx mav-component nav-resilience per-camera per-cv per-landing per-mapping per-tracking ros2-app-arch ros2-ardupilot ros2-nav ros2-px4
+2026-11-08T16:54:52Z,569a7b6d,infra,,"Grader results feed the progress page (Stage 3, iteration 2)",0,0,0,0,0,0,0,
+2026-11-08T16:50:40Z,992e1ceb,infra,,"Weekly external link check (Stage 3, iteration 1)",0,0,0,0,0,0,0,
+2026-11-08T16:40:31Z,82c96479,infra,,Stage 3 plan (verification over volume); restore project row 7 in the Stage 2 catalogue,0,0,0,0,0,0,0,
+2026-11-08T11:35:07Z,500f88b9,deepen,foundation,"Infographics wave 2, part 3: last 24 modules; every module now has a diagram (Stage 2, iteration 9)",24,0,48,0,0,0,0,ctl-signals ctl-theory data-python eng-method-101 f-electricity-101 f-frame-mech f-mechanics f-power f-regulations inav-gps inav-intro inav-ipf inav-missions inav-wing link-vtx ops-case-studies ops-field px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 ros2-from-ros1 tools-overview
+2026-11-08T11:31:33Z,e03342e0,deepen,companion,"Infographics wave 2, part 2: 21 diagrams for companion, electronics/RF and estimation modules",21,0,42,0,0,0,0,comp-esp32 el-battery-packs el-emi el-measure el-redundancy el-wiring emb-basics eng-ci-configs eng-systems est-attitude est-gnss est-sensors mav-component mav-sdk nav-resilience per-camera per-cv per-tracking per-visual-nav rf-antennas rf-link-budget
+2026-11-08T11:29:19Z,f9dd829c,fix,betaflight,"Infographics wave 2, part 1: 19 diagrams for the ArduPilot and Betaflight modules (Stage 2, iteration 9)",19,0,38,0,0,0,0,aero-wing ap-companion ap-heavy ap-logs ap-lua ap-missions ap-safety-fs ap-sitl ap-tuning bf-blackbox bf-cli bf-cli-automation bf-custom bf-intro bf-modes-osd bf-pid bf-pid-reg-in-bf bf-ports bf-rpm-filter
+2026-11-08T11:24:18Z,515853e4,fix,ardupilot,"Starters for projects #2 (fleet telemetry), #9 (cellular bridge), #11 (Lua protection pack)",1,0,3,0,0,0,0,ap-lua
+2026-11-08T11:20:46Z,281d4dad,fix,companion,Starters for projects #6 (route inspection) and #12 (TX16S CRSF telemetry); projects in the progress transcript,1,0,3,0,0,0,0,per-mapping
+2026-11-08T11:14:38Z,bd4efde5,fix,,"Quiz quality: remove the ""longest answer is correct"" cue from all 778 questions; validator rule and docs",0,0,0,0,0,0,0,
+2026-11-08T11:00:45Z,db5c16c3,infra,,"Application questions: ""find the fault"" on log/config/frame fragments in 19 modules (Stage 2, iteration 8)",0,0,0,0,0,0,0,
+2026-11-08T10:57:32Z,9a6372f4,fix,betaflight,"Betaflight Blackbox grader with synthetic fixtures; linked from the Betaflight log modules (Stage 2, iteration 8)",3,0,9,0,0,0,0,bf-blackbox bf-filters bf-rpm-filter
+2026-11-08T10:54:30Z,32da450e,fix,companion,"Project starters #4, #5, #7; precision-landing timing corrected against ArduPilot source (Stage 2, iteration 7)",1,0,4,4,0,0,0,per-landing
+2026-11-08T10:50:29Z,7aa24e95,new,companion,"Perception track 4 -> 9 modules: camera geometry, precision landing, depth and avoidance, mapping, on-board ML (Stage 2, iteration 7)",5,5,647,0,0,0,0,per-depth-avoid per-edge-ml per-geometry per-landing per-mapping
+2026-11-08T10:36:23Z,3a7ac989,visual,,"Project catalogue: 12 software projects with architecture diagrams and acceptance criteria; web GCS starter (Stage 2, iteration 6)",0,0,0,0,0,0,0,
+2026-11-08T08:03:32Z,443f24ae,infra,,CI: install PyYAML for the compose check; log-report project starter (DataFlash -> findings JSON + HTML report) with 5 tests,0,0,0,0,0,0,0,
+2026-11-08T08:02:08Z,43b5a5d7,new,ros2,"ROS 2 elective part 2: ros2-app-arch (lifecycle, freshness watchdog), ros2-nav (maps, A*, avoidance), ros2-from-ros1 (Stage 2, iteration 6, part 1)",3,3,331,0,0,0,0,ros2-app-arch ros2-from-ros1 ros2-nav
+2026-11-08T07:57:06Z,a431d218,new,ros2,"ROS 2 elective part 1: ros2-basics, ros2-px4, ros2-ardupilot; examples/ros2-docker with a tested offboard state machine (Stage 2, iteration 5)",3,3,346,0,0,0,0,ros2-ardupilot ros2-basics ros2-px4
+2026-11-08T07:47:33Z,af00d081,new,companion,"MAVLink mini-course: 5 modules (protocol, services, routing, component, SDKs) with labs on examples/mavlink, quizzes, tasks and sequence diagrams (Stage 2, iteration 4)",5,5,644,0,0,0,0,mav-component mav-protocol mav-routing mav-sdk mav-services
+2026-11-08T07:39:27Z,1054118b,infra,,"examples/mavlink: frame decoder and CRC from scratch, reliable command/param/mission client, virtual rangefinder component, lossy fake vehicle; 12 pytest tests in CI (Stage 2, iteration 4, part 1)",0,0,0,0,0,0,0,
+2026-11-08T06:53:50Z,88a2074d,new,math,"Mathematics elective: 3 modules (rotations, ODE/dynamics, probability/estimation) with labs, quizzes, tasks and diagrams; prerequisites page with entry test (Stage 2, iteration 3)",3,3,397,0,0,0,0,math-linalg-rot math-ode-dyn math-prob-est
+2026-11-08T06:44:46Z,85266f03,infra,,"Numeric tasks: parametrised auto-checked tasks (31 in 14 calculation modules), grading 30/30/40 (Stage 2, iteration 2)",0,0,0,0,0,0,0,
+2026-11-08T06:38:22Z,07f717d8,deepen,foundation,"Diagrams: SVG infographics toolkit, 19 generated diagrams placed in 24 modules (Stage 2, iteration 1)",23,0,50,0,0,0,0,ap-ekf ap-intro ap-quadplane bf-failsafe bf-filters comp-intro comp-mavlink comp-raspberry diag-troubleshooting el-peripherals el-power-design emb-protocols est-alt-sources est-kalman f-aero-props f-components-choice f-fc-sensors f-motors-esc f-physics f-safety fw-reading link-elrs link-protocols
+2026-11-08T06:28:39Z,af175296,infra,,"Stage 2 plan: depth of theory, software practice, objective assessment, infographics system (implementation deferred); reviews 3 and 4 saved",0,0,0,0,0,0,0,
+2026-11-08T05:39:24Z,631a5afa,fix,estimation,"Attitude widget: wireframe quad rotated by Euler sliders with live quaternion and rotation matrix, gimbal-lock preset; embedded in est-attitude",1,0,2,0,0,0,0,est-attitude
+2026-11-08T05:37:58Z,c6af9fb3,fix,,"Lab grader self-test: synthetic DataFlash fixtures (real DF format, FMT-described) and a CI step that checks pass/fail outcomes",0,0,0,0,0,0,0,
+2026-11-08T05:35:06Z,ffceb520,fix,,ROADMAP: lab grader done; next item is reference-log fixtures,0,0,0,0,0,0,0,
+2026-11-08T05:34:55Z,126d61d2,fix,ardupilot,"Lab grader: check_lab_log.py scores ArduPilot DataFlash logs for the failsafe, mission, hover and motor-failure labs; linked from the modules",4,0,8,0,0,0,0,ap-intro ap-missions ap-safety-fs el-redundancy
+2026-11-08T05:33:29Z,785acbcd,infra,,"Offline PWA: generated service worker with content-hashed precache of the whole site, web manifest, registration and status line; CI freshness check covers sw.js",0,0,0,0,0,0,0,
+2026-11-08T05:31:35Z,5286265b,infra,,Quizzes: +84 questions across 45 banks covering the depth-pass material,0,0,0,0,0,0,0,
+2026-11-08T05:29:15Z,df16431f,infra,,"Glossary +48 terms, formulas +24 entries for the new modules; docs status (ROADMAP, COURSE-PLAN phases, README map); glossary tags wrap on phones",0,0,0,0,0,0,0,
+2026-11-08T05:25:53Z,8cbfa0ed,deepen,foundation,"Phase 7 (depth pass, batch 7): regulations (EASA/FAA structure, ISM power limits, worked example), field operations (radio protocol, brief/debrief, site checklist), frame mechanics (natural frequencies, damper selection, resonance case)",3,0,42,0,0,0,0,f-frame-mech f-regulations ops-field
+2026-11-08T05:24:35Z,01d81f4b,deepen,companion,"Phase 7 (depth pass, batch 6): multirotor mixer numbers and yaw authority, battery arithmetic and health, ELRS mode table and long-range setup, MAVLink framing and robust command, mavlink-router/systemd on Raspberry Pi, ESP32 bridge and companion state machine",6,0,148,0,0,0,0,comp-esp32 comp-mavlink comp-raspberry f-physics f-power link-elrs
+2026-11-08T05:22:24Z,08f0f25a,deepen,ardupilot,"Phase 7 (depth pass, batch 5): ArduPilot modules — flight-mode numbers, setup order, mission commands and MIS_OPTIONS, Lua API and ESC-temperature guard example, EKF log reading, GUIDED velocity example, X8 numbers and motor-failure test, QuadPlane transition parameters, log forensics example and pymavlink metrics",8,0,152,0,0,0,0,ap-companion ap-ekf ap-heavy ap-intro ap-logs ap-lua ap-missions ap-quadplane
+2026-11-08T05:19:17Z,4ad1397f,deepen,betaflight,"Phase 7 (depth pass, batch 4): Betaflight PID internals, tuning protocol and metric targets, RPM filter parameters, Blackbox fields and reading method, CLI recipes, automation script, local builds",7,0,167,1,0,0,0,bf-blackbox bf-cli bf-cli-automation bf-custom bf-pid bf-pid-reg-in-bf bf-rpm-filter
+2026-11-08T05:16:33Z,35dd7643,deepen,betaflight,"Phase 7 (depth pass, batch 3): link protocols (CRSF/SBUS framing from spec), VTX channel planning, SITL capabilities, Betaflight intro/ports/modes/failsafe with CLI-level detail",7,0,168,0,0,0,0,ap-sitl bf-failsafe bf-intro bf-modes-osd bf-ports link-protocols link-vtx
+2026-11-08T05:12:49Z,135e4aca,deepen,inav,"Phase 7 (depth pass, batch 2): INAV modules — estimator weights, RTH steps, wing parameters, mission example, IPF worked example; parameter names aligned with current Settings.md",5,0,83,4,0,0,0,inav-gps inav-intro inav-ipf inav-missions inav-wing
+2026-11-08T05:10:43Z,184e48d6,deepen,px4,"Phase 7 (depth pass, batch 1): filters, safety, FC & sensors, motors/ESC, tools, companion intro, five PX4 modules",11,0,402,162,0,0,0,bf-filters comp-intro f-fc-sensors f-motors-esc f-safety px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 tools-overview
+2026-11-08T05:02:59Z,8093abcb,new,companion,"Phase 6: perception specialisation — cameras and streaming, computer vision, visual navigation, target tracking",4,4,390,0,0,0,0,per-camera per-cv per-tracking per-visual-nav
+2026-11-08T04:57:56Z,38f9b1fd,new,companion,"Phase 5 (Stage D): embedded basics, bus protocols and drivers, reading firmware sources, CI for configs, systems engineering; starter examples",5,5,533,0,0,0,0,emb-basics emb-protocols eng-ci-configs eng-systems fw-reading
+2026-11-08T04:49:49Z,c58516a4,new,estimation,"Phase 4 (Stage C): estimation track (IMU, attitude, Kalman, GNSS, non-GPS sources, resilience), wing aerodynamics, ArduPilot tuning, failsafe/FMEA",9,9,937,0,0,0,0,aero-wing ap-safety-fs ap-tuning est-alt-sources est-attitude est-gnss est-kalman est-sensors nav-resilience
+2026-11-08T04:28:30Z,7f5401ea,new,electronics,"Phase 3 (Stage B): battery packs, peripherals, redundancy, Python log analysis, signals, control theory; latency widget",7,6,675,0,0,0,0,ctl-signals ctl-theory data-python el-battery-packs el-peripherals el-redundancy link-elrs
+2026-11-08T00:29:05Z,1c037ce3,new,foundation,"Phase 2 (Stage A): six foundation/operator modules, T/W and wire-drop calculators",8,6,701,2,0,0,0,diag-troubleshooting el-power-design eng-method-101 f-aero-props f-components-choice f-electricity-101 f-mechanics ops-case-studies
+2026-11-08T00:16:42Z,03781d45,infra,,"Course plan v3: reviews, curriculum v3, rubrics, ready-only filter, formulas reference, issue template",0,0,0,0,0,0,0,
+2026-11-08T00:08:51Z,43af71de,infra,,"Make firmware paths independent and parallel: per-path Continue, path-aware pagers, shared-module tag",0,0,0,0,0,0,0,
+2026-11-08T00:06:31Z,afc78529,new,electronics,"Add electronics track modules: power design, measurements, EMI, antennas, link budget, wiring",7,6,582,1,0,0,0,el-emi el-measure el-power-design el-wiring f-regulations rf-antennas rf-link-budget
+2026-11-07T23:57:33Z,aabc22c3,new,foundation,"Add foundation modules: propeller aerodynamics, frame mechanics, regulations, field operations",4,4,377,0,0,0,0,f-aero-props f-frame-mech f-regulations ops-field
+2026-11-07T23:51:18Z,7dd1a15d,infra,,"curriculum v2: zero-to-senior-engineer program — 8 tracks, 63 core modules (29 new, planned)",0,0,0,0,0,0,0,
+2026-11-07T23:48:24Z,67dd1962,fix,betaflight,feat: filter frequency-response and ELRS link calculator widgets; JS syntax check in publish and CI,2,0,7,1,0,0,0,bf-filters link-elrs
+2026-11-07T23:43:12Z,7fc89c5b,fix,betaflight,feat: interactive widgets framework + PID step-response simulator on PID modules,2,0,5,0,0,0,0,bf-pid bf-pid-reg-in-bf
+2026-11-07T23:14:10Z,4ad866ba,deepen,px4,"content: PX4 path complete — intro, architecture/uORB, control loops and tuning (rewritten), ROS 2/uXRCE-DDS; Jetson article params corrected; all 44 modules written with quizzes",5,0,308,87,0,0,0,px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2
+2026-11-07T23:09:40Z,90af1982,deepen,inav,"content: INAV path complete — intro, GPS/compass/RTH (rewritten), missions and wp CLI, fixed wing, Programming Framework; quizzes and labs",5,0,387,95,0,0,0,inav-gps inav-intro inav-ipf inav-missions inav-wing
+2026-11-07T23:04:25Z,5bc32300,infra,,"feat: grading model — module score (quiz 40/lab 60), earned vs self-marked, group scores, progress transcript page with export/import",0,0,0,0,0,0,0,
+2026-11-07T23:01:53Z,48f6abc8,infra,,"feat: learning paths per firmware (Betaflight, INAV, ArduPilot, PX4) with stages, progress and step position on module pages",0,0,0,0,0,0,0,
+2026-11-07T01:58:47Z,f8e7140e,infra,,feat: client-side search over generated index; ARCHITECTURE.md,0,0,0,0,0,0,0,
+2026-11-07T01:56:52Z,a93a0241,infra,,feat: fails journal generated from module diagnostics; glossary from data/glossary.json (68 terms),0,0,0,0,0,0,0,
+2026-11-07T01:54:35Z,f187a41e,infra,,"feat: lab acceptance criteria on all core modules, capstone pages with deliverables and criteria",0,0,0,0,0,0,0,
+2026-11-07T01:52:16Z,fbb1017f,infra,,feat: quizzes — <uav-quiz> component and question banks for all 34 core modules,0,0,0,0,0,0,0,
+2026-11-07T01:25:37Z,a06a6af8,deepen,betaflight,"content: core curriculum complete — PID by data, modes/OSD, tools; related modules on pages; GC v0.2.2",3,0,267,42,0,0,0,bf-modes-osd bf-pid tools-overview
+2026-11-07T01:20:07Z,eac67c2a,deepen,companion,"content: Engineer track complete — companion intro, ESP32/EdgeTX, Raspberry Pi, GUIDED offboard, custom firmware builds",5,0,531,70,0,0,0,ap-companion bf-custom comp-esp32 comp-intro comp-raspberry
+2026-11-07T01:07:39Z,7a5d85a4,new,ardupilot,"content: missions, EKF, log analysis (Autonomy track complete) and MAVLink",4,1,402,41,0,0,0,ap-ekf ap-logs ap-missions comp-mavlink
+2026-11-07T00:38:09Z,e3ca2f16,new,ardupilot,"content: ArduPilot track — intro, SITL, Lua fault injection, X8 heavy lift, tilt-rotor QuadPlane",5,3,518,29,0,0,0,ap-heavy ap-intro ap-lua ap-quadplane ap-sitl
+2026-11-07T00:34:01Z,d6d5243e,new,foundation,"content: Foundation track — physics, power, motors/ESC, FC and sensors, safety",5,5,446,0,0,0,0,f-fc-sensors f-motors-esc f-physics f-power f-safety
+2026-11-07T00:34:01Z,62bfbb1c,infra,,"feat: course map home, page per module, Ground Control as pinned submodule",0,0,0,0,0,0,0,
+2026-11-07T00:34:01Z,b5ae063b,infra,,"data: draft curriculum map (tracks, prerequisites, objectives) for review",0,0,0,0,0,0,0,
+2026-11-06T23:15:21Z,d9c4b30d,infra,,"docs: add ROADMAP, changelog entry for 2026-11-07",0,0,0,0,0,0,0,
+2026-11-06T23:14:54Z,bfb2bef4,new,betaflight,content: Radio Link section and three Betaflight case-study articles,6,6,634,0,0,0,0,bf-cli-automation bf-failsafe bf-rpm-filter link-elrs link-protocols link-vtx
+2026-11-06T23:08:56Z,e3306bc0,fix,ardupilot,"chore: honest article statuses, strict validator, CI, remove legacy scripts",22,0,26,29,0,0,0,ap-companion ap-ekf ap-intro ap-lua ap-missions bf-custom bf-modes-osd bf-pid bf-pid-reg-in-bf comp-esp32 comp-intro comp-mavlink comp-raspberry inav-intro inav-ipf inav-missions inav-wing px4-architecture px4-companion-jetson px4-intro px4-ros2 tools-overview
+2026-03-24T01:08:53+02:00,e5c561fc,deepen,betaflight,refactor: add some articles in Betaflight,4,0,694,48,0,0,0,bf-blackbox bf-filters bf-intro bf-ports
+2026-03-23T22:19:29+02:00,8965f063,deepen,betaflight,checkpoint,1,0,283,12,0,0,0,bf-cli
+2026-03-23T18:17:19+02:00,cd202378,new,betaflight,init: initial project setup (UAV Education),1,1,134,0,0,0,0,bf-pid-reg-in-bf
+2026-03-23T03:30:02+02:00,397cbb35,new,betaflight,content: update generated site content,28,28,1002,0,0,0,0,ap-companion ap-ekf ap-intro ap-lua ap-missions bf-blackbox bf-cli bf-custom bf-filters bf-intro bf-modes-osd bf-pid bf-ports comp-esp32 comp-intro comp-mavlink comp-raspberry inav-gps inav-intro inav-ipf inav-missions inav-wing px4-architecture px4-companion-jetson px4-control px4-intro px4-ros2 tools-overview
