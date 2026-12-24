@@ -85,6 +85,8 @@ Whichever you pick, the same rules hold: the configuration is in git, the build 
 > - **Typical errors:** building from Buildroot's `master` instead of a release; changing the toolchain and running only `make`; editing `output/target` by hand; mixing Yocto layers from different release series; accepting a license flag without reading it; writing the image to the wrong device with `dd`
 > - **Safety:** no props, no FC power needed in this lab; check the SD card's device name twice with `lsblk` before writing an image, because `dd` or `bmaptool` overwrites whatever it is given; keep the flight card aside and use a spare one
 
+**Not verified on hardware.** The commands of this lab were checked against the documentation and source code listed in the references; nobody has run the lab on a Raspberry Pi 5 for this course yet. If a step behaves differently, trust what you see and write it down.
+
 ### Step 1. The stock Pi 5 image
 Install the mandatory packages the Buildroot manual lists (on Debian or Ubuntu `sudo apt install build-essential bc cpio file rsync unzip wget`; the rest are usually there already) and `libncurses-dev`, which `make menuconfig` in step 3 needs, then build from a release (a tarball from the download page, or the Git repository at the tag `2026.11`), not from `master`:
 

@@ -100,6 +100,8 @@ A system is survivable when you have broken it on purpose and seen it recover, n
 > - **Typical errors:** an optional unit with `Requires=` or `StartLimitAction=reboot`; reusing sequence numbers after a power cut; no `nofail` on the data drive, so the boot stops without it; reading the `systemd-analyze time` total as the time to a ready system; a watchdog timeout above the hardware maximum; testing on the image you edit every day instead of the flight image
 > - **Safety:** props off on every step, the FC on the bench; power cuts and the kernel crash only with the overlay on or nothing on the SD card you cannot lose; the USB stick is erased in step 3, so check its device name twice; never put a reboot action on a service of a vehicle in flight; the hardware watchdog test reboots the Pi without a shutdown
 
+**Not verified on hardware.** The commands of this lab were checked against the documentation and source code listed in the references; nobody has run the lab on a Raspberry Pi 5 for this course yet. If a step behaves differently, trust what you see and write it down.
+
 ### Step 1. The degradation table and the dependencies
 Fill in the table from the theory section for your own stack, one row per service and device. Then check that the units say the same. For each core unit, `systemctl list-dependencies <unit>` shows what it pulls in, and `systemctl show -p Requires,Wants,BindsTo <unit>` shows how. An optional detector goes into a target of its own:
 
