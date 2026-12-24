@@ -21,7 +21,7 @@
    "answer": "f*(1-l/100)",
    "unit": "Hz",
    "tol": 0.01,
-   "solution": "f·(1 − loss). A 20 Hz timer leaves a large margin above the 2 Hz threshold even with heavy loss."
+   "solution": "f·(1 − loss). The average is not the whole story: PX4 leaves Offboard after a 1 s gap. At 20 Hz and 80 % loss the average is 4 Hz, but such a gap comes about every 22 s."
   }
  ]
 }

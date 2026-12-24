@@ -47,7 +47,7 @@
       "explain": "Proof of life of the external controller."
     },
     {
-      "q": "Why must setpoints be sent before requesting Offboard?",
+      "q": "Why must OffboardControlMode stream before requesting Offboard?",
       "options": [
         "Without the stream PX4 refuses",
         "For QoS",
