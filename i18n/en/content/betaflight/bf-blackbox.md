@@ -2,7 +2,7 @@
 id: bf-blackbox
 title: "Blackbox: diagnostics and tuning from flight data"
 level: L2
-readingTime: 45 min
+readingTime: 55 min
 firmware: Betaflight 2025.12 (checked against 2025.12.5)
 status: published
 added: 2026-03-23
@@ -47,7 +47,7 @@ next:
 
 ## summary
 
-Blackbox is the flight data recorder in Betaflight; it can capture the state of the flight controller on every control loop iteration (up to 8 kHz). A log contains the gyro, the accelerometer, the stick signals, the PID controller terms, the motor outputs and the filter parameters. This article gives a complete picture of how to set up logging, read the graphs and use the tools (Blackbox Explorer, PIDscope) for diagnostics and tuning. After working through it you will be able to identify the noise structure of a drone, estimate filter delay, and tune PIDs and filters from objective data rather than by trial and error.
+The quad “fell on its own”, “shut off in the air” or “went into failsafe”, and from memory you can no longer tell what happened. The flight controller knows more: Blackbox, the flight recorder in Betaflight, wrote down thousands of numbers every second. After this lesson you can record a log that is good enough to analyze, open it, find out who stopped the motors, and see the noise before and after the filters. Most of the lab needs no drone: it is arithmetic and a run of the course grader on synthetic logs; if you have the hardware, you also record and check a log of your own.
 
 {{lesson:bf-motor-balance|The first thing worth extracting from a hover log is the balance of the four motors (center of gravity, a weak motor, a yaw offset), with a ready-made Python script.}}
 
@@ -55,58 +55,81 @@ Blackbox is the flight data recorder in Betaflight; it can capture the state of 
 
 ### Purpose and architecture of Blackbox
 
-Blackbox records the internal state of the flight controller at the highest possible rate so that control algorithms can be simulated offline, debugged and analyzed on data from real flights. A log is built from frames of several types:
+After a flight you are left with a feeling: “it shook on the way down”, “it shut off by itself”. The flight controller is left with numbers: what you asked for with the sticks, what the gyro measured and what went to the motors, a thousand or more times every second. Blackbox is the part of Betaflight that writes these numbers down, so that afterwards you can go through the flight from data and not from that feeling.
 
-- I frames (intra): complete frames that can be decoded independently.
-- P frames (inter): delta frames that rely on prediction.
-- G/H frames: GPS data.
-- S frames (slow): state that changes rarely.
-- E frames (event): state transitions.
+A log is a table: one row per recorded moment, one column per signal. Blackbox can record the state of the controller on every control loop iteration (up to 8 kHz); how often it really writes a row and which columns it keeps are settings, and this lesson goes through them in order. The same table then serves three jobs: tuning, looking for noise, and failure analysis (what happened when the quad fell).
 
-Predictors and variable-length encoding are used for compression, which makes it possible to store a large amount of data at a moderate data rate.
+### The fields needed most often
 
-### What exactly is logged
+Every column of the table is a field. These are the ones you will open most often: first what the field means in plain words, then its name in the log.
+- time: the moment of each row;
+- the sticks themselves: `rcCommand[0..3]`;
+- the turn rate you asked for (the **setpoint**: the sticks after rates, the value the PID controller compares the gyro with): `setpoint[0..3]`;
+- what the gyro measured: `gyroADC[0..2]` (after the filters) and `gyroUnfilt[0..2]` (before, when the field is enabled);
+- the accelerometer: `accSmooth[0..2]`;
+- the work of the PID controller, the P/I/D values and the summed output: `axisP/I/D/F[0..2]`;
+- the commands to the ESCs: `motor[0..3]`;
+- the motor RPM that the ESCs report over DShot telemetry: `eRPM[0..3]`;
+- battery voltage and current: `vbatLatest`, `amperageLatest`;
+- the signal level of the radio link (RSSI): `rssi`;
+- eight debug values, chosen with `debug_mode`: `debug[0..7]`;
+- modes, state and the failsafe phase: `flightModeFlags`, `stateFlags`, `failsafePhase` (see “Failure analysis” below);
+- GPS frames (if present);
+- events (E frames, see “How the log file is built”): arm/disarm, flight mode change, failsafe.
 
-Blackbox captures:
-- time,
-- the P/I/D values and the summed output,
-- the setpoint (sticks),
-- gyro and accelerometer data,
-- voltage/current, RSSI,
-- the commands to the ESCs,
-- GPS frames (if present).
+The log header contains about 190 key parameters (PIDs, rates, filters, motors), but not the whole `diff`: there is no `aux`, `serial`, OSD or failsafe, and only `diff all` is a full backup.
 
 ### Log format and storage devices
 
-Logs can be written to:
-- onboard flash (usually 2–16 MB),
-- an SD card (preferable for long sessions),
-- an external logger over a UART.
+The controller has to put the log somewhere, and the place decides how long you can record. There are three options:
+- onboard flash (usually 2–16 MB), a memory chip on the flight controller itself: it fills in minutes (16 MB lasts 2.7–4.6 minutes of a 2 kHz log with all fields);
+- an SD card (preferable for long sessions): it holds hours of recording;
+- an external logger over a UART, a serial port of the controller: “Recording parameters” below says how it is switched on.
 
 For an SD card, FAT32 and a card with low write latency are recommended.
 
 ### How the settings affect log quality
 
+The log rate is the number of rows written to the table every second. The rule: to judge how the quad follows the sticks a lower rate is enough, to see noise you need a higher one, and the higher the rate, the faster the memory fills.
 - 1 kHz: basic PID analysis;
-- 2 kHz (or 1.6 kHz for the BMI270): detailed noise/filter analysis.
+- 2 kHz (or 1.6 kHz for the BMI270, a gyro that Betaflight reads at 3.2 kHz): detailed noise/filter analysis.
 
-If the looptime is short (a high PID rate), you may need to raise the baud rate or lower the logging rate, otherwise frames can be dropped.
+If the looptime (the period of one run of the PID loop) is short, that is, the PID rate is high, you may need to raise the baud rate or lower the logging rate, otherwise frames can be dropped.
 
 ### The physical meaning of the noise spectrum
 
-- `<20 Hz`: useful dynamics;
-- `20–100 Hz`: vibration/propwash/PID problems;
-- `100–250 Hz`: frame resonances/play;
-- `>250 Hz`: motor/prop noise and harmonics.
+A spectrum splits the shaking of the gyro into frequencies and shows at which frequency it shakes hardest.
+
+{{lesson:ctl-signals|What the axes of a spectrum mean and how to recognize a peak by the way it behaves with throttle.}}
+
+Each band of the spectrum has its usual cause and its usual cure:
+- `<20 Hz`: useful dynamics, the motion of the quad itself; it is not filtered;
+- `20–100 Hz`: vibration, propwash (shaking when the quad drops into its own turbulent air, usually in a descent) or PID problems; more often solved by mechanics and PID;
+- `100–250 Hz`: frame resonances/play; the dynamic notch zone;
+- `>250 Hz`: motor/prop noise and harmonics; the RPM filter zone.
 
 The goal of filtering is to suppress high-frequency noise without adding unnecessary delay in the useful band.
 
 ### Recording parameters
-`blackbox_device` (SPIFLASH / SDCARD / SERIAL; from 2025.12 also VIRTUAL, for SITL), `blackbox_sample_rate` (1/1, 1/2, 1/4, … of the PID rate: an 8 kHz PID rate with 1/4 gives a 2 kHz log), `blackbox_mode` (NORMAL: on arming; MOTOR_TEST; ALWAYS: on the ground too, for measuring gyro noise/bias), `blackbox_high_resolution` (finer gyro/setpoint resolution), `blackbox_disable_*` (disables groups of fields: `acc`, `rc`, `gyrounfilt`, `rpm`, `gps`…, which saves data rate), `debug_mode` (which 8 debug values to log: `RPM_FILTER`, `D_LPF`, `DSHOT_RPM_TELEMETRY`, `FEEDFORWARD`, `GPS_RESCUE_*`, `AUTOPILOT_ALTITUDE` (before 2025.12, `GPS_RESCUE_THROTTLE_PID`), `RTH`…; the `GYRO_SCALED` mode, the raw gyro before the filters, does not exist in 2025.12, where the `gyroUnfilt` field replaces it; 4.5 has it). Data rate: 2 kHz with the full set of fields is on the order of 60–100 KB/s, so 16 MB of flash lasts 2.7–4.6 minutes (about 3.4 at 80 KB/s), while an SD card lasts hours. An external logger uses the Blackbox logging function on a UART in the Ports tab (`serial <id> 128 …` with the blackbox baud rate); there are no separate `blackbox_uart`/`blackbox_baud` settings in 4.5 or 2025.12.
+What is recorded, when and where is decided by a handful of settings. They are CLI settings (the CLI tab of Betaflight App) and are changed with `set`, for example `set blackbox_disable_gyrounfilt = OFF`:
+- `blackbox_device`: where the log is written (SPIFLASH / SDCARD / SERIAL);
+- `blackbox_sample_rate`: which share of the PID loop runs gets into the log (1/1, 1/2, 1/4, … of the PID rate: an 8 kHz PID rate with 1/4 gives a 2 kHz log);
+- `blackbox_mode`: when recording runs (NORMAL: on arming; MOTOR_TEST; ALWAYS: on the ground too, for measuring gyro noise/bias);
+- `blackbox_high_resolution`: finer gyro/setpoint resolution;
+- `blackbox_disable_*`: disables groups of fields (`acc`, `rc`, `gyrounfilt`, `rpm`, `gps`…), which saves data rate; the groups are listed in the table below;
+- `debug_mode`: which 8 debug values to log (`RPM_FILTER`, `D_LPF`, `DSHOT_RPM_TELEMETRY`, `FEEDFORWARD`, `GPS_RESCUE_*`, `AUTOPILOT_ALTITUDE`, `RTH`…).
+
+{{lesson:bf-cli|How to open the CLI tab and how to view and change settings with `get` and `set`.}}
+
+Differences between versions. From 2025.12 `blackbox_device` has one more value, VIRTUAL, for SITL, and in place of the debug mode `AUTOPILOT_ALTITUDE` versions before 2025.12 had `GPS_RESCUE_THROTTLE_PID`. The `GYRO_SCALED` mode, the raw gyro before the filters, does not exist in 2025.12, where the `gyroUnfilt` field replaces it; 4.5 has it.
+
+An external logger uses the Blackbox logging function on a UART in the Ports tab (`serial <id> 128 …` with the blackbox baud rate); there are no separate `blackbox_uart`/`blackbox_baud` settings in 4.5 or 2025.12.
+
+How fast the memory fills: 2 kHz with the full set of fields is on the order of 60–100 KB/s, so 16 MB of flash lasts 2.7–4.6 minutes (about 3.4 at 80 KB/s), while an SD card lasts hours.
 
 {{diagram:chart-blackbox-flash-minutes|At 60–100 KB/s (2 kHz, all fields) 16 MB of flash lasts 2.7–4.6 minutes, 8 MB at 80 KB/s — 102 s, 2 MB — 26 s; long sessions need an SD card.}}
 
-Field groups and `blackbox_disable_*` (`cli/settings.c`; in 2025.12 two more were added to those listed in the table: `blackbox_disable_attitude` for the `imuQuaternion[0..2]` field, when an accelerometer is present, and `blackbox_disable_servos` for `servo[0..7]`, only with servos in the mixer; the field conditions are in `testBlackboxConditionUncached()` in `blackbox/blackbox.c`). Everything is enabled by default (`fields_disabled_mask = 0`); a group without its sensor is not logged anyway. The number shows how many values each main frame holds (for a quadcopter with 4 motors):
+The table lists the groups of fields that `blackbox_disable_*` switches off. Everything is enabled by default (`fields_disabled_mask = 0`); a group without its sensor is not logged anyway. The number shows how many values each main frame holds (for a quadcopter with 4 motors):
 
 | Parameter | What it disables | Values | When to disable |
 |---|---|---|---|
@@ -125,16 +148,28 @@ Field groups and `blackbox_disable_*` (`cli/settings.c`; in 2025.12 two more wer
 | `blackbox_disable_rpm` | `eRPM[0..3]` | 4 (only with DShot telemetry) | after the RPM filter has been verified |
 | `blackbox_disable_gps` | the separate GPS frames (G/H) | — | no GPS analysis |
 
-Storage maintenance from the CLI:
+In 2025.12 two more settings were added to those listed in the table: `blackbox_disable_attitude` for the `imuQuaternion[0..2]` field, when an accelerometer is present, and `blackbox_disable_servos` for `servo[0..7]`, only with servos in the mixer. The settings themselves are in `cli/settings.c`, and the field conditions are in `testBlackboxConditionUncached()` in `blackbox/blackbox.c`.
+
+Four commands look after the storage. Type them in the same CLI tab:
 - `flash_info` shows the size and usage of the onboard flash
 - `flash_erase` erases it (it prints dots until done; this is the same as the Erase flash button in the Blackbox tab or the BLACKBOX ERASE mode, id 31)
 - `sd_info` shows the SD card state (`Not configured`, `None inserted`, `Startup failed`, or the card's manufacturer, capacity and manufacture date)
 - `msc` reboots the FC into USB mass storage mode, where logs are copied as files from both flash and SD (if the storage is not ready, it prints `Storage not present or failed to initialize!`)
 
-Events in the log (E frames) include in-flight adjustments: a value change made through Adjustments is logged as an `INFLIGHT_ADJUSTMENT` event (the function number and the new value; in step and absolute mode this happens for all functions, and among the select functions only for the rate profile and HORIZON_STRENGTH, `fc/rc_adjustments.c`), so Blackbox Explorer shows the moment in the flight when D became 42. Slots and functions are covered in bf-adjustments.
+### How the log file is built
+This is background: you can read a log without it. Two frame types are still worth remembering, S and E, because you need them right below, in the failure analysis.
 
-### The fields needed most often
-`gyroADC[0..2]` (after the filters), `gyroUnfilt[0..2]` (before, when the field is enabled), `setpoint[0..3]`, `rcCommand[0..3]`, `axisP/I/D/F[0..2]`, `motor[0..3]`, `eRPM[0..3]`, `vbatLatest`, `amperageLatest`, `rssi`, `debug[0..7]`, `flightModeFlags`, `stateFlags`, `failsafePhase`; events (E frames): arm/disarm, flight mode change, failsafe. The log header contains about 190 key parameters (PIDs, rates, filters, motors), but not the whole `diff`: there is no `aux`, `serial`, OSD or failsafe, and only `diff all` is a full backup.
+Blackbox records the internal state of the flight controller at the highest possible rate so that control algorithms can be simulated offline, debugged and analyzed on data from real flights. A log is built from frames of several types:
+
+- I frames (intra): complete frames that can be decoded independently.
+- P frames (inter): delta frames that rely on prediction.
+- G/H frames: GPS data.
+- S frames (slow): state that changes rarely. The failsafe phase and the flight mode flags are written there.
+- E frames (event): state transitions. Arming, disarming, a mode change and failsafe each leave an event.
+
+Predictors and variable-length encoding are used for compression, which makes it possible to store a large amount of data at a moderate data rate.
+
+Events in the log (E frames) include in-flight adjustments: a value change made through Adjustments is logged as an `INFLIGHT_ADJUSTMENT` event (the function number and the new value; in step and absolute mode this happens for all functions, and among the select functions only for the rate profile and HORIZON_STRENGTH, `fc/rc_adjustments.c`), so Blackbox Explorer shows the moment in the flight when D became 42. Slots and functions are covered in bf-adjustments.
 
 ### Failure analysis: disarm, failsafe and modes
 A log is not only for tuning. After “it fell on its own”, “it shut off in the air” or “it went into failsafe”, the log answers three questions: who stopped the motors, when the link was lost, and what the controller was really doing. Everything below was checked against the Betaflight 2025.12.5 source and Blackbox Explorer 10.0.0.
@@ -167,17 +202,23 @@ Explorer 10.0.0 only knows the names up to 8, so it shows 9 and 10 as numbers: `
 - 6 GPS_RESCUE
 Explorer names only 0–3 and shows the rest as numbers.
 
-**How long failsafe takes.** When packets stop, the controller holds the last channel values for 300 ms, then substitutes the rxfail values (stage 1). When there has been no valid data for longer than `failsafe_delay` (default 15, that is 1.5 s), stage 2 starts according to `failsafe_procedure`; the default is DROP, which is a disarm with code 1. The exception: if the throttle was at minimum for longer than `failsafe_throttle_low_delay` (default 100, that is 10 s), the controller disarms at once, with no stage 1 (except with the GPS Rescue procedure). Leaving failsafe needs `failsafe_recovery_delay` of valid data (default 5, that is 0.5 s). So in a log “the link dropped for 1 s and came back” looks like `rxSignalReceived = 0` with no change of `failsafePhase` to 2–3, and “it fell 1.5 s after the link was lost” looks like a Disarm with code 1.
+**How long failsafe takes.**
+- When packets stop, the controller holds the last channel values for 300 ms, then substitutes the rxfail values (stage 1).
+- When there has been no valid data for longer than `failsafe_delay` (default 15, that is 1.5 s), stage 2 starts according to `failsafe_procedure`; the default is DROP, which is a disarm with code 1.
+- The exception: if the throttle was at minimum for longer than `failsafe_throttle_low_delay` (default 100, that is 10 s), the controller disarms at once, with no stage 1 (except with the GPS Rescue procedure).
+- Leaving failsafe needs `failsafe_recovery_delay` of valid data (default 5, that is 0.5 s).
+
+So in a log “the link dropped for 1 s and came back” looks like `rxSignalReceived = 0` with no change of `failsafePhase` to 2–3, and “it fell 1.5 s after the link was lost” looks like a Disarm with code 1.
 
 **Switch versus mode.** The `flightModeFlags` field in S frames and the mode change event record the mask of modes switched on by the switches (`rcModeActivationMask`), not what the controller is doing. When failsafe starts GPS Rescue on its own, the mask will not show it; look for `failsafePhase = 6`. The other way round, ANGLE on the switch does not yet mean the mode was working.
 
 **Syncing with video.** On arming, when the beeper sounds, the firmware writes a Sync beep event. That beep on the video's sound track lets you line the video up with the log.
 
 ### A method for reading a log in 5 minutes
-1. Blackbox Explorer: an overview of gaps (dropped frames), `vbat` under load and `rssi/LQ`.
-2. The gyro spectrogram (before/after): motors and resonances (see the module “Signals and spectra”).
-3. Overlay `setpoint` on `gyro` for roll to judge overshoot/bounce-back by eye; look at `axisD` for noise.
-4. `motor[0..3]`: symmetry (one above the others means imbalance/mechanics) and saturation at 100%.
+1. Open the log in Blackbox Explorer and look at the whole flight first: are there gaps (dropped frames mean the storage could not keep up), how far `vbat` sags under load, and whether `rssi/LQ` dropped.
+2. Open the gyro spectrogram (before/after) and find the motors and the resonances (see the module “Signals and spectra”): the “after” picture shows what got through the filters.
+3. Overlay `setpoint` on `gyro` for roll and judge by eye. The bad signs are overshoot (the response flies past the setpoint) and bounce-back (the gyro swings back the other way after the stick stops). Then look at the noise in `axisD`.
+4. Compare `motor[0..3]`: all four should run symmetrically (one above the others means imbalance/mechanics), and none should sit in saturation at 100%.
 5. Get the numbers with Python (`data-python`) and enter them into the decision table.
 
 {{lesson:bf-tuning-method|One log shows a state, two show the effect of a change: how to compare logs A and B by noise, tracking error and motor temperature, with a script.}}
@@ -214,9 +255,9 @@ Hardware:
 
 Setup:
 - enable `BLACKBOX`,
-- set the `logging rate` (usually 2 kHz),
-- for noise analysis leave the `gyroUnfilt` field enabled (in 4.5, either that or `debug_mode = GYRO_SCALED`; 2025.12 does not have this mode),
-- enable the RPM filter.
+- set the `logging rate` (usually 2 kHz): this rate is set with `blackbox_sample_rate`, see “Recording parameters”,
+- for noise analysis leave the `gyroUnfilt` field enabled, that is, `blackbox_disable_gyrounfilt` stays OFF (in 4.5, either that or `debug_mode = GYRO_SCALED`; 2025.12 does not have this mode),
+- enable the RPM filter (`bf-rpm-filter`).
 
 ### Step 2. Recording a log and the maneuvers
 
@@ -229,11 +270,13 @@ Blackbox normally starts on arming and stops on disarming. Fly this only after a
 
 ### Step 3. Working with Blackbox Explorer
 
-1. Download the `.bbl` (Mass Storage Mode).
-2. Open the log in Blackbox Explorer.
+1. Download the `.bbl` (Mass Storage Mode): the `msc` command from “Recording parameters” reboots the FC into USB mass storage mode, and the logs are copied as files.
+2. Open the log in Blackbox Explorer. A log that was closed by a disarm ends with the `Disarm: <reason>` marker on the graph.
 3. Check the header (`i`): it holds all the firmware parameters.
 4. For analysis select `Gyro`, `Setpoint`, `P/I/D`, `Motor`, `Debug`.
 5. Use `I/O` to mark sections of equal length.
+
+Then go through the log with the list from “A method for reading a log in 5 minutes”.
 
 ### Step 4. PIDscope (formerly PIDtoolbox)
 
@@ -254,7 +297,24 @@ Since 2024 PIDtoolbox has been distributed as a paid subscription product; the o
 5. Make changes iteratively: one parameter -> a new log -> a comparison.
 
 ### Step 6. Automatic log check
-Decode the log with `blackbox_decode` and run the course grader: `python examples/blackbox-grader/check_bf_log.py LOG.01.csv --lab all --motor-range <motorOutput from the log header>`. It prints PASS/FAIL for every check (tracking, motors) with the value, the threshold and an explanation; the thresholds are reference values for a 5", and they can be overridden with `--set` if you write down the reason. You can practice on synthetic data before using your own logs: `python examples/blackbox-grader/make_bf_fixture.py noisy.csv --kind noisy` (or `sluggish`, `oscillating`, `saturated`, `imbalanced`, `no_rpm`).
+This step is for a log of your own from step 2; without hardware go straight to step 7, where the same grader runs on synthetic logs.
+
+**What these programs are.** There are two, and both run on your computer, not on the quad. `blackbox_decode` is a separate program from Betaflight's blackbox-tools set: it turns the log file into a CSV, a table that Python can read. The course grader `check_bf_log.py` reads that CSV and checks the flight in four groups: `filters` (the noise left after the filters), `tracking` (how closely the gyro follows the setpoint), `motors` (saturation and imbalance) and `rpm` (whether RPM telemetry is in the log).
+
+**Where to put it and what to install.** The grader is in the course files, in the `examples/blackbox-grader/` folder (this lesson's “Lab files” button, or a `git clone` of the course). It needs Python 3 and `numpy` (`pip install numpy`); without `numpy` the grader exits with an import error.
+
+{{lesson:tools-overview|Python, a virtual environment and `pip install` for the course scripts are set up there.}}
+
+**How to run it.** Open a terminal in the course folder, the one that holds `examples/`, and put the log file there.
+1. Decode the log: `blackbox_decode LOG00001.BFL` gives `LOG00001.01.csv`.
+2. Find the motor range: `grep -a motorOutput LOG00001.BFL` shows the `motorOutput` line of the log header, the low and the high end of the motor output. They go into `--motor-range`, for example `--motor-range 48,2047`.
+3. Run the grader: `python examples/blackbox-grader/check_bf_log.py LOG.01.csv --lab all --motor-range <motorOutput from the log header>`. Put the name of your own CSV in place of `LOG.01.csv`.
+
+**How to read it.** Every check is one line: `[PASS]` or `[FAIL]`, the group, what was measured, the value and the threshold; under a `[FAIL]` line the grader adds a line that says what the failure means. The last line is the verdict, `RESULT: PASS` or `RESULT: FAIL`, and the log rate in Hz. The thresholds are reference values for a 5", and they can be overridden with `--set` (for example, `--set noise_max_dps=6`) if you write down the reason.
+
+**What to do with your result.** `RESULT: PASS` means the log is within the course thresholds. Otherwise write down the value, the threshold and the cause for every `[FAIL]` line; the grader names the possible causes in the line under it.
+
+You can practice on synthetic data before using your own logs: `python examples/blackbox-grader/make_bf_fixture.py noisy.csv --kind noisy` (or `sluggish`, `oscillating`, `saturated`, `imbalanced`, `no_rpm`). Step 7 needs five kinds: `good`, `noisy`, `imbalanced`, `saturated` and `no_rpm`; `sluggish` (the gyro lags behind the setpoint) and `oscillating` (a 15 Hz wobble in hover) are not part of the lab.
 
 ### Step 7. An exercise without hardware: rate, flash and a grader run
 You do not need a log of your own for this: the first part is arithmetic from the section “Recording parameters”, the second is running the course grader on synthetic logs with a defect known in advance.
@@ -266,7 +326,14 @@ You do not need a log of your own for this: the first part is arithmetic from th
 4. The gyro spectrum has four peaks: 15, 60, 180 and 320 Hz. Assign each to a band from the section “The physical meaning of the noise spectrum” and write down how it is dealt with according to the section “Step-by-step filter tuning”.
 5. From the list “PIDs, rates, filters, `aux`, `serial`, failsafe, OSD” write out what can be recovered from the log header.
 
-**Part 2. The grader on synthetic data.** You need Python 3 and `numpy`. Before running, write down a prediction: which of the checks (`filters`, `tracking`, `motors`, `rpm`) should fail on an `imbalanced` log (the hint is in the worked example “one motor runs hotter”). Then, from the repository root, run `python examples/blackbox-grader/make_bf_fixture.py imbalanced.csv --kind imbalanced` and `python examples/blackbox-grader/check_bf_log.py imbalanced.csv --lab all`; repeat for `good`, `noisy`, `saturated` and `no_rpm`. The generator is deterministic: the numbers in the output must match the table (the output was captured with the grader from this repository).
+**Part 2. The grader on synthetic data.** Here a second program from `examples/blackbox-grader/`, `make_bf_fixture.py`, writes a made-up log: a CSV in the `blackbox_decode` format with a defect known in advance. So you need neither a drone nor `blackbox_decode`, only what step 6 names: the course files, Python 3 and `numpy`. Work in a terminal opened in the course folder (it is the repository root, the one that holds `examples/`):
+1. Before running anything, write down a prediction: which of the checks (`filters`, `tracking`, `motors`, `rpm`) should fail on an `imbalanced` log (the hint is in the worked example “one motor runs hotter”).
+2. Make the log: `python examples/blackbox-grader/make_bf_fixture.py imbalanced.csv --kind imbalanced`. The command prints nothing; the file `imbalanced.csv` appears in the folder.
+3. Grade it: `python examples/blackbox-grader/check_bf_log.py imbalanced.csv --lab all`. `--motor-range` is not needed here: the synthetic logs are written in the range that the grader takes by default.
+4. Compare the output with your prediction and with the table below.
+5. Repeat items 2–4 for `good`, `noisy`, `saturated` and `no_rpm`.
+
+This is what you should get. The generator is deterministic: the numbers in the output must match the table (the output was captured with the grader from this repository).
 
 | `--kind` | Result | `[FAIL]` lines and values |
 |---|---|---|
@@ -285,37 +352,58 @@ Self-check: the lab is complete when:
 - the prediction for `imbalanced` was written down before the run, and the grader output on the five logs matched the table: one PASS, four FAIL, with the values in the `[FAIL]` lines matching to the second decimal place;
 - on hardware (if you have it): your own log gives `RESULT: PASS`, or every `[FAIL]` line has its value, limit and cause written down.
 
-**Reference for self-check.** The count of values in the frame: PID 11 (P, I and F on three axes, D only on roll and pitch because `d_yaw` = 0), `rcCommand` 4, `setpoint` 4, battery 2, compass 0, altitude 1, `rssi` 1, `gyroADC` 3, `gyroUnfilt` 3, `accSmooth` 3, `debug` 0, `motor` 4, `eRPM` 4: 40 in total. The correct prediction for `imbalanced` is that a single check, `motors`, fails: one motor works harder than the others while noise and tracking are normal; this is the same case as in the worked example, and the fix is mechanical. Common wrong results: 41 or 48 values mean that `axisD` on yaw was counted with `d_yaw` = 0, or the 8 `debug` fields with `debug_mode = NONE`; if the flash time came out 60 times longer, seconds were written as minutes (16 MB at 80 KB/s is 3.4 minutes; the theory gives 2.7–4.6 minutes at 60–100 KB/s); if on `noisy` you expected only `filters` and `tracking` failed too, that is because noise that got through the filters also shows up as residual rate with the sticks centered, so there is no separate fault here; if the grader exited with an import error, `numpy` is not installed.
+**Reference for self-check.** The count of values in the frame, 40 in total:
+- PID 11 (P, I and F on three axes, D only on roll and pitch because `d_yaw` = 0);
+- `rcCommand` 4;
+- `setpoint` 4;
+- battery 2;
+- compass 0;
+- altitude 1;
+- `rssi` 1;
+- `gyroADC` 3;
+- `gyroUnfilt` 3;
+- `accSmooth` 3;
+- `debug` 0;
+- `motor` 4;
+- `eRPM` 4.
+
+The correct prediction for `imbalanced` is that a single check, `motors`, fails: one motor works harder than the others while noise and tracking are normal; this is the same case as in the worked example, and the fix is mechanical.
+
+Common wrong results:
+- 41 or 48 values mean that `axisD` on yaw was counted with `d_yaw` = 0, or the 8 `debug` fields with `debug_mode = NONE`;
+- if the flash time came out 60 times longer, seconds were written as minutes (16 MB at 80 KB/s is 3.4 minutes; the theory gives 2.7–4.6 minutes at 60–100 KB/s);
+- if on `noisy` you expected only `filters` and `tracking` failed too, that is because noise that got through the filters also shows up as residual rate with the sticks centered, so there is no separate fault here;
+- if the grader exited with an import error, `numpy` is not installed.
 
 ## diagnostics
 
-- Symptom: a strong peak at `100–250 Hz` in the gyro log.
+- **Symptom:** a strong peak at `100–250 Hz` in the gyro log
   - Possible cause: a frame resonance/play.
-  - What to check/do: check the mechanics and make sure the dynamic notch is active.
+  - What to do: check the mechanics and make sure the dynamic notch is active.
 
-- Symptom: noise above `250 Hz` is not suppressed.
+- **Symptom:** noise above `250 Hz` is not suppressed
   - Possible cause: the RPM filter is disabled or bidirectional DShot is set up incorrectly.
-  - What to check/do: check `E = 0%` in Motors, enable the RPM filter (it exists only on the gyro, in both 4.5 and 2025.12; there is no separate D-term RPM filter).
+  - What to do: check `E = 0%` in Motors, enable the RPM filter (it exists only on the gyro, in both 4.5 and 2025.12; there is no separate D-term RPM filter).
 
-- Symptom: spikes in `20–100 Hz`.
+- **Symptom:** spikes in `20–100 Hz`
   - Possible cause: insufficient P/D or excessive filtering (delay).
-  - What to check/do: check the delay in PIDscope (or PIDtoolbox), adjust the filters and PIDs.
+  - What to do: check the delay in PIDscope (or PIDtoolbox), adjust the filters and PIDs.
 
-- Symptom: the drone became “mushy” after filtering.
+- **Symptom:** the drone became “mushy” after filtering
   - Possible cause: the cutoff frequencies are too low.
-  - What to check/do: raise the gyro lowpass cutoff, check the D-term lowpass and the delay.
+  - What to do: raise the gyro lowpass cutoff, check the D-term lowpass and the delay.
 
-- Symptom: a log with gaps/artifacts.
+- **Symptom:** a log with gaps/artifacts
   - Possible cause: the write speed or the buffer.
-  - What to check/do: use a good SD card, lower the logging rate if necessary.
+  - What to do: use a good SD card, lower the logging rate if necessary.
 
-- Symptom: nothing is recorded to onboard flash with Blackbox enabled.
+- **Symptom:** nothing is recorded to onboard flash with Blackbox enabled
   - Possible cause: the memory is full.
-  - What to check/do: `Erase Flash`, download the logs regularly.
+  - What to do: `Erase Flash`, download the logs regularly.
 
-- Symptom: incorrect frequencies in the spectrum.
+- **Symptom:** incorrect frequencies in the spectrum
   - Possible cause: sections of different length are being compared.
-  - What to check/do: mark equal intervals with `I/O`.
+  - What to do: mark equal intervals with `I/O`.
 - **Symptom:** the log is cut short / “Log ends abruptly”
   - Possible cause: the flash is full or cannot keep up (DMA/speed), a weak SD card.
   - What to do: erase the flash, lower `blackbox_sample_rate`, disable unneeded fields, use an A1/U3 class card.

@@ -21,15 +21,21 @@ next:
 ---
 
 ## summary
-“Sharper”, “softer”, “it wobbles” and “it runs hot” are a pilot's impressions, and they can be turned into numbers from the log so that profiles are compared fairly. This module gives a working method: filters before PID, one parameter per step, four profiles flown as four short flights in a row with one program, five metrics computed per maneuver. The case is an experiment on two identical 7" quads: four profiles, what matched the impressions and what did not, and why the outcome was not a new PID but new filters.
+“Sharper”, “softer”, “it wobbles” and “it runs hot” are a pilot's impressions, and they can be turned into numbers from the log so that profiles are compared fairly. Here you learn to do that in a fixed order: filters first, then PID; one change per step, one flight program for all profiles, and five metrics computed per maneuver make the decision. The case is an experiment on two identical 7" quads: four profiles, what matched the impressions and what did not, and why the outcome was not a new PID but new filters. The lab needs a tuned aircraft that already flies and a field: four profiles, four short flights in a row, and the numbers pick the winner.
 
 ## theory
 ### The order: filters first, then PID
-PID amplifies everything that comes from the gyro, including noise. Choosing PID gains with bad filters is like tuning an amplifier against background interference. So first make sure the RPM filter and the dynamic notch are working and the spectrum is clean (the modules on filters and the RPM filter), and only then tune PID.
+PID amplifies everything that comes from the gyro, including noise. Choosing PID gains with bad filters is like tuning an amplifier against background interference. So first make sure the RPM filter and the dynamic notch are working and the spectrum is clean (`bf-filters`, `bf-rpm-filter`), and only then tune PID. A clean spectrum means that the motor peaks are attenuated after the RPM filter and no other peak stands out far above the noise floor.
+
+{{lesson:bf-filters|How to read the gyro spectrum from Blackbox and which thresholds tell you that the filtering is sufficient.}}
 
 {{lesson:bf-motor-balance|Even before the filters come the mechanics: the motor medians from the log reveal an offset center of gravity, a weak motor and a yaw imbalance that PID only “holds with current”.}}
 
 ### The Betaflight 4.3+ sliders
+The letters in parentheses next to the sliders below name the parts of the controller. P reacts to the current error, I accumulates the steady-state error, D damps fast changes, and FF (feedforward) adds to the motor command directly from stick movement, before any error appears.
+
+{{lesson:bf-pid-reg-in-bf|What P, I, D and feedforward do, how they interact and how the firmware computes them, in detail.}}
+
 The simplified tuning mode moves groups of parameters at once:
 
 - **Damping** (D): resistance to fast movements, damps overshoot; higher values make the motors run hot.
@@ -39,7 +45,9 @@ The simplified tuning mode moves groups of parameters at once:
 - **Drift - Wobble** (I): holding in turns and at zero throttle.
 - **Master Multiplier**: everything at once; adjust it when the others run out of travel.
 
-In the CLI these are `simplified_pi_gain`, `simplified_d_gain`, `simplified_feedforward_gain`, `simplified_d_max_gain` (`simplified_dmax_gain` before 2025.12), `simplified_i_gain`, `simplified_master_multiplier` plus `simplified_tuning apply`. There are four PID profiles and four rate profiles. Only the rate profile can be switched in flight (the `RATE PROFILE` adjustment). The PID profile is changed only on the ground while disarmed: with the sticks, through the OSD menu, in Betaflight App or in the CLI with the `profile N` command (N = 0–3); there is neither a mode nor an adjustment for it.
+In the CLI these are `simplified_pi_gain`, `simplified_d_gain`, `simplified_feedforward_gain`, `simplified_d_max_gain` (`simplified_dmax_gain` before 2025.12), `simplified_i_gain`, `simplified_master_multiplier` plus `simplified_tuning apply`.
+
+There are four PID profiles and four rate profiles. Only the rate profile can be switched in flight (the `RATE PROFILE` adjustment). The PID profile is changed only on the ground while disarmed: with the sticks, through the OSD menu, in Betaflight App or in the CLI with the `profile N` command (N = 0–3); there is neither a mode nor an adjustment for it.
 
 {{widget:pid-sim}}
 
@@ -51,6 +59,8 @@ In the CLI these are `simplified_pi_gain`, `simplified_d_gain`, `simplified_feed
 
 Check the motor temperature after every change to D or the filters: fly briefly, land, put a finger on a motor. If you cannot hold it there, roll back.
 
+The symptoms above are a pilot's words. In the next section each of these impressions gets a number from the log.
+
 ### Five metrics per maneuver
 A maneuver is a segment where |setpoint| is above a threshold (for example, 200 °/s) for longer than 50 ms. For each one:
 
@@ -61,6 +71,16 @@ A maneuver is a segment where |setpoint| is above a threshold (for example, 200 
 | wobbles after a stop | **bounce-back** | the gyro peak of the opposite sign within 150 ms after the stop / the maneuver amplitude, % |
 | slow on the stick | **entry lag** | the time from the start of the setpoint movement to 50% on the gyro, ms |
 | undershoots / overshoots | **peak tracking** | max gyro / max setpoint, % |
+
+What each metric means in plain words:
+
+- motor noise: the noise in the motor commands (std is the standard deviation, i.e. the noise); the higher it is, the hotter the motors run.
+- propwash RMS: how strong the shaking is when the drone flies into its own turbulent downwash, usually during descent.
+- bounce-back: how far the gyro rebounds in the opposite direction after the stick stops.
+- entry lag: the time from the start of a setpoint move until the gyro reaches 50% of it.
+- peak tracking: whether the gyro peak reaches the setpoint peak, falls short of it or goes past it.
+
+{{lesson:data-python|How to get the response numbers from a log in Python (overshoot, lag and bounce-back), with a picture of what each function measures.}}
 
 The median over 10–20 maneuvers is robust; the mean is spoiled by one bad snap. The classic step response (Blackbox Explorer; PID-Analyzer, unmaintained since 2019; PIDscope) is good on long freestyle logs, but on short logs of 1–2 minutes per profile it is noisy up to ±40%, so direct metrics are more honest.
 
@@ -87,12 +107,14 @@ The result (drone A, four flights, medians):
 **The outcome:** COOL is the best compromise. Sharpness was restored not through P but through the filters: `simplified_gyro_filter_multiplier` 1.00 → 1.10 and `dyn_notch_q` 400 → 450, with PID as in COOL. That is how the CRISP profile came about. The first proposal was more aggressive (1.25 and one notch); it was rejected in favor of small steps: 1.10 → a flight → 1.20 on success.
 
 ### The tuning protocol (from data, not from impressions)
-1. **Baseline**: the 2025.12 defaults (D: `d_roll` 30 is the base, `d_max_roll` 40 the peak; in 4.5 the same numbers were called `d_min_roll` and `d_roll`), the filters set up according to the “Filters” module, a clean spectrum, cool motors. Log A: 30 s of hover + 10 maneuvers with a sharp stop in roll/pitch + 3 descents with propwash.
-2. **The metrics** from log A (`data-python`: `step_metrics`, `bounce_back`, motor noise, propwash RMS) go into a table.
-3. **One slider per flight**: Damping ±0.1 → a log → the metrics; then Tracking ±0.1; then Stick Response. The acceptance criterion: the target metric improved, the others did not get worse, the motors are no hotter.
-4. **A profile for the task**: a racing one (higher Tracking, higher Stick Response) and a calm one (higher Damping) are different `profile` slots; the choice is made on the ground (with the sticks while disarmed, the OSD menu, `profile N`): the PID profile is not switched in flight.
-5. **Recording**: `diff all` + a table with “what”, “why” and “metrics before/after” columns go into the repository (the “CI” module).
+1. **Baseline**: start from the 2025.12 defaults (D: `d_roll` 30 is the base, `d_max_roll` 40 the peak), with the filters set up according to the “Filters” module, a clean spectrum and cool motors. Record log A: 30 s of hover + 10 maneuvers with a sharp stop in roll/pitch + 3 descents with propwash.
+2. **The metrics**: compute them from log A (`data-python`: `step_metrics`, `bounce_back`, motor noise, propwash RMS) and put them into a table.
+3. **One slider per flight**: move Damping by ±0.1, record a log, compute the metrics; then do the same with Tracking ±0.1; then with Stick Response. The acceptance criterion: the target metric improved, the others did not get worse, the motors are no hotter.
+4. **A profile for the task**: keep a racing one (higher Tracking, higher Stick Response) and a calm one (higher Damping) in different `profile` slots; the choice is made on the ground (with the sticks while disarmed, the OSD menu, `profile N`): the PID profile is not switched in flight.
+5. **Recording**: put `diff all` and a table with “what”, “why” and “metrics before/after” columns into the repository (the “CI” module).
 One change per flight. Two changes per flight make the log useless.
+
+A note on versions: in 4.5 the D numbers from the first item were called `d_min_roll` (the base) and `d_roll` (the peak).
 
 {{lesson:bf-tuning-method|How to prove that profile B is better than A and that it did not just seem so: the ABBA order, how many flights are needed and a permutation test on the logs.}}
 
@@ -107,7 +129,9 @@ One change per flight. Two changes per flight make the log useless.
 | motor temperature | warm | hot to the touch for 5 s | you cannot keep a finger on it |
 For 7–10", all the times are ×1.5–2, overshoot is lower (inertia), and bounce-back is more sensitive to delay (a course estimate: the moment of inertia grows faster than the torque from the motors, `f-mechanics`; no source gives numbers). For whoops and X8, there are no guidelines: the reference is the aircraft's own best log, and the “±0.1 of a slider per flight” rule compares against it.
 
-TPA (for the formula and the guideline, see `bf-pid-reg-in-bf`, “TPA”): D is attenuated above `tpa_breakpoint` (1350 by default). On a heavy aircraft that hovers above 1350 (a hover throttle of more than 35 %), D is attenuated even in hover: at 1500 it is ×0.85 with the defaults. If there is not enough D in hover and small maneuvers (bounce-back, propwash) and there are no oscillations at high throttle, raise `tpa_breakpoint` above the hover throttle (a course guideline); to check, `debug_mode = TPA` (the factor × 1000) should read ≈ 1000 in hover.
+TPA (Throttle PID Attenuation) is a reduction of the PID gains at high throttle: D is attenuated above `tpa_breakpoint` (1350 by default). On a heavy aircraft that hovers above 1350 (a hover throttle of more than 35 %), D is attenuated even in hover: at 1500 it is ×0.85 with the defaults (for the formula and the guideline, see `bf-pid-reg-in-bf`, “TPA”).
+
+If there is not enough D in hover and small maneuvers (bounce-back, propwash) and there are no oscillations at high throttle, raise `tpa_breakpoint` above the hover throttle (a course guideline). To check, `debug_mode = TPA` (the factor × 1000) should read ≈ 1000 in hover.
 
 ### What not to do
 Do not tune in wind > 5 m/s (I and the position metrics lie); do not change PID and the filters in one flight; do not copy someone else's `diff all` wholesale (different motors, props, mass, delays); do not “cure” mechanics with the D term.
@@ -132,10 +156,16 @@ Do not tune in wind > 5 m/s (I and the position metrics lie); do not change PID 
 > - **Safety:** nobody within 30 m, sharp inputs, punch-outs and drops at least 15 m up; land and drop the profile on oscillation, a stuttering motor or a motor too hot to hold for 5 s; check the profile number before every takeoff
 
 ### Step 1. The baseline
-The filters are clean, the RPM filter is working, the sliders are at 1.00, `diff all` is saved with the date. This is the control profile.
+Prepare the control profile:
+
+1. Make sure the filters are clean and the RPM filter is working.
+2. Set the sliders to 1.00.
+3. Save `diff all` with the date: the **CLI** tab → enter `diff all` → **Save to File**.
+
+{{lesson:bf-cli|A full backup through the CLI, and why it has to be `diff all`: only it holds all four PID profiles, not just the active one.}}
 
 ### Step 2. Four profiles
-In profiles 1–4 set variants that differ in one or two sliders. They cannot be selected with a switch: `fc/rc_adjustments.c` (4.5 and 2025.12) has an adjustment for the rate, OSD and LED profiles but none for the PID profile, and there is no such mode either. The PID profile is changed only on the ground while disarmed:
+In profiles 1–4 set variants that differ in one or two sliders. The numbers 1–4 here and below are in the App numbering, that is, `profile 0`…`profile 3` in the CLI. The profiles cannot be selected with a switch: there is an adjustment for the rate, OSD and LED profiles but none for the PID profile, and there is no such mode either (`fc/rc_adjustments.c`, 4.5 and 2025.12). The PID profile is changed only on the ground while disarmed:
 
 - **with the sticks** (Mode 2: the left stick at throttle down and yaw left, plus the right stick): roll left for profile 1, pitch forward for profile 2, roll right for profile 3 (`fc/rc_controls.c`); the confirmation is as many beeps as the profile number. There is no stick command for profile 4;
 - **the OSD menu** (throttle in the middle + yaw left + pitch forward): PROFILE → PID PROF; this works for profile 4 too;
@@ -164,12 +194,28 @@ One charge window: every flight on a fresh battery from one batch, charged the s
 - the motor temperature
 
 ### Step 4. The metrics
-Analyze the log in Python (`orangebox` for reading, `scipy` for the spectra). Cut off the first and last 3 s, compute the noise on segments with 25–60% throttle, and do not use logs with more than 1% of frames lost. Compare the medians. Check yourself against the table “Metric guidelines for a 5" 6S” in the theory (bounce-back < 8% is good, > 15% is a problem; overshoot 3–10% is good, > 20% is a problem). A profile wins if the target metric improved, the others did not get worse, and the motors are no hotter. A difference within the noise (like WASH's 0.97 in the worked case) does not count as a win.
+Analyze the log in Python (`orangebox` for reading, `scipy` for the spectra). Clean the data first:
+
+- cut off the first and last 3 s;
+- compute the noise on segments with 25–60% throttle;
+- do not use logs with more than 1% of frames lost.
+
+{{lesson:data-python|Where to take the `step_metrics` and `bounce_back` functions and how they compute the response metrics.}}
+
+Compare the medians. Check yourself against the table “Metric guidelines for a 5" 6S” in the theory (bounce-back < 8% is good, > 15% is a problem; overshoot 3–10% is good, > 20% is a problem). A profile wins if the target metric improved, the others did not get worse, and the motors are no hotter. A difference within the noise (like WASH's 0.97 in the worked case) does not count as a win.
 
 ### Step 5. One step at a time
 The winning profile is the new baseline. The next change is a single, small one, with a flight and a log. Going back takes one stick command on the ground: the control profile stays in its slot.
 
-Self-check: the lab is done when four logs of one flight program are recorded (logs with more than 1% of frames lost do not count) with entries in `session_notes.md`, the metric medians are computed without the first and last 3 s and the noise on 25–60% throttle; the winning profile improved the target metric, did not worsen the others and did not heat the motors more, with bounce-back < 8% and overshoot 3–10%; a difference within the noise is not a win.
+Self-check: the lab is done when:
+
+- four logs of one flight program are recorded (logs with more than 1% of frames lost do not count);
+- there are entries in `session_notes.md`;
+- the metric medians are computed without the first and last 3 s;
+- the noise is computed on 25–60% throttle;
+- the winning profile improved the target metric, did not worsen the others and did not heat the motors more;
+- the winner has bounce-back < 8% and overshoot 3–10%;
+- a difference within the noise is not a win.
 
 ## diagnostics
 - **Symptom:** the step response “jumps” between neighboring maneuvers
