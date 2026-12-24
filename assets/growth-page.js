@@ -1,5 +1,6 @@
-/* Course growth page (curriculum/growth.html). Reads docs/activity/activity.json built by
-   scripts/build_activity.py and draws plain SVG charts; no libraries. */
+/* Course growth page (curriculum/growth.html). Reads activity.json, which
+   .github/workflows/promote.yml builds with scripts/build_activity.py and keeps in the `activity` branch,
+   and draws plain SVG charts; no libraries. */
 (function () {
   'use strict';
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -256,7 +257,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     tip = $('gr-tip');
-    fetch('../docs/activity/activity.json', { cache: 'no-cache' })
+    fetch('https://raw.githubusercontent.com/irreligious86/UAV-Education/activity/activity.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(start)
       .catch(function (e) { $('gr-lede').textContent = 'Не удалось загрузить данные о росте курса (' + e.message + '). Обнови страницу позже.'; });
