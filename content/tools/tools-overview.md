@@ -16,7 +16,7 @@ related:
 next:
   - bf-intro
 source: i18n/en/content/tools/tools-overview.md
-source_hash: d757e7cd743c
+source_hash: 6a4b374340c2
 ---
 
 ## summary
@@ -76,11 +76,11 @@ source_hash: d757e7cd743c
 
 ```
 drones/
-  viking2/
-    configs/   2026-11-03_viking2_F405_diff.txt
+  viking-a/
+    configs/   2026-11-03_viking-a_F405_diff.txt
     logs/      2026-11-03_daylight_profiles/
     notes/     session_notes.md, SUMMARY_2026-11-03.md
-  viking10/
+  viking-b/
 ```
 
 Имя файла начинается с даты `ГГГГ-ММ-ДД` — сортировка по имени даёт хронологию. Перед любым изменением — файл «до», после — файл «после», разница видна `git diff`.
