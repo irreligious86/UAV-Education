@@ -643,7 +643,7 @@ Typical mistakes:
 - Betaflight `msp/msp.c`, 4.5.3 (MSP_SELECT_SETTING ignores the PID profile while armed; MSP_SET_PID without an arm check; MSP_COPY_PROFILE) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/msp/msp.c | primary | A
 - Betaflight `fc/rc_adjustments.c`, 2025.12-maintenance (the same numbers 12, 17, 20; still no PID profile) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12-maintenance/src/main/fc/rc_adjustments.c | primary | A
 - blackbox-tools `blackbox_decode.c` (the .event file, the JSON of the Inflight adjustment event) | https://raw.githubusercontent.com/betaflight/blackbox-tools/master/src/blackbox_decode.c | primary | A
-- PID Tuning Guide — Betaflight Documentation | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/PID-Tuning-Guide.md | primary | B
+- PID Tuning Guide — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide | primary | B
 - SciPy `stats/_resampling.py`, permutation_test (exact enumeration of the splits, two-sided p) | https://raw.githubusercontent.com/scipy/scipy/main/scipy/stats/_resampling.py | secondary | B
 
 ## notes

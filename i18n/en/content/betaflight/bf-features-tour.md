@@ -153,7 +153,7 @@ The documentation advises 30–40 for a 5″. Before enabling dynamic idle on wh
 
 {{lesson:bf-pid-reg-in-bf|Dynamic idle in the overall throttle path next to `thrust_linear`, `vbat_sag_compensation`, TPA and anti-gravity — with the formulas from `mixer.c` and `pid.c` and a calculation lab.}}
 
-**`feature MOTOR_STOP`**: the motors are stopped at throttle below `min_check`, but only without airmode, without 3D and outside GPS Rescue (`mixTable()`). Airmode is enabled by default, so for most people `MOTOR_STOP` does nothing. `auto_disarm_delay` is tied to it (bf-arming-safety). In flight a stopped motor starts with a delay, which is harmful for freestyle and racing.
+**`feature MOTOR_STOP`**: the motors are stopped at throttle below `min_check`, but only without airmode, without 3D and outside GPS Rescue (in 2025.12 also outside ALT HOLD and POS HOLD; `mixTable()`). Airmode is enabled by default, so for most people `MOTOR_STOP` does nothing. `auto_disarm_delay` is tied to it (bf-arming-safety). In flight a stopped motor starts with a delay, which is harmful for freestyle and racing.
 
 ### Anti-gravity and I-term relax — briefly
 **Anti-gravity** (`anti_gravity_gain` 80, 0–250; `anti_gravity_cutoff_hz` 5, 2–50; `anti_gravity_p_gain` 100, 0–250; `feature ANTI_GRAVITY` is on). The derivative of the throttle is filtered by a PT2 with emphasis on the lower part of the travel and temporarily speeds up the accumulation of I on roll and pitch and also boosts P when the sticks are near center. This counters the nose dip on a sharp throttle punch. Tuning and logs are in bf-pid-reg-in-bf.
@@ -634,12 +634,12 @@ Self-check: the lab is complete when:
 - Betaflight mixer.c, tag 2025.12.5 (applyCrashFlipModeToMotors, crashflip_rate, dynamic idle) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/mixer.c | primary | A
 - Betaflight core.c, tag 2025.12.5 (crashflip_auto_rearm, FLIP_SWITCH, ALT_HOLD_SW, POS_HOLD_SW) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/core.c | primary | A
 - Betaflight cli/settings.c, tag 2025.12.5 (names, defaults and ranges) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/cli/settings.c | primary | A
-- Betaflight docs: Dynamic Idle | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Dynamic-Idle.md | primary | A
-- Betaflight docs: Launch Control | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Launch-Control.md | primary | A
-- Betaflight docs: 3D Setup | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/3D-Setup.md | primary | B
-- Betaflight docs: Acro Trainer | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Acro-Trainer.md | primary | A
-- Betaflight docs: RunCam Device Protocol | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/RunCam-Device-Protocol.md | primary | B
-- Betaflight docs: FPV Camera Control (joystick emulation) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation.md | primary | B
+- Betaflight docs: Dynamic Idle | https://betaflight.com/docs/wiki/guides/current/Dynamic-Idle | primary | A
+- Betaflight docs: Launch Control | https://betaflight.com/docs/wiki/guides/current/Launch-Control | primary | A
+- Betaflight docs: 3D Setup | https://betaflight.com/docs/wiki/guides/current/3D-Setup | primary | B
+- Betaflight docs: Acro Trainer | https://betaflight.com/docs/wiki/guides/current/Acro-Trainer | primary | A
+- Betaflight docs: RunCam Device Protocol | https://betaflight.com/docs/wiki/guides/current/RunCam-Device-Protocol | primary | B
+- Betaflight docs: FPV Camera Control (joystick emulation) | https://betaflight.com/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation | primary | B
 
 ## notes
 Where the documentation disagrees with the source, the module follows the source:

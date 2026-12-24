@@ -66,7 +66,7 @@ The price of any filter is delay, and the price of delay is stability margin (th
 ## practice
 > **Lab card**
 > - **Goal:** analyze the gyro spectrum from a log: separate motor harmonics from frame resonance using eRPM, and choose filters by checking them numerically on the logged signal
-> - **Equipment and software:** Python 3 with numpy and scipy (`spectrogram`, `butter`, `iirnotch`, `lfilter`), a Betaflight 8 kHz Blackbox log with `eRPM`
+> - **Equipment and software:** Python 3 with numpy and scipy (`spectrogram`, `butter`, `iirnotch`, `lfilter`), pandas and matplotlib for your own log; a Betaflight Blackbox log with `gyroUnfilt` and `eRPM` (the usual 2 kHz logging is enough: it sees up to 1000 Hz) or the synthetic log from step 1
 > - **Input data:** the synthetic signal from the step 0 code; your log with gyro and `eRPM[0..3]`, the motor pole count
 > - **Steps:** 0 — calculation on synthetic data; 1–3 — recorded data: spectrogram, harmonics against eRPM, resonance; 4 — filter calculation and applying it to the logged gyro
 > - **Expected result:** a 0–1000 Hz spectrogram in dB; f₁ points at five moments and the 2f₁ found; a description of the horizontal peak or a note that all peaks slope; magnitude response and group delay; spectrum before and after filtering
@@ -93,16 +93,67 @@ f2, t2, S = signal.spectrogram(x, fs, nperseg=512, noverlap=384)
 Expected: `peaks (Hz): [179, 218, 500]`: ~180 Hz is the frame (the Welch frequency bin is ≈ 3.9 Hz), around 220 Hz is the motor (within 2 s the RPM rose from 200 to ~260 Hz, so the peak is smeared), around 500 Hz is the edge of the smeared second harmonic; on the spectrogram `S` (plot `pcolormesh(t2, f2, 10*log10(S))`, 0–1000 Hz) the motor lines are sloped and the 180 Hz line is horizontal. If your code shows something else, the bug is in the code, not in the drone.
 
 ### Step 1. Spectrogram
-From `data-python`: a `spectrogram` of roll with nperseg=512 for 8 kHz (Δf ≈ 15.6 Hz, a 64 ms window, a 32 ms time step with noverlap=256). Plot it with a dB color scale, 0–1000 Hz.
+Now the same on a log. One program does all four steps: save it in the same `signals-lab` folder as `log_lab.py`. It needs two more libraries than step 0: `python3 -m pip install pandas matplotlib`.
+```python
+import sys
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+from scipy import signal
+POLES = 14                                                     # magnets on the bell of your motor
+df = pd.read_csv(sys.argv[1], skipinitialspace=True)
+t = df["time (us)"].to_numpy() / 1e6; t = t - t[0]
+fs = 1 / np.median(np.diff(t)); print(f"fs = {fs:.0f} Hz")
+x = df["gyroUnfilt[0]"].to_numpy()                             # roll before the filters
+# step 1: spectrogram, 64 ms window, half overlap
+n = round(0.064 * fs)
+f, ts, S = signal.spectrogram(x, fs, nperseg=n, noverlap=n // 2)
+plt.pcolormesh(ts, f, 10 * np.log10(S + 1e-12)); plt.colorbar(label="dB")
+plt.ylim(0, 1000); plt.xlabel("s"); plt.ylabel("Hz")
+# step 2: motor frequency from eRPM at five moments
+for s in np.linspace(0.1, 0.9, 5) * t[-1]:
+    i = np.searchsorted(t, s)
+    f1 = [df[f"eRPM[{m}]"][i] * 100 / (POLES / 2) / 60 for m in range(4)]
+    print(f"t = {s:5.1f} s  f1 =", " ".join(f"{v:5.0f}" for v in f1), "Hz")
+    plt.plot([s] * 4, f1, "w.")
+# step 3: peaks of the averaged spectrum
+f, P = signal.welch(x, fs, nperseg=round(0.256 * fs))
+pk = signal.find_peaks(10 * np.log10(P + 1e-12), prominence=10)[0]
+print("peaks (Hz):", [round(v) for v in f[pk]])
+# step 4: two filters, their response and the spectrum after them
+pt1 = signal.butter(1, 100, fs=fs); notch = signal.iirnotch(250, 5, fs=fs)
+w = np.array([50, 100, 200, 250, 300])
+for name, (b, a) in {"PT1 100": pt1, "notch 250": notch}.items():
+    db = 20 * np.log10(np.abs(signal.freqz(b, a, w, fs=fs)[1]) + 1e-6)
+    ms = signal.group_delay((b, a), w - 0.01, fs=fs)[1] / fs * 1000
+    print(f"{name:9}", "  ".join(f"{h} Hz: {d:.1f} dB {m:.2f} ms" for h, d, m in zip(w, db, ms)))
+y = signal.lfilter(*notch, signal.lfilter(*pt1, x))
+Py = signal.welch(y, fs, nperseg=round(0.256 * fs))[1]
+plt.figure(); plt.semilogy(f, P, label="before"); plt.semilogy(f, Py, label="after")
+plt.xlim(0, 1000); plt.xlabel("Hz"); plt.legend(); plt.show()
+```
+**Where to get a log.** Your own: decode the file from the drone with `blackbox_decode` (step 6 in `bf-blackbox`) and put the resulting CSV next to the program. No log of your own: from the course folder (the one that holds `examples/`) make a synthetic one with `python3 examples/blackbox-grader/make_bf_fixture.py good.csv --kind good` and move `good.csv` into `signals-lab`.
+
+**How to run it.** In a terminal opened in `signals-lab`: `python3 log_lab.py good.csv` (put the name of your file in place of `good.csv`). In the `POLES` line, set the number of magnets on the bell of your motor; the synthetic log uses 14. The program prints several lines and opens two windows: the spectrogram, and the spectrum before and after the filters. For `good.csv` the lines are:
+```text
+fs = 2000 Hz
+t =   0.6 s  f1 =   251   251   249   251 Hz
+t =   1.8 s  f1 =   250   249   250   250 Hz
+t =   3.0 s  f1 =   250   250   249   251 Hz
+t =   4.2 s  f1 =   250   251   249   252 Hz
+t =   5.4 s  f1 =   251   249   251   250 Hz
+peaks (Hz): [250]
+PT1 100   50 Hz: -1.0 dB 1.27 ms  100 Hz: -3.0 dB 0.81 ms  200 Hz: -7.2 dB 0.34 ms  250 Hz: -8.9 dB 0.24 ms  300 Hz: -10.5 dB 0.18 ms
+notch 250 50 Hz: -0.0 dB 0.15 ms  100 Hz: -0.0 dB 0.21 ms  200 Hz: -0.8 dB 1.34 ms  250 Hz: -120.0 dB 6.35 ms  300 Hz: -1.1 dB 1.26 ms
+```
+The first line is the logging rate `fs`. The program sizes the spectrogram window by it, 64 ms at any rate: 512 samples at 8 kHz, 128 at 2 kHz; the frequency bin is ≈ 15.6 Hz in both cases. The time axis is in seconds, the vertical axis is frequency, 0–1000 Hz, and the color is power in dB. The short vertical stripes at the bottom of the `good.csv` picture are stick jerks, not noise.
 
 ### Step 2. Harmonics ↔ eRPM
-Take `eRPM[0..3]` at 5 moments in time, compute f₁ = eRPM·100/(poles/2)/60 (the raw Blackbox `eRPM` field is in units of 100 eRPM; Blackbox Explorer already shows RPM and Hz) and plot them as dots on the spectrogram. A match means motors; find 2f₁.
+The `t = … f1 = …` lines give the rotation frequency of the four motors at five moments of the log: f₁ = eRPM·100/(poles/2)/60 (the raw Blackbox `eRPM` field is in units of 100 eRPM; Blackbox Explorer already shows RPM and Hz). The same values are drawn as white dots on the spectrogram. If the dots land on a bright line, that line is the motors. Find the line twice as high as the dots, 2f₁. In `good.csv` the RPM is constant, so the line at 250 Hz is horizontal and there is no second harmonic; on a flight log the lines go up and down with the throttle.
 
 ### Step 3. Resonance
-Find a horizontal peak. If there is one: frequency, width, amplitude; relate it to the mechanics (the "Frame and vibration" module). If not, make sure all peaks are sloped.
+On the spectrogram, find a horizontal line that does not follow the f₁ dots, and its peak in the `peaks (Hz)` line. If there is one, write down its frequency, width and amplitude and relate it to the mechanics (the "Frame and vibration" module). If not, note that all the lines follow the RPM. In `good.csv` the only peak, 250 Hz, matches f₁: that is the motor, not the frame.
 
 ### Step 4. The filter, numerically
-Model a 100 Hz PT1 and a 250 Hz notch with Q=5 in Python (`scipy.signal.butter`/`iirnotch`), plot the magnitude response and group delay; apply them to gyro data from the log (`lfilter`) and plot the spectrum before/after.
+The program computes two filters, a 100 Hz PT1 (`signal.butter`) and a 250 Hz notch with Q=5 (`signal.iirnotch`), and prints the attenuation in dB and the group delay in ms at five frequencies. Read it from those lines: the PT1 gives −3 dB at its cutoff, attenuates 250 Hz by a factor of 2.8 (−8.9 dB) and delays the useful 50 Hz by 1.27 ms; the notch removes 250 Hz almost completely (−120 dB is the floor set in the program), barely touches the signal at 50 Hz and adds 0.15 ms. Then both filters are applied to the gyro (`signal.lfilter`), and the second window shows the spectrum before and after. To try another filter, change the numbers in the `pt1 = …; notch = …` line and run it again.
 
 Self-check: the lab is done when the step 0 code on synthetic data prints `peaks (Hz): [179, 218, 500]`, the motor lines on the spectrogram are sloped and the 180 Hz line is horizontal; the f₁ = eRPM·100/(poles/2)/60 dots at five moments land on the sloped lines of the log spectrogram and 2f₁ is found; the horizontal peak is described by frequency, width and amplitude, or you have noted that all peaks are sloped; the magnitude response and group delay of the 100 Hz PT1 and the 250 Hz Q=5 notch are plotted, and the gyro spectrum after the filters is lower than the original around 250 Hz and above 100 Hz.
 

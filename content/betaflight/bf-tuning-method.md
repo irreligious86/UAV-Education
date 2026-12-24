@@ -23,7 +23,7 @@ related:
 next:
   - bf-adjustments
 source: i18n/en/content/betaflight/bf-tuning-method.md
-source_hash: e76a881634bf
+source_hash: 0994bbb6d28c
 ---
 
 ## summary
@@ -645,7 +645,7 @@ session 1, order ABBAABBAAB, wind rising +3 % propwash per flight:
 - Betaflight `msp/msp.c`, 4.5.3 (MSP_SELECT_SETTING игнорирует PID-профиль при арме; MSP_SET_PID без проверки арма; MSP_COPY_PROFILE) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/msp/msp.c | primary | A
 - Betaflight `fc/rc_adjustments.c`, 2025.12-maintenance (те же номера 12, 17, 20; PID-профиля по-прежнему нет) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12-maintenance/src/main/fc/rc_adjustments.c | primary | A
 - blackbox-tools `blackbox_decode.c` (файл .event, JSON события Inflight adjustment) | https://raw.githubusercontent.com/betaflight/blackbox-tools/master/src/blackbox_decode.c | primary | A
-- PID Tuning Guide — Betaflight Documentation | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/PID-Tuning-Guide.md | primary | B
+- PID Tuning Guide — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide | primary | B
 - SciPy `stats/_resampling.py`, permutation_test (точный перебор разбиений, двустороннее p) | https://raw.githubusercontent.com/scipy/scipy/main/scipy/stats/_resampling.py | secondary | B
 
 ## notes

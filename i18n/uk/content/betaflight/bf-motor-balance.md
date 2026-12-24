@@ -25,7 +25,7 @@ related:
 next:
   - bf-pid
 source: i18n/en/content/betaflight/bf-motor-balance.md
-source_hash: ba66960e9029
+source_hash: 323ad5923782
 ---
 
 ## summary
@@ -504,8 +504,8 @@ LOG_C.csv: steady 3.0-19.0 s (16 s, 1000 Hz)
 - Betaflight `flight/pid.c`, 4.5-maintenance (iterm_windup, iterm_limit, pidsum_limit) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/pid.c | primary | A
 - Betaflight `flight/mixer_init.c`, 2025.12-maintenance (та сама таблиця Quad X) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12-maintenance/src/main/flight/mixer_init.c | primary | A
 - blackbox-tools `blackbox_decode.c` (імена стовпців CSV, одиниці, файли .NN.csv) | https://raw.githubusercontent.com/betaflight/blackbox-tools/master/src/blackbox_decode.c | primary | A
-- Running with Reversed Motors — Betaflight Documentation | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Reversed-motor-direction.md | primary | A
-- Motors Tab — Betaflight Documentation (props-in / props-out) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/app/motors-tab.md | primary | B
+- Running with Reversed Motors — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Reversed-motor-direction | primary | A
+- Motors Tab — Betaflight Documentation (props-in / props-out) | https://betaflight.com/docs/wiki/app/motors-tab | primary | B
 
 ## notes
 Пороги 2 % і 5 %, критерії усталеної ділянки (розмах газу 20 за 0.5 с, 20 °/с, 10–20 с), фільтр розв'язків w > 1 % і допуск ЦМ 1 % у порівнянні A–B — орієнтири курсу, у прошивці їх немає. Зв'язок «індекс за тягою = k × індекс за командою» взято з таблиці 15×5 (тяга ∝ команді^k, k ≈ 1.1–1.8; 2 — верхня межа за обертів, пропорційних команді). Для свого мотора з пропом k варто зняти на стенді. K_M для 10" перераховано за діаметром із табличного 15×5 за того самого P/D, це оцінка. Медіани реального логу з кейсу не наводяться, числа практики отримано на синтетиці.

@@ -502,8 +502,8 @@ Self-check: the lab is complete when:
 - Betaflight `flight/pid.c`, 4.5-maintenance (iterm_windup, iterm_limit, pidsum_limit) | https://raw.githubusercontent.com/betaflight/betaflight/4.5-maintenance/src/main/flight/pid.c | primary | A
 - Betaflight `flight/mixer_init.c`, 2025.12-maintenance (the same Quad X table) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12-maintenance/src/main/flight/mixer_init.c | primary | A
 - blackbox-tools `blackbox_decode.c` (the CSV column names, units, the .NN.csv files) | https://raw.githubusercontent.com/betaflight/blackbox-tools/master/src/blackbox_decode.c | primary | A
-- Running with Reversed Motors — Betaflight Documentation | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Reversed-motor-direction.md | primary | A
-- Motors Tab — Betaflight Documentation (props-in / props-out) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/app/motors-tab.md | primary | B
+- Running with Reversed Motors — Betaflight Documentation | https://betaflight.com/docs/wiki/guides/current/Reversed-motor-direction | primary | A
+- Motors Tab — Betaflight Documentation (props-in / props-out) | https://betaflight.com/docs/wiki/app/motors-tab | primary | B
 
 ## notes
 The 2 % and 5 % thresholds, the steady-segment criteria (a throttle span of 20 per 0.5 s, 20 °/s, 10–20 s), the solution filter w > 1 % and the 1 % CG tolerance in the A–B comparison are course guidelines; the firmware has none of them. The relation “thrust index = k × command index” is taken from the 15×5 table (thrust ∝ command^k, k ≈ 1.1–1.8; 2 is the upper bound for RPM proportional to the command). For your own motor and prop it is worth measuring k on a thrust stand. K_M for the 10" is rescaled by diameter from the tabulated 15×5 at the same P/D; it is an estimate. The medians of the real log from the case are not given, and the numbers of the practice were obtained on synthetic data.

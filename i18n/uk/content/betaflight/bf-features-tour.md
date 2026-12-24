@@ -31,7 +31,7 @@ related:
 next:
   - bf-blackbox
 source: i18n/en/content/betaflight/bf-features-tour.md
-source_hash: 976acddbe80e
+source_hash: fca6fbe69196
 ---
 
 ## summary
@@ -155,7 +155,7 @@ Horizon: уставка = acro·(1 − s) + angle·s, де s = `horizon_level_st
 
 {{lesson:bf-pid-reg-in-bf|Dynamic idle у загальному тракті газу поруч із `thrust_linear`, `vbat_sag_compensation`, TPA й anti-gravity — із формулами з `mixer.c` і `pid.c` та розрахунковою лабораторною.}}
 
-**`feature MOTOR_STOP`**: мотори стоять при газі нижче `min_check`, але лише без airmode, без 3D і поза GPS Rescue (`mixTable()`). Airmode типово ввімкнено, тож у більшості `MOTOR_STOP` нічого не робить. З ним пов'язаний `auto_disarm_delay` (bf-arming-safety). У польоті зупинений мотор стартує із затримкою — для фристайлу й гонок це шкідливо.
+**`feature MOTOR_STOP`**: мотори стоять при газі нижче `min_check`, але лише без airmode, без 3D і поза GPS Rescue (у 2025.12 також поза ALT HOLD і POS HOLD; `mixTable()`). Airmode типово ввімкнено, тож у більшості `MOTOR_STOP` нічого не робить. З ним пов'язаний `auto_disarm_delay` (bf-arming-safety). У польоті зупинений мотор стартує із затримкою — для фристайлу й гонок це шкідливо.
 
 ### Anti-gravity та I-term relax — коротко
 **Anti-gravity** (`anti_gravity_gain` 80, 0–250; `anti_gravity_cutoff_hz` 5, 2–50; `anti_gravity_p_gain` 100, 0–250; `feature ANTI_GRAVITY` увімкнено). Похідна газу фільтрується PT2 з акцентом на нижню частину ходу і тимчасово прискорює накопичення I на крені й тангажі, плюс дає надбавку до P при стіках біля центру. Це проти клювка носом при різкому ударі газом. Налаштування і логи — у bf-pid-reg-in-bf.
@@ -636,12 +636,12 @@ save
 - Betaflight mixer.c, тег 2025.12.5 (applyCrashFlipModeToMotors, crashflip_rate, dynamic idle) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/mixer.c | primary | A
 - Betaflight core.c, тег 2025.12.5 (crashflip_auto_rearm, FLIP_SWITCH, ALT_HOLD_SW, POS_HOLD_SW) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/core.c | primary | A
 - Betaflight cli/settings.c, тег 2025.12.5 (імена, типові значення й діапазони) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/cli/settings.c | primary | A
-- Betaflight docs: Dynamic Idle | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Dynamic-Idle.md | primary | A
-- Betaflight docs: Launch Control | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Launch-Control.md | primary | A
-- Betaflight docs: 3D Setup | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/3D-Setup.md | primary | B
-- Betaflight docs: Acro Trainer | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Acro-Trainer.md | primary | A
-- Betaflight docs: RunCam Device Protocol | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/RunCam-Device-Protocol.md | primary | B
-- Betaflight docs: FPV Camera Control (joystick emulation) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation.md | primary | B
+- Betaflight docs: Dynamic Idle | https://betaflight.com/docs/wiki/guides/current/Dynamic-Idle | primary | A
+- Betaflight docs: Launch Control | https://betaflight.com/docs/wiki/guides/current/Launch-Control | primary | A
+- Betaflight docs: 3D Setup | https://betaflight.com/docs/wiki/guides/current/3D-Setup | primary | B
+- Betaflight docs: Acro Trainer | https://betaflight.com/docs/wiki/guides/current/Acro-Trainer | primary | A
+- Betaflight docs: RunCam Device Protocol | https://betaflight.com/docs/wiki/guides/current/RunCam-Device-Protocol | primary | B
+- Betaflight docs: FPV Camera Control (joystick emulation) | https://betaflight.com/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation | primary | B
 
 ## notes
 Де документація розходиться з вихідним кодом, модуль іде за вихідним кодом:

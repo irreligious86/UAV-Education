@@ -77,7 +77,7 @@ Every column of the table is a field. These are the ones you will open most ofte
 - GPS frames (if present);
 - events (E frames, see “How the log file is built”): the arming beep, disarm, flight mode change.
 
-The log header contains about 190 key parameters (PIDs, rates, filters, motors), but not the whole `diff`: there is no `aux`, `serial`, OSD or failsafe, and only `diff all` is a full backup.
+The log header contains about 190 key parameters in 4.5 and about 240 in 2025.12 (PIDs, rates, filters, motors), but not the whole `diff`: there is no `aux`, `serial`, OSD or failsafe, and only `diff all` is a full backup.
 
 ### Log format and storage devices
 
@@ -239,11 +239,11 @@ In the log, `motor[2]` is 8% above the others in hover and `eRPM[2]` is lower, s
 > - **Goal:** calculate the log rate, the time to fill the flash and the frame contents, assign spectrum peaks to bands and run the course grader on synthetic logs and, with hardware, on your own
 > - **Equipment and software:** Python 3 and `numpy`, the grader in `examples/blackbox-grader/`, Blackbox Explorer, PIDscope; for hardware, an FC with flash or SD and ESCs with Bidirectional DShot
 > - **Input data:** PID rates and `blackbox_sample_rate`, flash sizes of 16, 8 and 2 MB; peaks at 15, 60, 180 and 320 Hz; `make_bf_fixture.py` synthetic logs (`good`, `noisy`, `imbalanced`, `saturated`, `no_rpm`)
-> - **Steps:** 1: preparing the FC and the logging settings; 2: recording a log with maneuvers (in the field); 3–4: analysis in Blackbox Explorer and PIDscope; 5: filter tuning, with the `E = 0%` check (on the bench without props); 6: the grader on your own log; 7: without hardware (part 1, items 1–5, a paper calculation; part 2, the grader on synthetic data)
+> - **Steps:** 1: preparing the FC and the logging settings; 2: recording a log with maneuvers (in the field); 3–4: analysis in Blackbox Explorer and PIDscope; 5: filter tuning, with the `E` ≤ 1 % check (on the bench without props); 6: the grader on your own log; 7: without hardware (part 1, items 1–5, a paper calculation; part 2, the grader on synthetic data)
 > - **Expected result:** rate, flash-time and frame-value calculations; the `imbalanced` prediction written before the run; grader output on five logs; your own log with `RESULT: PASS` or analyzed `[FAIL]` lines
-> - **Pass criteria:** log rates of 1000, 2000 and 1600 Hz; 16 MB lasts 273, 205 and 164 s; a 40-value frame, 33 after disabling `acc` and `rc`; the grader gives one PASS and four FAIL; on hardware, your own log gives `RESULT: PASS`, or every `[FAIL]` line has its value, limit and cause written down; the full criteria are in the self-check at the end
+> - **Pass criteria:** log rates of 1000, 2000 and 1600 Hz; 16 MB lasts 273, 205 and 164 s; a 40-value frame, 33 after disabling `acc` and `rc` (43 and 36 in 2025.12); the grader gives one PASS and four FAIL; on hardware, your own log gives `RESULT: PASS`, or every `[FAIL]` line has its value, limit and cause written down; the full criteria are in the self-check at the end
 > - **Typical errors:** 41 or 48 values: yaw `axisD` or the `debug` fields were counted; a flash time 60 times too long: seconds were written as minutes; the grader exits with an import error: `numpy` is not installed
-> - **Safety:** the calculation and the grader involve no hardware and no physical risk; the `E = 0%` check is done on the bench with props off and the battery connected; fly only after a first hover, with nobody within 30 m and sharp maneuvers at least 15 m up; on oscillation, desync or a motor too hot to hold for 5 s, land, disarm and go back to the last working setting
+> - **Safety:** the calculation and the grader involve no hardware and no physical risk; the `E` ≤ 1 % check is done on the bench with props off and the battery connected; fly only after a first hover, with nobody within 30 m and sharp maneuvers at least 15 m up; on oscillation, desync or a motor too hot to hold for 5 s, land, disarm and go back to the last working setting
 
 
 ### Step 1. Preparing the hardware and software
@@ -270,7 +270,7 @@ Blackbox normally starts on arming and stops on disarming. Fly this only after a
 
 ### Step 3. Working with Blackbox Explorer
 
-1. Download the `.bbl` (Mass Storage Mode): the `msc` command from “Recording parameters” reboots the FC into USB mass storage mode, and the logs are copied as files.
+1. Download the `.bbl` (Mass Storage Mode): the `msc` command from “Recording parameters” reboots the FC into USB mass storage mode, and the logs are copied as files. Their names depend on the storage: on an SD card they are `LOG00001.BFL`, `LOG00002.BFL` and so on, from flash `BTFL_001.BBL`, `BTFL_002.BBL` and the combined `BTFL_ALL.BBL`. The format is the same; in the commands below, put in the name of your file.
 2. Open the log in Blackbox Explorer. A log that was closed by a disarm ends with the `Disarm: <reason>` marker on the graph.
 3. Check the header (`i`): it holds all the firmware parameters.
 4. For analysis select `Gyro`, `Setpoint`, `P/I/D`, `Motor`, `Debug`.
@@ -292,7 +292,7 @@ Since 2024 PIDtoolbox has been distributed as a paid subscription product; the o
    - `<100 Hz` is more often solved by mechanics/PID,
    - `100–250 Hz` is the dynamic notch zone,
    - `>250 Hz` is the RPM filter zone.
-3. Make sure bidirectional DShot works: props off, battery connected, Motors tab → I understand the risks → sliders at about 1100, read `E = 0%`.
+3. Make sure bidirectional DShot works: props off, battery connected, Motors tab → I understand the risks → sliders at about 1100, read `E` (the share of DShot errors): no more than 1 %.
 4. Set the lowpass based on the spectrum.
 5. Make changes iteratively: one parameter -> a new log -> a comparison.
 
@@ -346,13 +346,13 @@ This is what you should get. The generator is deterministic: the numbers in the 
 Self-check: the lab is complete when:
 - the log rates came out as 1000, 2000 and 1600 Hz;
 - flash time: 16 MB lasts 273, 205 and 164 s (4.6, 3.4 and 2.7 min) at 60, 80 and 100 KB/s; 8 MB at 80 KB/s lasts 102 s, and 2 MB lasts 26 s; a difference of up to 3 % is acceptable if you used 1 MB = 1000 KB;
-- the main frame has 40 values, and 33 after disabling `acc` and `rc` (17.5 % fewer);
+- the 4.5 main frame has 40 values, and 33 after disabling `acc` and `rc` (17.5 % fewer); in 2025.12 the three `imuQuaternion` values are added to both numbers, 43 and 36 (16.3 % fewer);
 - the peaks are assigned like this: 15 Hz is useful dynamics and is not filtered; 60 Hz is vibration, propwash or PID, handled with mechanics and PID; 180 Hz is a frame resonance or play, in the dynamic notch zone; 320 Hz is motors and props, in the RPM filter zone;
 - PIDs, rates and filters are recovered from the header; `aux`, `serial`, failsafe and OSD only from `diff all`;
 - the prediction for `imbalanced` was written down before the run, and the grader output on the five logs matched the table: one PASS, four FAIL, with the values in the `[FAIL]` lines matching to the second decimal place;
 - on hardware (if you have it): your own log gives `RESULT: PASS`, or every `[FAIL]` line has its value, limit and cause written down.
 
-**Reference for self-check.** The count of values in the frame, 40 in total:
+**Reference for self-check.** The count of values in the frame by the table (4.5), 40 in total; in 2025.12 with an accelerometer add 3 for `imuQuaternion`, which makes 43:
 - PID 11 (P, I and F on three axes, D only on roll and pitch because `d_yaw` = 0);
 - `rcCommand` 4;
 - `setpoint` 4;
@@ -383,7 +383,7 @@ Common wrong results:
 
 - **Symptom:** noise above `250 Hz` is not suppressed
   - Possible cause: the RPM filter is disabled or bidirectional DShot is set up incorrectly.
-  - What to do: check `E = 0%` in Motors, enable the RPM filter (it exists only on the gyro, in both 4.5 and 2025.12; there is no separate D-term RPM filter).
+  - What to do: check that `E` is ≤ 1 % in Motors, enable the RPM filter (it exists only on the gyro, in both 4.5 and 2025.12; there is no separate D-term RPM filter).
 
 - **Symptom:** spikes in `20–100 Hz`
   - Possible cause: insufficient P/D or excessive filtering (delay).
