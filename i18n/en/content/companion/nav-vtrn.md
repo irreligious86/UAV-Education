@@ -69,7 +69,7 @@ If there is no prediction (a cold start, a minute over water), the search window
 | Compute | on the x86 test bench: VO 13 ms, matching 22–107 ms, the whole map 248 ms | matching in a separate thread, latency accounted for |
 
 ### How a fix gets into the autopilot
-**ArduPilot, path 1: `GPS_INPUT` (#232).** The companion pretends to be a receiver: `GPS2_TYPE = 14` (MAVLink), `gps_id = 1`. Fields: `lat/lon` (degE7), `fix_type` 3, `hdop`, `satellites_visible`, `vn/ve`, `horiz_accuracy`, `speed_accuracy`; whatever you do not need is disabled in `ignore_flags`. From the 4.6.3 source:
+**ArduPilot, path 1: `GPS_INPUT` (#232).** The companion pretends to be a receiver: `GPS2_TYPE = 14` (MAVLink), `gps_id = 1`. Fields: `lat/lon` (degE7), `fix_type` 3, `hdop`, `satellites_visible`, `vn/ve`, `horiz_accuracy`, `speed_accuracy`; whatever you do not need is disabled in `ignore_flags`. From the 4.7.3 source (the same as in 4.6.3, where the lab was recorded):
 - `horiz_accuracy` becomes the EKF3 measurement noise, bounded below by `EK3_POSNE_M_NSE` (0.5 m) and above by 100 m, so an honest σ really changes the weight of the fix;
 - the receiver is "healthy" when the average interval is < 215 ms: **you have to send at ≥ 5 Hz**, otherwise `PreArm: GPS 2: not healthy`;
 - arming requires a 3D fix from every configured receiver and a disagreement between them of < 50 m;
