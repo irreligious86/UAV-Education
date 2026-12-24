@@ -146,6 +146,8 @@ get failsafe
 rxfail
 ```
 
+**Where to type this.** In the CLI tab of Betaflight Configurator, with the flight controller connected over USB and the props off. Both commands only read, nothing is changed or saved. `get failsafe` prints every setting with `failsafe` in its name together with its current value, and `rxfail` prints, channel by channel, what the firmware substitutes in Stage 1: `a` for auto, `h` for hold, `s` with a number for a set value. Copy the output into your notes: these are the values of your own controller, and you compare them with step 2 and with the log entry of step 4.
+
 ### Step 2. Set up AUTO-LAND with a switch test
 An example from practice (a 7", the failsafe switch on AUX6):
 
@@ -157,6 +159,8 @@ set failsafe_throttle = 1250
 set failsafe_landing_time = 45
 save
 ```
+
+**Where to type this.** In the same CLI tab, with the props off: paste the lines and press Enter; `save` writes them and reboots the board. These are the values of the example aircraft, not numbers to copy blindly: `failsafe_procedure` picks what Stage 2 does, `failsafe_switch_mode = STAGE1` makes the switch act like a lost link, `failsafe_delay = 15` is 1.5 s because the unit is a tenth of a second, `failsafe_throttle` is the throttle during the landing, and `failsafe_landing_time` is the seconds until the disarm. After the reboot read them back with `get failsafe`. Nothing here counts as tested until item 1 of step 4, on the bench without props.
 
 45 s follows from the rule in the theory for this aircraft: a working altitude of up to 30 m and a step 3 target of about 1 m/s give 30 / 1 × 1.5 = 45. This is a starting value: after the measurement in step 4, recalculate it from your own descent rate and your own h_max. A value of 10 at 1 m/s gives a disarm after 10 m of descent; from 30 m, that is a fall from 20 m.
 
