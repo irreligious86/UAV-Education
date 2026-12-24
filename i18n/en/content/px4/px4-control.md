@@ -154,7 +154,7 @@ Self-check: the lab is done when all of the following hold. The frame diagram in
   - What to do: reverse the motor itself: Set Spin Direction in Actuators with DShot, or swap any two of its three wires with the battery unplugged. Change `CA_ROTOR<n>_KM` only if the frame is deliberately built with the other direction. Check again with the props off.
 - **Symptom:** autotune aborts
   - Possible cause: a roll or pitch stick moved, the mode changed, or 20 s were not enough to identify an axis because the vehicle barely moved, or because wind and vibration drowned the response.
-  - What to do: keep your hands off the sticks and the mode switch; calm air, spectrum and notch before autotune, altitude 5+ m. If the vehicle barely moves, raise `MC_AT_SYSID_AMP` by 1; if it already oscillates before autotune, lower `MC_ROLLRATE_K` and `MC_PITCHRATE_K` in steps of 0.02.
+  - What to do: keep your hands off the sticks and the mode switch; calm air, spectrum and notch before autotune, altitude 5+ m. If the vehicle barely moves, raise `MC_AT_SYSID_AMP` by 1. If it already oscillates before autotune, look at the speed. Slow, one swing per second or slower (often a large frame): lower `MC_ROLL_P` and `MC_PITCH_P` in steps of 1.0. Fast, more than one swing per second: lower `MC_ROLLRATE_K` and `MC_PITCHRATE_K` in steps of 0.02.
 - **Symptom:** slow position oscillation in Position mode
   - Possible cause: `MPC_XY_P`/`MPC_XY_VEL_*` higher than the GPS quality and latency allow.
   - What to do: check the EKF (innovations), lower `MPC_XY_VEL_P_ACC`, then `MPC_XY_P`.
