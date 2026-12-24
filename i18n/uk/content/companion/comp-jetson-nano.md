@@ -24,7 +24,7 @@ related:
 next:
   - per-edge-ml
 source: i18n/en/content/companion/comp-jetson-nano.md
-source_hash: a0c836344ec3
+source_hash: 4ab41dae7d4f
 ---
 
 ## summary
@@ -417,6 +417,8 @@ NVAL rows: 34
 Що це дає: температура і частота GPU companion лежать в одному лозі з `ATT` і `CTUN` на спільній осі `TimeUS` — після польоту видно, чи збігся зрив стеження з тротлінгом. `TimeBootMS` — час скрипта, а не польотного контролера; для прив'язки бери `TimeUS`. У PX4 те саме повідомлення потрапляє в uORB-топік `debug_key_value`; в ULog він пишеться за ввімкненого біта 5 (Debug) у `SDLOG_PROFILE`, а до наземної станції доходить за `MAV_1_FORWARD = 1` (на PX4 SITL не перевірялося).
 
 ### Крок 4. Юніт зі сторожовим таймером
+Скрипту потрібні pymavlink і Python 3.8 або новіший, а в Nano свій Python — 3.6. Спершу створи на платі віртуальне оточення. Nano: `sudo apt install python3.8 python3.8-venv`, `python3.8 -m venv ~/uav`. Orin Nano: `sudo apt install python3-venv`, `python3 -m venv ~/uav`. Потім на обох: `~/uav/bin/pip install -U pip`, `~/uav/bin/pip install --only-binary :all: pymavlink`. З `--only-binary :all:` pip бере готові пакети для цього Python, а не збирає найновіші з вихідного коду.
+
 `/etc/systemd/system/cc-health.service` (синтаксис перевірено `systemd-analyze verify`; на платі не запускався):
 
 ```ini
@@ -428,16 +430,17 @@ Wants=mavlink-router.service
 [Service]
 Type=notify
 NotifyAccess=main
-ExecStart=/usr/bin/python3 /opt/uav/cc_health.py --link tcp:127.0.0.1:5760
+ExecStart=/home/pilot/uav/bin/python3 /opt/uav/cc_health.py --link tcp:127.0.0.1:5760
 WatchdogSec=10
 Restart=always
 RestartSec=2
+User=pilot
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-**Що це за файл і як ним користуватися.** Юніт systemd, як в агента в `px4-companion-jetson`: він запускає міст під час завантаження і перезапускає його. `Type=notify` з `WatchdogSec=10` означає, що systemd чекає від скрипта `READY=1` і перезапускає його, якщо `WATCHDOG=1` не приходить 10 с. Створи теку і скопіюй туди скрипт (`sudo mkdir -p /opt/uav`, потім `sudo cp cc_health.py /opt/uav/`; це шлях з `ExecStart`), створи юніт командою `sudo nano /etc/systemd/system/cc-health.service`, потім виконай `sudo systemctl daemon-reload` і `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` показує його вивід. TCP 5760 в `ExecStart` — порт `mavlink-router`, тож цей сервіс треба налаштувати раніше.
+**Що це за файл і як ним користуватися.** Юніт systemd, як в агента в `px4-companion-jetson`: він запускає міст під час завантаження і перезапускає його. `Type=notify` з `WatchdogSec=10` означає, що systemd чекає від скрипта `READY=1` і перезапускає його, якщо `WATCHDOG=1` не приходить 10 с. Створи теку і скопіюй туди скрипт (`sudo mkdir -p /opt/uav`, потім `sudo cp cc_health.py /opt/uav/`; це шлях з `ExecStart`), створи юніт командою `sudo nano /etc/systemd/system/cc-health.service`, потім виконай `sudo systemctl daemon-reload` і `sudo systemctl enable --now cc-health`; `journalctl -u cc-health -f` показує його вивід. TCP 5760 в `ExecStart` — порт `mavlink-router`, тож цей сервіс треба налаштувати раніше. `/home/pilot/uav/bin/python3` в `ExecStart` — це Python того оточення, а `User=pilot` запускає міст від цього користувача, а не від root: в обох рядках замість `pilot` підстав своє ім'я користувача. У посібнику NVIDIA не сказано, чи всі поля `tegrastats` друкує без root, і на платі ми цього не перевіряли: порівняй один рядок `tegrastats` з одним рядком `sudo tegrastats`. Поле, якого немає, скрипт просто не надсилає.
 
 `READY=1` іде після першого heartbeat польотного контролера, `WATCHDOG=1` — на кожному рядку `tegrastats`: зависне `tegrastats` або порт — через 10 с systemd перезапустить сервіс. Запиши у свої нотатки таблицю трьох рядків із кроку 2 і кількість `NVAL` зі свого логу.
 
@@ -447,7 +450,7 @@ WantedBy=multi-user.target
 1. **Прошивка.** Nano: образ JetPack 4.6.x на microSD ≥ 32 ГБ, перше налаштування через micro-USB (`/dev/ttyACM0`), живлення в гніздо з перемичкою J48. Orin Nano: JetPack 6.2 (версія курсу) за посібником devkit, потім `sudo nvpmodel -q`. Одразу — `sudo systemctl set-default multi-user.target`, запиши вільну пам'ять до і після (`free -m`).
 2. **Живлення і тепло за режимами.** Для кожного режиму `nvpmodel` (Nano: 0 і 1; Orin: 0, 1, 2): `sudo nvpmodel -m N`, `tegrastats --interval 1000 --logfile mode_N.log`, 20 хвилин детектора (контейнер Ultralytics, `yolo predict` на відеофайлі з engine FP16) у тому корпусі, у якому плата полетить. Мультиметром — напруга на пінах 2/6 гребінки під навантаженням. У таблицю: к/с на першій і на двадцятій хвилині, середня й пікова потужність на вході, максимум температури, мінімум частоти GPU, мінімум напруги.
 3. **UART-петля.** Польотний контролер не підключено, перемичка між пінами 8 і 10, `nvgetty` вимкнено: рядок, надісланий на `/dev/ttyTHS1` на 921600 бод, має повернутися (скрипт петлі — у модулі «PX4 + Jetson Orin», крок 2).
-4. **MAVLink до польотного контролера.** TX→RX, RX→TX, GND; 5 В з TELEM не підключати. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, перезавантаження польотного контролера. `python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60` — уже зі справжнім `tegrastats`; потім mavlink-router і юніт із кроку 4.
+4. **MAVLink до польотного контролера.** TX→RX, RX→TX, GND; 5 В з TELEM не підключати. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, перезавантаження польотного контролера. `~/uav/bin/python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60` (оточення з кроку 4) — уже зі справжнім `tegrastats`; потім mavlink-router і юніт із кроку 4.
 5. **Відмови.** Заморозь сервіс (`sudo kill -STOP <PID>`) — через 10 с перезапуск. Висмикни живлення Jetson: польотний контролер продовжує працювати, наземна станція бачить зникнення heartbeat компонента 191. Десять холодних стартів поспіль — сервіс піднімається сам.
 6. **З пропелерами** — лише зависання на прив'язі або в сітці на 1–2 м, 5 хвилин, із детектором під навантаженням, нікого ближче 15 м (для 7″ і більших — 30 м) або всі поза сіткою. Переривання: посадка, якщо апарат розгойдується або його зносить, з'явився STATUSTEXT `CC hot` або батарея дійшла до резерву на посадку. Після — `NVAL` у лозі.
 
