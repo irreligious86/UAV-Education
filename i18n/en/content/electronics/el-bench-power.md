@@ -278,6 +278,8 @@ print(f"   AOD4185 RDS(on) 12.5 -> 19 mOhm from 25 to 125 C: x{19 / 12.5:.2f}, t
       f"{19 / 12.5 * 100 - 100:.0f} % more heat")
 ```
 
+**How to run it.** Save the block as `bench_lab.py` in any folder, in a plain-text editor such as VS Code or Notepad++, not Word, open a terminal in that folder and type `python3 bench_lab.py` (on Windows, `py bench_lab.py`). It needs only Python 3: no supply, no board and no libraries. The program prints nine numbered parts, and each one is a calculation you will repeat on real hardware in steps 2–5: where a load turns the supply from CV to CC, the voltage lost in the leads, the current limits, the largest test current at each pack voltage, the BEC figures, the capacity test, the junction temperatures, the heating time constant and the verdict at 40 °C. Your output must match the block below line for line; the paragraph after it reads the parts one by one. If a line differs, the block was not copied in full.
+
 Real output of `python3 bench_lab.py`:
 
 ```text
