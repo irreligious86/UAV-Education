@@ -325,7 +325,7 @@ const SHARED = {
 "m/per-landing.html":
 "67858d6baf",
 "m/per-mapping.html":
-"3339309d99",
+"f53d8c066b",
 "m/per-tracking.html":
 "69d11ee9d1",
 "m/per-vision-pipeline.html":
@@ -4001,7 +4001,7 @@ const TREES = {
 "uk/m/per-landing.html":
 "f93e32907e",
 "uk/m/per-mapping.html":
-"196c20b7bf",
+"77a2ac00cf",
 "uk/m/per-tracking.html":
 "93c251b540",
 "uk/m/per-vision-pipeline.html":
@@ -5207,7 +5207,7 @@ const TREES = {
 "en/m/per-landing.html":
 "68959acea5",
 "en/m/per-mapping.html":
-"2d5d56422a",
+"880e99c5c8",
 "en/m/per-tracking.html":
 "7cb1d86079",
 "en/m/per-vision-pipeline.html":
