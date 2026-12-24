@@ -82,6 +82,8 @@ docker compose build ros
 docker compose run --rm ros bash
 ros2 doctor --report | head -20
 ```
+**Where to type this.** In a terminal on your computer, with Docker and its Compose plugin installed (`docker compose version` prints a version if they are). `examples/ros2-docker` is a folder of the course repository: get it with `git clone https://github.com/irreligious86/UAV-Education.git` and start from the `UAV-Education` folder. `docker compose build ros` builds the image with ROS 2 and the course package; the first build downloads a lot and takes about 10 minutes, and later ones reuse the cache. `docker compose run --rm ros bash` starts a container from that image and opens a shell inside it: the prompt changes, and the `ros2 ...` commands of this lesson are typed there, not in the host terminal. The last line is already typed inside the container: `ros2 doctor --report` prints a long report on the environment, and `| head -20` keeps its first 20 lines; at this step it is enough that the command runs and prints a report, which shows that ROS 2 is installed in the container. `exit` leaves the container, and `--rm` deletes it then; the `ws/src/uav_ros2_labs` and `bags` folders are shared with the host, so the files in them stay.
+
 The image is built and checked in CI on ROS 2 Jazzy (Ubuntu 24.04 inside the container, so the host can also be on 22.04). The build with `ROS_DISTRO=humble` currently fails: the humble branch of micro-ROS-Agent does not compile against Fast-CDR 2.x. If Docker is not available, install ROS 2 Jazzy on Ubuntu 24.04 (or Humble on 22.04) following the official instructions and build `ws/` with `colcon build`.
 
 ### Step 2. The graph by hand
