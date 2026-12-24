@@ -244,7 +244,7 @@ while True:
 
 Run this script only against SITL: never give it the address of a real flight controller, because it arms and takes off.
 
-**How to run it.** Save the block as `takeoff.py` in a folder of your own (in a plain-text editor such as VS Code, not Word). Leave the simulator of step 2 running with the copter on the ground, open a second terminal, go to that folder and type `python3 takeoff.py`. The script connects to port 5762, asks for the altitude five times a second, switches to `GUIDED`, tries to arm until the autopilot agrees, sends the takeoff command and prints how long the climb took. It then ends, and the copter stays in the air: `mode rtl` in MAVProxy brings it home.
+**How to run it.** Save the block as `takeoff.py` in a folder of your own (in a plain-text editor such as VS Code, not Word). Leave the simulator of step 2 running with the copter on the ground, open a second terminal, type `. ~/.profile` in it (the installer keeps the Python environment with pymavlink there, and a new terminal may not have read it), go to your folder and type `python3 takeoff.py`. The script connects to port 5762, asks for the altitude five times a second, switches to `GUIDED`, tries to arm until the autopilot agrees, sends the takeoff command and prints how long the climb took. It then ends, and the copter stays in the air: `mode rtl` in MAVProxy brings it home.
 
 Output when run alongside MAVProxy on 5760 (SITL 4.7.2, `--speedup 10`):
 
@@ -357,7 +357,7 @@ print(f"B: {pos.x:.1f} m north, SIM_RC_FAIL=1 -> RTL after {sim_t() - t_fail:.1f
 sitl.terminate()
 ```
 
-**How to run it.** Close the simulator of step 2 first (Ctrl+C in its terminal): this script starts its own, and both need port 5760. Save the block as `sitl_lab.py` in a new folder and type the command given above this block in that folder. `~/ardupilot` in it is the path to the source folder of step 1; change it if yours is elsewhere. The `run` folder is needed because the simulator leaves its files where it runs: `lab.parm`, `sitl.out`, `eeprom.bin` and `logs/`. The lines appear one by one as the checks finish. If the script stops with an error instead, read `sitl.out`, where the simulator writes its own messages, and type `pkill arducopter` before the next try, so that no old simulator is left holding the port.
+**How to run it.** Close the simulator of step 2 first (Ctrl+C in its terminal): this script starts its own, and both need port 5760. Save the block as `sitl_lab.py` in a new folder and type the command given above this block in that folder. `~/ardupilot` in it is the path to the source folder of step 1; change it if yours is elsewhere. The `run` folder is needed because the simulator leaves its files where it runs: `lab.parm`, `sitl.out`, `eeprom.bin` and `logs/`. The lines appear one by one as the checks finish. If the script stops with an error instead, read `sitl.out`, where the simulator writes its own messages, and type `pkill arducopter` before the next try, so that no old simulator is left holding the port. For the next try stay in `run` and type only `python3 ../sitl_lab.py ~/ardupilot`, because the folder already exists.
 
 Output of the run (2026-11-26):
 
