@@ -80,15 +80,15 @@
       "explain": "The name depends on the board and JetPack (ttyTHS0 or ttyTHS1); only the right port echoes through the jumper."
     },
     {
-      "q": "Can MAVLink and uXRCE-DDS share one TELEM2?",
+      "q": "How many bytes per second does a UART carry at most at 921600 baud, 8N1?",
       "options": [
-        "Only over USB, not UART",
-        "No, use different ports",
-        "Only in SITL",
-        "Yes"
+        "115 200",
+        "92 160",
+        "460 800",
+        "921 600"
       ],
       "answer": 1,
-      "explain": "MAV_1_CONFIG and UXRCE_DDS_CFG on different ports."
+      "explain": "8N1 spends 10 bits on a byte (start, 8 data bits, stop): 921600 / 10 = 92 160 bytes/s. 115 200 is 921600 / 8, the start and stop bits forgotten."
     }
   ]
 }

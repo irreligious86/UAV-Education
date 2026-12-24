@@ -51,7 +51,7 @@ By default `MNT_MODE_IN` = −1 and `TRIG_MODE` = 0: neither the gimbal nor the 
 | 2 | ROI only (protocol v1, to be deprecated) | do not choose for new projects |
 | 3 | `DO_MOUNT_CONTROL` only (v1, to be deprecated) | do not choose for new projects |
 | 4 | MAVLink Gimbal v2 only | control from a ground station, a mission or a companion; the RC does not steer the gimbal |
-| 5 (since 1.18) | fixed world-frame attitude, no commands accepted | the gimbal holds pitch `MNT_FIXED_PITCH` (−90…90°, default 0), for example a camera that always looks at nadir |
+| 5 (since 1.18) | fixed world-frame attitude, no commands accepted | the gimbal holds pitch `MNT_FIXED_PITCH` (−90…90°, default 0). On AUX and MAVLink v1 outputs it works only with `MNT_DO_STAB` = 1 (or 3, pitch only); for a camera that always looks at nadir also set `MNT_MIN_PITCH` = −90 |
 
 The rule:
 - you need the RC and something else, 0
@@ -89,7 +89,7 @@ Consequences that are easy to miss:
 
 In rate mode the angle accumulates: θ(t) = θ₀ + `MNT_RATE_PITCH` · aux · t, until it hits `MNT_MIN_PITCH` or `MNT_MAX_PITCH`. At 30 °/s with the stick at half travel, 3 s adds up to 45°. Let the stick return to center and the gimbal stays where it stopped.
 
-**The 1.18 trap: `MNT_TAU`.** The new setpoint filter (0.3 s by default) sits inside the same loop where the angle accumulates: on each step the filter passes not the whole increment `MNT_RATE_PITCH` · aux · dt but a fraction dt / (`MNT_TAU` + dt) of it (`output.cpp`, `_angle_outputs_filtered`). With the gimbal loop at 10 ms (the AUX poll timeout; a faster RC link wakes it more often and the fraction shrinks further) that is about 1/30: in SITL v1.18.0 (SIH) the stick at −1.0 with 30 °/s turned the gimbal at about 1 °/s, at −0.5 at 0.5 °/s; with `MNT_TAU` = 0, exactly 30 and 15 °/s. On hardware the fraction depends on the loop period; this was not tested on a flight controller. If you need the stick in rate mode, set `MNT_TAU` = 0 and let the servo smooth things out; in angle mode the filter only eases the gimbal to the setpoint (63 % in 0.3 s).
+**The 1.18 trap: `MNT_TAU`.** The new setpoint filter (0.3 s by default) sits inside the same loop where the angle accumulates: on each step the filter passes not the whole increment `MNT_RATE_PITCH` · aux · dt but a fraction dt / (`MNT_TAU` + dt) of it (`output.cpp`, `_angle_outputs_filtered`). With the gimbal loop at 10 ms (the AUX poll timeout; a faster RC link wakes it more often and the fraction shrinks further) that is about 1/30: in SITL v1.18.0 (SIH) the stick at −1.0 with 30 °/s turned the gimbal at about 1 °/s, at −0.5 at 0.5 °/s; with `MNT_TAU` = 0, exactly 30 and 15 °/s. On hardware the fraction depends on the loop period; this was not tested on a flight controller. The same filter spoils stabilization in rate mode: with `MNT_DO_STAB` = 1 and `MNT_TAU` = 0.3 the camera follows almost the whole tilt of the frame (from the code, not flown). If you need the stick in rate mode, set `MNT_TAU` = 0 and let the servo smooth things out; in angle mode the filter only eases the gimbal to the setpoint (63 % in 0.3 s).
 
 The selection rule: a potentiometer knob that does not spring back to center means angle mode (knob position = camera position); a spring-centered stick or a wheel means rate mode, otherwise the camera snaps back to zero as soon as you release the stick. Pick the rate by the task: 30 °/s covers the full ±45° travel in 3 s; for precise pointing on a long lens, 10…15 °/s.
 
@@ -99,7 +99,7 @@ Roll cannot be controlled from the RC in rate mode: the code shows it, and there
 For the AUX output (`output.cpp`, `output_rc.cpp`, v1.18.0) the order of operations is:
 
 1. The angle setpoint in degrees: from a command, from the integrated rate, or from the computation toward an ROI point.
-2. An axis whose setpoint is given in the world frame (lock mode: `gimbal test`, the stick in angle mode, MAVLink commands with the lock flag) gets it only if stabilization is on for that axis: `MNT_DO_STAB` = 1 all axes, 2 yaw, 3 (since 1.18) pitch; then the vehicle angle is subtracted from the setpoint. **With `MNT_DO_STAB` = 0 such a setpoint does not reach the output in 1.18**: in SITL v1.18.0 `gimbal test pitch -30` left `gimbal_controls` at zero with 0 and gave −0.5 with 1. Setpoints in the vehicle frame (the stick in rate mode, ROI pitch, neutral) pass with any value.
+2. An axis whose setpoint is given in the world frame (lock mode: `gimbal test`, the stick in angle mode, MAVLink commands with the lock flag) gets it only if stabilization is on for that axis: `MNT_DO_STAB` = 1 all axes, 2 yaw, 3 (since 1.18) pitch; then the vehicle angle is subtracted from the setpoint. **With `MNT_DO_STAB` = 0 such a setpoint does not reach the output in 1.18**: in SITL v1.18.0 `gimbal test pitch -30` left `gimbal_controls` at zero with 0 and gave −0.5 with 1. Setpoints in the vehicle frame (neutral, MAVLink commands without the lock flag) and the stick in rate mode pass with any value. ROI yaw is always in the world frame. ROI pitch keeps the frame of the previous command, so with 0 send `DO_SET_ROI_NONE` (neutral) before the first ROI (from the code, check on the bench).
 3. Limits: pitch is clamp(θ, `MNT_MIN_PITCH`, `MNT_MAX_PITCH`) (−45 and +45 by default; the limits can be asymmetric); roll and yaw are ±`MNT_RANGE_ROLL`/2 and ±`MNT_RANGE_YAW`/2, as before.
 4. On the ground (landed or maybe landed) pitch is additionally clamped to `MNT_LND_P_MIN`…`MNT_LND_P_MAX`.
 5. The `MNT_TAU` filter (0.3 s): the output approaches the setpoint exponentially; the steady-state value is the same.
@@ -145,8 +145,8 @@ If the last setpoint was a rate and updates stopped for 2 s, the rate is zeroed 
 {{diagram:px4-gimbal-flow|MNT_MODE_IN selects the command source, MNT_MODE_OUT the channel to the gimbal; PX4 computes limits, filtering and stabilization only for the AUX and MAVLink v1 outputs.}}
 
 ### The gimbal in a mission
-- **ROI.** `DO_SET_ROI_LOCATION` points the gimbal at a location: yaw is the absolute bearing to it, pitch comes from the height difference. `DO_SET_ROI_WPNEXT_OFFSET` points at the current waypoint with offsets, `DO_SET_ROI_NONE` returns to neutral.
-- **`MIS_MNT_YAW_CTL`** (default 0). With 0 a multicopter with an active ROI turns its nose to the point itself, and the gimbal adds the pitch. With 1 the vehicle flies nose along the track, and only the gimbal looks at the point. The rule: a two-axis gimbal without a yaw axis, 0; a three-axis one, 1 if flying nose-forward matters. The parameter has no effect on a plane.
+- **ROI.** `DO_SET_ROI_LOCATION` points the gimbal at a location: yaw is the absolute bearing to it, pitch comes from the height difference. The AUX and MAVLink v1 outputs recompute the angles all the time; the v2 output computes them once, when the command arrives, so the gimbal does not follow the point as the vehicle moves (from the 1.18.0 code, not flown). `DO_SET_ROI_WPNEXT_OFFSET` points at the current waypoint with offsets, `DO_SET_ROI_NONE` returns to neutral.
+- **`MIS_MNT_YAW_CTL`** (default 0). With 0 a multicopter with an active ROI turns its nose to the point itself, and the gimbal adds the pitch. With 1 the vehicle flies nose along the track, and only the gimbal looks at the point. The rule: a two-axis gimbal without a yaw axis, 0; a three-axis one, 1 if flying nose-forward matters (on AUX also `MNT_DO_STAB` = 1 or 2, or ROI yaw does not reach the output). The parameter has no effect on a plane.
 - **`MIS_YAW_ERR`** (12°) and **`MIS_YAW_TMT`** (−1, disabled) do not configure the gimbal: they are the heading tolerance and timeout for accepting a waypoint. But with `MIS_MNT_YAW_CTL` = 0 they are exactly what decides when a vehicle turning toward an ROI counts as turned.
 - **`DO_GIMBAL_MANAGER_PITCHYAW` in a mission** goes out on behalf of the autopilot, so the autopilot must have primary control: put `DO_GIMBAL_MANAGER_CONFIGURE` before it in the mission (`navigator` takes control by itself only for the deprecated `DO_MOUNT_CONTROL`). After the command the mission waits `MIS_COMMAND_TOUT` seconds (0 by default) so the gimbal can settle before capture starts.
 - **Mission end, RTL and Land.** `navigator` takes control, sends the gimbal the neutral flag and releases control (since 1.17 with a 250 ms delay).
@@ -177,7 +177,7 @@ The 1.15.4, 1.16.2 and 1.17.0 trees have no `MNT_TAU` parameter: setpoint smooth
 | Two servos, no controller of its own | 0, `MNT_DO_STAB` = 1 | signal to the outputs with functions 420 / 421, servo power from a separate BEC | 1 RC only; 0 RC and mission | `gimbal test pitch -45`: the pulse matches the calculation; it does not hit the ground when landed |
 | Brushless with a controller and a PWM input | 0, `MNT_DO_STAB` = 0 | output 421 → the controller's "pitch" input, common ground | 0 or 1; the stick in rate mode with `MNT_TAU` = 0 | tilting the frame does not change the camera angle; the stick gives the expected angle. In 1.18 with `MNT_DO_STAB` = 0, world-frame setpoints do not pass (`gimbal test`, the stick in angle mode, lock commands); check on the bench that the commands you need move the gimbal |
 | MAVLink gimbal (Gimbal v2 device) | 2 | UART: TX↔RX, ground; `MAV_n_MODE` = 10 | 4, or 0 with the RC | `gimbal status`: "gimbal device compid found"; the ground station sees `GIMBAL_DEVICE_ATTITUDE_STATUS` |
-| MAVLink gimbal that understands only `DO_MOUNT_CONTROL` | 1 | UART; `MNT_MAV_SYSID` / `MNT_MAV_COMPID` = gimbal address | 0 or 4 | the gimbal follows `gimbal test`; angles in degrees |
+| MAVLink gimbal that understands only `DO_MOUNT_CONTROL` | 1 | UART; `MNT_MAV_SYSID` / `MNT_MAV_COMPID` = gimbal address | 0 or 4 | the gimbal follows `gimbal test` (in 1.18 only with `MNT_DO_STAB` ≠ 0; PX4 then subtracts the frame tilt itself, so tilt the frame and check that the gimbal does not correct twice); angles in degrees |
 
 The rule: if the gimbal can act as a Gimbal v2 device, set 2; then the gimbal handles limits and stabilization itself and PX4 stays the manager. If it cannot, AUX. The 1.17.0 and 1.18.0 trees have no vendor-specific drivers (Siyi, Gremsy, STorM32): only generic MAVLink v1 / v2 works. Which of the two roles a particular model supports, and from which firmware version, check in the vendor's documentation (not verified).
 
@@ -203,7 +203,7 @@ The rule: area mapping means 4. Overlap is set in meters on the ground, so a tim
 | 3 | MAVLink | no pin | the `CAMERA_TRIGGER` stream on the right channel |
 | 4 (default) | Generic PWM | a servo pulse | `TRIG_PWM_NEUTRAL` → `TRIG_PWM_SHOOT` for `TRIG_ACT_TIME` |
 
-The pin is assigned with the **Camera Trigger (2000)** output function on the Actuators screen. The `TRIG_PINS` and `TRIG_PINS_EX` parameters from older guides do not exist in the 1.15–1.17 trees. The driver looks for function 2000 in `PWM_AUX_FUNCn` on a board with an IO processor (fmu-v6x, fmu-v6c) and in `PWM_MAIN_FUNCn` on a board without one. The trigger does not work on IO outputs (MAIN on the Pixhawk 6X), and on the FMU it takes the whole timer group (`px4-outputs-servos`).
+The pin is assigned with the **Camera Trigger (2000)** output function on the Actuators screen. The `TRIG_PINS` and `TRIG_PINS_EX` parameters from older guides do not exist in the 1.15–1.18 trees. The driver looks for function 2000 in `PWM_AUX_FUNCn` on a board with an IO processor (fmu-v6x, fmu-v6c) and in `PWM_MAIN_FUNCn` on a board without one. The trigger does not work on IO outputs (MAIN on the Pixhawk 6X), and on the FMU it takes the whole timer group (`px4-outputs-servos`).
 
 **Safety.** In GPIO mode the pin goes to its idle level right after the driver starts: with `TRIG_POLARITY` = 0 that is high. If that output drives not a camera but a relay or a drop mechanism, a polarity mistake will fire it at boot. Check the level with a multimeter before you connect the load.
 
@@ -221,7 +221,7 @@ The driver loop runs every 50 ms. In modes 3 and 4 it takes the horizontal posit
 
 The trap: `DO_SET_CAM_TRIGG_DIST` enables capture in any mode. With `TRIG_MODE` = 1 a Survey mission starts a timer with period `TRIG_INTERVAL` (40 ms by default), and the camera fires at a rate limited only by `TRIG_MIN_INTERVA`.
 
-Each release publishes the `camera_trigger` topic (`timestamp`, `timestamp_utc`, `seq`, `feedback = false`). The `seq` counter is 32-bit. A `camera_trigger test` shot is neither numbered nor logged.
+Each release publishes the `camera_trigger` topic (`timestamp`, `timestamp_utc`, `seq`, `feedback = false`). The `seq` counter is 32-bit. A `camera_trigger test` shot is numbered and logged like any other, so reboot after bench tests: the count then starts from zero for the survey. Only a `DO_DIGICAM_CONTROL` command with param7 = 1 fires without a number.
 
 ### `TRIG_*` and `CAM_CAP_*` reference
 | Parameter | Default | Range | Meaning |
@@ -271,7 +271,7 @@ Where footprint, GSD and overlap come from is in `per-mapping`. For the PX4 para
 - condition: T ≥ max(`TRIG_MIN_INTERVA`, camera cycle); the speed limit is v_max = `TRIG_DISTANCE` / cycle;
 - number of frames on a leg of length L: N = ⌊L / `TRIG_DISTANCE`⌋ + 1 (the first frame is at the start).
 
-Example: F = 90 m, p = 80 % → 18 m; at 12 m/s T = 1.5 s; a 600 m leg gives 34 frames. If T comes out below `TRIG_MIN_INTERVA`, every other frame drops out and the overlap becomes 1 − 2 · 18 / 90 = 60 %.
+Example: F = 90 m, p = 80 % → 18 m; at 12 m/s T = 1.5 s; a 600 m leg gives 34 frames. If T comes out below `TRIG_MIN_INTERVA` but not below half of it, every other frame drops out and the overlap becomes 1 − 2 · 18 / 90 = 60 %.
 
 {{diagram:chart-px4-trigger-interval|The interval between frames falls in inverse proportion to speed: with a 90 m frame and 80 % overlap a camera with a 1.2 s cycle stops keeping up above 15 m/s, and at 85 % already above 11 m/s.}}
 
@@ -293,7 +293,7 @@ Comparing the 1.15.4, 1.16.2, 1.17.0 and 1.18.0 trees:
 | Pitch limits and zero | `MNT_RANGE_PITCH`, `MNT_OFF_*` | the same | the same | `MNT_MIN_PITCH` / `MNT_MAX_PITCH`, zero by output trim; `MNT_RANGE_PITCH` migrates as ±range/2 |
 | `MNT_TAU` setpoint filter | no | no | no | 0.3 s; slows the stick in rate mode |
 | `MNT_DO_STAB` = 3, `MNT_MODE_IN` = 5 (`MNT_FIXED_PITCH`) | no | no | no | yes |
-| World-frame setpoint with `MNT_DO_STAB` = 0 (AUX) | passes | passes | passes | does not pass (SITL v1.18.0) |
+| World-frame setpoint with `MNT_DO_STAB` = 0 (AUX and MAVLink v1) | passes | passes | passes | does not pass (SITL v1.18.0) |
 | `TRIG_*`, `CAM_CAP_*` parameters | the same | the same | the same | the same (descriptions moved to `.yaml`) |
 | 2 s timeout for a rate setpoint | no | yes | yes | yes |
 | `DO_GIMBAL_MANAGER_PITCHYAW`: param3 / param4 rates | passed through without converting °/s to rad/s | converted | converted | converted |
@@ -388,6 +388,7 @@ MNT_MODE_OUT       0
 MNT_MAN_PITCH      2
 RC_MAP_AUX2        0
 MNT_RC_IN_MODE     1
+MNT_TAU            0
 MNT_MIN_PITCH      -90
 PWM_AUX_FUNC5      421
 PWM_AUX_TIM1       50
@@ -405,7 +406,7 @@ CAM_CAP_FBACK      0
 Only after all four steps check out. The propellers stay off until the end of the procedure.
 
 1. Gimbal servos from a separate BEC, ground common with the flight controller (`px4-outputs-servos`). Assign functions 420…422, set `MNT_MODE_IN` and `MNT_MODE_OUT`, reboot the board.
-2. Keep hands and cables out of the gimbal's travel. In the console: `gimbal status`, then `gimbal test pitch -30` (in 1.18 an angle from `gimbal test` passes only with `MNT_DO_STAB` ≠ 0). Disarmed, the servo moves only with prearm on (`COM_PREARM_MODE`); measure the pulse and compare it with the step 1 calculation.
+2. Keep hands and cables out of the gimbal's travel. In the console: `gimbal status`, then `gimbal test pitch -30` (in 1.18 an angle from `gimbal test` passes only with `MNT_DO_STAB` ≠ 0). Disarmed, the servo moves only with prearm on (`COM_PREARM_MODE`); measure the pulse and compare it with the step 1 calculation. Keep the frame level. On the bench the vehicle counts as landed, so the angle is first limited to `MNT_LND_P_MIN`…`MNT_LND_P_MAX`: with the step 1 values −30° gives 1340 µs, not 1280.
 3. Zero with `PWM_AUX_CENTn` (the pulse at which the camera looks ahead), end stops with the output's `MIN` / `MAX`; then `MNT_MIN_PITCH` / `MNT_MAX_PITCH` (and `MNT_RANGE_ROLL` / `_YAW`) from the measured travel from zero to the end stops. Check that on the ground the camera does not reach the dirt; otherwise set `MNT_LND_P_MIN` / `MNT_LND_P_MAX`.
 4. Trigger: before connecting the camera, measure the idle level on the pin with a multimeter. `TRIG_MODE` = 4, reboot, `camera_trigger test`: one frame.
 5. Feedback: `CAM_CAP_FBACK` = 1, function 2032, reboot; after ten test frames `camera_capture status` shows "Frame sequence : 10".
@@ -421,7 +422,7 @@ Self-check: the lab is done when
 - step 1: five pulses match the reference ±1 µs, the rate mode and angle mode angles match exactly, the `MNT_MIN_PITCH` for nadir and the cost of a microsecond on both halves are named, and for task 6 the reason is named (the filter inside the accumulation loop);
 - step 2: `TRIG_DISTANCE`, both intervals and the speed limit match the reference (±0.01), the frame count is 34 with a lower bound of 33, the overlap with the wrong `TRIG_MIN_INTERVA` is 60 %;
 - step 3: the 3.0 m error and its direction, the ±0.48 m residual and the 2.5 ms tolerance match, and both feedback decisions are justified by the v · Δτ rule;
-- step 4: the nine values of part A match the reference table, and part B has exactly three errors with their rules.
+- step 4: the twelve values of part A match the reference table, and part B has exactly three errors with their rules.
 
 **Reference for the self-check.**
 
@@ -449,10 +450,10 @@ Step 4, part A.
 | Payload | `MNT_MODE_IN` | `MNT_MODE_OUT` | `MNT_DO_STAB` | `TRIG_INTERFACE` | Used |
 |---|---|---|---|---|---|
 | 1 | 1 | 0 | 1 | 4 | FMU outputs: 420, 421 and 2000 in a separate group |
-| 2 | 0 | 0 | 0 | 1 | output 421; 2000 and 2032 on the FMU, `CAM_CAP_FBACK` = 1; in 1.18 the stick in rate mode (`MNT_RC_IN_MODE` = 1) with `MNT_TAU` = 0: world-frame angle setpoints do not pass with `MNT_DO_STAB` = 0 |
+| 2 | 0 | 0 | 0 | 1 | output 421; 2000 and 2032 on the FMU, `CAM_CAP_FBACK` = 1; in 1.18 the stick in rate mode (`MNT_RC_IN_MODE` = 1) with `MNT_TAU` = 0: world-frame angle setpoints do not pass with `MNT_DO_STAB` = 0; put `DO_SET_ROI_NONE` in the mission before the first ROI |
 | 3 | 4 | 2 | no effect | 3 | TELEM2: `MAV_1_MODE` = 10 |
 
-For payload 3 an honest answer has a caveat: the Gimbal set (10) does not include the `CAMERA_TRIGGER` stream that a MAVLink camera needs (the Onboard set, 2). On one port the two requirements cannot both be met without configuring streams by hand; how a particular device behaves you check on the bench.
+For payload 3 an honest answer has a caveat: the Gimbal set (10) does not include the `CAMERA_TRIGGER` stream that a MAVLink camera needs (the Onboard set, 2). On one port the Onboard set gives both `CAMERA_TRIGGER` and the gimbal setpoints, but the setpoints come at 5 Hz instead of 20 Hz and `AUTOPILOT_STATE_FOR_GIMBAL_DEVICE` is missing. If the gimbal needs those, use two ports or configure the streams by hand; how a particular device behaves you check on the bench.
 
 Step 4, part B.
 1. `RC_MAP_AUX2` = 0 with `MNT_MAN_PITCH` = 2: nobody fills the aux2 field, so the stick does nothing.
@@ -478,12 +479,12 @@ Typical wrong answers and their cause:
   - Possible cause: `MNT_MIN_PITCH` = −45 (the default; before 1.18 `MNT_RANGE_PITCH` = 90), so the command is clipped to −45°.
   - What to do: `MNT_MIN_PITCH` = −90 and recompute the pulse mapping for the lower half of travel; the upper limit can stay.
 - **Symptom:** the RC stick does not move the gimbal.
-  - Possible cause: `RC_MAP_AUXn` = 0; in Auto mode the stick moves less than 0.25 on the −1…+1 scale (12.5 % of full travel); `MNT_MODE_IN` = 4.
+  - Possible cause: `RC_MAP_AUXn` = 0; the stick moves less than 0.25 on the −1…+1 scale (12.5 % of full travel) while the RC is not in control yet (Auto mode, after a boot, after `gimbal test`); `MNT_MODE_IN` = 4.
   - What you see in the log: `manual_control_setpoint.aux2` is constantly 0, or it changes while `gimbal_controls` does not.
   - What to do: assign the channel, give the stick a large move, check the input mode.
 - **Symptom:** a servo gimbal with `MNT_DO_STAB` = 1 and the stick in rate mode (`MNT_RC_IN_MODE` = 1) runs into the end stop when the frame is tilted.
   - Possible cause: not confirmed; from reading the 1.17.0 `output.cpp`, the frame tilt subtraction in this combination could accumulate from loop to loop (a possible firmware defect). In 1.18 this path was rewritten (`set_last_valid_setpoint` returns the frame angle into the stored setpoint); neither 1.17 nor 1.18 was run with a tilted frame.
-  - What to do: before relying on this combination, check it on the bench: tilt the frame by 10°; the camera should return to the horizon and stop, not run into the end stop; if it runs away, `MNT_RC_IN_MODE` = 0.
+  - What to do: before relying on this combination, set `MNT_TAU` = 0 and check it on the bench: tilt the frame by 10°; the camera should return to the horizon and stop, not run into the end stop. If it tilts with the frame, `MNT_TAU` is not 0; if it runs away, `MNT_RC_IN_MODE` = 0.
 - **Symptom:** after updating to 1.18 the stick in rate mode barely moves the gimbal (a degree per second instead of tens).
   - Possible cause: `MNT_TAU` = 0.3 (the 1.18 default): the filter inside the accumulation loop passes about 1/30 of each increment.
   - What you see in the log: `manual_control_setpoint.aux2` holds steady, `gimbal_controls` grows slowly and evenly.
@@ -505,14 +506,14 @@ Typical wrong answers and their cause:
   - Possible cause: the camera cannot keep up (the interval is shorter than its cycle), a short `TRIG_ACT_TIME`, wrong polarity.
   - What to do: lower the speed or increase the spacing; `TRIG_ACT_TIME` per the camera's spec; add feedback so misses show up in `camera_capture`.
 - **Symptom:** the camera fires nonstop right after the Survey segment starts.
-  - Possible cause: `TRIG_MODE` = 1 or 2: the mission command started a timer with `TRIG_INTERVAL` = 40 ms.
+  - Possible cause: `TRIG_MODE` = 1: the mission command started a timer with `TRIG_INTERVAL` = 40 ms (with 2 the camera fires from boot).
   - What to do: `TRIG_MODE` = 4, reboot.
 - **Symptom:** the orthomosaic is shifted along the legs, and neighboring legs form a "comb".
   - Possible cause: the shutter delay is not corrected; the legs are flown in opposite directions, so the v · τ shift changes sign.
   - Consequences: without ground control points the error doubles where the legs meet.
   - What to do: correct the time by τ during geotagging, or use hot shoe feedback.
 - **Symptom:** after enabling `CAM_CAP_FBACK` the `camera_capture` topic is empty.
-  - Possible cause: function 2032 is not assigned ("No capture channel configured"), a wrong `CAM_CAP_EDGE`, no signal from the hot shoe, `TRIG_MODE` = 0.
+  - Possible cause: function 2032 is not assigned ("No capture channel configured"), a wrong `CAM_CAP_EDGE`, no signal from the hot shoe, `TRIG_MODE` = 0, no global position yet (indoors without GNSS the records are dropped).
   - What to do: `camera_capture status`: the "Capture enabled" and "Frame sequence" lines; check the signal with an oscilloscope.
 
 ## checklist
