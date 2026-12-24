@@ -282,7 +282,7 @@ RTL_MIN_DIST     60       RTL_CONE_ANG     45       NAV_ACC_RAD      2
 RTL_LAND_DELAY   0        CBRK_FLIGHTTERM  121212   COM_DISARM_LAND  2
 ```
 
-**What this block is.** The parameter set for this exercise, put together by hand: three name and value pairs per line to save space; in QGroundControl each parameter is a row of its own on the Parameters screen. You read it and do not type it anywhere. It holds the RC-loss and data-link-loss settings (`COM_RC_LOSS_T`, `COM_FAIL_ACT_T`, `NAV_RCL_ACT`, `COM_RCL_EXCEPT`, `NAV_DLL_ACT`), the battery action and thresholds (`COM_LOW_BAT_ACT` and the three `BAT_…_THR`), the geofence (`GF_*`), the Return geometry (`RTL_*` and `NAV_ACC_RAD`) and three separate ones: `MAN_OVERRIDE_SPD`, `CBRK_FLIGHTTERM` and `COM_DISARM_LAND`. For each event of the timeline below, find the pair that decides what the vehicle does.
+**What this block is.** The parameter set for this exercise, put together by hand: three name and value pairs per line to save space; in QGroundControl each parameter is a row of its own on the Parameters screen. You read it and do not type it anywhere. It holds the RC-loss and data-link-loss settings (`COM_RC_LOSS_T`, `NAV_RCL_ACT`, `COM_RCL_EXCEPT`, `NAV_DLL_ACT`), the Hold delay before the RTL, Land or Descend of any failsafe (`COM_FAIL_ACT_T`), the battery action and thresholds (`COM_LOW_BAT_ACT` and the three `BAT_…_THR`), the geofence (`GF_*`), the Return geometry (`RTL_*` and `NAV_ACC_RAD`) and three separate ones: `MAN_OVERRIDE_SPD`, `CBRK_FLIGHTTERM` and `COM_DISARM_LAND`. For each event of the timeline below, find the pair that decides what the vehicle does.
 
 The timeline (t is seconds from the start of the log). Position mode, 25 m above home, remaining charge at t = 0 is 0.20.
 

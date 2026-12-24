@@ -23,7 +23,7 @@ related:
 next:
   - px4-control
 source: i18n/en/content/px4/px4-safety-return.md
-source_hash: 448651f30911
+source_hash: 670719764e7a
 ---
 
 ## summary
@@ -284,7 +284,7 @@ RTL_MIN_DIST     60       RTL_CONE_ANG     45       NAV_ACC_RAD      2
 RTL_LAND_DELAY   0        CBRK_FLIGHTTERM  121212   COM_DISARM_LAND  2
 ```
 
-**Что это за блок.** Это набор параметров для этого упражнения, собранный вручную: для экономии места в строке стоят три пары из имени и значения; в QGroundControl каждый параметр занимает свою строку на экране Parameters. Он для чтения, вводить его никуда не нужно. В нём есть настройки потери RC и потери канала данных (`COM_RC_LOSS_T`, `COM_FAIL_ACT_T`, `NAV_RCL_ACT`, `COM_RCL_EXCEPT`, `NAV_DLL_ACT`), действие и пороги по батарее (`COM_LOW_BAT_ACT` и три `BAT_…_THR`), геозона (`GF_*`), геометрия Return (`RTL_*` и `NAV_ACC_RAD`) и три отдельных параметра: `MAN_OVERRIDE_SPD`, `CBRK_FLIGHTTERM` и `COM_DISARM_LAND`. Для каждого события хронологии ниже найди пару, которая решает, что делает аппарат.
+**Что это за блок.** Это набор параметров для этого упражнения, собранный вручную: для экономии места в строке стоят три пары из имени и значения; в QGroundControl каждый параметр занимает свою строку на экране Parameters. Он для чтения, вводить его никуда не нужно. В нём есть настройки потери RC и потери канала данных (`COM_RC_LOSS_T`, `NAV_RCL_ACT`, `COM_RCL_EXCEPT`, `NAV_DLL_ACT`), задержка в Hold перед RTL, Land или Descend любого failsafe (`COM_FAIL_ACT_T`), действие и пороги по батарее (`COM_LOW_BAT_ACT` и три `BAT_…_THR`), геозона (`GF_*`), геометрия Return (`RTL_*` и `NAV_ACC_RAD`) и три отдельных параметра: `MAN_OVERRIDE_SPD`, `CBRK_FLIGHTTERM` и `COM_DISARM_LAND`. Для каждого события хронологии ниже найди пару, которая решает, что делает аппарат.
 
 Хронология (t — секунды от начала записи). Режим Position, высота 25 м над домом, остаток заряда при t = 0 — 0.20.
 
