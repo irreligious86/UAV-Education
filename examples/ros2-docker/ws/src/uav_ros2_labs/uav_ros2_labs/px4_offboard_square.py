@@ -106,7 +106,8 @@ class Px4OffboardSquare(Node):
             sp.acceleration = [float("nan")] * 3
             sp.yaw = float("nan")
             sp.timestamp = self.us()
-            if obs.offboard or not self.field:                   # real vehicle: PX4 allows setpoints only in Offboard
+            # real vehicle: PX4 takes this topic in any mode, so outside Offboard it would fight the pilot's Position mode
+            if obs.offboard or not self.field:
                 self.pub_sp.publish(sp)
         if t - self._last_req > 0.5:                            # rate-limit requests; the FSM repeats them until state changes
             if a.request_arm and not self.field:                 # field mode: the pilot arms, never the node

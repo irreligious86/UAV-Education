@@ -20,6 +20,13 @@ def test_px4_node_never_arms_or_lands_in_field_mode():
     assert "field_mode=self.field" in src and "start=self.started" in src
 
 
+def test_px4_node_sends_setpoints_only_in_offboard_in_field_mode():
+    call = "self.pub_sp.publish(sp)"
+    assert (PKG / "px4_offboard_square.py").read_text().count(call) == 1
+    conds = [cond for cond, body in guarded_branches(PKG / "px4_offboard_square.py") if call in body]
+    assert "obs.offboard or not self.field" in conds, conds
+
+
 def test_ap_node_never_arms_takes_off_or_lands_in_field_mode():
     src = (PKG / "ap_dds_square.py").read_text()
     for cond, body in guarded_branches(PKG / "ap_dds_square.py"):
