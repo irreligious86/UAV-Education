@@ -19,7 +19,7 @@ related:
 next:
   - per-cv
 source: i18n/en/content/tools/tools-gazebo.md
-source_hash: 4f9b9e74339d
+source_hash: 3420922a8820
 ---
 
 ## summary
@@ -127,7 +127,7 @@ def test_takeoff_hold_land():
     assert abs(alts[-1] - 10) < 1.0, f"не тримає висоту: {alts[-1]:.1f} м"
     m.set_mode("LAND")
 ```
-**Як запустити.** Збережи блок як `test_scenario.py`: pytest запускає кожну функцію `test_*` у файлах, чия назва починається з `test_`. Постав `python3 -m pip install pytest pymavlink`. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Тест не запускає симулятор, тому підніми його заздалегідь, у двох терміналах зі змінними оточення з кроку 1: `gz sim -s -r <твій світ>.sdf` (`-s` — лише сервер, без вікна, `-r` одразу запускає годинник), потім `sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console`. MAVProxy шле потік на UDP 14550, і саме цей порт слухає тест. У третьому терміналі запусти `python3 -m pytest -v test_scenario.py`. Успіх закінчується рядком `1 passed in … s`, і цей час і є часом прогону, який треба записати; у разі провалу pytest друкує повідомлення з `assert`, на якому тест зупинився, наприклад `did not climb`. Перед повторним запуском дочекайся, поки апарат сяде й дизармиться.
+**Як запустити.** Збережи блок як `test_scenario.py`: pytest запускає кожну функцію `test_*` у файлах, чия назва починається з `test_`. Постав `python3 -m pip install pytest pymavlink`. Якщо pip відповідає `externally-managed-environment` (Ubuntu 24.04, Raspberry Pi OS Bookworm), спочатку зроби віртуальне оточення, як у `tools-overview`: `python3 -m venv .venv`, потім `source .venv/bin/activate`, і постав знову. Тест не запускає симулятор, тому підніми його заздалегідь, у двох терміналах зі змінними оточення з кроку 1: `gz sim -s -r <твій світ>.sdf` (`-s` — лише сервер, без вікна, `-r` одразу запускає годинник), потім `sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console`. MAVProxy шле потік на UDP 14550, і саме цей порт слухає тест. У третьому терміналі запусти `python3 -m pytest -v test_scenario.py`. Успіх закінчується рядком `1 passed in … s`, і цей час і є часом прогону, який треба записати; у разі провалу pytest друкує повідомлення з `assert`, на якому тест зупинився, наприклад `did not climb`. Перед повторним запуском дочекайся, поки апарат сяде й дизармиться. Запускай `test_scenario.py` лише із SITL: ніколи не спрямовуй на його порт потік реального польотного контролера, бо він армить і злітає.
 
 Додати другий тест: геозона (`FENCE_ENABLE = 1`, радіус 50 м) і політ у точку за нею — апарат має перейти в дію геозони. Записати час прогону кожного тесту.
 

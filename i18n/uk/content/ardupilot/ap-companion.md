@@ -20,7 +20,7 @@ related:
 next:
   - bf-custom
 source: i18n/en/content/ardupilot/ap-companion.md
-source_hash: 07b6f1145e2f
+source_hash: d82bea8437d2
 ---
 
 ## summary
@@ -167,6 +167,8 @@ for _ in range(50):                          # 10 s at 5 Hz: forward 1 m/s in bo
     time.sleep(0.2)
 # stop sending -> after GUID_TIMEOUT (3 s default) the copter stops and hovers
 ```
+
+Запускай цей приклад лише із SITL: ніколи не давай йому адресу реального польотного контролера, бо він армить і злітає.
 Повний стартовий проєкт (квадрат, тест failsafe, CI) — `examples/sitl-pymavlink` у репозиторії курсу. `GUID_TIMEOUT` = 3.0 с типово (діапазон 0.1–5); `GUID_OPTIONS` біти: 0 — дозволити арм із пульта в GUIDED, 2 — ігнорувати yaw пілота, 6 — навігація по точках для позиційних цілей, 7 — флюгерування.
 
 ### Розібраний приклад: «апарат не рухається за командою швидкості»
