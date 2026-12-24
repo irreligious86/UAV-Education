@@ -276,6 +276,8 @@ resource show
 timer show
 ```
 
+**What these commands do.** All five only print and change nothing. `status` is the state of the board, `version` the firmware version, `diff all` everything that differs from the defaults (this is the backup itself), `resource show` which pin does which job, and `timer show` which timer serves which pin. Type them one at a time and press Enter after each. The answer to `diff all` is long: wait until the lines stop.
+
 Save the output to a file: the **CLI** tab → **Save to File**. The file gives you:
 - the version and build;
 - the list of changed settings;
@@ -296,6 +298,8 @@ get acc
 set dyn_notch_min_hz = 150
 ```
 
+**How to read it.** `get gyro_` prints every setting with `gyro_` in its name, together with its value and its allowed range, and changes nothing; `get acc` does the same for `acc`. The third line is already a change, shown here for comparison: `set` writes a new value into the working memory of the board, and it is lost at the next reboot unless you type `save`.
+
 Changing:
 
 ```text
@@ -303,6 +307,8 @@ set dyn_notch_min_hz = 150
 set dyn_notch_q = 250
 save
 ```
+
+**What happens.** Each `set` answers with the new value; if it prints an error instead, the name or the number is wrong, and nothing has changed. `save` writes everything to the permanent memory and reboots the board, so the CLI closes and you connect again. The numbers here only show the form and are not advice for your drone. If you change your mind before `save`, type `exit`: the board reboots with the old values.
 
 For batch editing (fewer reboots):
 
@@ -314,6 +320,8 @@ set dterm_lpf2_static_hz = 150
 batch end
 save
 ```
+
+**How to use it.** Prepare the lines in a text file and paste them all at once into the CLI input field. The lines between `batch start` and `batch end` are taken as one batch, and `save` stands once, at the end, so the board reboots once. Read the answers before you rely on the result: every line that failed has printed an error. The three filter values are an example of the form. Do not copy them to your drone, because filters that are too weak make the motors hot.
 
 ### Step 4. Motor remapping: a complete example
 
@@ -333,6 +341,8 @@ A07: MOTOR 2
 A11: MOTOR 3
 A12: MOTOR 4
 ```
+
+**How to read it.** On the left is the pin of the processor, on the right the job it has now, so `A06: MOTOR 1` means that the signal of motor 1 leaves through pin A06. The real answer is longer, because it also lists the serial ports, the LEDs and the rest; you need only the `MOTOR` lines. The pins here belong to an example board. Write down the four lines of your own board: they are your way back.
 
 Step 4.2. The current layout:
 
@@ -367,6 +377,8 @@ resource MOTOR 3 A06
 resource MOTOR 4 A11
 save
 ```
+
+**What this block does.** The first four lines free the pins, because one pin cannot serve two motors at once. The next four give each motor its new pin, read off the picture of step 4.3, and `save` writes the result and reboots. This is the answer for the example board. For your own, put in the pins from your `resource show`, and enter the block with the props off. Before `save`, type `resource show` once more and compare it with your drawing; if it is wrong, `exit` leaves everything as it was.
 
 After `save` the controller reboots with the new layout. Then, props off and battery connected, check the motor order and direction in the Motors tab before any flight: a wrong remap flips the aircraft on takeoff.
 
@@ -416,6 +428,8 @@ An example of the options section:
 ]
 ```
 
+**How to do it and how to read it.** Find `BUILD KEY` in the answer to `status`, copy the characters after it, put them in place of `<BUILD_KEY>` in the address, without the angle brackets, and open the address in a browser. The page is plain text in JSON form, meant for programs. Look for the `Options` list in it: every name there is a part that was built into your firmware. If a name is missing, for example `USE_GPS`, that function cannot be switched on until you flash a build that has it.
+
 ### Step 6. Restoring a configuration from a backup
 
 1. Do a reset:
@@ -423,6 +437,8 @@ An example of the options section:
 ```text
 defaults
 ```
+
+**Before you type it.** `defaults` erases all your settings, the receiver and the failsafe included, and reboots at once without asking. Type it only when the backup of step 2 is saved in a file and you have opened that file and seen its lines, and only with the props off.
 
 2. After the reboot, enter the CLI again.
 3. Paste the commands from the backup in parts (not as one huge block).

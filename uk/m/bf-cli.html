@@ -158,6 +158,7 @@ version
 diff all
 resource show
 timer show</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Що роблять ці команди.</strong> Усі п&#x27;ять лише друкують і нічого не змінюють. <code>status</code> — стан плати, <code>version</code> — версія прошивки, <code>diff all</code> — усе, що відрізняється від типових значень (це і є бекап), <code>resource show</code> — який пін чим зайнятий, а <code>timer show</code> — який таймер обслуговує який пін. Вводь їх по одній і після кожної натискай Enter. Відповідь на <code>diff all</code> довга: дочекайся, поки рядки зупиняться.</p>
 <p>Збережи вивід у файл: вкладка <strong>CLI</strong> → <strong>Save to File</strong>. Файл дасть тобі:</p>
 <ul><li>версію і збірку;</li><li>список змінених параметрів;</li><li>призначення ресурсів;</li><li>конфігурацію таймерів.</li></ul>
 <p>Постав дату на початок імені файлу й тримай файл у папці цього дрона:</p>
@@ -167,10 +168,12 @@ timer show</code></pre><button type="button" class="code-block__copy" data-code-
 <div class="code-block"><pre class="cli-block"><code>get gyro_
 get acc
 set dyn_notch_min_hz = 150</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Як це читати.</strong> <code>get gyro_</code> друкує кожне налаштування, в імені якого є <code>gyro_</code>, разом із його значенням і допустимим діапазоном і нічого не змінює; <code>get acc</code> робить те саме для <code>acc</code>. Третій рядок — уже зміна, він тут для порівняння: <code>set</code> записує нове значення в робочу пам&#x27;ять плати, і під час наступного перезавантаження воно зникне, якщо не набрати <code>save</code>.</p>
 <p>Зміна:</p>
 <div class="code-block"><pre class="cli-block"><code>set dyn_notch_min_hz = 150
 set dyn_notch_q = 250
 save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Що відбувається.</strong> Кожен <code>set</code> відповідає новим значенням; якщо натомість він друкує помилку, то ім&#x27;я або число неправильні й нічого не змінилося. <code>save</code> записує все в постійну пам&#x27;ять і перезавантажує плату, тому CLI закривається, і ти під&#x27;єднуєшся знову. Числа тут лише показують форму і не є порадою для твого дрона. Якщо передумав до <code>save</code>, набери <code>exit</code>: плата перезавантажиться зі старими значеннями.</p>
 <p>Для пакетного редагування (менше перезавантажень):</p>
 <div class="code-block"><pre class="cli-block"><code>batch start
 set gyro_lpf1_static_hz = 0
@@ -178,6 +181,7 @@ set gyro_lpf2_static_hz = 300
 set dterm_lpf2_static_hz = 150
 batch end
 save</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Як цим користуватися.</strong> Підготуй рядки в текстовому файлі й встав їх усі одразу в поле введення CLI. Рядки між <code>batch start</code> і <code>batch end</code> приймаються як один пакет, а <code>save</code> стоїть один раз, наприкінці, тому плата перезавантажиться один раз. Прочитай відповіді, перш ніж покладатися на результат: кожен рядок, який не пройшов, надрукував помилку. Три значення фільтрів — приклад форми. Не копіюй їх на свій дрон: від надто слабких фільтрів мотори гріються.</p>
 <h4 id="shag-4-remapping-motorov-polnyy-primer" class="md-subheading">Крок 4. Ремапінг моторів: повний приклад</h4>
 <p>Сценарій: поворот FC на 90° за годинниковою стрілкою без зміни орієнтації в прошивці.</p>
 <p>Крок 4.1. Перевір поточні призначення:</p>
@@ -187,6 +191,7 @@ save</code></pre><button type="button" class="code-block__copy" data-code-copy a
 A07: MOTOR 2
 A11: MOTOR 3
 A12: MOTOR 4</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Як це читати.</strong> Ліворуч — пін процесора, праворуч — те, чим він зайнятий зараз, тобто <code>A06: MOTOR 1</code> означає, що сигнал мотора 1 виходить через пін A06. Справжня відповідь довша, бо в ній є ще послідовні порти, світлодіоди та інше; тобі потрібні лише рядки <code>MOTOR</code>. Піни тут — від плати з прикладу. Запиши чотири рядки своєї плати: це твій шлях назад.</p>
 <p>Крок 4.2. Поточна схема:</p>
 <div class="code-block"><pre class="cli-block"><code>         FRONT
 4 (A12)        2 (A07)
@@ -209,6 +214,7 @@ resource MOTOR 2 A12
 resource MOTOR 3 A06
 resource MOTOR 4 A11
 save</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Що робить цей блок.</strong> Перші чотири рядки звільняють піни, бо один пін не може обслуговувати два мотори одразу. Наступні чотири дають кожному мотору новий пін, знятий зі схеми з кроку 4.3, а <code>save</code> записує результат і перезавантажує плату. Це відповідь для плати з прикладу. Для своєї підстав піни зі свого <code>resource show</code> і вводь блок зі знятими пропами. Перед <code>save</code> ще раз набери <code>resource show</code> і порівняй зі своїм малюнком; якщо щось не так, <code>exit</code> залишить усе як було.</p>
 <p>Після <code>save</code> контролер перезавантажиться з новою схемою. Потім, пропи знято й АКБ підключено, перевір порядок і напрямок моторів у вкладці Motors до будь-якого польоту: хибна перестановка перевертає апарат на зльоті.</p>
 <p><strong>Вправа без заліза: той самий апарат, інші повороти.</strong> Початкові призначення ті самі: <code>A06</code> — MOTOR 1, <code>A07</code> — MOTOR 2, <code>A11</code> — MOTOR 3, <code>A12</code> — MOTOR 4. Номер мотора прив&#x27;язано до місця на рамі (схема кроку 4.2):</p>
 <ul><li>1 — задній правий</li><li>2 — передній правий</li><li>3 — задній лівий</li><li>4 — передній лівий</li></ul>
@@ -231,9 +237,11 @@ save</code></pre></details><button type="button" class="code-block__copy" data-c
   &quot;USE_TELEMETRY&quot;,
   &quot;USE_VTX&quot;
 ]</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Як це зробити і як читати.</strong> Знайди <code>BUILD KEY</code> у відповіді на <code>status</code>, скопіюй символи після нього, підстав їх замість <code>&lt;BUILD_KEY&gt;</code> в адресу, без кутових дужок, і відкрий адресу в браузері. Сторінка — це звичайний текст у форматі JSON, розрахований на програми. Знайди в ньому список <code>Options</code>: кожне ім&#x27;я там — частина, яку зібрали у твою прошивку. Якщо імені немає, наприклад <code>USE_GPS</code>, цю функцію не можна ввімкнути, поки не прошиєш збірку, де вона є.</p>
 <h4 id="shag-6-vosstanovlenie-konfiguratsii-iz-bekapa" class="md-subheading">Крок 6. Відновлення конфігурації з бекапу</h4>
 <ol><li>Виконай скидання:</li></ol>
 <div class="code-block"><pre class="cli-block"><code>defaults</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопіювати код" title="Скопіювати код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<p><strong>Перш ніж це набрати.</strong> <code>defaults</code> стирає всі твої налаштування, разом із приймачем і failsafe, і одразу перезавантажує плату, ні про що не питаючи. Набирай її лише тоді, коли бекап із кроку 2 збережено у файл і ти відкрив цей файл і побачив у ньому рядки, і лише зі знятими пропами.</p>
 <ol><li>Після перезавантаження знову ввійди в CLI.</li><li>Встав команди з бекапу частинами (не одним величезним блоком).</li><li>Перевір критичні параметри для своєї версії прошивки.</li><li>Виконай <code>save</code>.</li></ol>
 <p>Самоперевірка: лабораторну виконано, коли:</p>
 <ul><li>блок для повороту на 90° проти годинникової стрілки дає <code>MOTOR 1 A11</code>, <code>MOTOR 2 A06</code>, <code>MOTOR 3 A12</code>, <code>MOTOR 4 A07</code>;</li><li>блок для 180° дає <code>MOTOR 1 A12</code>, <code>MOTOR 2 A11</code>, <code>MOTOR 3 A07</code>, <code>MOTOR 4 A06</code>;</li><li>у кожному блоці 9 рядків, як у кроці 4.4: чотири <code>resource MOTOR N none</code>, чотири призначення, <code>save</code>; кожен із чотирьох падів трапляється в призначеннях рівно один раз;</li><li>у послідовності з таблиці знайдено рівно чотири помилки, і для кожної записано наслідок (еталон нижче);</li><li>за профілями вийшло: <code>diff</code> — 1 PID і 1 рейт; <code>diff all</code> — 4 і 4; <code>diff profile</code> — 1 і 0; <code>diff hardware</code> — 0 і 0.</li></ul>
