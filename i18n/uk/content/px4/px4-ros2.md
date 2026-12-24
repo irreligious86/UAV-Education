@@ -16,7 +16,7 @@ related:
 next:
   - px4-companion-jetson
 source: i18n/en/content/px4/px4-ros2.md
-source_hash: 27742233402a
+source_hash: a3d7fc201668
 ---
 
 ## summary
@@ -146,7 +146,7 @@ class Offboard(Node):
 
 rclpy.init(); rclpy.spin(Offboard())
 ```
-Запускай цей вузол лише із SITL: ніколи не запускай його, коли агент uXRCE-DDS підключено до реального польотного контролера, бо він вмикає Offboard, армить і злітає.
+Як надруковано, запускай цей вузол лише із SITL: ніколи не запускай його, коли агент uXRCE-DDS підключено до реального польотного контролера, бо він вмикає Offboard, армить і злітає.
 
 Захисти з модуля «Стеження» (ліміти, watchdog, таймаути `COM_OF_LOSS_T` = 1 с і дія `COM_OBL_RC_ACT`) обов'язкові й тут. Мітка `timestamp` тут — годинник вузла; це працює, поки timesync зійшовся і вузол не на симуляційному часі (розділ про мітки часу вище).
 
@@ -279,7 +279,7 @@ cd .. && colcon build && source install/setup.bash
 `make px4_sitl gz_x500` — у SITL клієнт uXRCE-DDS стартує сам (`uxrce_dds_client start -t udp -p 8888` у `rcS`) і шукає агента на 8888. Перевірка: `ros2 topic list` показує `/fmu/out/vehicle_attitude` та інші; `ros2 topic echo /fmu/out/vehicle_local_position_v1` (до 1.17 — `/fmu/out/vehicle_local_position`, без суфікса). У консолі PX4 `uxrce_dds_client status` — `Running, connected`, `timesync converged: true` і `Payload tx` у байт/с: порівняй із сумою кроку 1 без заголовків (~78 900 байт/с, якщо всі топіки йдуть на межах).
 
 ### Крок 4. Offboard-приклад
-Запусти приклад із `px4_ros_com` (offboard control): вузол 10 циклів шле `OffboardControlMode` + `TrajectorySetpoint`, потім перемикає режим і армить через `VehicleCommand`, після чого тримає точку на 5 м. Запусти його командою `ros2 run px4_ros_com offboard_control` у підготовленому терміналі, поки працюють SITL і агент. Прочитай код: порядок «спершу потік, потім режим» — ключовий.
+Запусти приклад із `px4_ros_com` (offboard control): вузол 10 циклів шле `OffboardControlMode` + `TrajectorySetpoint`, потім перемикає режим і армить через `VehicleCommand`, після чого тримає точку на 5 м. Запусти його командою `ros2 run px4_ros_com offboard_control` у підготовленому терміналі, поки працюють SITL і агент. Запускай його лише із SITL: він сам армить і злітає. Прочитай код: порядок «спершу потік, потім режим» — ключовий.
 
 ### Крок 5. Свій вузол
 Напиши вузол на Python (`rclpy`), який тримає квадрокоптер на висоті 3 м і кожні 10 с змінює ціль по колу радіусом 5 м. Перевір: зупинив вузол — через ~1 с (`COM_OF_LOSS_T`, типово 1 с) PX4 виходить з Offboard (у SITL — перехід за `COM_OBL_RC_ACT`; без пульта з 1.17 — за `NAV_RCL_ACT`).
@@ -330,7 +330,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-**Як запустити.** Збережи заготовку як `circle_node.py`, допиши її і запусти `python3 circle_node.py` у підготовленому терміналі, поки працюють SITL і агент: вузол `rclpy` запускається як звичайний скрипт, пакет не потрібен. `Ctrl+C` зупиняє його — це і є перевірка втрати. PX4 SITL пише логи `.ulg` у `build/px4_sitl_default/rootfs/log/` у теці своїх вихідних кодів.
+**Як запустити.** Збережи заготовку як `circle_node.py`, допиши її і запусти `python3 circle_node.py` у підготовленому терміналі, поки працюють SITL і агент: вузол `rclpy` запускається як звичайний скрипт, пакет не потрібен. `Ctrl+C` зупиняє його — це і є перевірка втрати. PX4 SITL пише логи `.ulg` у `build/px4_sitl_default/rootfs/log/` у теці своїх вихідних кодів. Як надруковано, запускай `circle_node.py` лише із SITL: він сам вмикає Offboard, армить і летить; що змінюється перед залізом, дивись нижче в розділі «Перехід на реальне залізо».
 
 Що перевірити за логом: у `.ulg` `trajectory_setpoint` сходинкою змінюється кожні 10 с, `vehicle_local_position` наздоганяє за 2–4 с без перельоту більше 0.5 м (орієнтир курсу); при `Ctrl+C` вузла — перехід режиму через `COM_OF_LOSS_T` після останньої мітки `offboard_control_mode` (у лозі — різниця часу 1.0 ± 0.1 с у реальному часі SITL; при `PX4_SIM_SPEED_FACTOR` ≠ 1 `rcS` множить таймаут на цей множник).
 
