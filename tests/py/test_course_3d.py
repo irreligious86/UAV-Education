@@ -1,4 +1,4 @@
-"""The 3D course structure page (pages/course-3d.html) and its superadmin-only link on the account page.
+"""The 3D course structure page (pages/course-3d.html) and the links to it, open to everyone.
 Run after scripts/publish.py: python -m pytest -q tests/py"""
 import json
 import re
@@ -30,10 +30,9 @@ def test_scripts_of_the_scene_load_on_its_page_only():
             assert "assets/course-3d" not in (ROOT / tree / rel).read_text(encoding="utf-8"), f"{tree}{rel} loads the 3D scene"
 
 
-def test_account_link_is_hidden_until_the_superadmin_signs_in():
+def test_links_from_home_and_account_are_open_to_everyone():
     for tree in TREES:
-        html = (ROOT / tree / "pages" / "account.html").read_text(encoding="utf-8")
-        assert len(re.findall(r'<a class="gc-card" href="course-3d\.html" data-acc-super hidden>', html)) == 1, tree
-        assert html.count("course-3d.html") == 1, f"{tree}: a second link that is not hidden"
-    js = (ROOT / "assets" / "account-page.js").read_text(encoding="utf-8")
-    assert '$("[data-acc-super]").hidden = !s.isSuperadmin;' in js
+        home = (ROOT / tree / "index.html").read_text(encoding="utf-8")
+        assert len(re.findall(r'<a class="gc-tag home-hero__3d" data-state="ok" href="pages/course-3d\.html">', home)) == 1, tree
+        account = (ROOT / tree / "pages" / "account.html").read_text(encoding="utf-8")
+        assert len(re.findall(r'<a class="gc-card" href="course-3d\.html">', account)) == 1, tree
