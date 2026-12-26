@@ -1,0 +1,43 @@
+aero-wing|A small unmanned airplane with a long straight wing seen from above and behind, both ailerons visible, smooth white foam, small tractor propeller, closed smooth nose without windows|airplane, long wing, no cockpit
+ap-payload|A heavy custom multicopter with carbon tube arms lowering a plain cardboard parcel on a thin winch line, low side view|drone with a parcel on a line
+ap-quadplane|A white foam unmanned airplane with a straight high wing, a carbon boom under each half of the wing, on each boom one vertical motor in front and one behind the wing with horizontal propellers, closed smooth nose without windows|airplane with four lift propellers on two booms
+bf-cli|A rugged laptop with a dark screen and a short glowing cursor line, a USB cable to a small square flight controller board in front of it|laptop, cable, board
+bf-intro|A small square flight controller board stacked on a four-motor speed controller board with rubber dampers and brass standoffs, macro three-quarter view|two square boards in a stack
+bf-ports|A small square flight controller board in the centre with three separate wire harnesses going out: to a tiny radio receiver with a T antenna, to a square GPS module with a ceramic patch, to a small video transmitter with a stub antenna|one board and three different modules on wires
+bf-setup-scratch|A carbon five inch quadcopter without propellers, a battery lead with a small inline smoke stopper with a bulb connected to it, four propellers lying apart|quadcopter without propellers, inline bulb device
+comp-raspberry|A small credit-card-sized single-board computer at a three-quarter angle, one square processor chip, a double row of gold header pins along one long edge, two stacked USB ports and a network jack on the short edge, completely blank dark board|single-board computer with USB ports and pins
+des-thrust-stand|A motor thrust test stand: one brushless motor with a two-blade propeller on an aluminium L-bracket, the bracket on a bar load cell bolted to a metal base plate|one motor and propeller on a stand
+el-battery-packs|A soft-pouch drone battery pack in plain dark wrap with a thick lead and a small balance plug, beside it a pack of eight cylindrical cells joined by nickel strips|pouch battery and a pack of cylindrical cells
+el-measure|A handheld multimeter with a blank dark display and a rotary dial without marks, two probes touching pads on a small power board|multimeter with two probes on a board
+el-wiring|A soldering iron tip heating a thick stranded wire on the solder cup of a yellow two-pin power connector held in a small vice, macro|iron, wire and connector
+est-gnss|A round GNSS antenna puck on a short carbon mast with a folding metal base, thin cable, three-quarter view|round puck on a mast
+f-aero-props|A two-blade carbon fibre propeller on a brushless motor, side view, the twist of the blades clearly visible|one propeller on one motor
+f-components-choice|A neat flat arrangement of quadcopter parts seen from above: carbon frame arms, four brushless motors, three-blade propellers, a square board, a battery|drone parts laid out in order
+f-electricity-101|A large electrolytic capacitor, a resistor, a coil on a ferrite ring and a transistor with a finned heatsink standing in a row, macro|four electronic components
+f-fc-sensors|Macro of a square flight controller board with a tiny square inertial sensor chip in its centre on soft foam and a small metal barometer can next to it|board with a tiny sensor chip and a metal can
+f-frame-mech|A bare carbon fibre quadcopter frame with four arms, two carbon plates and aluminium standoffs, no motors, visible weave|bare four-arm frame
+f-mechanics|A carbon quadcopter without propellers balanced on one thin pointed steel stand under its centre, exactly level|quadcopter balanced on a point
+f-micro-whoop|A tiny micro quadcopter with four round ducts around small propellers and a tiny camera under a thin canopy, three-quarter view|tiny drone with four ducts
+f-motors-esc|A brushless motor with its bell taken off and standing beside it: copper windings on the stator teeth, curved magnets inside the bell|stator with windings and a bell with magnets
+f-physics|A small carbon quadcopter hovering level, four propellers blurred into transparent discs|hovering quadcopter with four spinning propellers
+f-power|A lithium polymer battery pack with a thick lead connected to a compact balance charger with a blank dark display|battery and charger
+f-safety|A pair of clear safety glasses, leather work gloves and a small fire extinguisher standing together, blank surfaces|glasses, gloves, extinguisher
+f-starter-kit|A set for a beginner: box-shaped FPV goggles, a compact radio controller with two sticks and a tiny ducted quadcopter|goggles, controller, tiny drone
+link-digital-video|A digital video air unit with metal cooling fins, a small camera on a coaxial cable and two short antennas|finned unit, camera, antennas
+link-edgetx|A handheld radio transmitter with two gimbal sticks, shoulder switches, a folding antenna and an empty dark color screen, front three-quarter view|radio with two sticks and a screen
+link-elrs|A plug-in radio transmitter module with a T-shaped antenna and cooling slots, beside it a tiny receiver board with a thin wire antenna|transmitter module and tiny receiver
+link-telemetry-radios|Two identical small telemetry radios in metal cases with straight whip antennas, one with a USB plug, one with a six-wire harness|two radios with whip antennas
+link-vtx|A small analog video transmitter board under a finned heatsink with a coaxial pigtail to a round mushroom-shaped antenna|transmitter with heatsink and a mushroom antenna
+nav-rtk|A survey tripod with a flat round geodetic antenna on top and a small radio box clamped to one leg, low wide view|tripod with a round antenna
+ops-applications|An industrial hexacopter with folding carbon arms, landing legs and a gimbal camera hanging underneath, side view|industrial drone with a gimbal camera
+ops-case-studies|A crashed carbon quadcopter lying on its side with one broken arm, a snapped propeller and a battery torn out beside it|broken quadcopter
+ops-field|An open hard case with foam cut-outs holding a folded drone, four batteries and spare propellers|open case with a drone and batteries
+ops-maintenance|A quadcopter with its top plate removed, hex screwdrivers, tweezers and small screws laid out beside it|opened drone and tools
+ops-pilot-training|A radio controller with two sticks connected by a cable to a laptop with a dark screen, a pair of FPV goggles beside them|controller, laptop, goggles
+ops-weather|A handheld anemometer with a small bladed wheel and a blank dark display, beside it a small striped windsock on a short pole filled with wind|anemometer and windsock
+per-depth-avoid|A narrow bar-shaped stereo depth camera in an aluminium housing with two round lenses at its ends, macro three-quarter view, blank|bar with two lenses
+per-fpv-footage|A five inch carbon quadcopter with a small box-shaped action camera on a soft tilted mount on top|quadcopter with a camera on top
+per-landing|A small carbon quadcopter descending above a square plate with a large pattern of black and white squares, seen from the side and above|drone above a black and white square pattern
+per-mapping|A white foam unmanned mapping airplane with a long straight wing in flight seen from below, a camera lens in its belly, closed smooth nose without windows|airplane from below with a lens in its belly
+rf-antennas|Three different antennas standing in a row: a mushroom-shaped circular polarised antenna, a flat square panel antenna and a straight dipole|three antennas of different shape
+rf-link-budget|A parabolic grid dish antenna and a long yagi antenna with many parallel elements on one short mast|dish and yagi antenna
