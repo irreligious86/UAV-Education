@@ -1,0 +1,30 @@
+{
+  "lesson": "ap-setup-plane",
+  "variant": "v12",
+  "seed": 40111,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A radio-controlled trainer airplane on an assembly stand with the canopy removed, three-quarter view from above: high straight wing, open fuselage bay with a flight controller and neatly routed servo wires, two small servos in the wing driving the ailerons through thin pushrods, one tractor propeller. Plain unpainted foam. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "Claude",
+  "checks": [
+    "it is a small airplane with an open fuselage bay"
+  ],
+  "local_screen": {
+    "variant": "v12",
+    "pass": true,
+    "fails": [],
+    "match": 4,
+    "score": 40,
+    "saturation": 0.003,
+    "border": 3.4,
+    "secs": 1.1
+  },
+  "silhouette_cut_by_crop": 0.0039,
+  "source": "out/ap-setup-plane-z",
+  "note": "picked by eye from 12; every variant shows a cockpit canopy; background cut again on the CPU to get the silhouette"
+}

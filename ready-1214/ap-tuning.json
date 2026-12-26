@@ -1,0 +1,32 @@
+{
+  "lesson": "ap-tuning",
+  "variant": "v1",
+  "seed": 14279116,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A flight controller board with a GPS puck, three-quarter view from slightly above. The flight controller is a small, rectangular circuit board with a completely blank surface, no printing, no labels. The GPS puck is a small, round module with four satellite dish antennas on its top, mounted on a short, vertical stand attached to the center of the flight controller. Plain unmarked parts, laboratory measurement mood. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "qwen2.5-coder:14b",
+  "checks": [
+    "there is one GPS puck on top of the flight controller"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "soft": [
+      "check_1"
+    ],
+    "match": 4,
+    "score": 32,
+    "saturation": 0.004,
+    "border": 1.0,
+    "secs": 3.5
+  },
+  "silhouette_cut_by_crop": 0.0067,
+  "source": "night/out/ap-tuning"
+}

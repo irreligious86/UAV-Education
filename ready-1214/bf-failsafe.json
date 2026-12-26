@@ -1,0 +1,30 @@
+{
+  "lesson": "bf-failsafe",
+  "variant": "v1",
+  "seed": 5512531,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A small compact failsafe switch module, three-quarter view from the side. A flat rectangular plastic housing with a single round button in the middle, and a small connector port on one side. The button has a small red LED above it. Plain unmarked parts, simple and clean design. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "qwen2.5-coder:14b",
+  "checks": [
+    "there is one round button on a flat rectangular module"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "soft": [],
+    "match": 4,
+    "score": 40,
+    "saturation": 0.004,
+    "border": 0.0,
+    "secs": 3.8
+  },
+  "silhouette_cut_by_crop": 0.0,
+  "source": "night/out/bf-failsafe"
+}

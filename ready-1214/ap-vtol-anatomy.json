@@ -1,0 +1,31 @@
+{
+  "lesson": "ap-vtol-anatomy",
+  "variant": "v1",
+  "seed": 7820604,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A home-built quadplane drone with an exposed carbon fiber frame, viewed from slightly above. The frame features four arms with motors and propellers at the ends, and a central fuselage with a flat horizontal plane wing mounted on top. The entire structure is made of lightweight carbon fiber, with the flight controller and electronics visible inside the fuselage. The plane wing and the drone motors are clearly distinguishable, highlighting the integration of both fixed-wing and multicopter components. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "qwen2.5-coder:14b",
+  "checks": [
+    "it has four arms with motors and propellers",
+    "there is a central fuselage with a horizontal plane wing"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "soft": [],
+    "match": 4,
+    "score": 40,
+    "saturation": 0.01,
+    "border": 1.1,
+    "secs": 3.4
+  },
+  "silhouette_cut_by_crop": 0.0061,
+  "source": "night/out/ap-vtol-anatomy"
+}

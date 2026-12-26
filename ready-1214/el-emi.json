@@ -1,0 +1,29 @@
+{
+  "lesson": "el-emi",
+  "variant": "v1",
+  "seed": 7224526,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A drone power distribution board seen at a three-quarter angle: a small square matte black circuit board with a completely blank surface: no printing, no labels, no characters at all. Thick red and black silicone power wires soldered to large pads, one large cylindrical electrolytic capacitor soldered across the power pads, a round black ferrite ring with a thin twisted pair of wires wound through it beside the board. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "Claude",
+  "checks": [
+    "there is a round ferrite ring"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "match": 5,
+    "score": 50,
+    "saturation": 0.067,
+    "border": 0.0,
+    "secs": 3.1
+  },
+  "silhouette_cut_by_crop": 0.0,
+  "source": "night/out/el-emi"
+}

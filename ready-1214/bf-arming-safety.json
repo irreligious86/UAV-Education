@@ -1,0 +1,30 @@
+{
+  "lesson": "bf-arming-safety",
+  "variant": "v1",
+  "seed": 14724825,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A flight controller board with warning lights, shown from a three-quarter angle. The board is rectangular with a completely blank surface: no printing, no labels, no characters at all. At the top, there are three small LED lights in a row: one green, one yellow, and one red. Below the LEDs, there is a small reset button and a USB port. The board is made of matte black plastic with a metallic finish. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "qwen2.5-coder:14b",
+  "checks": [
+    "there are three LEDs in a row at the top"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "soft": [],
+    "match": 4,
+    "score": 40,
+    "saturation": 0.027,
+    "border": 0.0,
+    "secs": 3.4
+  },
+  "silhouette_cut_by_crop": 0.0,
+  "source": "night/out/bf-arming-safety"
+}

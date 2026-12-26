@@ -1,0 +1,30 @@
+{
+  "lesson": "bf-custom",
+  "variant": "v1",
+  "seed": 9651397,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A small microcontroller board seen from a top-down view, slightly tilted to show its components. The board is rectangular with a central square processor chip, surrounded by a ring of smaller components. There are several LEDs and a few resistors scattered around. The edges of the board are lined with gold-plated headers. The overall design is clean and uncluttered, focusing on the central processing unit and its immediate peripherals. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "qwen2.5-coder:14b",
+  "checks": [
+    "there is exactly one central processor chip"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "soft": [],
+    "match": 5,
+    "score": 50,
+    "saturation": 0.03,
+    "border": 0.0,
+    "secs": 3.8
+  },
+  "silhouette_cut_by_crop": -0.0,
+  "source": "night/out/bf-custom"
+}

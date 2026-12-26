@@ -1,0 +1,29 @@
+{
+  "lesson": "bf-motor-balance",
+  "variant": "v1",
+  "seed": 2337441,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A single brushless FPV drone motor, macro three-quarter view: a round aluminium bell with cooling slots, a thin steel shaft with a nut on top, four mounting screws under the base, three short enamelled wires coming out of the bottom, and one three-blade propeller lying flat next to the motor. Precision workshop mood, plain unmarked metal. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "Claude",
+  "checks": [
+    "there is exactly one round motor"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "match": 5,
+    "score": 50,
+    "saturation": 0.007,
+    "border": 0.2,
+    "secs": 3.0
+  },
+  "silhouette_cut_by_crop": 0.0007,
+  "source": "night/out/bf-motor-balance"
+}

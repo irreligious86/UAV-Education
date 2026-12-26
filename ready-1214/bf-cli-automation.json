@@ -1,0 +1,30 @@
+{
+  "lesson": "bf-cli-automation",
+  "variant": "v2",
+  "seed": 1091257,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A close-up of a flight controller board with a serial port connector, viewed from the top. The board has a clean, unmarked surface with a single processor chip at the center and several small components around it, including a crystal oscillator and capacitors. The serial port connector is prominently visible on one edge. The overall shape is compact and rectangular, with a slight bevel around the edges for better handling. The board is made of a standard circuit board material, likely fiberglass with a green solder mask. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "qwen2.5-coder:14b",
+  "checks": [
+    "it is a single flat circuit board with a serial port"
+  ],
+  "local_screen": {
+    "variant": "v2",
+    "pass": true,
+    "fails": [],
+    "soft": [],
+    "match": 5,
+    "score": 50,
+    "saturation": 0.021,
+    "border": 0.0,
+    "secs": 1.1
+  },
+  "silhouette_cut_by_crop": 0.0023,
+  "source": "night/out/bf-cli-automation"
+}

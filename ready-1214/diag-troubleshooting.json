@@ -1,0 +1,32 @@
+{
+  "lesson": "diag-troubleshooting",
+  "variant": "v1",
+  "seed": 5016978,
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A five-inch home-built FPV quadcopter on its back for inspection, three-quarter view from above: X-shaped exposed carbon fibre frame with exactly four arms, four bare brushless motors with bare steel shafts and no propellers on them, the top plate removed so the stacked flight controller boards and thin wires are visible in the middle, four loose two-blade propellers lying flat in a row beside the frame. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "prompt_by": "Claude",
+  "checks": [
+    "the motors have no propellers on them"
+  ],
+  "local_screen": {
+    "variant": "v1",
+    "pass": true,
+    "fails": [],
+    "soft": [
+      "check_1"
+    ],
+    "match": 5,
+    "score": 42,
+    "saturation": 0.009,
+    "border": 0.6,
+    "secs": 3.3
+  },
+  "silhouette_cut_by_crop": 0.0127,
+  "source": "night/out/diag-troubleshooting"
+}
