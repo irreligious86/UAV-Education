@@ -1,0 +1,17 @@
+{
+  "lesson": "f-aero-props",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/f-aero-props",
+  "variants": {
+    "old-v10": {
+      "seed": 12118004,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A brushless outrunner drone motor with one two-blade propeller, three-quarter side view at the height of the blades so the twisted airfoil shape of each blade is clearly visible: wide root near the hub, thin tapered tip, clear twist along the blade. The motor sits on a short carbon fibre arm stub. Next to it two loose spare propellers of different sizes lie flat, one two-blade and one three-blade. Plain unmarked parts. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": -0.0
+    }
+  }
+}

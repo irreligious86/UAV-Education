@@ -1,0 +1,17 @@
+{
+  "lesson": "comp-raspberry",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "out/comp-raspberry-z",
+  "variants": {
+    "old-v2": {
+      "seed": 26101,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small credit-card-sized single-board computer seen at a three-quarter angle. Matte black circuit board, completely blank surface: no printing, no labels, no logos, no characters at all. One square processor chip under a small aluminium heatsink in the middle, a double row of gold header pins along one long edge, two stacked USB ports and one network jack on the short edge, a flat ribbon cable plugged in. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

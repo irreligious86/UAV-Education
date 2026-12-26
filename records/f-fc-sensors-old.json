@@ -1,0 +1,27 @@
+{
+  "lesson": "f-fc-sensors",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/f-fc-sensors",
+  "variants": {
+    "old-v2": {
+      "seed": 15656701,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A stack of three flight controller boards, top view. Each board is a small square circuit board with a completely blank surface: no printing, no labels, no logos, no characters at all. The top board has a small square processor chip in the center, surrounded by various small components and connectors. The middle board has a GPS puck and a compass module on it, while the bottom board has a battery connector and power module. All boards are connected by small wires and screws, creating a compact stack. Plain unmarked parts, focused on the arrangement of sensors and components. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v4": {
+      "seed": 15656703,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A stack of three flight controller boards, top view. Each board is a small square circuit board with a completely blank surface: no printing, no labels, no logos, no characters at all. The top board has a small square processor chip in the center, surrounded by various small components and connectors. The middle board has a GPS puck and a compass module on it, while the bottom board has a battery connector and power module. All boards are connected by small wires and screws, creating a compact stack. Plain unmarked parts, focused on the arrangement of sensors and components. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v8": {
+      "seed": 15656707,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A stack of three flight controller boards, top view. Each board is a small square circuit board with a completely blank surface: no printing, no labels, no logos, no characters at all. The top board has a small square processor chip in the center, surrounded by various small components and connectors. The middle board has a GPS puck and a compass module on it, while the bottom board has a battery connector and power module. All boards are connected by small wires and screws, creating a compact stack. Plain unmarked parts, focused on the arrangement of sensors and components. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "lesson": "link-digital-video",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/link-digital-video",
+  "variants": {
+    "old-v3": {
+      "seed": 3299314,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A compact digital FPV air unit, seen from a slightly elevated angle. The unit consists of a small, square-shaped main board with a single round camera lens mounted on top. Below the board, there are two small, vertical antennas. The board has a USB port and a few other small connectors. The camera lens and antennas are the most prominent features, conveying the essence of digital FPV technology. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0031
+    },
+    "old-v1": {
+      "seed": 3299312,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A compact digital FPV air unit, seen from a slightly elevated angle. The unit consists of a small, square-shaped main board with a single round camera lens mounted on top. Below the board, there are two small, vertical antennas. The board has a USB port and a few other small connectors. The camera lens and antennas are the most prominent features, conveying the essence of digital FPV technology. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v8": {
+      "seed": 3299319,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A compact digital FPV air unit, seen from a slightly elevated angle. The unit consists of a small, square-shaped main board with a single round camera lens mounted on top. Below the board, there are two small, vertical antennas. The board has a USB port and a few other small connectors. The camera lens and antennas are the most prominent features, conveying the essence of digital FPV technology. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

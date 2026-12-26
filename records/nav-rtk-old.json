@@ -1,0 +1,17 @@
+{
+  "lesson": "nav-rtk",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "out/nav-rtk-z",
+  "variants": {
+    "old-v2": {
+      "seed": 24101,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A precision GNSS RTK base station, three-quarter view. A sturdy surveying tripod with three extended aluminium legs; on top a mushroom-shaped geodetic antenna; a small rugged receiver box with a short whip radio antenna clipped to one leg. The tripod stands on nothing: no ground, no grass, only black space. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.1375
+    }
+  }
+}

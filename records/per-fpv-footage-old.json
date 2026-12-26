@@ -1,0 +1,17 @@
+{
+  "lesson": "per-fpv-footage",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "out/per-fpv-footage-z",
+  "variants": {
+    "old-v1": {
+      "seed": 34100,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A five-inch FPV freestyle quadcopter with a small action camera mounted on top in a tilted holder, a tiny ND filter on the action camera lens, four two-blade propellers on an X carbon frame, three-quarter front view from slightly above, dynamic but in studio isolation. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0002
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "lesson": "ops-weather",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/ops-weather",
+  "variants": {
+    "old-v8": {
+      "seed": 7149489,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A windsock, three-quarter view from the side. The windsock is a long, conical tube made of fabric, with a small pennant at the top that points in the direction of the wind. The base is a simple metal ring, and the fabric is stretched over it. The windsock is mounted on a short metal pole with a small base plate. The fabric is plain and unmarked, with no additional details. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0155
+    },
+    "old-v4": {
+      "seed": 7149485,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A windsock, three-quarter view from the side. The windsock is a long, conical tube made of fabric, with a small pennant at the top that points in the direction of the wind. The base is a simple metal ring, and the fabric is stretched over it. The windsock is mounted on a short metal pole with a small base plate. The fabric is plain and unmarked, with no additional details. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0193
+    },
+    "old-v2": {
+      "seed": 7149483,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A windsock, three-quarter view from the side. The windsock is a long, conical tube made of fabric, with a small pennant at the top that points in the direction of the wind. The base is a simple metal ring, and the fabric is stretched over it. The windsock is mounted on a short metal pole with a small base plate. The fabric is plain and unmarked, with no additional details. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0155
+    }
+  }
+}

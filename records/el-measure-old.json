@@ -1,0 +1,27 @@
+{
+  "lesson": "el-measure",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/el-measure",
+  "variants": {
+    "old-v1": {
+      "seed": 5868238,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A power board with multimeter probes attached, three-quarter view from slightly above. The board is a flat rectangular metal plate with a few screw terminals and a single LED indicator. Two multimeter probes are connected to the board: one red probe with a pointed tip and one black probe with a crooked tip. The setup is simple and uncluttered, emphasizing the importance of precise measurements in drone engineering. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v5": {
+      "seed": 5868242,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A power board with multimeter probes attached, three-quarter view from slightly above. The board is a flat rectangular metal plate with a few screw terminals and a single LED indicator. Two multimeter probes are connected to the board: one red probe with a pointed tip and one black probe with a crooked tip. The setup is simple and uncluttered, emphasizing the importance of precise measurements in drone engineering. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0022
+    },
+    "old-v8": {
+      "seed": 5868245,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A power board with multimeter probes attached, three-quarter view from slightly above. The board is a flat rectangular metal plate with a few screw terminals and a single LED indicator. Two multimeter probes are connected to the board: one red probe with a pointed tip and one black probe with a crooked tip. The setup is simple and uncluttered, emphasizing the importance of precise measurements in drone engineering. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": -0.0
+    }
+  }
+}

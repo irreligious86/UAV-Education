@@ -1,0 +1,27 @@
+{
+  "lesson": "f-micro-whoop",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/f-micro-whoop",
+  "variants": {
+    "old-v3": {
+      "seed": 11495557,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A palm-sized ducted micro quadcopter, a tiny indoor flyer, seen from above at a three-quarter angle. Its frame is one thin moulded plastic piece shaped like a four-leaf clover: four round open rings joined at the centre, each ring a protective duct around its own small four-blade propeller spinning on a tiny motor. In the middle a small square bare circuit board, a tiny rounded camera pod at the front and a slim battery strapped underneath. Toy-like scale, about seven centimetres across, no shell, no folding arms, no landing legs. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": -0.0
+    },
+    "old-v5": {
+      "seed": 11495559,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A palm-sized ducted micro quadcopter, a tiny indoor flyer, seen from above at a three-quarter angle. Its frame is one thin moulded plastic piece shaped like a four-leaf clover: four round open rings joined at the centre, each ring a protective duct around its own small four-blade propeller spinning on a tiny motor. In the middle a small square bare circuit board, a tiny rounded camera pod at the front and a slim battery strapped underneath. Toy-like scale, about seven centimetres across, no shell, no folding arms, no landing legs. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0001
+    },
+    "old-v7": {
+      "seed": 11495561,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A palm-sized ducted micro quadcopter, a tiny indoor flyer, seen from above at a three-quarter angle. Its frame is one thin moulded plastic piece shaped like a four-leaf clover: four round open rings joined at the centre, each ring a protective duct around its own small four-blade propeller spinning on a tiny motor. In the middle a small square bare circuit board, a tiny rounded camera pod at the front and a slim battery strapped underneath. Toy-like scale, about seven centimetres across, no shell, no folding arms, no landing legs. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

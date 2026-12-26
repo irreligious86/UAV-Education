@@ -1,0 +1,17 @@
+{
+  "lesson": "ap-payload",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "out/ap-payload-z",
+  "variants": {
+    "old-v2": {
+      "seed": 36101,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A hexacopter drone hovering and lowering a small cardboard parcel on a thin line from a compact winch under its belly, three-quarter view from slightly below. Six carbon arms, six propellers, sturdy landing gear. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

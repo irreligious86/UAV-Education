@@ -1,0 +1,27 @@
+{
+  "lesson": "link-elrs",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/link-elrs",
+  "variants": {
+    "old-v1": {
+      "seed": 6623853,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A transmitter and receiver module pair for an FPV drone system, seen from a three-quarter angle. The transmitter is a small, rectangular black box with a single antenna sticking out on one side and a USB port on the other. The receiver is a similar-sized black box with two antennas, one on each side, and a single USB port. Both modules are connected by a short cable, and they sit on a plain white background. The modules are unmarked, focusing on their basic shapes and functionalities. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0037
+    },
+    "old-v3": {
+      "seed": 6623855,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A transmitter and receiver module pair for an FPV drone system, seen from a three-quarter angle. The transmitter is a small, rectangular black box with a single antenna sticking out on one side and a USB port on the other. The receiver is a similar-sized black box with two antennas, one on each side, and a single USB port. Both modules are connected by a short cable, and they sit on a plain white background. The modules are unmarked, focusing on their basic shapes and functionalities. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v2": {
+      "seed": 6623854,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A transmitter and receiver module pair for an FPV drone system, seen from a three-quarter angle. The transmitter is a small, rectangular black box with a single antenna sticking out on one side and a USB port on the other. The receiver is a similar-sized black box with two antennas, one on each side, and a single USB port. Both modules are connected by a short cable, and they sit on a plain white background. The modules are unmarked, focusing on their basic shapes and functionalities. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

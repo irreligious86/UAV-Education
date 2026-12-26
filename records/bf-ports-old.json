@@ -1,0 +1,27 @@
+{
+  "lesson": "bf-ports",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/bf-ports",
+  "variants": {
+    "old-v1": {
+      "seed": 2411415,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A flight controller board connected to a radio receiver and a GPS puck, three-quarter view from above. The flight controller is a small square circuit board with a single processor chip at the center. The radio receiver is a small rectangular device with an antenna sticking out, connected to the flight controller via a cable. The GPS puck is a small round device with an antenna, also connected to the flight controller. All components are plain unmarked, with simple shapes and connections. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v7": {
+      "seed": 2411421,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A flight controller board connected to a radio receiver and a GPS puck, three-quarter view from above. The flight controller is a small square circuit board with a single processor chip at the center. The radio receiver is a small rectangular device with an antenna sticking out, connected to the flight controller via a cable. The GPS puck is a small round device with an antenna, also connected to the flight controller. All components are plain unmarked, with simple shapes and connections. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.004
+    },
+    "old-v5": {
+      "seed": 2411419,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A flight controller board connected to a radio receiver and a GPS puck, three-quarter view from above. The flight controller is a small square circuit board with a single processor chip at the center. The radio receiver is a small rectangular device with an antenna sticking out, connected to the flight controller via a cable. The GPS puck is a small round device with an antenna, also connected to the flight controller. All components are plain unmarked, with simple shapes and connections. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0059
+    }
+  }
+}

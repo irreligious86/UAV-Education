@@ -1,0 +1,27 @@
+{
+  "lesson": "bf-intro",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/bf-intro",
+  "variants": {
+    "old-v5": {
+      "seed": 6748132,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A stack of three circuit boards, viewed from a three-quarter angle. The bottom board is a flight controller with a USB port in the middle; the middle board is an ESC with a motor connector; the top board is a small companion computer with a USB port. All boards are completely blank, with no labels or markings. The stack sits on a small plastic stand with four legs. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0005
+    },
+    "old-v8": {
+      "seed": 6748135,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A stack of three circuit boards, viewed from a three-quarter angle. The bottom board is a flight controller with a USB port in the middle; the middle board is an ESC with a motor connector; the top board is a small companion computer with a USB port. All boards are completely blank, with no labels or markings. The stack sits on a small plastic stand with four legs. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0009
+    },
+    "old-v1": {
+      "seed": 6748128,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A stack of three circuit boards, viewed from a three-quarter angle. The bottom board is a flight controller with a USB port in the middle; the middle board is an ESC with a motor connector; the top board is a small companion computer with a USB port. All boards are completely blank, with no labels or markings. The stack sits on a small plastic stand with four legs. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0028
+    }
+  }
+}

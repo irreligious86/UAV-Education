@@ -1,0 +1,17 @@
+{
+  "lesson": "des-thrust-stand",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "out/des-thrust-stand-z",
+  "variants": {
+    "old-v1": {
+      "seed": 21100,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A drone motor thrust test stand, three-quarter view from slightly above. One brushless outrunner motor with one two-blade propeller mounted horizontally on an aluminium L-bracket; the bracket sits on a single bar-shaped load cell bolted to a flat metal base plate; a small bare electronics board with thin wires beside it. Plain unmarked parts, laboratory measurement mood. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0431
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "lesson": "ops-field",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/ops-field",
+  "variants": {
+    "old-v1": {
+      "seed": 5994328,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small, rugged field case with a hinged lid, open at a three-quarter angle. Inside, a simple flat landing pad made of foam rubber with a central depression. The case has a handle on top and a few pockets on the sides. The landing pad is visible inside the open case. Plain unmarked parts, practical and functional for field operations. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0981
+    },
+    "old-v4": {
+      "seed": 5994331,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small, rugged field case with a hinged lid, open at a three-quarter angle. Inside, a simple flat landing pad made of foam rubber with a central depression. The case has a handle on top and a few pockets on the sides. The landing pad is visible inside the open case. Plain unmarked parts, practical and functional for field operations. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0958
+    },
+    "old-v8": {
+      "seed": 5994335,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small, rugged field case with a hinged lid, open at a three-quarter angle. Inside, a simple flat landing pad made of foam rubber with a central depression. The case has a handle on top and a few pockets on the sides. The landing pad is visible inside the open case. Plain unmarked parts, practical and functional for field operations. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0912
+    }
+  }
+}

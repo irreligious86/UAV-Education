@@ -1,0 +1,22 @@
+{
+  "lesson": "f-frame-mech",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/f-frame-mech",
+  "variants": {
+    "old-v1": {
+      "seed": 11082624,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A half of a bare 5-inch carbon fiber drone frame, viewed from the side. The frame consists of two parallel vertical struts connected by horizontal crossbars, forming a simple yet recognizable structure. The carbon fiber material is smooth and unmarked, highlighting the mechanical simplicity and the need for precise engineering in drone construction. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v3": {
+      "seed": 11082626,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A half of a bare 5-inch carbon fiber drone frame, viewed from the side. The frame consists of two parallel vertical struts connected by horizontal crossbars, forming a simple yet recognizable structure. The carbon fiber material is smooth and unmarked, highlighting the mechanical simplicity and the need for precise engineering in drone construction. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": -0.0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "lesson": "link-telemetry-radios",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/link-telemetry-radios",
+  "variants": {
+    "old-v1": {
+      "seed": 7018314,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small ground telemetry radio unit, side view. Compact black plastic enclosure with a single round antenna on top, a small display window in the front, and several buttons and ports along the sides. The enclosure has a flat surface with a few raised components inside, suggesting internal circuitry. Plain unmarked design, focused on functionality. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0059
+    },
+    "old-v8": {
+      "seed": 7018321,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small ground telemetry radio unit, side view. Compact black plastic enclosure with a single round antenna on top, a small display window in the front, and several buttons and ports along the sides. The enclosure has a flat surface with a few raised components inside, suggesting internal circuitry. Plain unmarked design, focused on functionality. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0106
+    }
+  }
+}

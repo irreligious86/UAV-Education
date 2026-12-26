@@ -1,0 +1,27 @@
+{
+  "lesson": "f-components-choice",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/f-components-choice",
+  "variants": {
+    "old-v1": {
+      "seed": 9412438,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A flat-lay of drone build components, top-down view. Centered on a small, square flight controller board, surrounded by a variety of essential parts: a round motor, a propeller, a GPS puck, a battery pack, an ESC board, a camera module, and a small gimbal. All parts are neatly arranged on a plain white background, with no labels or markings. The flight controller board is the largest and most central element, with the other components arranged around it in a logical build sequence. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v7": {
+      "seed": 9412444,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A flat-lay of drone build components, top-down view. Centered on a small, square flight controller board, surrounded by a variety of essential parts: a round motor, a propeller, a GPS puck, a battery pack, an ESC board, a camera module, and a small gimbal. All parts are neatly arranged on a plain white background, with no labels or markings. The flight controller board is the largest and most central element, with the other components arranged around it in a logical build sequence. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v8": {
+      "seed": 9412445,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A flat-lay of drone build components, top-down view. Centered on a small, square flight controller board, surrounded by a variety of essential parts: a round motor, a propeller, a GPS puck, a battery pack, an ESC board, a camera module, and a small gimbal. All parts are neatly arranged on a plain white background, with no labels or markings. The flight controller board is the largest and most central element, with the other components arranged around it in a logical build sequence. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}

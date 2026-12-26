@@ -1,0 +1,27 @@
+{
+  "lesson": "f-electricity-101",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "source": "night/out/f-electricity-101",
+  "variants": {
+    "old-v6": {
+      "seed": 7565591,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small, compact linear voltage regulator module, three-quarter view from slightly above. It consists of a rectangular circuit board with a single large cylindrical capacitor in the center, surrounded by several smaller surface-mount resistors and other components. The board is mostly blank, with no text or markings. The overall shape is simple and symmetrical, making it easy to recognize. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v5": {
+      "seed": 7565590,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small, compact linear voltage regulator module, three-quarter view from slightly above. It consists of a rectangular circuit board with a single large cylindrical capacitor in the center, surrounded by several smaller surface-mount resistors and other components. The board is mostly blank, with no text or markings. The overall shape is simple and symmetrical, making it easy to recognize. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v1": {
+      "seed": 7565586,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A small, compact linear voltage regulator module, three-quarter view from slightly above. It consists of a rectangular circuit board with a single large cylindrical capacitor in the center, surrounded by several smaller surface-mount resistors and other components. The board is mostly blank, with no text or markings. The overall shape is simple and symmetrical, making it easy to recognize. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    }
+  }
+}
