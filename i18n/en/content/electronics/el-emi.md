@@ -6,6 +6,14 @@ readingTime: 30 min
 firmware: any firmware
 status: published
 added: 2026-11-08
+image:
+  src: el-emi.webp
+  kind: render
+  alt: "A power board with a large capacitor and a coil, a thick power wire arching over it"
+  caption: "Power wires, coils and switching edges: where on-board interference comes from"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/el-emi.json
 tags:
   - interference
   - EMI

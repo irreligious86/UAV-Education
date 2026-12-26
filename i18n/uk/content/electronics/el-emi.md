@@ -6,6 +6,14 @@ readingTime: 30 хв
 firmware: будь-яка прошивка
 status: published
 added: 2026-11-08
+image:
+  src: el-emi.webp
+  kind: render
+  alt: "Плата живлення з великим конденсатором і дроселем, над нею дугою йде товстий силовий провід"
+  caption: "Силові дроти, дроселі та фронти перемикання: звідки беруться завади на борту"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/el-emi.json
 tags:
   - завади
   - EMI
@@ -18,7 +26,7 @@ related:
 next:
   - rf-antennas
 source: i18n/en/content/electronics/el-emi.md
-source_hash: 628096d93ffc
+source_hash: 4e961d595521
 ---
 
 ## summary

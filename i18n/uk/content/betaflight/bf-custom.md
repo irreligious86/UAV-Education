@@ -6,6 +6,14 @@ readingTime: 40 хв
 firmware: Betaflight 4.5 (звірено з 4.5.3, Configurator 10.10) і 2025.12 (2025.12.5) / ArduPilot 4.5+
 status: published
 added: 2026-11-07
+image:
+  src: bf-custom.webp
+  kind: render
+  alt: "Квадратна плата польотного контролера з великим мікроконтролером у центрі"
+  caption: "Флеш-пам'ять мікроконтролера не гумова: власна збірка вирішує, що до неї увійде"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/bf-custom.json
 tags:
   - cloud build
   - збірка
@@ -17,7 +25,7 @@ related:
   - bf-led-buzzer
 next: []
 source: i18n/en/content/betaflight/bf-custom.md
-source_hash: d74766b84f35
+source_hash: dee3789f6716
 ---
 
 ## summary

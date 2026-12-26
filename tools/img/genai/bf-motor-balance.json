@@ -1,0 +1,13 @@
+{
+  "lesson": "bf-motor-balance",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); every variant looked at by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 2337441,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A single brushless FPV drone motor, macro three-quarter view: a round aluminium bell with cooling slots, a thin steel shaft with a nut on top, four mounting screws under the base, three short enamelled wires coming out of the bottom, and one three-blade propeller lying flat next to the motor. Precision workshop mood, plain unmarked metal. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1: one motor with an open bell and a two-blade propeller beside it (the prompt asked for three blades); 1 of 6 chosen",
+  "mask": "make_hero_mask.py --crop 0.42 --silhouette"
+}

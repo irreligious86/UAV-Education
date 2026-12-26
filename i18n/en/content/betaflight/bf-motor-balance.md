@@ -6,6 +6,14 @@ readingTime: 45 min
 firmware: Betaflight 4.5 (checked against the 4.5.3 and 4.5.5 source); the Quad X mixer and the log fields are the same in 2025.12
 status: published
 added: 2026-11-25
+image:
+  src: bf-motor-balance.webp
+  kind: render
+  alt: "A brushless motor with an open, slotted bell and a shaft, a two-blade propeller lying next to it"
+  caption: "The motor and the propeller: vibration is cured here first, and in PID afterwards"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/bf-motor-balance.json
 tags:
   - Betaflight
   - Blackbox
