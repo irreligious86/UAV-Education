@@ -1,7 +1,7 @@
 {
   "lesson": "ap-sensors",
-  "subject": "A pitot tube and a LiPo battery pack side by side. The pitot tube is a small metal cylinder with a rounded tip containing a single small hole and a tiny perpendicular side port near the tip. The LiPo battery pack is a flat rectangular pack with a two-pin connector on one end and a thin multi-pin balance lead.",
-  "must_show": "pitot tube and LiPo battery pack",
+  "subject": "Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end.",
+  "must_show": "magnetic compass needle and pitot tube with hoses",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.1124
+    },
+    "v5": {
+      "seed": 11392825,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2313
+    },
+    "v6": {
+      "seed": 11392826,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0467,
+      "subject_share": 0.1793
+    },
+    "v7": {
+      "seed": 11392827,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0071,
+      "subject_share": 0.2687
+    },
+    "v8": {
+      "seed": 11392828,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3217
     }
   }
 }
