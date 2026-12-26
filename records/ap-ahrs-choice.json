@@ -1,7 +1,7 @@
 {
   "lesson": "ap-ahrs-choice",
-  "subject": "A mechanical gyroscope with a spinning brass rotor inside three nested metal gimbal rings, standing on a small round base",
-  "must_show": "gimbal rings and one rotor",
+  "subject": "A classic brass gyroscope with a heavy spinning rotor wheel inside three gimbal rings, on a round stand",
+  "must_show": "gyroscope",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -29,6 +29,13 @@
       "secs": 25.0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.0474
+    },
+    "v4": {
+      "seed": 14293190,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A classic brass gyroscope with a heavy spinning rotor wheel inside three gimbal rings, on a round stand. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 34.1,
+      "silhouette_cut_by_crop": 0.237,
+      "subject_share": 0.2502
     }
   }
 }
