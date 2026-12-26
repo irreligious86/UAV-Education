@@ -1,0 +1,41 @@
+{
+  "lesson": "ap-quick-calib",
+  "subject": "A quadcopter with its four propellers removed, standing on its left side balanced on two arms, so that its flat top plate is vertical and the four bare motors are visible. Next to it lies a short carpenter's spirit level with one bubble vial in the middle.",
+  "must_show": "propless quadcopter on its side, spirit level",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 5966464,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with its four propellers removed, standing on its left side balanced on two arms, so that its flat top plate is vertical and the four bare motors are visible. Next to it lies a short carpenter's spirit level with one bubble vial in the middle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0249,
+      "subject_share": 0.204
+    },
+    "v2": {
+      "seed": 5966465,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with its four propellers removed, standing on its left side balanced on two arms, so that its flat top plate is vertical and the four bare motors are visible. Next to it lies a short carpenter's spirit level with one bubble vial in the middle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0279,
+      "subject_share": 0.2099
+    },
+    "v3": {
+      "seed": 5966466,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with its four propellers removed, standing on its left side balanced on two arms, so that its flat top plate is vertical and the four bare motors are visible. Next to it lies a short carpenter's spirit level with one bubble vial in the middle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0299,
+      "subject_share": 0.2202
+    },
+    "v4": {
+      "seed": 5966467,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with its four propellers removed, standing on its left side balanced on two arms, so that its flat top plate is vertical and the four bare motors are visible. Next to it lies a short carpenter's spirit level with one bubble vial in the middle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0034,
+      "subject_share": 0.1853
+    }
+  }
+}
