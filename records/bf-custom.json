@@ -1,0 +1,34 @@
+{
+  "lesson": "bf-custom",
+  "subject": "Several interlocking steel gears of different sizes assembled in one plane, one gear being lowered into place",
+  "must_show": "gears",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 9651397,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. Several interlocking steel gears of different sizes assembled in one plane, one gear being lowered into place. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 27.1,
+      "silhouette_cut_by_crop": 0.0149,
+      "subject_share": 0.3877
+    },
+    "v2": {
+      "seed": 9651398,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. Several interlocking steel gears of different sizes assembled in one plane, one gear being lowered into place. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0552,
+      "subject_share": 0.4583
+    },
+    "v3": {
+      "seed": 9651399,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. Several interlocking steel gears of different sizes assembled in one plane, one gear being lowered into place. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0125,
+      "subject_share": 0.453
+    }
+  }
+}

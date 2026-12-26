@@ -1,0 +1,34 @@
+{
+  "lesson": "px4-intro",
+  "subject": "A Pixhawk style autopilot: a small rounded rectangular dark plastic box with rows of small rectangular sockets along its two short sides and a row of pins at one end, blank top",
+  "must_show": "autopilot box with sockets",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 8329845,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A Pixhawk style autopilot: a small rounded rectangular dark plastic box with rows of small rectangular sockets along its two short sides and a row of pins at one end, blank top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 27.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3163
+    },
+    "v2": {
+      "seed": 8329846,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A Pixhawk style autopilot: a small rounded rectangular dark plastic box with rows of small rectangular sockets along its two short sides and a row of pins at one end, blank top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3258
+    },
+    "v3": {
+      "seed": 8329847,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A Pixhawk style autopilot: a small rounded rectangular dark plastic box with rows of small rectangular sockets along its two short sides and a row of pins at one end, blank top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3375
+    }
+  }
+}

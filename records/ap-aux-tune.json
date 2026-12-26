@@ -1,7 +1,7 @@
 {
   "lesson": "ap-aux-tune",
-  "subject": "Close-up of the top edge of a handheld radio controller: a row of metal toggle switches of different lengths and two ribbed rotary knobs, matte black plastic",
-  "must_show": "toggle switches and knobs",
+  "subject": "A RadioMaster TX16S style drone radio transmitter, front view: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large dark colour screen low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle",
+  "must_show": "RC transmitter with two sticks and switches",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -29,6 +29,27 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.2355
+    },
+    "v4": {
+      "seed": 2200189,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A RadioMaster TX16S style drone radio transmitter, front view: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large dark colour screen low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 27.0,
+      "silhouette_cut_by_crop": 0.1045,
+      "subject_share": 0.3364
+    },
+    "v5": {
+      "seed": 2200190,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A RadioMaster TX16S style drone radio transmitter, front view: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large dark colour screen low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0865,
+      "subject_share": 0.3841
+    },
+    "v6": {
+      "seed": 2200191,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A RadioMaster TX16S style drone radio transmitter, front view: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large dark colour screen low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.1109,
+      "subject_share": 0.3484
     }
   }
 }

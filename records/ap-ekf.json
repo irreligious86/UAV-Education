@@ -1,7 +1,7 @@
 {
   "lesson": "ap-ekf",
-  "subject": "A cutaway of a small round GPS antenna puck, a tiny barometer sensor with foam and a tiny square inertial sensor board, three thin cables running together into one small black box",
-  "must_show": "three sensors and one box",
+  "subject": "A brass ship compass in a gimbal box next to a mechanical altimeter dial without numbers",
+  "must_show": "compass and altimeter",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -29,6 +29,27 @@
       "secs": 26.1,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.0617
+    },
+    "v4": {
+      "seed": 5989176,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A brass ship compass in a gimbal box next to a mechanical altimeter dial without numbers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 27.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3911
+    },
+    "v5": {
+      "seed": 5989177,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A brass ship compass in a gimbal box next to a mechanical altimeter dial without numbers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0334,
+      "subject_share": 0.3792
+    },
+    "v6": {
+      "seed": 5989178,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large: it spans about eighty percent of the frame width and sixty percent of the frame height, centred, completely inside the frame. A brass ship compass in a gimbal box next to a mechanical altimeter dial without numbers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. No text, no letters, no logos.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0846,
+      "subject_share": 0.4442
     }
   }
 }
