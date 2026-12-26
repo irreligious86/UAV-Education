@@ -1,7 +1,7 @@
 {
   "lesson": "ap-logs",
-  "subject": "A micro SD card, rectangular shape with one corner cut at 45 degrees, gold contact pads on one long edge, small integrated circuit chip on the top surface, dark matte plastic body, shown upright",
-  "must_show": "micro SD card with notched corner and contact pads",
+  "subject": "A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop.",
+  "must_show": "quadcopter beside laptop showing glowing flight curves",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.3,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.525
+    },
+    "v5": {
+      "seed": 10432655,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 41.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1273
+    },
+    "v6": {
+      "seed": 10432656,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0673,
+      "subject_share": 0.1391
+    },
+    "v7": {
+      "seed": 10432657,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1816
+    },
+    "v8": {
+      "seed": 10432658,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1756
     }
   }
 }
