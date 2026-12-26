@@ -13,11 +13,11 @@ MODEL = "hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q3_K_XL"
 OUT = HERE / "briefs-qwen.json"
 RULES = """You are the art director of a course on drones. For one lesson you write the brief for its header picture. An image model draws it as a black-and-white studio photograph on a black background.
 Think in this order. 1. Read the lesson and find its point: what the reader understands or can do afterwards. 2. Think of three different ideas for a picture that conveys this point, and pick the best one. 3. Describe exactly what to draw.
-The picture must show a real, physical thing that a drone pilot recognises at once and that fits the title. It must come from the world of drones and point at the subject of this very lesson. General metaphors (gears, puzzles, dominoes) were rejected by the owner of the course.
+The picture must show a real, physical thing that a drone pilot recognises at once and that fits the title. It must come from the world of drones and point at the subject of this very lesson. General metaphors (gears, puzzles, dominoes) were rejected by the owner of the course. So was a lone memory card for the lesson on flight logs, as too remote: a real object alone is not enough. Show the subject of the lesson itself, what is done or what happens in it, for example a drone beside an open laptop with flight curves on its screen. A person who sees only the picture and the title must understand why they belong together.
 What the image model can and cannot do:
 - It draws one whole, familiar object well, or two or three simple objects side by side. Name the object by its usual name first, then describe its visible parts, their number and position (for example: four arms, four propellers).
 - It fails with many parts joined by cables, with cutaways, abstract ideas, diagrams, arrows, circuit boards of any kind (they come out as invented nonsense; show the drone, or a drone and a laptop joined by one USB cable, instead), dials with digits, brand names (they become fake lettering), and crowds of small things.
-- It cannot write: no text, numbers, labels, logos or readable screens.
+- It cannot write: no text, numbers, labels or logos. A laptop screen may show simple glowing curves or lines.
 Answer with JSON only: "point": the point of the lesson, one sentence in Russian; "idea": what is drawn and how it conveys the point, one or two sentences in Russian; "subject": the description for the image model, in English, 25 to 60 words, only what is visible, no background, light or style; "must_show": what must be recognisable, in English, at most 10 words."""
 SHAPE = {"type": "object", "properties": {k: {"type": "string"} for k in ("point", "idea", "subject", "must_show")},
          "required": ["point", "idea", "subject", "must_show"]}
