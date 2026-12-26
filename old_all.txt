@@ -2,8 +2,8 @@ aero-wing|A small unmanned airplane with a long straight wing seen from above an
 ap-payload|A heavy custom multicopter with carbon tube arms lowering a plain cardboard parcel on a thin winch line, low side view|drone with a parcel on a line
 ap-quadplane|A white foam unmanned airplane with a straight high wing, a carbon boom under each half of the wing, on each boom one vertical motor in front and one behind the wing with horizontal propellers, closed smooth nose without windows|airplane with four lift propellers on two booms
 bf-cli|A rugged laptop with a dark screen and a short glowing cursor line, a USB cable to a small square flight controller board in front of it|laptop, cable, board
-bf-intro|A small square flight controller board stacked on a four-motor speed controller board with rubber dampers and brass standoffs, macro three-quarter view|two square boards in a stack
-bf-ports|A small square flight controller board in the centre with three separate wire harnesses going out: to a tiny radio receiver with a T antenna, to a square GPS module with a ceramic patch, to a small video transmitter with a stub antenna|one board and three different modules on wires
+bf-intro|A racing FPV quadcopter: black carbon X frame, four motors, four three-blade propellers, a small tilted camera in front and a battery strapped on top|FPV racing quadcopter, four propellers
+bf-ports|A bunch of small white JST connectors on thin silicone wires of different thickness, macro|white plugs on wires
 bf-setup-scratch|A carbon five inch quadcopter without propellers, a battery lead with a small inline smoke stopper with a bulb connected to it, four propellers lying apart|quadcopter without propellers, inline bulb device
 comp-raspberry|A small credit-card-sized single-board computer at a three-quarter angle, one square processor chip, a double row of gold header pins along one long edge, two stacked USB ports and a network jack on the short edge, completely blank dark board|single-board computer with USB ports and pins
 des-thrust-stand|A motor thrust test stand: one brushless motor with a two-blade propeller on an aluminium L-bracket, the bracket on a bar load cell bolted to a metal base plate|one motor and propeller on a stand
@@ -12,7 +12,7 @@ el-measure|A handheld multimeter with a blank dark display and a rotary dial wit
 el-wiring|A soldering iron tip heating a thick stranded wire on the solder cup of a yellow two-pin power connector held in a small vice, macro|iron, wire and connector
 est-gnss|A round GNSS antenna puck on a short carbon mast with a folding metal base, thin cable, three-quarter view|round puck on a mast
 f-aero-props|A two-blade carbon fibre propeller on a brushless motor, side view, the twist of the blades clearly visible|one propeller on one motor
-f-components-choice|A neat flat arrangement of quadcopter parts seen from above: carbon frame arms, four brushless motors, three-blade propellers, a square board, a battery|drone parts laid out in order
+f-components-choice|A drone motor, a three-blade propeller and a drone battery pack standing side by side|motor, propeller, battery
 f-electricity-101|A large electrolytic capacitor, a resistor, a coil on a ferrite ring and a transistor with a finned heatsink standing in a row, macro|four electronic components
 f-fc-sensors|Macro of a square flight controller board with a tiny square inertial sensor chip in its centre on soft foam and a small metal barometer can next to it|board with a tiny sensor chip and a metal can
 f-frame-mech|A bare carbon fibre quadcopter frame with four arms, two carbon plates and aluminium standoffs, no motors, visible weave|bare four-arm frame
@@ -22,7 +22,7 @@ f-motors-esc|A brushless motor with its bell taken off and standing beside it: c
 f-physics|A small carbon quadcopter hovering level, four propellers blurred into transparent discs|hovering quadcopter with four spinning propellers
 f-power|A lithium polymer battery pack with a thick lead connected to a compact balance charger with a blank dark display|battery and charger
 f-safety|A pair of clear safety glasses, leather work gloves and a small fire extinguisher standing together, blank surfaces|glasses, gloves, extinguisher
-f-starter-kit|A set for a beginner: box-shaped FPV goggles, a compact radio controller with two sticks and a tiny ducted quadcopter|goggles, controller, tiny drone
+f-starter-kit|A pair of box-style FPV goggles with a head strap and a compact game-style RC controller with two sticks beside it|goggles and controller
 link-digital-video|A digital video air unit with metal cooling fins, a small camera on a coaxial cable and two short antennas|finned unit, camera, antennas
 link-edgetx|A handheld radio transmitter with two gimbal sticks, shoulder switches, a folding antenna and an empty dark color screen, front three-quarter view|radio with two sticks and a screen
 link-elrs|A plug-in radio transmitter module with a T-shaped antenna and cooling slots, beside it a tiny receiver board with a thin wire antenna|transmitter module and tiny receiver
