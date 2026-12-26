@@ -160,7 +160,11 @@
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "ap-osd-video": {
@@ -182,6 +186,18 @@
  "ap-plane-tuning": {
   "bad": [
    "v1",
+   "v3",
+   "v4"
+  ]
+ },
+ "px4-safety-return": {
+  "pick": "v4",
+  "bad": []
+ },
+ "diag-logs": {
+  "bad": [
+   "v1",
+   "v2",
    "v3",
    "v4"
   ]
