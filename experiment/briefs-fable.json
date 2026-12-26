@@ -7,9 +7,9 @@
  },
  "comp-esp32": {
   "point": "Читатель понимает три роли ESP32 на борту и у пульта и знает, как подключить его по UART и не оставить включённый Wi-Fi в полёте.",
-  "idea": "Плата ESP32 рядом с маленьким дисплеем: узнаваемый «малый компаньон» с экраном, как в проекте для пульта.",
-  "subject": "An ESP32 development board lying flat: a narrow board with a square metal-shielded module at one end, a zigzag antenna trace on the board edge, two long rows of pin headers and a small USB port. Beside it lies a small rectangular display module with a dark blank screen.",
-  "must_show": "ESP32 board with metal shield and zigzag antenna"
+  "idea": "Квадрокоптер со светящимися светодиодными лентами под лучами и короткой антенной Wi-Fi сверху: бортовая периферия и радиомост, которыми управляет маленький ESP32.",
+  "subject": "A quadcopter with four arms and four propellers standing on short landing legs. Under each of the four arms runs a straight LED strip with a row of small glowing square LEDs. One short stubby antenna stands upright on top of the body.",
+  "must_show": "quadcopter with glowing LED strips under arms"
  },
  "ap-ahrs-choice": {
   "point": "Читатель понимает, какой оценщик положения реально ведёт аппарат в ArduPilot, и выбирает оценщик и источники данных под свой аппарат.",
@@ -19,9 +19,9 @@
  },
  "ap-companion": {
   "point": "Читатель умеет подключить бортовой компьютер к полётному контроллеру и управлять аппаратом из кода в режиме GUIDED с защитой от замолчавшего компаньона.",
-  "idea": "Одноплатный компьютер и полётный контроллер лежат рядом и соединены одним коротким кабелем: провод, по которому код командует автопилотом.",
-  "subject": "Two objects side by side joined by one short thin four-wire cable. On the left a credit-card-sized single-board computer with a double row of pins along one edge and stacked USB ports. On the right a flight controller in a small rectangular plastic case with rows of small sockets along its edges.",
-  "must_show": "single-board computer cabled to a cased flight controller"
+  "idea": "Квадрокоптер и раскрытый ноутбук соединены одним кабелем USB: по проводу код командует автопилотом.",
+  "subject": "A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter.",
+  "must_show": "quadcopter joined to laptop by one USB cable"
  },
  "ap-intro": {
   "point": "Читатель понимает, чем автопилот ArduPilot отличается от стабилизатора Betaflight: аппарат знает, где он находится, и умеет лететь без пилота.",
@@ -31,9 +31,9 @@
  },
  "ap-logs": {
   "point": "Читатель умеет достать лог DataFlash с карты и разобрать полёт по порядку: от вибраций до ошибок.",
-  "idea": "Полётный контроллер с наполовину вынутой картой microSD: «чёрный ящик» автопилота, который забирают после странного полёта.",
-  "subject": "A flight controller in a small rectangular plastic case lying flat, with a microSD memory card pushed halfway out of a slot on its side. A thumb and index finger grip the card and pull it out. Rows of small sockets run along the case edges.",
-  "must_show": "microSD card pulled from a flight controller"
+  "idea": "Пальцы вынимают карту microSD из щели в корпусе целого квадрокоптера: «чёрный ящик» автопилота забирают после полёта.",
+  "subject": "A quadcopter with four arms and four propellers standing on its landing legs, seen close from the side. A thumb and index finger pull a small microSD memory card halfway out of a narrow slot in the side of the quadcopter's smooth body.",
+  "must_show": "fingers pulling microSD card from quadcopter body"
  },
  "ap-osd-video": {
   "point": "Читатель умеет выбрать тип OSD, порт и опции MSP под свою видеосистему и настроить экраны и управление видеопередатчиком в ArduPilot.",
@@ -103,9 +103,9 @@
  },
  "bf-gps-setup": {
   "point": "Читатель умеет выбрать и подключить модуль u-blox, проверить спутники и убедиться, что домашняя точка записана правильно.",
-  "idea": "Крошечный GPS-модуль с керамической антенной зажат между пальцами: по квадратной антенне с металлической точкой его узнаёт любой пилот.",
-  "subject": "A tiny square GPS receiver module held between a thumb and an index finger: a thick square ceramic patch antenna with a silver top and one small metal dot near the centre, mounted on a thin square board, with a short four-wire lead ending in a small white plug.",
-  "must_show": "square ceramic GPS patch antenna module in fingers"
+  "idea": "FPV-квадрокоптер сзади сверху: на хвосте рамы за аккумулятором лежит маленькая квадратная керамическая антенна GPS, как её ставят на Betaflight.",
+  "subject": "A five-inch FPV racing quadcopter seen from above and behind: an X-shaped carbon frame, four motors with three-blade propellers, a battery strapped on top. At the very rear of the top plate, behind the battery, sits one small square ceramic GPS antenna with a silver top and a metal dot in its centre.",
+  "must_show": "FPV quadcopter with square GPS antenna at rear"
  },
  "bf-modes-osd": {
   "point": "Читатель умеет разложить режимы по тумблерам и собрать OSD, который предупреждает заранее, а не сообщает о случившемся.",
@@ -127,15 +127,15 @@
  },
  "bf-failsafe": {
   "point": "Читатель понимает две стадии failsafe в Betaflight, выбирает процедуру под свой дрон и безопасно проверяет её тумблером.",
-  "idea": "Маленький приёмник с Т-образной антенной, тонкий кабель антенны перебит пополам: связь потеряна — с этого момента начинается failsafe.",
-  "subject": "A very small radio control receiver board with a thin coaxial antenna cable leading to a T-shaped dipole antenna with two short horizontal arms. The thin cable is snapped in two in the middle, the frayed ends lying a short distance apart.",
-  "must_show": "tiny receiver, T-shaped antenna, cable snapped apart"
+  "idea": "FPV-квадрокоптер падает в воздухе с остановленными винтами: процедура DROP, то, что произойдёт при потере связи, если failsafe не настроить.",
+  "subject": "A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it.",
+  "must_show": "tilted falling FPV quadcopter with motionless propellers"
  },
  "comp-jetson-nano": {
   "point": "Читатель понимает, что могут и чего не могут два разных Jetson Nano, сколько они потребляют и как греются, и выбирает плату под задачу.",
-  "idea": "Отладочная плата Jetson Nano с большим ребристым радиатором и рядом разъёмов: радиатор сразу говорит о тепле и ваттах, главной теме урока.",
-  "subject": "A Jetson Nano developer kit seen from a three-quarter view: a square carrier board with a large black finned aluminium heatsink covering the centre, a fan on top of the heatsink, a row of stacked USB ports, a network port and a round barrel power jack along one edge, and a double row of pins.",
-  "must_show": "Jetson Nano board with large finned heatsink and fan"
+  "idea": "Квадрокоптер несёт на спине блок с большим ребристым радиатором и вентилятором, спереди камера: бортовой компьютер, которому главное — питание и тепло.",
+  "subject": "A quadcopter with four arms, four propellers and two landing skids. On top of its body is mounted a square block covered by a large black finned aluminium heatsink with one round cooling fan in its centre. A small camera with a round lens is fixed at the front.",
+  "must_show": "quadcopter carrying large finned heatsink with fan"
  },
  "diag-logs": {
   "point": "Читатель разбирает лог после инцидента в одном порядке для четырёх прошивок: цел ли лог, кто остановил моторы, что изменилось перед этим, и только потом вибрации и навигация.",
@@ -145,15 +145,15 @@
  },
  "diag-troubleshooting": {
   "point": "Читатель ищет неисправность по дереву, подтверждая каждый шаг фактом — показанием мультиметра, сообщением прошивки или строкой лога, — а не перебором догадок.",
-  "idea": "Мультиметр, щупы которого прижаты к силовым площадкам платы дрона: факт вместо догадки. Главный инструмент диагностики за работой.",
-  "subject": "A handheld digital multimeter with a large rotary selector dial and a dark blank display. Its red and black test probes are held by two hands, the metal tips touching the two battery wire solder pads on the centre of a bare quadcopter frame with four motors and no propellers.",
-  "must_show": "multimeter with probes touching quadcopter power pads"
+  "idea": "Два щупа мультиметра прижаты к контактам силового разъёма квадрокоптера без пропеллеров: факт вместо догадки.",
+  "subject": "A quadcopter with its four propellers removed, four bare motors on four arms, its thick red and black battery lead ending in a yellow two-pin connector. Two hands hold a red and a black multimeter test probe, the sharp metal tips pushed into the two pins of the connector.",
+  "must_show": "multimeter probes in battery connector of propless quadcopter"
  },
  "el-bench-power": {
   "point": "Читатель умеет запитать новую плату от лабораторного блока с ограничением тока, нагрузить BEC электронной нагрузкой и пересчитать потери в температуру.",
-  "idea": "Три стендовых прибора в ряд: лабораторный блок питания, электронная нагрузка с радиатором и пирометр. Питание, нагрузка и температура — ровно три части урока.",
-  "subject": "Three bench instruments in a row. A box-shaped lab power supply with two round knobs, a dark blank display and red and black output terminals. A DC electronic load: a box with a large finned heatsink and a fan grille. A pistol-shaped infrared thermometer.",
-  "must_show": "lab power supply, electronic load, infrared thermometer"
+  "idea": "Квадрокоптер без пропеллеров запитан от лабораторного блока вместо аккумулятора, на него направлен пирометр: первое включение с ограничением тока и проверка нагрева.",
+  "subject": "A quadcopter with its four propellers removed standing beside a box-shaped lab bench power supply with two large round knobs and a dark blank display. One pair of red and black wires runs from the supply to the quadcopter's battery lead. A hand aims a pistol-shaped infrared thermometer at the quadcopter.",
+  "must_show": "bench power supply wired to propless quadcopter, thermometer"
  },
  "el-power-design": {
   "point": "Читатель умеет посчитать токи по веткам, выбрать BEC и сечение проводов и понимает, почему конденсатор с низким ESR на силовой шине обязателен.",
@@ -223,9 +223,9 @@
  },
  "px4-hardware-peripherals": {
   "point": "Читатель подключает периферию PX4 по одной схеме: выбрать порт или включить драйвер параметром, перезагрузить, проверить командами status и listener.",
-  "idea": "Полётный контроллер в корпусе и две типичные периферии рядом: круглый GPS с компасом и телеметрийный радиомодуль с антенной.",
-  "subject": "Three objects in a row. A flight controller in a rectangular case with rows of small connector sockets along both long edges. A round GPS and compass puck with an arrow moulded on its top and one cable. A small telemetry radio module with one stubby screw-on antenna.",
-  "must_show": "cased flight controller, round GPS puck, telemetry radio"
+  "idea": "Квадрокоптер, увешанный периферией: круглый GPS с компасом на мачте, антенна телеметрии сзади и дальномер с двумя линзами под носом.",
+  "subject": "A quadcopter with four arms, four propellers and tall landing legs, seen from a three-quarter view. A round GPS puck sits on a short mast above the body, one long thin telemetry antenna stands upright at the rear, and a small rangefinder with two round lenses side by side points downward under the nose.",
+  "must_show": "quadcopter with GPS mast, antenna and downward rangefinder"
  },
  "px4-safety-return": {
   "point": "Читатель по списку параметров и хронологии событий может сказать, что сделает аппарат PX4 в каждую секунду: арм, failsafe, Return, геозона.",
