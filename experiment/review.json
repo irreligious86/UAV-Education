@@ -37,6 +37,16 @@
     "ap-companion",
     "ap-logs"
    ]
+  },
+  "2": {
+   "drawn": [
+    "ap-logs",
+    "px4-safety-return",
+    "diag-logs",
+    "bf-features-tour",
+    "mav-multi-vehicle",
+    "ap-companion"
+   ]
   }
  }
 }

@@ -7,9 +7,9 @@
  },
  "comp-esp32": {
   "point": "Читатель понимает три роли ESP32 на борту и у пульта и знает, как подключить его по UART и не оставить включённый Wi-Fi в полёте.",
-  "idea": "Квадрокоптер со светящимися светодиодными лентами под лучами и короткой антенной Wi-Fi сверху: бортовая периферия и радиомост, которыми управляет маленький ESP32.",
-  "subject": "A quadcopter with four arms and four propellers standing on short landing legs. Under each of the four arms runs a straight LED strip with a row of small glowing square LEDs. One short stubby antenna stands upright on top of the body.",
-  "must_show": "quadcopter with glowing LED strips under arms"
+  "idea": "На пульте закреплена маленькая коробочка с экраном, на котором светятся полоски телеметрии, рядом смартфон для настройки: радиокомпаньон на ESP32 из проекта урока.",
+  "subject": "An RC transmitter with two control sticks seen from the front. A small rectangular add-on box is clipped to its top handle, with a tiny glowing screen showing three simple bright bars of different length and one short stub antenna. A smartphone with a dark blank screen lies beside the transmitter.",
+  "must_show": "RC transmitter with small glowing add-on screen box"
  },
  "ap-ahrs-choice": {
   "point": "Читатель понимает, какой оценщик положения реально ведёт аппарат в ArduPilot, и выбирает оценщик и источники данных под свой аппарат.",
@@ -31,9 +31,9 @@
  },
  "ap-logs": {
   "point": "Читатель умеет достать лог DataFlash с карты и разобрать полёт по порядку: от вибраций до ошибок.",
-  "idea": "Пальцы вынимают карту microSD из щели в корпусе целого квадрокоптера: «чёрный ящик» автопилота забирают после полёта.",
-  "subject": "A quadcopter with four arms and four propellers standing on its landing legs, seen close from the side. A thumb and index finger pull a small microSD memory card halfway out of a narrow slot in the side of the quadcopter's smooth body.",
-  "must_show": "fingers pulling microSD card from quadcopter body"
+  "idea": "Квадрокоптер после полёта стоит рядом с раскрытым ноутбуком, на экране светятся кривые полёта, из ноутбука торчит карта памяти: лог достали и разбирают.",
+  "subject": "A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop.",
+  "must_show": "quadcopter beside laptop showing glowing flight curves"
  },
  "ap-osd-video": {
   "point": "Читатель умеет выбрать тип OSD, порт и опции MSP под свою видеосистему и настроить экраны и управление видеопередатчиком в ArduPilot.",
@@ -73,9 +73,9 @@
  },
  "ap-setup-plane": {
   "point": "Читатель проходит настройку самолёта на ArduPlane от пустого контроллера до первого полёта и дважды проверяет направление рулей.",
-  "idea": "Крупно хвост модели: машинка, тяга и отклонённый руль высоты. Направление этого отклонения проверяют до вылета, ошибка заканчивает полёт сразу.",
-  "subject": "Close-up of the tail of a foam model airplane: a vertical fin with a hinged rudder and a horizontal stabilizer with a hinged elevator deflected upward. A small servo set into the fuselage side drives the elevator through one thin straight pushrod connected to a small control horn.",
-  "must_show": "model airplane tail, servo pushrod, elevator deflected up"
+  "idea": "Модель самолёта стоит на земле с отклонёнными рулями, перед ней руки на стиках пульта: проверка направления рулей перед первым вылетом.",
+  "subject": "A radio-controlled model airplane standing on its three wheels, seen from behind and slightly above: smooth closed nose, no windows, no cockpit, a high straight wing, the left aileron deflected up and the right aileron down, the elevator on the tail deflected up. In the foreground two hands hold an RC transmitter, one thumb pushing a stick sideways.",
+  "must_show": "model airplane with deflected control surfaces, transmitter in hands"
  },
  "ap-sitl": {
   "point": "Читатель умеет запустить настоящую прошивку ArduPilot на компьютере, подключить наземную станцию и скрипт и проверять опасные сценарии без железа.",
@@ -85,15 +85,15 @@
  },
  "ap-tuning": {
   "point": "Читатель знает семь шагов настройки ArduCopter в правильном порядке и умеет поставить notch-фильтр, который следит за оборотами моторов.",
-  "idea": "Крупно один луч коптера: мотор с пропеллером и регулятор на луче. Отсюда идёт шум, под который ставят notch, и сюда приходит результат настройки.",
-  "subject": "Close-up of one arm of a quadcopter: a flat carbon fibre arm with a brushless outrunner motor bolted at its end and a two-blade propeller on the motor shaft. A small electronic speed controller wrapped in shrink tubing is strapped along the arm, three wires running from it to the motor.",
-  "must_show": "motor with propeller and ESC on carbon arm"
+  "idea": "Квадрокоптер висит, резко накренившись в рывке AutoTune, рядом ноутбук с кривой шума и одним острым пиком на частоте моторов — тем самым, который вырезает notch.",
+  "subject": "A quadcopter hovering low in the air, banked sharply to one side as in a sudden roll twitch, its four propellers blurred by spinning. Below and beside it stands an open laptop whose screen shows one glowing jagged curve with a single tall sharp peak, without any text.",
+  "must_show": "banked hovering quadcopter, laptop curve with one peak"
  },
  "bf-arming-safety": {
   "point": "Читатель умеет прочитать флаги запрета арма в Betaflight, снять их по одному и провести первый арм без пропеллеров.",
-  "idea": "FPV-квадрокоптер с голыми валами моторов, снятые пропеллеры и ключ лежат рядом: так выглядит безопасная проверка арма и направления моторов.",
-  "subject": "A five-inch FPV racing quadcopter standing upright with all propellers removed: an X-shaped carbon frame, four brushless motors with bare threaded shafts, a small camera at the front. Beside it lies a neat stack of four three-blade propellers and a small propeller wrench.",
-  "must_show": "FPV quadcopter with bare motors, removed propellers beside"
+  "idea": "FPV-квадрокоптер стоит без пропеллеров, они сложены рядом, а палец на пульте щёлкает тумблером арма: первый арм проверяют именно так.",
+  "subject": "A five-inch FPV racing quadcopter standing upright with all propellers removed: an X-shaped carbon frame and four motors with bare shafts. A stack of four three-blade propellers lies beside it. In the foreground a hand holds an RC transmitter with two sticks, the index finger flipping a toggle switch on its top corner.",
+  "must_show": "propless FPV quadcopter, finger on transmitter switch"
  },
  "bf-features-tour": {
   "point": "Читатель знает, что делают остальные режимы Betaflight — turtle, launch control, 3D, acro trainer, dynamic idle — и когда их включать.",
@@ -109,9 +109,9 @@
  },
  "bf-modes-osd": {
   "point": "Читатель умеет разложить режимы по тумблерам и собрать OSD, который предупреждает заранее, а не сообщает о случившемся.",
-  "idea": "Пульт и FPV-очки лежат рядом: режимы живут на тумблерах пульта, OSD виден в очках. Два предмета точно повторяют название урока.",
-  "subject": "Two objects side by side. A radio control transmitter seen from the front with two gimbal sticks, four toggle switches along its top edge and a folding antenna. A pair of box-shaped FPV goggles with a wide head strap, a foam face pad and two short antennas on the front.",
-  "must_show": "radio transmitter and FPV goggles side by side"
+  "idea": "Пульт с тумблерами и FPV-очки лежат рядом: режимы живут на тумблерах пульта, OSD пилот видит в очках.",
+  "subject": "Two objects side by side. An RC transmitter with two control sticks and four toggle switches standing up along its top edge. FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide elastic head strap, a foam face pad and two stub antennas on its front.",
+  "must_show": "RC transmitter with switches and box FPV goggles"
  },
  "bf-motor-balance": {
   "point": "Читатель умеет по разнице средних выходов моторов в логе найти механическую причину — смещённый центр тяжести, слабый мотор или повреждённый пропеллер — до настройки PID.",
@@ -139,9 +139,9 @@
  },
  "diag-logs": {
   "point": "Читатель разбирает лог после инцидента в одном порядке для четырёх прошивок: цел ли лог, кто остановил моторы, что изменилось перед этим, и только потом вибрации и навигация.",
-  "idea": "Разбитый квадрокоптер со сломанным лучом и рядом карта памяти: авария уже случилась, ответ лежит в логе.",
-  "subject": "A crashed quadcopter lying tilted: one of its four carbon arms is snapped and bent away with the motor hanging on its wires, two propellers have broken blades, the other two are intact. In front of it lies a single microSD memory card.",
-  "must_show": "crashed quadcopter with snapped arm, microSD card"
+  "idea": "Разбитый квадрокоптер лежит перед ноутбуком, на экране одна кривая идёт ровно и резко обрывается вниз: момент инцидента, который ищут в логе.",
+  "subject": "A crashed quadcopter lying tilted: one of its four arms is snapped and bent away, two propellers have broken blades. Behind it stands an open laptop whose screen shows one glowing curve that runs level from the left and then drops steeply straight down near the right side, without any text.",
+  "must_show": "crashed quadcopter, laptop curve dropping steeply"
  },
  "diag-troubleshooting": {
   "point": "Читатель ищет неисправность по дереву, подтверждая каждый шаг фактом — показанием мультиметра, сообщением прошивки или строкой лога, — а не перебором догадок.",
@@ -157,21 +157,21 @@
  },
  "el-power-design": {
   "point": "Читатель умеет посчитать токи по веткам, выбрать BEC и сечение проводов и понимает, почему конденсатор с низким ESR на силовой шине обязателен.",
-  "idea": "Силовой разъём XT60 с толстыми проводами и припаянный поперёк них большой электролитический конденсатор: деталь, без которой шина питания не считается законченной.",
-  "subject": "A yellow XT60 battery connector with two thick silicone wires, one red and one black, running to two large solder pads. A large cylindrical electrolytic capacitor with a striped sleeve and two legs is soldered across the same two pads, standing next to the wires.",
-  "must_show": "XT60 connector, thick wires, large electrolytic capacitor"
+  "idea": "FPV-квадрокоптер сзади: толстый силовой провод с жёлтым разъёмом и рядом с ним большой цилиндрический конденсатор на раме. Вся силовая цепь борта начинается здесь.",
+  "subject": "A five-inch FPV racing quadcopter seen close from behind: an X-shaped carbon frame, four motors with propellers, a battery strapped on top. From the rear of the frame comes a short thick red and black battery lead ending in a yellow two-pin connector, and next to it a large cylindrical capacitor sticks out sideways.",
+  "must_show": "FPV quadcopter rear, battery lead and large capacitor"
  },
  "emb-protocols": {
   "point": "Читатель понимает, как выглядят биты UART, I2C, SPI и CAN на проводе, и может написать драйвер датчика с обработкой ошибок.",
-  "idea": "Осциллограф с одной линией прямоугольных импульсов на экране и щупом: биты на проводе видны глазами только так.",
-  "subject": "A bench oscilloscope seen from the front: a rectangular screen on the left showing one single bright trace of square rectangular pulses of unequal width, a column of round knobs and buttons on the right, and one oscilloscope probe with a hook tip and a small crocodile ground clip lying in front.",
-  "must_show": "oscilloscope screen with square pulse trace, probe"
+  "idea": "Щуп осциллографа касается квадрокоптера, на экране светится линия прямоугольных импульсов: так выглядят биты протокола на проводе.",
+  "subject": "A bench oscilloscope whose rectangular screen shows one glowing trace of square pulses of unequal width, without any text. A hand holds its single probe on one thin cable, the probe tip touching the body of a small quadcopter with four arms and no propellers standing in front of the oscilloscope.",
+  "must_show": "oscilloscope square pulse trace, probe touching quadcopter"
  },
  "est-attitude": {
   "point": "Читатель понимает, почему углы Эйлера ломаются и прошивки считают в кватернионах, и как комплементарный фильтр объединяет гироскоп и акселерометр.",
-  "idea": "Механический гироскоп в трёх вложенных кольцах карданова подвеса: и датчик ориентации, и место, где возникает складывание рамок.",
-  "subject": "A mechanical gyroscope in a gimbal mount: a heavy solid metal rotor disc on a thin axle in the centre, held inside three nested metal rings, each ring pivoted on the next at right angles, the outer ring fixed on a small round stand.",
-  "must_show": "gyroscope rotor inside three nested gimbal rings"
+  "idea": "Рука держит маленький квадрокоптер наклонённым сразу по крену и тангажу, рядом стоит гироскоп в кольцах подвеса: ориентация аппарата и прибор, который её измеряет.",
+  "subject": "A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings.",
+  "must_show": "hand-tilted quadcopter beside gyroscope in gimbal rings"
  },
  "f-remote-id-security": {
   "point": "Читатель знает, что и как передаёт Remote ID, как работает подпись MAVLink 2 и где аппарат уязвим для постороннего управления.",

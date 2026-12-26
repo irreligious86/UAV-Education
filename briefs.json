@@ -35,6 +35,12 @@
    "idea": "Микро-SD-карта — физический носитель DataFlash-лога, «чёрного ящика» полёта; её изображение сразу говорит пилоту, что речь о данных, записанных на борту.",
    "subject": "A micro SD card, rectangular shape with one corner cut at 45 degrees, gold contact pads on one long edge, small integrated circuit chip on the top surface, dark matte plastic body, shown upright",
    "by": "Qwen3.8 27B"
+  },
+  {
+   "point": "Читатель умеет достать лог DataFlash с карты и разобрать полёт по порядку: от вибраций до ошибок.",
+   "idea": "Квадрокоптер после полёта стоит рядом с раскрытым ноутбуком, на экране светятся кривые полёта, из ноутбука торчит карта памяти: лог достали и разбирают.",
+   "subject": "A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop.",
+   "by": "Fable 5.2"
   }
  ],
  "ap-osd-video": [
@@ -101,6 +107,46 @@
    "idea": "На столе лежат трубка Пито и LiPo-батарея — два из трёх датчиков, которые настраиваются на земле перед первым полётом, и оба сразу узнаваемы для пилота.",
    "subject": "A pitot tube and a LiPo battery pack side by side. The pitot tube is a small metal cylinder with a rounded tip containing a single small hole and a tiny perpendicular side port near the tip. The LiPo battery pack is a flat rectangular pack with a two-pin connector on one end and a thin multi-pin balance lead.",
    "by": "Qwen3.8 27B"
+  }
+ ],
+ "px4-safety-return": [
+  {
+   "point": "Читатель по списку параметров и хронологии событий может сказать, что сделает аппарат PX4 в каждую секунду: арм, failsafe, Return, геозона.",
+   "idea": "Квадрокоптер снижается над круглой посадочной площадкой в нескольких сантиметрах от касания: конец режима Return, возвращение домой.",
+   "subject": "A quadcopter with four arms, four propellers and two landing skids descending vertically, its skids a few centimetres above a round flat folding landing pad. The pad is a plain disc with one concentric ring and no letters.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "diag-logs": [
+  {
+   "point": "Читатель разбирает лог после инцидента в одном порядке для четырёх прошивок: цел ли лог, кто остановил моторы, что изменилось перед этим, и только потом вибрации и навигация.",
+   "idea": "Разбитый квадрокоптер лежит перед ноутбуком, на экране одна кривая идёт ровно и резко обрывается вниз: момент инцидента, который ищут в логе.",
+   "subject": "A crashed quadcopter lying tilted: one of its four arms is snapped and bent away, two propellers have broken blades. Behind it stands an open laptop whose screen shows one glowing curve that runs level from the left and then drops steeply straight down near the right side, without any text.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-features-tour": [
+  {
+   "point": "Читатель знает, что делают остальные режимы Betaflight — turtle, launch control, 3D, acro trainer, dynamic idle — и когда их включать.",
+   "idea": "FPV-квадрокоптер лежит вверх дном на пропеллерах: исходное положение для turtle mode, самой наглядной функции из обзора.",
+   "subject": "A five-inch FPV racing quadcopter lying upside down: it rests on its four three-blade propellers and its top plate, the flat underside of the X-shaped carbon frame and the bottoms of four motors face upward, a battery strap hangs loose.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "mav-multi-vehicle": [
+  {
+   "point": "Читатель понимает, как адресовать команды нескольким аппаратам, развести их по высоте, сектору и времени и поставить над ними супервизор.",
+   "idea": "Три одинаковых квадрокоптера висят ступеньками на разной высоте: разнесение по эшелонам, самый простой способ не столкнуться.",
+   "subject": "Three identical quadcopters hovering in the air, arranged like steps of a staircase: the left one lowest, the middle one higher, the right one highest, with wide gaps between them. Each has four arms, four spinning propellers and two landing skids.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-companion": [
+  {
+   "point": "Читатель умеет подключить бортовой компьютер к полётному контроллеру и управлять аппаратом из кода в режиме GUIDED с защитой от замолчавшего компаньона.",
+   "idea": "Квадрокоптер и раскрытый ноутбук соединены одним кабелем USB: по проводу код командует автопилотом.",
+   "subject": "A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter.",
+   "by": "Fable 5.2"
   }
  ]
 }
