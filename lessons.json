@@ -1,0 +1,742 @@
+{
+"ap-ahrs-choice": {
+"en": "EKF3, EKF2 or DCM: how ArduPilot estimates attitude and position, and what to choose",
+"ru": "EKF3, EKF2 или DCM: как ArduPilot оценивает положение и что выбрать",
+"uk": "EKF3, EKF2 чи DCM: як ArduPilot оцінює положення і що вибрати"
+},
+"ap-aux-tune": {
+"en": "Switches and knobs: RCx_OPTION, TUNE, and in-flight tuning",
+"ru": "Тумблеры и крутилки: RCx_OPTION, TUNE и подстройка в полёте",
+"uk": "Тумблери й крутилки: RCx_OPTION, TUNE і підлаштування в польоті"
+},
+"ap-companion": {
+"en": "Companion + ArduPilot: control from code",
+"ru": "Companion + ArduPilot: управление из кода",
+"uk": "Companion + ArduPilot: керування з коду"
+},
+"ap-ekf": {
+"en": "EKF and navigation",
+"ru": "EKF и навигация",
+"uk": "EKF і навігація"
+},
+"ap-heavy": {
+"en": "Heavy platforms: X8 and octo",
+"ru": "Тяжёлые платформы: X8 и окто",
+"uk": "Важкі платформи: X8 і окто"
+},
+"ap-intro": {
+"en": "Introduction to ArduPilot",
+"ru": "Введение в ArduPilot",
+"uk": "Вступ до ArduPilot"
+},
+"ap-logs": {
+"en": "ArduPilot logs: analyzing a flight",
+"ru": "Логи ArduPilot: разбор полёта",
+"uk": "Логи ArduPilot: розбір польоту"
+},
+"ap-lua": {
+"en": "Lua: scenarios and fault injection",
+"ru": "Lua: сценарии и fault injection",
+"uk": "Lua: сценарії та fault injection"
+},
+"ap-missions": {
+"en": "Missions and planning",
+"ru": "Миссии и планирование",
+"uk": "Місії та планування"
+},
+"ap-notify": {
+"en": "LEDs and buzzer in ArduPilot: NTF_*, NeoPixel/ProfiLED, buzzer, DShot beacon",
+"ru": "Светодиоды и пищалка в ArduPilot: NTF_*, NeoPixel/ProfiLED, buzzer, DShot-маяк",
+"uk": "Світлодіоди та пищалка в ArduPilot: NTF_*, NeoPixel/ProfiLED, buzzer, DShot-маяк"
+},
+"ap-osd-video": {
+"en": "OSD and video in ArduPilot: MAX7456, MSP DisplayPort (DJI, Walksnail, HDZero), OSDn screens, VTX",
+"ru": "OSD и видео в ArduPilot: MAX7456, MSP DisplayPort (DJI, Walksnail, HDZero), экраны OSDn, VTX",
+"uk": "OSD і відео в ArduPilot: MAX7456, MSP DisplayPort (DJI, Walksnail, HDZero), екрани OSDn, VTX"
+},
+"ap-outputs": {
+"en": "ArduPilot outputs: SERVOn_FUNCTION, timer groups, DShot/BDShot, BLHeli, servos, GPIO, and relays",
+"ru": "Выходы ArduPilot: SERVOn_FUNCTION, таймерные группы, DShot/BDShot, BLHeli, сервы, GPIO и реле",
+"uk": "Виходи ArduPilot: SERVOn_FUNCTION, таймерні групи, DShot/BDShot, BLHeli, серви, GPIO і реле"
+},
+"ap-plane-tuning": {
+"en": "Tuning ArduPlane: fixed-wing AUTOTUNE, TECS, L1 navigation, landing",
+"ru": "Тюнинг ArduPlane: AUTOTUNE крыла, TECS, навигация L1, посадка",
+"uk": "Тюнінг ArduPlane: AUTOTUNE крила, TECS, навігація L1, посадка"
+},
+"ap-quick-calib": {
+"en": "ArduPilot in brief: accelerometer, compass and radio calibration",
+"ru": "ArduPilot коротко: калибровки акселерометра, компаса и радио",
+"uk": "ArduPilot коротко: калібрування акселерометра, компаса і радіо"
+},
+"ap-quick-firmware": {
+"en": "ArduPilot in brief: flashing and first connection to Mission Planner",
+"ru": "ArduPilot коротко: прошивка и первое подключение к Mission Planner",
+"uk": "ArduPilot коротко: прошивка і перше підключення до Mission Planner"
+},
+"ap-quick-prearm": {
+"en": "ArduPilot in brief: why the copter will not arm",
+"ru": "ArduPilot коротко: почему коптер не армится",
+"uk": "ArduPilot коротко: чому коптер не армиться"
+},
+"ap-safety-fs": {
+"en": "Fault tolerance: failsafes, geofence, flight FMEA",
+"ru": "Отказоустойчивость: failsafe, геозона, FMEA полёта",
+"uk": "Відмовостійкість: failsafe, геозона, FMEA польоту"
+},
+"ap-sensors": {
+"en": "ArduPilot sensors on the bench: compass (MagFit, Large Vehicle), airspeed, multiple batteries",
+"ru": "Датчики ArduPilot на столе: компас (MagFit, Large Vehicle), airspeed, несколько АКБ",
+"uk": "Датчики ArduPilot на столі: компас (MagFit, Large Vehicle), airspeed, кілька АКБ"
+},
+"ap-setup-plane": {
+"en": "ArduPlane from scratch: servos, control surfaces, airspeed, fixed-wing failsafe",
+"ru": "ArduPlane с нуля: сервы, рули, airspeed, failsafe крыла",
+"uk": "ArduPlane з нуля: серви, керма, airspeed, failsafe крила"
+},
+"ap-setup-scratch": {
+"en": "ArduPilot from scratch: Copter with Mission Planner / QGC",
+"ru": "ArduPilot с нуля: Copter через Mission Planner / QGC",
+"uk": "ArduPilot з нуля: Copter через Mission Planner / QGC"
+},
+"ap-sitl": {
+"en": "SITL: a drone without a drone",
+"ru": "SITL: дрон без дрона",
+"uk": "SITL: дрон без дрона"
+},
+"ap-tuning": {
+"en": "Tuning ArduPilot: AutoTune, filters, ESC-driven notch",
+"ru": "Тюнинг ArduPilot: AUTOTUNE, фильтры, notch по ESC",
+"uk": "Тюнінг ArduPilot: AUTOTUNE, фільтри, notch за ESC"
+},
+"ap-vtol-anatomy": {
+"en": "Inside a QuadPlane: where the plane is and where the copter is",
+"ru": "QuadPlane изнутри: где самолёт, а где коптер",
+"uk": "QuadPlane зсередини: де літак, а де коптер"
+},
+"ap-vtol-modes": {
+"en": "VTOL modes and transitions in ArduPilot",
+"ru": "Режимы и переходы VTOL в ArduPilot",
+"uk": "Режими та переходи VTOL в ArduPilot"
+},
+"bf-adjustments": {
+"en": "In-flight adjustments: the Adjustments tab, `adjrange` and the VTX on a switch",
+"ru": "Подстройки в полёте: вкладка Adjustments, `adjrange` и VTX на тумблере",
+"uk": "Підлаштування в польоті: вкладка Adjustments, `adjrange` і VTX на тумблері"
+},
+"bf-arming-safety": {
+"en": "Why it won't arm and how not to fly away: arming flags, runaway takeoff, yaw spin recovery",
+"ru": "Почему не армится и как не улететь: флаги арма, runaway takeoff, yaw spin recovery",
+"uk": "Чому не армиться і як не полетіти геть: прапорці арму, runaway takeoff, yaw spin recovery"
+},
+"bf-blackbox": {
+"en": "Blackbox: diagnostics and tuning from flight data",
+"ru": "Blackbox: диагностика и настройка по полётным данным",
+"uk": "Blackbox: діагностика й налаштування за польотними даними"
+},
+"bf-cli-automation": {
+"en": "Automating the CLI over serial: the pitfalls",
+"ru": "Автоматизация CLI по serial: грабли",
+"uk": "Автоматизація CLI через serial: граблі"
+},
+"bf-custom": {
+"en": "Custom firmware builds",
+"ru": "Свои сборки прошивок",
+"uk": "Власні збірки прошивок"
+},
+"bf-failsafe": {
+"en": "Failsafe: stages, procedures and the switch test",
+"ru": "Failsafe: стадии, процедуры и тест по свитчу",
+"uk": "Failsafe: стадії, процедури й тест тумблером"
+},
+"bf-features-tour": {
+"en": "The other Betaflight modes and features: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control",
+"ru": "Остальные режимы и функции Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control",
+"uk": "Решта режимів і функцій Betaflight: turtle, launch control, 3D, acro trainer, Angle/Horizon, dynamic idle, camera control"
+},
+"bf-filters": {
+"en": "Filters",
+"ru": "Фильтры",
+"uk": "Фільтри"
+},
+"bf-gps-setup": {
+"en": "GPS in Betaflight: M8/M10 modules, configuration, accuracy and the home point",
+"ru": "GPS в Betaflight: модули M8/M10, конфигурация, точность и домашняя точка",
+"uk": "GPS у Betaflight: модулі M8/M10, конфігурація, точність і домашня точка"
+},
+"bf-hd-osd-video": {
+"en": "Digital video on Betaflight: DJI, Walksnail, HDZero — wiring, OSD and setup",
+"ru": "Цифровое видео на Betaflight: DJI, Walksnail, HDZero — подключение, OSD и настройка",
+"uk": "Цифрове відео на Betaflight: DJI, Walksnail, HDZero — підключення, OSD і налаштування"
+},
+"bf-led-buzzer": {
+"en": "LEDs, the beeper and beacons: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon",
+"ru": "Светодиоды, пищалка и маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon",
+"uk": "Світлодіоди, пищалка і маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon"
+},
+"bf-modes-osd": {
+"en": "Modes and OSD",
+"ru": "Режимы и OSD",
+"uk": "Режими та OSD"
+},
+"bf-motor-balance": {
+"en": "Mechanics before PID: motor balance from the log",
+"ru": "Механика до PID: баланс моторов по логу",
+"uk": "Механіка до PID: баланс моторів за логом"
+},
+"bf-pid-reg-in-bf": {
+"en": "PID tuning in Betaflight",
+"ru": "PID-тюнинг в Betaflight",
+"uk": "PID-тюнінг у Betaflight"
+},
+"bf-pid": {
+"en": "Tuning PID from data",
+"ru": "Настройка PID по данным",
+"uk": "Налаштування PID за даними"
+},
+"bf-rates-rc": {
+"en": "Rates, RC smoothing and feedforward: from the stick to the setpoint",
+"ru": "Рейты, RC smoothing и feedforward: от стика до setpoint",
+"uk": "Рейти, RC smoothing і feedforward: від стіка до setpoint"
+},
+"bf-rpm-filter": {
+"en": "The RPM filter: the case of a “whistling” 10-inch",
+"ru": "RPM-фильтр: кейс «свистящего» 10-дюймовика",
+"uk": "RPM-фільтр: кейс 10-дюймовика, що «свистить»"
+},
+"bf-servos-pwm": {
+"en": "Servos, PWM and timers: `resource SERVO`, `servo`, `smix`, SERVO_TILT and channel forwarding",
+"ru": "Сервы, PWM и таймеры: `resource SERVO`, `servo`, `smix`, SERVO_TILT и channel forwarding",
+"uk": "Серви, PWM і таймери: `resource SERVO`, `servo`, `smix`, SERVO_TILT і channel forwarding"
+},
+"bf-tuning-method": {
+"en": "The A/B method: tuning as an experiment",
+"ru": "Метод A/B: тюнинг как эксперимент",
+"uk": "Метод A/B: тюнінг як експеримент"
+},
+"comp-esp32": {
+"en": "ESP32 and peripherals",
+"ru": "ESP32 и периферия",
+"uk": "ESP32 і периферія"
+},
+"comp-field-updates": {
+"en": "Updates in the field: A/B slots, trial boot and rollback without bricking the drone",
+"ru": "Обновления в поле: A/B-слоты, пробная загрузка и откат без кирпича",
+"uk": "Оновлення в полі: A/B-слоти, пробне завантаження і відкат без цеглини"
+},
+"comp-intro": {
+"en": "Companion computers: why, and where the boundary is",
+"ru": "Companion: зачем и где граница",
+"uk": "Companion: навіщо і де межа"
+},
+"comp-jetson-nano": {
+"en": "Jetson Nano as a companion: what it can do, what it lacks, and how to get the most out of it",
+"ru": "Jetson Nano как компаньон: что он может, чего нет и как выжать максимум",
+"uk": "Jetson Nano як компаньйон: що він може, чого немає і як вичавити максимум"
+},
+"comp-mavlink": {
+"en": "MAVLink and MAVSDK",
+"ru": "MAVLink и MAVSDK",
+"uk": "MAVLink і MAVSDK"
+},
+"comp-own-distro": {
+"en": "Your own onboard distribution: Buildroot, Yocto or a customised Raspberry Pi OS",
+"ru": "Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS",
+"uk": "Власний бортовий дистрибутив: Buildroot, Yocto або зібрана Raspberry Pi OS"
+},
+"comp-resilient-linux": {
+"en": "Resilient onboard Linux: degradation, store-and-forward, read-only root, watchdogs",
+"ru": "Живучий бортовой Linux: деградация, store-and-forward, read-only root, watchdog",
+"uk": "Живучий бортовий Linux: деградація, store-and-forward, read-only root, watchdog"
+},
+"emb-basics": {
+"en": "Embedded: interrupts, timers, DMA, RTOS",
+"ru": "Embedded: прерывания, таймеры, DMA, RTOS",
+"uk": "Embedded: переривання, таймери, DMA, RTOS"
+},
+"emb-protocols": {
+"en": "UART, I2C, SPI, CAN at the signal and driver level",
+"ru": "UART, I2C, SPI, CAN на уровне сигналов и драйверов",
+"uk": "UART, I2C, SPI, CAN на рівні сигналів і драйверів"
+},
+"eng-career": {
+"en": "A career in drones: roles, skills, certificates, portfolio",
+"ru": "Профессия в беспилотниках: роли, навыки, сертификаты, портфолио",
+"uk": "Професія в безпілотниках: ролі, навички, сертифікати, портфоліо"
+},
+"eng-ci-configs": {
+"en": "CI and versioning for configs and code",
+"ru": "CI и версионирование конфигов и кода",
+"uk": "CI і версіонування конфігів та коду"
+},
+"eng-docs": {
+"en": "Engineering documentation: schematics, tables, records, reports",
+"ru": "Инженерная документация: схемы, таблицы, записи, отчёты",
+"uk": "Інженерна документація: схеми, таблиці, записи, звіти"
+},
+"eng-systems": {
+"en": "Systems engineering: requirements, FMEA, documentation, tests",
+"ru": "Системная инженерия: требования, FMEA, документация, тесты",
+"uk": "Системна інженерія: вимоги, FMEA, документація, тести"
+},
+"fw-reading": {
+"en": "How to read firmware source code: Betaflight and ArduPilot",
+"ru": "Как читать исходники прошивки: Betaflight и ArduPilot",
+"uk": "Як читати вихідний код прошивки: Betaflight і ArduPilot"
+},
+"mav-component": {
+"en": "Your own MAVLink component: sensor, parameters, messages",
+"ru": "Свой компонент MAVLink: датчик, параметры, сообщения",
+"uk": "Власний компонент MAVLink: датчик, параметри, повідомлення"
+},
+"mav-multi-vehicle": {
+"en": "Multiple vehicles: addressing, separation, formation, and a supervisor",
+"ru": "Несколько аппаратов: адресация, разнесение, строй и супервизор",
+"uk": "Кілька апаратів: адресація, рознесення, стрій і супервізор"
+},
+"mav-protocol": {
+"en": "MAVLink inside out: frame, CRC, dialects, signing",
+"ru": "MAVLink изнутри: кадр, CRC, диалекты, подпись",
+"uk": "MAVLink зсередини: кадр, CRC, діалекти, підпис"
+},
+"mav-routing": {
+"en": "MAVLink routing and transport: radio, 4G, multiple GCSs",
+"ru": "Маршрутизация и транспорт MAVLink: радио, 4G, несколько GCS",
+"uk": "Маршрутизація і транспорт MAVLink: радіо, 4G, кілька GCS"
+},
+"mav-sdk": {
+"en": "Libraries on top of MAVLink: pymavlink, MAVSDK, MAVROS — what to use when",
+"ru": "Библиотеки над MAVLink: pymavlink, MAVSDK, MAVROS — что и когда",
+"uk": "Бібліотеки над MAVLink: pymavlink, MAVSDK, MAVROS — що і коли"
+},
+"mav-services": {
+"en": "MAVLink microservices: commands, parameters, missions, streams",
+"ru": "Микросервисы MAVLink: команды, параметры, миссии, потоки",
+"uk": "Мікросервіси MAVLink: команди, параметри, місії, потоки"
+},
+"nav-vtrn": {
+"en": "Visual terrain navigation: frame against map, visual odometry and a return without GNSS",
+"ru": "Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS",
+"uk": "Орієнтування за місцевістю камерою: кадр проти карти, візуальна одометрія і повернення без GNSS"
+},
+"payload-gimbal": {
+"en": "Gimbals and payloads: MAVLink Gimbal v2, camera, payload drop",
+"ru": "Подвесы и полезная нагрузка: MAVLink Gimbal v2, камера, сброс",
+"uk": "Підвіси й корисне навантаження: MAVLink Gimbal v2, камера, скидання"
+},
+"per-camera": {
+"en": "Cameras and video streams on a companion computer",
+"ru": "Камеры и видеопоток на companion",
+"uk": "Камери й відеопотік на companion"
+},
+"per-cv": {
+"en": "Computer vision: from OpenCV to neural networks",
+"ru": "Компьютерное зрение: от OpenCV до нейросетей",
+"uk": "Комп'ютерний зір: від OpenCV до нейромереж"
+},
+"per-edge-ml": {
+"en": "ML on board: budget, quantization, evaluation, maintenance",
+"ru": "ML на борту: бюджет, квантование, оценка, сопровождение",
+"uk": "ML на борту: бюджет, квантування, оцінювання, супровід"
+},
+"per-geometry": {
+"en": "Camera geometry: from a pixel to a point on the ground",
+"ru": "Геометрия камеры: от пикселя до точки на земле",
+"uk": "Геометрія камери: від пікселя до точки на землі"
+},
+"per-tracking": {
+"en": "Target tracking and control",
+"ru": "Слежение и управление по цели",
+"uk": "Стеження й керування за ціллю"
+},
+"per-vision-pipeline": {
+"en": "Onboard machine vision end to end: calibration → detection → tracking → georeferencing → command",
+"ru": "Машинное зрение на борту от и до: калибровка → детекция → трекинг → геопривязка → команда",
+"uk": "Машинний зір на борту від і до: калібрування → детекція → трекінг → геоприв'язка → команда"
+},
+"per-visual-nav": {
+"en": "Visual navigation: optical flow, VIO, an overview of SLAM",
+"ru": "Визуальная навигация: оптический поток, VIO, SLAM обзорно",
+"uk": "Візуальна навігація: оптичний потік, VIO, SLAM оглядово"
+},
+"per-yolo": {
+"en": "YOLO for drones: from labeled frames to an onboard detector",
+"ru": "YOLO для дронов: от размеченных кадров до детектора на борту",
+"uk": "YOLO для дронів: від розмічених кадрів до детектора на борту"
+},
+"aero-stability": {
+"en": "Airplane: stability, CG, static margin, drag polar",
+"ru": "Самолёт: устойчивость, центровка, статический запас, поляра",
+"uk": "Літак: стійкість, центрування, статичний запас, поляра"
+},
+"ctl-allocation": {
+"en": "Mixer and control allocation: the matrix, saturation, PX4 Control Allocation, tilted motors",
+"ru": "Миксер и распределение управления: матрица, насыщение, PX4 Control Allocation, наклонные моторы",
+"uk": "Мікшер і розподіл керування: матриця, насичення, PX4 Control Allocation, нахилені мотори"
+},
+"des-sizing": {
+"en": "Designing for the mission: requirements → mass, energy, thrust, configuration",
+"ru": "Проектирование под задачу: ТЗ → масса, энергия, тяга, конфигурация",
+"uk": "Проєктування під задачу: ТЗ → маса, енергія, тяга, конфігурація"
+},
+"el-bench-power": {
+"en": "Power on the bench: lab supply, electronic load and temperature",
+"ru": "Питание на стенде: лабораторный блок питания, электронная нагрузка и температура",
+"uk": "Живлення на столі: лабораторний блок живлення, електронне навантаження й температура"
+},
+"el-dronecan": {
+"en": "DroneCAN: the onboard CAN bus, nodes, ESCs and peripheral firmware",
+"ru": "DroneCAN: шина CAN на борту, узлы, ESC и прошивка периферии",
+"uk": "DroneCAN: шина CAN на борту, вузли, ESC і прошивка периферії"
+},
+"el-emi": {
+"en": "Interference and electromagnetic compatibility",
+"ru": "Помехи и электромагнитная совместимость",
+"uk": "Завади й електромагнітна сумісність"
+},
+"el-kicad": {
+"en": "Board design in KiCad: from schematic to order, layout for EMC",
+"ru": "Проектирование платы в KiCad: от схемы до заказа, разводка для ЭМС",
+"uk": "Проєктування плати в KiCad: від схеми до замовлення, розведення для ЕМС"
+},
+"el-peripherals": {
+"en": "Connecting peripherals: UART, I2C, CAN in practice",
+"ru": "Подключение периферии: UART, I2C, CAN на практике",
+"uk": "Підключення периферії: UART, I2C, CAN на практиці"
+},
+"el-power-design": {
+"en": "Onboard power circuit design",
+"ru": "Схемотехника питания борта",
+"uk": "Схемотехніка живлення борту"
+},
+"el-redundancy": {
+"en": "Onboard redundancy: X8, hexa, power and signals",
+"ru": "Резервирование на борту: X8, гекса, питание и сигналы",
+"uk": "Резервування на борту: X8, гекса, живлення й сигнали"
+},
+"rf-link-quality": {
+"en": "Radio link quality: interference, harmonics, SWR and the settings that matter",
+"ru": "Качество радиолинка: помехи, гармоники, КСВ и настройки, которые решают",
+"uk": "Якість радіолінка: завади, гармоніки, КСХ і налаштування, що мають значення"
+},
+"est-alt-sources": {
+"en": "Altitude and position without GPS: baro, rangefinder, optical flow",
+"ru": "Высота и позиция без GPS: баро, дальномер, оптический поток",
+"uk": "Висота й позиція без GPS: баро, далекомір, оптичний потік"
+},
+"est-attitude": {
+"en": "Attitude: Euler angles, quaternions, complementary filter",
+"ru": "Ориентация: углы Эйлера, кватернионы, комплементарный фильтр",
+"uk": "Орієнтація: кути Ейлера, кватерніони, комплементарний фільтр"
+},
+"est-kalman": {
+"en": "The Kalman filter made simple, and the EKF",
+"ru": "Фильтр Калмана на пальцах и EKF",
+"uk": "Фільтр Калмана на пальцях і EKF"
+},
+"est-sensors": {
+"en": "IMU sensors: physics, errors, calibration",
+"ru": "Датчики IMU: физика, ошибки, калибровка",
+"uk": "Датчики IMU: фізика, похибки, калібрування"
+},
+"nav-indoor": {
+"en": "Without GNSS: optical flow, UWB, motion capture and external navigation in the EKF",
+"ru": "Без GNSS: оптический поток, UWB, motion capture и внешняя навигация в EKF",
+"uk": "Без GNSS: оптичний потік, UWB, motion capture і зовнішня навігація в EKF"
+},
+"nav-resilience": {
+"en": "Navigation and link resilience to interference",
+"ru": "Устойчивость навигации и связи к помехам",
+"uk": "Стійкість навігації та зв'язку до завад"
+},
+"nav-terrain": {
+"en": "Terrain following: terrain data, rangefinder, TERRAIN_*, safety",
+"ru": "Следование рельефу: terrain data, дальномер, TERRAIN_*, безопасность",
+"uk": "Огинання рельєфу: terrain data, далекомір, TERRAIN_*, безпека"
+},
+"diag-logs": {
+"en": "Reading a log after an incident: one order for Betaflight, INAV, ArduPilot and PX4",
+"ru": "Разбор лога после инцидента: один порядок для Betaflight, INAV, ArduPilot и PX4",
+"uk": "Розбір логу після інциденту: один порядок для Betaflight, INAV, ArduPilot і PX4"
+},
+"diag-troubleshooting": {
+"en": "Troubleshooting Tree: The Drone Won't Fly",
+"ru": "Дерево диагностики: дрон не взлетает",
+"uk": "Дерево діагностики: дрон не злітає"
+},
+"eng-method-101": {
+"en": "Engineering Method 101: Requirements, Architecture, Tests, Documentation",
+"ru": "Инженерный метод 101: требования, архитектура, тесты, документация",
+"uk": "Інженерний метод 101: вимоги, архітектура, тести, документація"
+},
+"f-esc-firmware": {
+"en": "ESC Firmware: Bluejay, AM32, BLHeli_32 and ESC Setup",
+"ru": "Прошивка ESC: Bluejay, AM32, BLHeli_32 и настройка регулятора",
+"uk": "Прошивка ESC: Bluejay, AM32, BLHeli_32 і налаштування регулятора"
+},
+"f-regulations": {
+"en": "Regulations, Zones and Operator Responsibility",
+"ru": "Правила, зоны и ответственность оператора",
+"uk": "Правила, зони та відповідальність оператора"
+},
+"f-remote-id-security": {
+"en": "Remote ID and Aircraft Security: Broadcast, MAVLink Signing, Firmware Protection",
+"ru": "Remote ID и безопасность аппарата: трансляция, подпись MAVLink, защита прошивки",
+"uk": "Remote ID і безпека апарата: трансляція, підпис MAVLink, захист прошивки"
+},
+"inav-adjustments": {
+"en": "INAV in-flight adjustments: adjrange, stick commands, profiles, the OSD menu",
+"ru": "Подстройки в полёте INAV: adjrange, стик-команды, профили, OSD-меню",
+"uk": "Підлаштування в польоті INAV: adjrange, стік-команди, профілі, OSD-меню"
+},
+"inav-blackbox": {
+"en": "INAV logs: Blackbox, navigation and failsafe analysis, your own CSV script",
+"ru": "Логи INAV: Blackbox, разбор навигации и failsafe, свой скрипт на CSV",
+"uk": "Логи INAV: Blackbox, розбір навігації та failsafe, власний скрипт на CSV"
+},
+"inav-cli-backup": {
+"en": "INAV CLI: all commands, diff/dump and profiles, backup, restore and migration 7 → 8 → 9",
+"ru": "CLI INAV: все команды, diff/dump и профили, бэкап, восстановление и переезд 7 → 8 → 9",
+"uk": "CLI INAV: усі команди, diff/dump і профілі, бекап, відновлення і переїзд 7 → 8 → 9"
+},
+"inav-geozones-landing": {
+"en": "Geozones, safehome, trackback and fixed-wing autoland in INAV",
+"ru": "Геозоны, safehome, trackback и автопосадка крыла в INAV",
+"uk": "Геозони, safehome, trackback і автопосадка крила в INAV"
+},
+"inav-gps": {
+"en": "GPS, compass and RTH in INAV",
+"ru": "GPS, компас и RTH в INAV",
+"uk": "GPS, компас і RTH в INAV"
+},
+"inav-intro": {
+"en": "Introduction to INAV",
+"ru": "Введение в INAV",
+"uk": "Вступ до INAV"
+},
+"inav-ipf": {
+"en": "INAV Programming Framework",
+"ru": "INAV Programming Framework",
+"uk": "INAV Programming Framework"
+},
+"inav-led-pinio-beeper": {
+"en": "Lights, PINIO, the beeper and a camera trigger in INAV",
+"ru": "Свет, PINIO, пищалка и триггер камеры в INAV",
+"uk": "Світло, PINIO, пищалка і тригер камери в INAV"
+},
+"inav-mc-tuning": {
+"en": "Multirotor tuning in INAV: PIDs, rates, filters, EZ Tune and navigation PIDs",
+"ru": "Настройка мультиротора в INAV: PID, рейты, фильтры, EZ Tune и навигационные PID",
+"uk": "Налаштування мультиротора в INAV: PID, рейти, фільтри, EZ Tune і навігаційні PID"
+},
+"inav-missions": {
+"en": "INAV missions: waypoints and the CLI wp command",
+"ru": "Миссии INAV: waypoints и CLI wp",
+"uk": "Місії INAV: waypoints і CLI wp"
+},
+"inav-mixer-vtol": {
+"en": "The INAV mixer in full: mmix/smix, outputs and timers, flaperons, gimbals, mixer profiles and VTOL",
+"ru": "Миксер INAV целиком: mmix/smix, выходы и таймеры, флапероны, подвесы, mixer profiles и VTOL",
+"uk": "Міксер INAV цілком: mmix/smix, виходи й таймери, флаперони, підвіси, mixer profiles і VTOL"
+},
+"inav-osd-hd": {
+"en": "OSD in INAV: analog and HD (DJI O3/O4, Walksnail, HDZero), layouts, alarms, custom elements",
+"ru": "OSD в INAV: аналог и HD (DJI O3/O4, Walksnail, HDZero), раскладки, тревоги, свои элементы",
+"uk": "OSD в INAV: аналог і HD (DJI O3/O4, Walksnail, HDZero), розкладки, тривоги, власні елементи"
+},
+"inav-sensors-extra": {
+"en": "Additional INAV sensors: rangefinder and SURFACE, optical flow, pitot, temperature",
+"ru": "Дополнительные датчики INAV: дальномер и SURFACE, оптический поток, пито, температура",
+"uk": "Додаткові датчики INAV: далекомір і SURFACE, оптичний потік, піто, температура"
+},
+"inav-setup-scratch": {
+"en": "INAV from scratch: a GPS quadcopter",
+"ru": "INAV с нуля: GPS-квадрокоптер",
+"uk": "INAV з нуля: GPS-квадрокоптер"
+},
+"inav-setup-wing": {
+"en": "INAV from scratch: a flying wing",
+"ru": "INAV с нуля: крыло",
+"uk": "INAV з нуля: крило"
+},
+"inav-telemetry-gcs": {
+"en": "INAV telemetry and links: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth and ground stations",
+"ru": "Телеметрия и связь INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth и наземные станции",
+"uk": "Телеметрія і зв'язок INAV: CRSF/SmartPort/LTM/MAVLink, MSP RC, Bluetooth і наземні станції"
+},
+"inav-wing": {
+"en": "Fixed wing on INAV: mixer, autolaunch, autotune",
+"ru": "Крыло на INAV: миксер, автозапуск, autotune",
+"uk": "Крило на INAV: міксер, автозапуск, autotune"
+},
+"link-elrs-start": {
+"en": "ExpressLRS from zero: hardware, flashing, binding, flight controller",
+"ru": "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер",
+"uk": "ExpressLRS з нуля: залізо, прошивка, бінд, польотний контролер"
+},
+"link-protocols": {
+"en": "SBUS, CRSF and UART inversion",
+"ru": "SBUS, CRSF и инверсия UART",
+"uk": "SBUS, CRSF та інверсія UART"
+},
+"tx-lua-firmware": {
+"en": "Radio scripts for each firmware: Betaflight, INAV, ArduPilot, PX4",
+"ru": "Скрипты пульта для каждой прошивки: Betaflight, INAV, ArduPilot, PX4",
+"uk": "Скрипти пульта для кожної прошивки: Betaflight, INAV, ArduPilot, PX4"
+},
+"tx-lua-widgets": {
+"en": "EdgeTX Lua widgets: your own telemetry screen",
+"ru": "Lua-виджеты EdgeTX: свой экран телеметрии",
+"uk": "Lua-віджети EdgeTX: свій екран телеметрії"
+},
+"math-linalg-rot": {
+"en": "Vectors, matrices and rotations: the language of attitude",
+"ru": "Векторы, матрицы и вращения: язык ориентации",
+"uk": "Вектори, матриці та обертання: мова орієнтації"
+},
+"math-ode-dyn": {
+"en": "Differential equations and dynamics: from the motor to the loop",
+"ru": "Дифференциальные уравнения и динамика: от мотора до контура",
+"uk": "Диференціальні рівняння та динаміка: від мотора до контуру"
+},
+"math-prob-est": {
+"en": "Probability and estimation: noise, Gaussians, fusion",
+"ru": "Вероятность и оценивание: шум, гауссианы, слияние",
+"uk": "Імовірність і оцінювання: шум, гауссіани, злиття"
+},
+"px4-architecture": {
+"en": "PX4 architecture: modules and uORB",
+"ru": "Архитектура PX4: модули и uORB",
+"uk": "Архітектура PX4: модулі та uORB"
+},
+"px4-camera-gimbal": {
+"en": "PX4: gimbal, camera trigger and geotags",
+"ru": "PX4: подвес, триггер камеры и геотеги",
+"uk": "PX4: підвіс, тригер камери і геотеги"
+},
+"px4-companion-jetson": {
+"en": "PX4 + Jetson Orin: a companion over UART, MAVLink and uXRCE-DDS",
+"ru": "PX4 + Jetson Orin: companion по UART, MAVLink и uXRCE-DDS",
+"uk": "PX4 + Jetson Orin: companion через UART, MAVLink і uXRCE-DDS"
+},
+"px4-console-params": {
+"en": "PX4 console and parameters: nsh/pxh, param, listener, status, backups",
+"ru": "Консоль и параметры PX4: nsh/pxh, param, listener, status, бэкап",
+"uk": "Консоль і параметри PX4: nsh/pxh, param, listener, status, бекап"
+},
+"px4-control": {
+"en": "PX4 control loops and tuning",
+"ru": "Контуры управления и тюнинг PX4",
+"uk": "Контури керування й тюнінг PX4"
+},
+"px4-hardware-peripherals": {
+"en": "PX4 peripherals: GPS/compass, rangefinder, airspeed, telemetry, DroneCAN, OSD, LED and buzzer",
+"ru": "Периферия PX4: GPS/компас, дальномер, airspeed, телеметрия, DroneCAN, OSD, LED и пищалка",
+"uk": "Периферія PX4: GPS/компас, далекомір, airspeed, телеметрія, DroneCAN, OSD, LED і пищалка"
+},
+"px4-intro": {
+"en": "Introduction to PX4",
+"ru": "Введение в PX4",
+"uk": "Вступ до PX4"
+},
+"px4-logs": {
+"en": "PX4 logs: ULog, Flight Review and your own analysis with pyulog",
+"ru": "Логи PX4: ULog, Flight Review и свой разбор на pyulog",
+"uk": "Логи PX4: ULog, Flight Review і власний розбір на pyulog"
+},
+"px4-outputs-servos": {
+"en": "PX4 outputs: functions, timers, servos, control surfaces, relays",
+"ru": "Выходы PX4: функции, таймеры, сервы, поверхности, реле",
+"uk": "Виходи PX4: функції, таймери, серви, поверхні, реле"
+},
+"px4-rc-tuning": {
+"en": "PX4: modes on switches, AUX channels and in-flight tuning (RC_MAP_PARAM)",
+"ru": "PX4: режимы на тумблерах, AUX-каналы и подстройка в полёте (RC_MAP_PARAM)",
+"uk": "PX4: режими на тумблерах, AUX-канали і підлаштування в польоті (RC_MAP_PARAM)"
+},
+"px4-ros2": {
+"en": "PX4 and ROS 2: uXRCE-DDS and offboard",
+"ru": "PX4 и ROS 2: uXRCE-DDS и offboard",
+"uk": "PX4 і ROS 2: uXRCE-DDS та offboard"
+},
+"px4-safety-return": {
+"en": "PX4: arming, failsafe, Return and geofence, the full matrix",
+"ru": "PX4: арм, failsafe, Return и геозона — полная матрица",
+"uk": "PX4: арм, failsafe, Return і геозона — повна матриця"
+},
+"px4-setup-scratch": {
+"en": "PX4 from scratch: Vehicle Setup in QGroundControl",
+"ru": "PX4 с нуля: Vehicle Setup в QGroundControl",
+"uk": "PX4 з нуля: Vehicle Setup у QGroundControl"
+},
+"px4-setup-vtol": {
+"en": "PX4 from scratch: plane and VTOL",
+"ru": "PX4 с нуля: самолёт и VTOL",
+"uk": "PX4 з нуля: літак і VTOL"
+},
+"ros2-app-arch": {
+"en": "Onboard application architecture on ROS 2: nodes, lifecycle, watchdog",
+"ru": "Архитектура бортового приложения на ROS 2: узлы, lifecycle, watchdog",
+"uk": "Архітектура бортового застосунку на ROS 2: вузли, lifecycle, watchdog"
+},
+"ros2-ardupilot": {
+"en": "ROS 2 + ArduPilot: AP_DDS and MAVROS, one node, two routes",
+"ru": "ROS 2 + ArduPilot: AP_DDS и MAVROS, один узел — два маршрута",
+"uk": "ROS 2 + ArduPilot: AP_DDS і MAVROS, один вузол — два маршрути"
+},
+"ros2-basics": {
+"en": "ROS 2 on board: nodes, topics, QoS, tf2, bag",
+"ru": "ROS 2 для борта: узлы, топики, QoS, tf2, bag",
+"uk": "ROS 2 для борту: вузли, топіки, QoS, tf2, bag"
+},
+"ros2-from-ros1": {
+"en": "From ROS 1 to ROS 2: reading old projects and porting them",
+"ru": "Из ROS 1 в ROS 2: читать старые проекты и переносить их",
+"uk": "З ROS 1 у ROS 2: читати старі проєкти й переносити їх"
+},
+"ros2-nav": {
+"en": "Navigation and obstacle avoidance: maps, planners, setpoints",
+"ru": "Навигация и обход препятствий: карты, планировщики, уставки",
+"uk": "Навігація й обхід перешкод: карти, планувальники, уставки"
+},
+"ros2-px4": {
+"en": "ROS 2 + PX4: uXRCE-DDS, an offboard node as a state machine",
+"ru": "ROS 2 + PX4: uXRCE-DDS, offboard-узел как автомат состояний",
+"uk": "ROS 2 + PX4: uXRCE-DDS, offboard-вузол як автомат станів"
+},
+"ctl-guidance": {
+"en": "Guidance and trajectories: pure pursuit, L1, S-curves, minimum snap",
+"ru": "Наведение и траектории: pure pursuit, L1, S-кривые, minimum snap",
+"uk": "Наведення й траєкторії: pure pursuit, L1, S-криві, minimum snap"
+},
+"ctl-signals": {
+"en": "Signals and spectra: what the gyro sees",
+"ru": "Сигналы и спектры: что видит гироскоп",
+"uk": "Сигнали й спектри: що бачить гіроскоп"
+},
+"ctl-sysid": {
+"en": "System identification: chirp, frequency response, a model for tuning",
+"ru": "Идентификация системы: чирп, частотная характеристика, модель для тюнинга",
+"uk": "Ідентифікація системи: чирп, частотна характеристика, модель для налаштування"
+},
+"ctl-theory": {
+"en": "Control theory: stability, margins, cascades",
+"ru": "Теория управления: устойчивость, запасы, каскады",
+"uk": "Теорія керування: стійкість, запаси, каскади"
+},
+"data-python": {
+"en": "Python for flight data analysis",
+"ru": "Python для анализа полётных данных",
+"uk": "Python для аналізу польотних даних"
+},
+"tools-gazebo": {
+"en": "Simulation in Gazebo: worlds, sensors, a camera in ROS 2, and scenario tests",
+"ru": "Симуляция в Gazebo: миры, датчики, камера в ROS 2 и сценарные тесты",
+"uk": "Симуляція в Gazebo: світи, датчики, камера в ROS 2 і сценарні тести"
+},
+"tools-overview": {
+"en": "Tools: Configurator, GCS, git",
+"ru": "Инструменты: Configurator, GCS, git",
+"uk": "Інструменти: Configurator, GCS, git"
+}
+}
