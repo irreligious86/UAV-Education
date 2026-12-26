@@ -1,0 +1,242 @@
+{
+ "ap-aux-tune": {
+  "point": "Тумблеры и крутилки пульта можно назначить на любую функцию и крутить один параметр прямо в полёте.",
+  "idea": "Сам пульт, узнаваемый RadioMaster: крупно видны тумблеры и крутилки сверху, потому что урок именно про них.",
+  "subject": "A RadioMaster TX16S style drone radio transmitter, front view: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large dark colour screen low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle",
+  "must_show": "RC transmitter with two sticks and switches"
+ },
+ "comp-esp32": {
+  "point": "Копеечный микроконтроллер с Wi-Fi: мост, индикация, экран на пульте.",
+  "idea": "Плата ESP32 крупно: металлический экран с зигзагом антенны узнаётся сразу.",
+  "subject": "An ESP32 development board: narrow black board with a square metal shielded module with a zigzag antenna at one end, a micro USB port at the other and a row of pins along each side",
+  "must_show": "ESP32 dev board"
+ },
+ "ap-ahrs-choice": {
+  "point": "Автопилот держит несколько независимых оценок положения и сам решает, какой из них верить; надо знать, кто сейчас ведёт аппарат.",
+  "idea": "Гироскоп в кардановых кольцах: прибор, который буквально отвечает на вопрос «куда я повёрнут». Несколько колец внутри одного прибора, как несколько оценок внутри AHRS.",
+  "subject": "A classic brass gyroscope with a heavy spinning rotor wheel inside three gimbal rings, on a round stand",
+  "must_show": "gyroscope"
+ },
+ "ap-companion": {
+  "point": "Бортовой компьютер отдаёт автопилоту команды из кода: лети туда, держи такую скорость.",
+  "idea": "Квадрокоптер, у которого на верхней пластине стоит Raspberry Pi: видно, что второй «мозг» летит вместе с аппаратом.",
+  "subject": "A quadcopter drone with four carbon arms and four propellers carrying a Raspberry Pi single-board computer mounted on top of its centre plate, the board with gold pins and USB ports clearly visible, close three-quarter view from above",
+  "must_show": "four propellers, Raspberry Pi on top"
+ },
+ "ap-intro": {
+  "point": "ArduPilot не просто стабилизирует, а сам знает, где он, и летит без пилота.",
+  "idea": "Квадрокоптер с «грибком» GPS на мачте: именно эта деталь отличает автономный аппарат от гоночного.",
+  "subject": "A quadcopter drone built on a carbon frame with four arms and four propellers, a round GPS puck on a short mast above the centre plate, tall landing legs, front three-quarter view",
+  "must_show": "quadcopter with a GPS mast"
+ },
+ "ap-logs": {
+  "point": "Чёрный ящик автопилота пишет всё на карту памяти, и по ней находят причину странного полёта.",
+  "idea": "Карта microSD с адаптером: с неё начинается любой разбор полёта.",
+  "subject": "A microSD memory card, plain black with gold contacts, lying next to its SD adapter, extreme macro",
+  "must_show": "memory card"
+ },
+ "ap-osd-video": {
+  "point": "Телеметрия накладывается на видео, и пилот видит заряд, высоту и предупреждения прямо в очках.",
+  "idea": "FPV-очки с антеннами: место, где пилот читает эти данные.",
+  "subject": "A pair of box-style FPV goggles with a head strap and two stub antennas, front three-quarter view, blank shell",
+  "must_show": "FPV goggles"
+ },
+ "ap-outputs": {
+  "point": "Каждому выходу платы назначают роль: мотор, серва, лента, реле.",
+  "idea": "Сервомашинка с качалкой и проводом: самое узнаваемое, что подключают к выходу.",
+  "subject": "A standard hobby servo motor with a white four-arm horn on its output shaft and a three-wire cable with a black plug, three-quarter view",
+  "must_show": "hobby servo"
+ },
+ "ap-plane-tuning": {
+  "point": "Самолёт настраивают по порядку: рули и центровка, потом крен и тангаж, потом высота, маршрут и посадка.",
+  "idea": "Радиоуправляемый самолёт в вираже: по тому, как он держит крен, и видно качество настройки.",
+  "subject": "A white foam radio-controlled airplane with a high straight wing banking in a turn, one propeller on the nose, tail with fin and stabiliser, solid fuselage without windows",
+  "must_show": "RC airplane, one propeller"
+ },
+ "ap-quick-calib": {
+  "point": "Перед первым полётом три калибровки: акселерометр, компас, радио; главное в первой это честная горизонталь.",
+  "idea": "Пузырьковый уровень с пузырьком точно в центре: то, чего требует калибровка акселерометра.",
+  "subject": "A round bullseye spirit level with a bubble exactly in the centre circle, brass and glass, macro",
+  "must_show": "bubble level"
+ },
+ "ap-safety-fs": {
+  "point": "На каждый отказ, от связи до батареи, заранее назначено действие, и все они проверяются до полёта.",
+  "idea": "Дрон, спускающийся под раскрытым парашютом: система спасла аппарат после отказа.",
+  "subject": "A quadcopter drone hanging below a large round open parachute, thin lines from the canopy to the drone, both completely visible",
+  "must_show": "quadcopter under an open parachute"
+ },
+ "ap-sensors": {
+  "point": "Компас, датчик скорости и мониторы батареи надо правильно настроить ещё на столе.",
+  "idea": "Трубка Пито на обтекаемой стойке: датчик воздушной скорости, который ни с чем не спутать.",
+  "subject": "A metal pitot tube of a small aircraft on a streamlined mast, side view",
+  "must_show": "pitot tube"
+ },
+ "ap-setup-plane": {
+  "point": "Собрать самолёт с нуля и дважды проверить, что рули отклоняются в правильную сторону.",
+  "idea": "Хвост самолёта с отклонённым рулём высоты и тягой: именно на рули смотрят при проверке.",
+  "subject": "The tail section of a white radio-controlled airplane: vertical fin with rudder, horizontal stabiliser with elevator, visible hinges and a pushrod with a control horn",
+  "must_show": "tail with rudder and elevator"
+ },
+ "ap-sitl": {
+  "point": "Та же прошивка работает на компьютере с симулятором, и разбить можно сто дронов бесплатно.",
+  "idea": "Ноутбук, на экране которого парит дрон: полёт без самого дрона.",
+  "subject": "An open laptop, three-quarter view, a quadcopter drone made of glowing wireframe lines on its dark screen",
+  "must_show": "laptop with a wireframe drone"
+ },
+ "ap-tuning": {
+  "point": "Настройка это семь шагов по порядку, а не одна кнопка автотюна.",
+  "idea": "Коптер, резко накренённый в полёте: так автотюн и проверяет его, качая по осям.",
+  "subject": "A quadcopter drone with four arms and four propellers tilted strongly to one side in flight, black carbon frame, seen from the front",
+  "must_show": "tilted quadcopter, four propellers"
+ },
+ "bf-arming-safety": {
+  "point": "Почему дрон не армится: каждый запрет это флаг с понятной причиной.",
+  "idea": "Тумблер под красной откидной крышкой: арм специально сделан так, чтобы его не включили случайно.",
+  "subject": "A toggle switch under a raised red flip-up safety cover, military missile switch style, macro",
+  "must_show": "safety cover switch"
+ },
+ "bf-features-tour": {
+  "point": "Обзор режимов сверх обычной настройки, самый известный из них «черепаха»: перевернуться обратно после падения.",
+  "idea": "Дрон лежит вверх дном на винтах: положение, из которого его и спасает режим черепахи.",
+  "subject": "A racing quadcopter lying upside down on its four propellers, bottom plate up, black carbon X frame",
+  "must_show": "upside-down quadcopter"
+ },
+ "bf-gps-setup": {
+  "point": "Для возврата домой мало спутников: дом должен быть записан верно, а курс известен.",
+  "idea": "Навигационный спутник с солнечными панелями: источник, от которого приёмник получает всё.",
+  "subject": "A navigation satellite with a box-shaped body wrapped in foil and two long solar panel wings",
+  "must_show": "satellite"
+ },
+ "bf-modes-osd": {
+  "point": "Режимы раскладывают по тумблерам, а очки заранее предупреждают о беде.",
+  "idea": "FPV-очки со стороны глаз: туда, где пилот видит OSD.",
+  "subject": "FPV goggles seen from the eye side: two round lenses, soft foam face padding and an elastic strap",
+  "must_show": "goggles from inside"
+ },
+ "bf-motor-balance": {
+  "point": "До настройки PID проверьте механику: неравная нагрузка моторов выдаёт перекос.",
+  "idea": "Мотор крупно с обмоткой и валом: деталь, работу которой сравнивают по логу.",
+  "subject": "One brushless drone motor with a slotted aluminium bell, visible copper windings, a threaded shaft and three wires, macro",
+  "must_show": "drone motor"
+ },
+ "bf-rpm-filter": {
+  "point": "Фильтр должен покрывать реальные обороты моторов, иначе он просто не работает.",
+  "idea": "Большой винт на моторе: его обороты и есть частота, которую надо вырезать.",
+  "subject": "A large two-blade ten-inch drone propeller, black carbon, mounted on a brushless motor at the end of one carbon tube arm, three-quarter view",
+  "must_show": "two-blade propeller on a motor"
+ },
+ "bf-failsafe": {
+  "point": "Что делает дрон, когда связь с пультом пропала: короткая пауза, затем выбранная процедура.",
+  "idea": "Дрон сам садится на площадку, без рук пилота: процедура сработала так, как её выбрали заранее.",
+  "subject": "A small racing quadcopter drone with four propellers landing by itself on a round helicopter landing pad with a plain ring, seen from slightly above",
+  "must_show": "quadcopter just above a landing pad"
+ },
+ "comp-jetson-nano": {
+  "point": "Под именем Jetson Nano продают две разные платы; что каждая умеет, сколько ест и как греется.",
+  "idea": "Набор Jetson с большим радиатором: по нему плату и узнают, и нагрев сразу понятен.",
+  "subject": "An NVIDIA Jetson Nano developer kit: a carrier board with a large black finned heatsink on the module, four USB ports, an Ethernet jack and an HDMI port on one side, no lettering",
+  "must_show": "heatsink board with ports"
+ },
+ "diag-logs": {
+  "point": "Лог читают всегда в одном порядке: цел ли он, кто остановил моторы, что изменилось перед этим.",
+  "idea": "Сломанный винт: происшествие, после которого лог и открывают.",
+  "subject": "A snapped two-blade drone propeller, broken in two pieces, macro of the fracture",
+  "must_show": "broken propeller"
+ },
+ "diag-troubleshooting": {
+  "point": "Искать неисправность это отсекать ветки дерева фактами, а не гадать.",
+  "idea": "Мультиметр со щупами: каждый шаг подтверждён показанием.",
+  "subject": "A digital multimeter with a rotary dial and two probes with pointed metal tips on cables, blank display",
+  "must_show": "multimeter with two probes"
+ },
+ "el-bench-power": {
+  "point": "Новую плату включают от источника с ограничением тока, а не от батареи.",
+  "idea": "Лабораторный блок питания с двумя крутилками: напряжение и предел тока.",
+  "subject": "A laboratory bench power supply with two round knobs, a dark display and red and black banana sockets",
+  "must_show": "bench power supply"
+ },
+ "el-power-design": {
+  "point": "Посчитать токи по веткам, выбрать провод, преобразователь и конденсатор.",
+  "idea": "Силовой разъём XT60 на толстых проводах: через него проходит весь ток борта.",
+  "subject": "A yellow XT60 power connector pair, male and female, on thick silicone wires, macro",
+  "must_show": "XT60 connector"
+ },
+ "emb-protocols": {
+  "point": "Как биты выглядят на проводе и как написать драйвер датчика самому.",
+  "idea": "Осциллограф с прямоугольным сигналом: урок учит читать именно эту картинку.",
+  "subject": "A digital oscilloscope with a glowing square wave on its dark screen, a row of round knobs and two probe cables",
+  "must_show": "oscilloscope with a square wave"
+ },
+ "est-attitude": {
+  "point": "«Где верх» решают вместе быстрый, но уплывающий гироскоп и медленный, шумный акселерометр.",
+  "idea": "Авиагоризонт: прибор, который отвечает ровно на этот вопрос.",
+  "subject": "An aircraft artificial horizon instrument: round dial, light upper half and dark lower half, small airplane symbol in the middle, tilted horizon",
+  "must_show": "artificial horizon"
+ },
+ "f-remote-id-security": {
+  "point": "Видит ли регулятор, кто летит, и может ли чужой перехватить управление.",
+  "idea": "Дрон, обмотанный цепью с навесным замком: аппарат, закрытый для чужих.",
+  "subject": "A small quadcopter drone with four arms and four propellers, a steel chain with a closed padlock wrapped around its body, three-quarter view",
+  "must_show": "quadcopter with a chain and padlock"
+ },
+ "inav-gps": {
+  "point": "Удержание точки и возврат домой стоят на GPS, компасе и барометре.",
+  "idea": "Карманный компас: стрелка, которая всегда показывает дорогу домой.",
+  "subject": "A vintage brass pocket compass with an open lid and a clear needle, no lettering",
+  "must_show": "pocket compass"
+ },
+ "inav-intro": {
+  "point": "INAV для тех, кому нужны возврат домой, маршруты и крылья на недорогой плате.",
+  "idea": "Летающее крыло: аппарат, который Betaflight не умеет, а INAV умеет.",
+  "subject": "A flying wing drone: a swept delta wing made of foam with two upright winglets and one pusher propeller at the rear, no tail, no cockpit",
+  "must_show": "flying wing with winglets"
+ },
+ "inav-wing": {
+  "point": "Крыло не висит и сваливается, а перепутанный элевон кончает полёт в первую секунду.",
+  "idea": "Бросок крыла с руки: та самая первая секунда.",
+  "subject": "A person's hand throwing a foam flying wing airplane into the air, side view",
+  "must_show": "hand launch of a flying wing"
+ },
+ "mav-multi-vehicle": {
+  "point": "Несколько аппаратов в воздухе: кому команда, как не столкнуться, кто отвечает.",
+  "idea": "Три дрона строем: сразу видны и адресация, и дистанция.",
+  "subject": "Three identical small quadcopter drones flying in a triangle formation, each with four propellers, seen from slightly below",
+  "must_show": "three quadcopters"
+ },
+ "nav-indoor": {
+  "point": "Без спутников положение дают оптический поток, маяки или внешняя система камер.",
+  "idea": "Дрон в защитных кольцах пролетает через дверной проём: полёт в помещении.",
+  "subject": "A small quadcopter drone with four round propeller guards flying through an open door frame",
+  "must_show": "quadcopter with guards in a doorway"
+ },
+ "payload-gimbal": {
+  "point": "Подвес держит камеру там, где нужно задаче, а не куда смотрит аппарат.",
+  "idea": "Трёхосевой подвес с камерой крупно: видны три мотора и демпферы.",
+  "subject": "A three-axis drone camera gimbal: a camera held in a curved metal arm with round brushless joint motors, hanging from a plate with rubber dampers",
+  "must_show": "gimbal with a camera"
+ },
+ "per-tracking": {
+  "point": "Дрон держит цель в кадре и не раскачивается, а потеряв её, безопасно останавливается.",
+  "idea": "Дрон с камерой летит за бегущим человеком: слежение как оно есть.",
+  "subject": "A quadcopter drone with four propellers and a gimbal camera flying close behind a running person, side view, both completely visible",
+  "must_show": "quadcopter following a runner"
+ },
+ "px4-hardware-peripherals": {
+  "point": "Всё подключается по одному образцу: порт, параметр, перезагрузка, проверка.",
+  "idea": "«Шайба» GPS на складной мачте: первое, что подключают.",
+  "subject": "A round white GPS puck antenna for drones on a folding carbon mast",
+  "must_show": "GPS puck on a mast"
+ },
+ "px4-safety-return": {
+  "point": "Из десятка тревог аппарат выбирает одно действие, чаще всего возврат.",
+  "idea": "Дрон садится точно на площадку: возврат завершён.",
+  "subject": "A quadcopter drone with four arms and four propellers descending just above a round helicopter landing pad with a plain ring",
+  "must_show": "quadcopter above a landing pad"
+ },
+ "ros2-basics": {
+  "point": "ROS 2 это способ собрать бортовую программу из независимых процессов.",
+  "idea": "Колёсный робот с лидаром: на таких ROS и вырос.",
+  "subject": "A four-wheeled research robot with rubber tyres, a flat metal deck and a short cylindrical lidar on top",
+  "must_show": "wheeled robot with a lidar"
+ }
+}

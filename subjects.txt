@@ -2,61 +2,61 @@ ap-aux-tune|A RadioMaster TX16S style drone radio transmitter, front view: a wid
 px4-intro|A Pixhawk style autopilot: a small rounded rectangular dark plastic box with rows of small rectangular sockets along its two short sides and a row of pins at one end, blank top|autopilot box with sockets
 comp-esp32|An ESP32 development board: narrow black board with a square metal shielded module with a zigzag antenna at one end, a micro USB port at the other and a row of pins along each side|ESP32 dev board
 ap-ekf|A brass ship compass in a gimbal box next to a mechanical altimeter dial without numbers|compass and altimeter
-bf-custom|Several interlocking steel gears of different sizes assembled in one plane, one gear being lowered into place|gears
+bf-custom|A small open metal case with a neat row of interchangeable hex screwdriver bits in slots, a few slots empty, a bit holder handle lying in front|bit set in a case
 el-emi|A ferrite ring choke: a toroid core wound with thick shiny copper wire, macro|toroid with copper winding
 f-esc-firmware|A drone electronic speed controller: a small flat rectangular module in clear heat shrink, two thick power wires at one end and three motor wires at the other end, a cylindrical capacitor|speed controller with 2 and 3 wires
 link-elrs-start|A tiny drone radio receiver: a fingernail-sized board with one shiny square metal shield can and a thin wire antenna shaped like the letter T|tiny receiver with a T antenna
 ap-heavy|The end of a thick carbon fibre tube drone arm with two large flat brushless motors mounted back to back, one on top and one underneath, each with one long two-blade carbon propeller|coaxial pair of motors, one propeller up, one down
 ap-vtol-anatomy|A white quadplane drone: airplane with a long straight wing, a tail, one propeller at the back, and under the wing two straight booms carrying four horizontal lift propellers, two in front of the wing and two behind it|airplane with four lift propellers
 ap-ahrs-choice|A classic brass gyroscope with a heavy spinning rotor wheel inside three gimbal rings, on a round stand|gyroscope
-ap-companion|A Raspberry Pi 4 single-board computer with a heatsink on its processor, a row of gold GPIO pins, two double USB ports and an Ethernet jack|Raspberry Pi with USB ports and pins
+ap-companion|A quadcopter drone with four carbon arms and four propellers carrying a Raspberry Pi single-board computer mounted on top of its centre plate, the board with gold pins and USB ports clearly visible, close three-quarter view from above|four propellers, Raspberry Pi on top
 ap-intro|A quadcopter drone built on a carbon frame with four arms and four propellers, a round GPS puck on a short mast above the centre plate, tall landing legs, front three-quarter view|quadcopter with a GPS mast
 ap-logs|A microSD memory card, plain black with gold contacts, lying next to its SD adapter, extreme macro|memory card
-ap-lua|A compact mechanical computer keyboard with blank keycaps, three-quarter view|keyboard
-ap-missions|A brass drawing compass and a red-headed map pin standing on a folded topographic map with contour lines, no lettering|map, pin, compass
-ap-notify|A flexible LED strip with a row of square light-emitting diodes glowing brightly, coiled in one loose loop|LED strip
+ap-lua|A quadcopter drone with four arms and four motors, propellers mounted on three motors only, the fourth motor in front is bare without a propeller, front three-quarter view|four motors, only three propellers
+ap-missions|A folded topographic map with contour lines, four round-headed map pins stuck into it and a thin thread running from pin to pin as a route, no lettering|map with pins joined by a thread
+ap-notify|A quadcopter drone with four arms and four propellers in the dark, a bright glowing LED light under the end of each arm, front three-quarter view|quadcopter with glowing lights under the arms
 ap-osd-video|A pair of box-style FPV goggles with a head strap and two stub antennas, front three-quarter view, blank shell|FPV goggles
 ap-outputs|A standard hobby servo motor with a white four-arm horn on its output shaft and a three-wire cable with a black plug, three-quarter view|hobby servo
 ap-plane-tuning|A white foam radio-controlled airplane with a high straight wing banking in a turn, one propeller on the nose, tail with fin and stabiliser, solid fuselage without windows|RC airplane, one propeller
 ap-quick-calib|A round bullseye spirit level with a bubble exactly in the centre circle, brass and glass, macro|bubble level
 ap-quick-firmware|A USB-C cable with braided sheath, its metal plug in sharp macro in the foreground, the cable coiled behind it|USB-C plug
 ap-quick-prearm|A steel padlock with a closed shackle hooked through the two halves of a safety hasp|padlock
-ap-safety-fs|A round parachute with a fully open striped canopy and many thin lines meeting in one point|open parachute
+ap-safety-fs|A quadcopter drone hanging below a large round open parachute, thin lines from the canopy to the drone, both completely visible|quadcopter under an open parachute
 ap-sensors|A metal pitot tube of a small aircraft on a streamlined mast, side view|pitot tube
 ap-setup-plane|The tail section of a white radio-controlled airplane: vertical fin with rudder, horizontal stabiliser with elevator, visible hinges and a pushrod with a control horn|tail with rudder and elevator
-ap-setup-scratch|A set of precision hex screwdrivers with knurled metal handles standing in a row|hex screwdrivers
+ap-setup-scratch|A quadcopter drone without propellers, four bare motors on four carbon arms, two hex screwdrivers with knurled metal handles lying in front of it|quadcopter without propellers, two screwdrivers
 ap-sitl|An open laptop, three-quarter view, a quadcopter drone made of glowing wireframe lines on its dark screen|laptop with a wireframe drone
 ap-tuning|A quadcopter drone with four arms and four propellers tilted strongly to one side in flight, black carbon frame, seen from the front|tilted quadcopter, four propellers
 ap-vtol-modes|A white tiltrotor aircraft model with one large propeller nacelle at each wing tip pointing diagonally upward, solid nose without windows|tiltrotor with two tilted propellers
-bf-adjustments|One large round aluminium control knob with a knurled edge and a pointer line, macro|knurled knob
+bf-adjustments|A human hand turning a small round knob on the top edge of a black RadioMaster style drone radio transmitter with two chrome sticks, close view|fingers on a knob of an RC transmitter
 bf-arming-safety|A toggle switch under a raised red flip-up safety cover, military missile switch style, macro|safety cover switch
 bf-blackbox|An aircraft flight data recorder: a bright box with a thick cylindrical crash-proof memory unit on one end and a metal carrying handle, no lettering|flight recorder
-bf-cli-automation|A small robot arm with one metal finger pressing a key on a computer keyboard with blank keycaps|robot finger on a keyboard
-bf-failsafe|A round red and white lifebuoy ring with a rope around it|lifebuoy
+bf-cli-automation|Three identical small racing quadcopter drones standing side by side in a straight row, each with four arms and four propellers, slightly from above|three identical quadcopters in a row
+bf-failsafe|A small racing quadcopter drone with four propellers landing by itself on a round helicopter landing pad with a plain ring, seen from slightly above|quadcopter just above a landing pad
 bf-features-tour|A racing quadcopter lying upside down on its four propellers, bottom plate up, black carbon X frame|upside-down quadcopter
 bf-filters|A round stainless steel laboratory sieve with a fine wire mesh and a scoop of coarse grains on it|sieve
 bf-gps-setup|A navigation satellite with a box-shaped body wrapped in foil and two long solar panel wings|satellite
 bf-hd-osd-video|A tiny FPV drone camera: a square metal body with a large wide-angle glass lens on the front, macro|small camera with a big lens
-bf-led-buzzer|A round black piezo buzzer with a hole in the middle of its top and two metal legs, macro, next to one glowing round light-emitting diode with two legs|buzzer and LED
+bf-led-buzzer|A small black racing quadcopter drone lying in tall grass, a bright glowing LED light on it, grass blades around, close view|quadcopter in grass with a glowing light
 bf-modes-osd|FPV goggles seen from the eye side: two round lenses, soft foam face padding and an elastic strap|goggles from inside
 bf-motor-balance|One brushless drone motor with a slotted aluminium bell, visible copper windings, a threaded shaft and three wires, macro|drone motor
 bf-pid-reg-in-bf|Three analog dial gauges in a row on one metal panel, needles pointing in different directions, no numbers|three dial gauges
-bf-pid|A tightrope balance scene in metal: a steel ball resting in the middle of a see-saw beam on a triangular pivot|ball on a balance beam
+bf-pid|Two identical long-range quadcopter drones standing side by side, each with four carbon arms and four two-blade propellers, front view|two identical quadcopters
 bf-rates-rc|One metal gimbal joystick of an RC transmitter, macro: knurled aluminium stick end above a square chrome gimbal frame|transmitter stick
-bf-rpm-filter|A large three-blade drone propeller, glossy, mounted on a brushless motor, three-quarter view|three-blade propeller on a motor
+bf-rpm-filter|A large two-blade ten-inch drone propeller, black carbon, mounted on a brushless motor at the end of one carbon tube arm, three-quarter view|two-blade propeller on a motor
 bf-servos-pwm|A hobby servo motor with its case open, brass and steel gear train visible|servo gears
 bf-tuning-method|A classic two-pan balance scale in brass, one drone propeller on each pan|two-pan scale
-comp-field-updates|A rugged USB flash drive with a metal body and a loop, plugged half way into a socket|USB flash drive
+comp-field-updates|Two identical plain black microSD memory cards side by side, gold contacts visible on one, front side of the other, extreme macro|two memory cards
 comp-intro|A Raspberry Pi single-board computer inside an open aluminium heatsink case with fins, ports visible on the side|small computer in a finned case
 comp-jetson-nano|An NVIDIA Jetson Nano developer kit: a carrier board with a large black finned heatsink on the module, four USB ports, an Ethernet jack and an HDMI port on one side, no lettering|heatsink board with ports
 comp-mavlink|A pair of small telemetry radio modules for drones, each a flat box with one black whip antenna|two radio modules with antennas
-comp-own-distro|A desktop 3D printer with an open metal frame printing a small penguin figurine on its bed|3D printer with a penguin figurine
+comp-own-distro|A Raspberry Pi single-board computer with gold GPIO pins, USB ports and an Ethernet jack, one microSD memory card standing in front of it, close three-quarter view|Raspberry Pi and a memory card
 comp-resilient-linux|A rugged fanless industrial computer: a heavy aluminium case with deep cooling fins and round screw-on waterproof connectors on the front|rugged finned computer
 emb-basics|A square black microcontroller chip with many fine metal legs on all four sides, extreme macro, blank top|microchip with legs
 emb-protocols|A digital oscilloscope with a glowing square wave on its dark screen, a row of round knobs and two probe cables|oscilloscope with a square wave
-eng-career|A graduation cap with a tassel on top of a rolled diploma tied with a ribbon|graduation cap and diploma
-eng-ci-configs|A pneumatic industrial robot arm, six-axis, reaching forward with a gripper|industrial robot arm
-eng-docs|A thick open ring binder with blank pages, a fountain pen lying across it|binder and pen
+eng-career|An engineer in a work jacket and safety glasses holding a quadcopter drone with four propellers in both hands, waist-up portrait|person holding a quadcopter
+eng-ci-configs|An open laptop with rows of short glowing lines on its dark screen, a small quadcopter drone with four propellers standing beside it, connected by a USB cable|laptop with a quadcopter on a cable
+eng-docs|An unrolled technical drawing sheet with a top-view line drawing of a quadcopter with four propellers, a pencil lying on it, no lettering|drawing of a quadcopter on paper
 eng-systems|An exploded view of a brushless electric motor along one axis: bell with magnets, stator with copper windings, bearings, shaft and base|motor taken apart along its axis
 fw-reading|A round magnifying glass with a metal rim and a wooden handle held over a microchip with many legs|magnifying glass and chip
 mav-component|A small ultrasonic distance sensor module with two round metal cylinders side by side like eyes, and four pins|ultrasonic sensor with two cylinders
@@ -64,16 +64,16 @@ mav-multi-vehicle|Three identical small quadcopter drones flying in a triangle f
 mav-protocol|A paper envelope sealed with a round wax seal, three-quarter view, no writing|sealed envelope
 mav-routing|A Wi-Fi router with four upright antennas and a row of network ports, blank shell|router with antennas
 mav-sdk|An open metal toolbox with wrenches, screwdrivers and pliers inside|toolbox
-mav-services|A vintage telephone switchboard panel with rows of round jacks and several patch cords plugged in, no lettering|switchboard
-nav-vtrn|A pair of binoculars standing on a sculpted relief map of mountains|binoculars and relief map
+mav-services|Two identical handheld walkie-talkie radios standing side by side, each with a short thick antenna, a speaker grille and a push-to-talk button, blank|two walkie-talkies
+nav-vtrn|A quadcopter drone with four propellers and a camera pointing straight down hovering above a sculpted relief model of hills|quadcopter above a relief model
 payload-gimbal|A three-axis drone camera gimbal: a camera held in a curved metal arm with round brushless joint motors, hanging from a plate with rubber dampers|gimbal with a camera
 per-camera|A Raspberry Pi camera module: a tiny square board with a small lens and a flat white ribbon cable|camera module with a ribbon cable
 per-cv|A photographic camera lens standing upright, front glass and half-closed aperture blades clearly visible|camera lens with aperture blades
 per-edge-ml|A graphics processor chip package seen from above at an angle: a large square substrate with a mirror-like silicon die in the centre and small capacitors around it|GPU chip
 per-geometry|A photographic camera lens cut in half lengthwise, showing the row of glass elements inside the metal barrel|lens cutaway
-per-tracking|A security dome-free pan-tilt camera on a bracket, turned to one side|pan-tilt camera
+per-tracking|A quadcopter drone with four propellers and a gimbal camera flying close behind a running person, side view, both completely visible|quadcopter following a runner
 per-vision-pipeline|A flat calibration board with a black and white checkerboard pattern on a small tripod|checkerboard target
-per-visual-nav|A small robot head with two round camera lenses side by side like eyes on a metal bar: a stereo camera on a tripod|stereo camera on a tripod
+per-visual-nav|A quadcopter drone with four propellers, on its front a wide bar with two round camera lenses side by side like eyes, front view|quadcopter with two camera lenses
 per-yolo|Three toy models standing in a row: a car, a bicycle and a dog, each inside a thin glowing rectangular frame|toys inside frames
 aero-stability|A white glider airplane model with long slender wings and a T-tail balanced on a thin stand under its wing|glider on a stand
 ctl-allocation|A hexacopter drone frame seen from above: six equal carbon arms at equal angles around a round hub, one motor with one propeller at the end of each arm, six in total|six arms, six motors
@@ -91,22 +91,22 @@ est-kalman|An archery target with concentric rings and a tight group of arrows n
 est-sensors|A child's spinning top made of polished steel, spinning on its tip on a flat surface|spinning top
 nav-indoor|A small quadcopter drone with four round propeller guards flying through an open door frame|quadcopter with guards in a doorway
 nav-resilience|A round choke ring GNSS antenna with several concentric metal rings, top view at an angle|choke ring antenna
-nav-terrain|A sculpted relief model of a mountain range with sharp ridges and valleys|mountain relief
+nav-terrain|A quadcopter drone with four propellers flying low above a sculpted relief model of a mountain ridge|quadcopter above a mountain model
 diag-logs|A snapped two-blade drone propeller, broken in two pieces, macro of the fracture|broken propeller
 diag-troubleshooting|A digital multimeter with a rotary dial and two probes with pointed metal tips on cables, blank display|multimeter with two probes
 eng-method-101|A drawing compass, a steel ruler and a set square lying together, precision drafting tools|drafting tools
 f-regulations|A wooden judge's gavel lying on its round sound block, a small quadcopter drone with four propellers beside it|gavel and drone
-f-remote-id-security|A steel padlock and a key on a ring, macro|padlock and key
+f-remote-id-security|A small quadcopter drone with four arms and four propellers, a steel chain with a closed padlock wrapped around its body, three-quarter view|quadcopter with a chain and padlock
 inav-adjustments|Two hands holding a black drone radio transmitter with two chrome gimbal sticks, thumbs on the sticks, toggle switches on the shoulders, like a RadioMaster radio|hands on a transmitter
 inav-blackbox|A paper chart recorder with a pen drawing a wavy line on a paper strip|chart recorder
 inav-cli-backup|An open 3.5 inch hard disk drive with a mirror-like platter and the read arm|open hard disk
-inav-geozones-landing|Orange traffic cones standing in a circle around a round helicopter landing pad with a plain ring|cones around a landing pad
+inav-geozones-landing|A small white foam airplane drone with a long straight wing and one propeller gliding low above a short straight runway strip, landing, closed nose without windows|small airplane above a runway
 inav-gps|A vintage brass pocket compass with an open lid and a clear needle, no lettering|pocket compass
 inav-intro|A flying wing drone: a swept delta wing made of foam with two upright winglets and one pusher propeller at the rear, no tail, no cockpit|flying wing with winglets
 inav-ipf|A wooden domino run: a curved line of standing dominoes branching into two lines, the first ones falling|dominoes
 inav-led-pinio-beeper|A small blue electromagnetic relay module: a cube relay on a narrow board with a three-screw terminal block|relay module
 inav-mc-tuning|A long-range quadcopter drone with long slender carbon arms, four large two-blade propellers and a battery on top, front view|long-range quadcopter, four propellers
-inav-missions|A metal globe on a stand with a thin wire arc connecting pins on its surface|globe with pins
+inav-missions|A small flying wing drone with two winglets above a topographic map with three round-headed map pins, no lettering|flying wing above a map with pins
 inav-mixer-vtol|A wing of a radio-controlled airplane seen from behind with its aileron deflected downward, servo and pushrod visible|aileron with a pushrod
 inav-osd-hd|A digital FPV video transmitter unit: a small metal box with cooling fins, two antennas and a camera on a cable|video unit with a camera
 inav-sensors-extra|A classic mercury thermometer glass tube next to a small round barometer dial, no numbers|thermometer and barometer
@@ -116,12 +116,12 @@ inav-telemetry-gcs|A flat panel antenna on a camera tripod, tilted toward the sk
 inav-wing|A person's hand throwing a foam flying wing airplane into the air, side view|hand launch of a flying wing
 link-protocols|A three-wire servo cable with black, red and white wires twisted together and a black three-pin plug, macro|three-wire cable with plug
 tx-lua-firmware|A RadioMaster TX16S style drone radio transmitter, three-quarter view: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large glowing colour screen with simple bars low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle|RC transmitter with a lit screen
-tx-lua-widgets|A round car-style digital dashboard with bar gauges and one arc gauge, no numbers|dashboard gauges
+tx-lua-widgets|A RadioMaster TX16S style drone radio transmitter seen from the front, very close, its large glowing screen shows one arc gauge and three simple horizontal bars, two chrome sticks above the screen, no text|RC transmitter with a gauge on its screen
 math-linalg-rot|A Rubik's cube with one layer turned halfway, plain faces in different grey tones|Rubik's cube
 math-ode-dyn|A steel coil spring with a heavy metal weight hanging from it on a laboratory stand|spring with a weight
 math-prob-est|Five white dice with black dots tumbling in the air|dice
 px4-architecture|A set of plain toy building bricks with round studs, several joined into one block and two separate|toy bricks
-px4-camera-gimbal|A mirrorless photo camera with a large lens held in a handheld three-axis gimbal stabiliser|camera on a gimbal
+px4-camera-gimbal|A professional hexacopter drone with a mirrorless photo camera with a large lens hanging below it in a three-axis gimbal, low front view close to the camera|camera in a gimbal under a drone
 px4-companion-jetson|A compact embedded computer module with a big square cooling fan on a finned heatsink, ports on one side|computer with a fan
 px4-console-params|A rack mixing panel: a row of vertical slider faders at different heights, macro|sliders at different heights
 px4-control|A spinning toy gyroscope leaning at an angle and balancing on a tight string|gyroscope on a string
@@ -134,7 +134,7 @@ px4-safety-return|A quadcopter drone with four arms and four propellers descendi
 px4-setup-scratch|A quadcopter drone kit frame with four round carbon tube arms, tall landing skids and four motors with propellers, front three-quarter view|quadcopter with landing skids
 px4-setup-vtol|A tail-sitter drone standing upright on its tail: a wide short wing with two propellers on its leading edge|tail-sitter with two propellers
 ros2-app-arch|A mechanical wristwatch movement, macro: gears, jewels and a balance wheel|watch movement
-ros2-ardupilot|Two hands of different robots shaking hands, metal fingers|robot handshake
+ros2-ardupilot|A quadcopter drone with four propellers and tall landing legs carrying a short black cylindrical lidar sensor on top of its centre plate, front three-quarter view|quadcopter with a lidar on top
 ros2-basics|A four-wheeled research robot with rubber tyres, a flat metal deck and a short cylindrical lidar on top|wheeled robot with a lidar
 ros2-from-ros1|A vintage personal computer with a boxy monitor and a floppy drive next to a modern slim laptop|old computer and a laptop
 ros2-nav|A round spinning lidar sensor: a short black cylinder with a dark glass band around it, on a small base|lidar cylinder
@@ -143,6 +143,6 @@ ctl-guidance|A winding mountain road model with several smooth hairpin bends and
 ctl-signals|A steel tuning fork on a wooden resonance box|tuning fork
 ctl-sysid|A stethoscope with a shiny round chest piece and looped tubing|stethoscope
 ctl-theory|Newton's cradle: five steel balls hanging in a row on thin threads in a metal frame, the first ball raised|Newton's cradle
-data-python|A glossy python snake coiled in two loops, head raised, scales in fine detail|snake
+data-python|An open laptop with a glowing jagged line graph on its dark screen, one two-blade drone propeller lying in front of the keyboard|laptop with a graph and a propeller
 tools-gazebo|An architectural scale model of a small town block with houses, trees and a road on a square base, a tiny quadcopter drone hovering above it|town model with a drone
 tools-overview|A leather tool roll opened flat with screwdrivers, pliers, tweezers and a wire cutter in its pockets|tool roll
