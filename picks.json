@@ -14,8 +14,10 @@
   ]
  },
  "bf-custom": {
-  "pick": "",
   "bad": [
+   "night-v1",
+   "night-v2",
+   "night-v3",
    "v1"
   ]
  },
