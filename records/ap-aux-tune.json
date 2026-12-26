@@ -1,7 +1,7 @@
 {
   "lesson": "ap-aux-tune",
-  "subject": "Close-up of a dark plastic panel with two controls side by side: on the left a three-position metal toggle switch with a cylindrical base and a lever pointing upward, three small metal detent pins visible around the base; on the right a cylindrical rotary knob with a smooth flat top, mounted on a circular base.",
-  "must_show": "three-position toggle switch and rotary knob",
+  "subject": "Close-up of the upper left corner of a radio control transmitter: one long metal three-position toggle switch standing upright and one round ribbed rotary knob beside it. A thumb and index finger pinch the knob and turn it. The edge of a gimbal stick is visible below.",
+  "must_show": "transmitter toggle switch and rotary knob under fingers",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -110,6 +110,34 @@
       "secs": 26.1,
       "silhouette_cut_by_crop": 0.0318,
       "subject_share": 0.6596
+    },
+    "v15": {
+      "seed": 2200200,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Close-up of the upper left corner of a radio control transmitter: one long metal three-position toggle switch standing upright and one round ribbed rotary knob beside it. A thumb and index finger pinch the knob and turn it. The edge of a gimbal stick is visible below. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.2,
+      "silhouette_cut_by_crop": 0.0321,
+      "subject_share": 0.6137
+    },
+    "v16": {
+      "seed": 2200201,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Close-up of the upper left corner of a radio control transmitter: one long metal three-position toggle switch standing upright and one round ribbed rotary knob beside it. A thumb and index finger pinch the knob and turn it. The edge of a gimbal stick is visible below. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.256,
+      "subject_share": 0.4098
+    },
+    "v17": {
+      "seed": 2200202,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Close-up of the upper left corner of a radio control transmitter: one long metal three-position toggle switch standing upright and one round ribbed rotary knob beside it. A thumb and index finger pinch the knob and turn it. The edge of a gimbal stick is visible below. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.1132,
+      "subject_share": 0.6886
+    },
+    "v18": {
+      "seed": 2200203,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Close-up of the upper left corner of a radio control transmitter: one long metal three-position toggle switch standing upright and one round ribbed rotary knob beside it. A thumb and index finger pinch the knob and turn it. The edge of a gimbal stick is visible below. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.213,
+      "subject_share": 0.4164
     }
   }
 }
