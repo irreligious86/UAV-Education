@@ -1,0 +1,126 @@
+{
+"bf-motor-balance": {
+"pick": "v1",
+"bad": []
+},
+"diag-troubleshooting": {
+"pick": "v1",
+"bad": []
+},
+"el-emi": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"bf-custom": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"ap-aux-tune": {
+"pick": "",
+"bad": [
+"v1",
+"v2",
+"v3"
+]
+},
+"ap-companion": {
+"pick": "",
+"bad": [
+"v1",
+"v2",
+"v3"
+]
+},
+"ap-ekf": {
+"pick": "",
+"bad": [
+"v1",
+"v2",
+"v3"
+]
+},
+"ap-heavy": {
+"pick": "",
+"bad": [
+"v1",
+"v2",
+"v3"
+]
+},
+"ap-ahrs-choice": {
+"pick": "v2",
+"bad": [
+"v1"
+]
+},
+"ap-tuning": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"bf-arming-safety": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"bf-failsafe": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"bf-blackbox": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"bf-adjustments": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"bf-cli-automation": {
+"pick": "",
+"bad": [
+"v2"
+]
+},
+"bf-features-tour": {
+"pick": "",
+"bad": [
+"v2"
+]
+},
+"bf-filters": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"ap-vtol-modes": {
+"pick": "",
+"bad": [
+"v3"
+]
+},
+"ap-vtol-anatomy": {
+"pick": "",
+"bad": [
+"v1"
+]
+},
+"ap-setup-plane": {
+"pick": "",
+"bad": [
+"v12"
+]
+}
+}

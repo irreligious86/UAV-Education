@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Lesson Pictures: a local page that shows every header picture as it is drawn, and which ones are live.
+"""Lesson Pictures: every header picture as it is drawn, with Alex's yes or no for each lesson.
 
-    python3 gallery.py [hero-work folder]      http://127.0.0.1:8795, this PC only, reads only
+    python3 gallery.py [hero-work folder]      http://127.0.0.1:8795, this PC only
 
-preview/<lesson>-v<N>.jpg, lessons.json (titles) and published.json (chosen and live) are in the hero-work folder.
-A fresher published.json is taken from GitHub every five minutes, so the page is right without a git pull.
+preview/<lesson>-v<N>.jpg, lessons.json (titles), picks.json (what Claude proposes or sorts out) and published.json (live) are in the hero-work folder;
+fresher copies of the last two are taken from GitHub every five minutes. Decisions are saved in decisions.json beside
+the hero-work folder: {lesson: {"choice": "v2" or "none", "time": ...}}. Nothing is published from here.
 """
 import json, re, sys, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,9 +15,11 @@ HERE = Path(__file__).resolve().parent
 WORK = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/ai/uav-imggen/hero-work")
 SHARED = Path.home() / ".local/share/app-color-schemes"
 SETTINGS = Path.home() / ".config/lesson-pictures.json"
-LIVE = "https://raw.githubusercontent.com/irreligious86/UAV-Education/hero-work/published.json"
-NAME = re.compile(r"([a-z0-9-]+?)-((?:night-|old-)?v\d+)\.jpg")
+ONLINE = "https://raw.githubusercontent.com/irreligious86/UAV-Education/hero-work/"
+DECISIONS = WORK.parent / "decisions.json"
+NAME = re.compile(r"([a-z0-9-]+?)-((?:night-|old-)?v\d+|site)\.jpg")
 online = {}
+lock = threading.Lock()
 
 
 def read(path):
@@ -27,27 +30,49 @@ def read(path):
 
 
 def refresh():
-    global online
     while True:
-        try:
-            with urllib.request.urlopen(LIVE, timeout=20) as answer:
-                online = json.load(answer)
-        except (OSError, ValueError):
-            pass
+        for name in ("picks.json", "published.json"):
+            try:
+                with urllib.request.urlopen(ONLINE + name, timeout=20) as answer:
+                    online[name] = json.load(answer)
+            except (OSError, ValueError):
+                pass
         time.sleep(300)
 
 
+def latest(name):
+    return online.get(name) or read(WORK / name)
+
+
 def pictures():
-    titles, live, found = read(WORK / "lessons.json"), online or read(WORK / "published.json"), {}
+    titles, live, picks, decisions, found = read(WORK / "lessons.json"), latest("published.json"), latest("picks.json"), read(DECISIONS), {}
     for file in (WORK / "preview").glob("*.jpg"):
         if match := NAME.fullmatch(file.name):
-            lesson = found.setdefault(match[1], {"id": match[1], "title": titles.get(match[1], {}), "variants": [], "time": 0,
-                                                 "live": live.get(match[1], "")})
+            name, pick = match[1], picks.get(match[1], {})
+            lesson = found.setdefault(name, {"id": name, "title": titles.get(name, {}), "variants": [], "time": 0, "site": False,
+                                             "live": live.get(name, ""), "pick": pick.get("pick", ""), "bad": pick.get("bad", []),
+                                             "choice": decisions.get(name, {}).get("choice", "")})
+            if match[2] == "site":
+                lesson["site"] = True
+                continue
             lesson["variants"].append(match[2])
             lesson["time"] = max(lesson["time"], file.stat().st_mtime)
     for lesson in found.values():
-        lesson["variants"].sort(key=lambda v: (not v.startswith("v"), int(re.search(r"\d+", v)[0])))
-    return {"total": len(titles), "lessons": sorted(found.values(), key=lambda x: -x["time"]), "settings": read(SETTINGS)}
+        lesson["variants"].sort(key=lambda v: (v != lesson["pick"], v in lesson["bad"], int(re.search(r"\d+", v)[0])))
+    return {"total": len(titles), "lessons": sorted((x for x in found.values() if x["variants"]), key=lambda x: (not x["pick"], -x["time"])),
+            "settings": read(SETTINGS)}
+
+
+def decide(name, choice):
+    with lock:
+        decisions = read(DECISIONS)
+        if choice:
+            decisions[name] = {"choice": choice, "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+        else:
+            decisions.pop(name, None)
+        draft = DECISIONS.with_suffix(".new")
+        draft.write_text(json.dumps(decisions, indent=1), encoding="utf-8")
+        draft.replace(DECISIONS)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -79,9 +104,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         size = int(self.headers.get("Content-Length") or 0)
-        if not self.local() or self.path != "/settings" or self.headers.get("Content-Type") != "application/json" or size > 500:
+        if not self.local() or self.path not in ("/settings", "/decide") or self.headers.get("Content-Type") != "application/json" or size > 500:
             return self.send_error(403)
         new = json.loads(self.rfile.read(size))
+        if self.path == "/decide":
+            lesson, choice = str(new.get("lesson")), str(new.get("choice"))
+            if choice not in ("", "none") and not (NAME.fullmatch(f"{lesson}-{choice}.jpg") and (WORK / "preview" / f"{lesson}-{choice}.jpg").is_file()):
+                return self.send_error(400)
+            if lesson not in read(WORK / "lessons.json"):
+                return self.send_error(400)
+            decide(lesson, choice)
+            return self.send(b"{}", "application/json")
         SETTINGS.parent.mkdir(exist_ok=True)
         SETTINGS.write_text(json.dumps({k: str(new.get(k, ""))[:40] for k in ("language", "colors")}), encoding="utf-8")
         self.send(b"{}", "application/json")

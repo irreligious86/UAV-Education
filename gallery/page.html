@@ -18,8 +18,11 @@ section h2 a{color:var(--ok);font-weight:400;margin-left:10px}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 figure{margin:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
 figure.live{border-color:var(--ok)}
-figure img{display:block;width:100%;aspect-ratio:7/4;object-fit:contain;cursor:zoom-in}
-figcaption{padding:6px 10px;background:var(--card);color:var(--dim);font-size:14px}
+figure img{display:block;width:100%;aspect-ratio:7/4;object-fit:contain}
+.zoom{display:block;width:100%;padding:0;border:0;border-radius:0;background:#000;cursor:zoom-in}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 0;color:var(--dim)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;padding:6px 10px;background:var(--card);color:var(--dim);font-size:14px}
 .live figcaption{color:var(--ok)}
 dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:96vh}
 dialog img{display:block;max-width:96vw;max-height:96vh}
@@ -31,26 +34,41 @@ dialog::backdrop{background:#000c}
 <main></main><dialog><img alt=""></dialog>
 <script>
 'use strict';
-const T={en:{h:'Lesson Pictures',count:(a,b,c)=>`${a} of ${b} lessons drawn, ${c} live on the site`,all:'All',live:'Live on the site',wait:'Not live yet',on:'on the site',open:'open the lesson',empty:'No pictures here yet. The page updates itself.'},
-ru:{h:'Картинки к урокам',count:(a,b,c)=>`нарисовано уроков: ${a} из ${b}, на сайте: ${c}`,all:'Все',live:'На сайте',wait:'Ещё не на сайте',on:'на сайте',open:'открыть урок',empty:'Здесь пока пусто. Страница обновляется сама.'},
-uk:{h:'Картинки до уроків',count:(a,b,c)=>`намальовано уроків: ${a} з ${b}, на сайті: ${c}`,all:'Усі',live:'На сайті',wait:'Ще не на сайті',on:'на сайті',open:'відкрити урок',empty:'Тут поки порожньо. Сторінка оновлюється сама.'}};
+const T={en:{h:'Lesson Pictures',count:(a,b)=>`decided: ${a} of ${b} lessons`,todo:'To decide',yes:'Approved',no:'Rejected',all:'All',open:'open the lesson',empty:'Nothing here. The page updates itself.',ok:'Approve',none:'Reject all',undo:'Undo',site:'now on the site',best:"Claude's choice",bad:'sorted out by Claude',more:n=>`Show ${n} sorted out by Claude`,approved:'approved',rejected:'All variants rejected',fail:'Not saved. Is the program still running?'},
+ru:{h:'Картинки к урокам',count:(a,b)=>`решено уроков: ${a} из ${b}`,todo:'Ждут решения',yes:'Одобрены',no:'Отклонены',all:'Все',open:'открыть урок',empty:'Здесь пусто. Страница обновляется сама.',ok:'Одобрить',none:'Отклонить все',undo:'Отменить решение',site:'сейчас на сайте',best:'выбор Claude',bad:'отсеяно Claude',more:n=>`Показать отсеянные Claude: ${n}`,approved:'одобрено',rejected:'Все варианты отклонены',fail:'Не сохранилось. Программа ещё запущена?'},
+uk:{h:'Картинки до уроків',count:(a,b)=>`вирішено уроків: ${a} з ${b}`,todo:'Чекають рішення',yes:'Схвалені',no:'Відхилені',all:'Усі',open:'відкрити урок',empty:'Тут порожньо. Сторінка оновлюється сама.',ok:'Схвалити',none:'Відхилити всі',undo:'Скасувати рішення',site:'зараз на сайті',best:'вибір Claude',bad:'відсіяно Claude',more:n=>`Показати відсіяні Claude: ${n}`,approved:'схвалено',rejected:'Усі варіанти відхилено',fail:'Не збереглося. Програма ще працює?'}};
 const $=q=>document.querySelector(q),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-let lang='en',show='all',data={lessons:[],total:0},seen='',ready=false;
+let lang='en',show='todo',opened=new Set(),data={lessons:[],total:0},seen='',ready=false;
 const save=()=>fetch('settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:lang,colors:AppColors.current})});
+const state=l=>!l.choice?'todo':l.choice==='none'?'no':'yes';
+async function decide(l,choice){
+  try{const r=await fetch('decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lesson:l.id,choice})});if(!r.ok)throw 0;l.choice=choice;seen='';draw()}
+  catch{$('#count').textContent=T[lang].fail}
+}
+function shot(l,v){
+  const t=T[lang],src=`preview/${l.id}-${v}.jpg`,bad=l.bad.includes(v),mine=l.choice===v,name=`${l.title[lang]||l.id}, ${v}`;
+  const zoom=el('button',{className:'zoom',onclick(){const i=$('dialog img');i.src=src;i.alt=name;$('dialog').showModal()}},el('img',{src,alt:name,loading:'lazy'}));
+  const note=v==='site'?t.site:mine?`${v}, ${t.approved}`:bad?`${v}, ${t.bad}`:v===l.pick?`${v}, ${t.best}`:v;
+  const cap=el('figcaption',{},el('span',{textContent:note}));
+  if(v!=='site'&&!mine)cap.append(el('button',{textContent:t.ok,onclick:()=>decide(l,v)}));
+  return el('figure',{className:mine?'live':''},zoom,cap);
+}
 function draw(){
-  const t=T[lang];document.documentElement.lang=lang;document.title=$('h1').textContent=t.h;$('#language').value=lang;
-  $('#count').textContent=t.count(data.lessons.length,data.total,data.lessons.filter(l=>l.live).length);
+  const t=T[lang],n=k=>data.lessons.filter(l=>k==='all'||state(l)===k).length;
+  document.documentElement.lang=lang;document.title=$('h1').textContent=t.h;$('#language').value=lang;
+  $('#count').textContent=t.count(data.lessons.length-n('todo'),data.lessons.length);
   $('#colors').replaceChildren(AppColors.picker({language:lang,onChange:save}));
-  $('#filter').replaceChildren(...['all','live','wait'].flatMap(k=>[el('button',{textContent:t[k],ariaPressed:show===k,onclick(){show=k;draw()}}),' ']));
-  const list=data.lessons.filter(l=>show==='all'||!!l.live===(show==='live'));
+  $('#filter').replaceChildren(...['todo','yes','no','all'].flatMap(k=>[el('button',{textContent:`${t[k]} ${n(k)}`,ariaPressed:show===k,onclick(){show=k;draw();scrollTo(0,0)}}),' ']));
+  const list=data.lessons.filter(l=>show==='all'||state(l)===show);
   $('main').replaceChildren(...list.map(l=>{
-    const site={en:'en/',ru:'',uk:'uk/'}[lang],h=el('h2',{},(l.title[lang]||l.id)+' ',el('small',{textContent:l.id}));
-    if(l.live)h.append(el('a',{href:`https://learn.voron-cloud.uk/${site}m/${l.id}.html`,target:'_blank',rel:'noopener',textContent:t.open}));
-    return el('section',{},h,el('div',{className:'row'},...l.variants.map(v=>{
-      const live=l.live===v,src=`preview/${l.id}-${v}.jpg`,name=`${l.title[lang]||l.id}, ${v}`;
-      const img=el('img',{src,alt:name,loading:'lazy',tabIndex:0,onclick(){const d=$('dialog');d.firstChild.src=src;d.firstChild.alt=name;d.showModal()}});
-      img.onkeydown=e=>{if(e.key==='Enter')img.onclick()};
-      return el('figure',{className:live?'live':''},img,el('figcaption',{textContent:live?`${v}, ${t.on}`:v}));})));}));
+    const site={en:'en/',ru:'',uk:'uk/'}[lang],bad=l.variants.filter(v=>l.bad.includes(v)&&v!==l.choice),hide=bad.length&&!opened.has(l.id);
+    const h=el('h2',{},(l.title[lang]||l.id)+' ',el('small',{textContent:l.id}),el('a',{href:`https://learn.voron-cloud.uk/${site}m/${l.id}.html`,target:'_blank',rel:'noopener',textContent:t.open}));
+    const row=el('div',{className:'row'},...l.variants.filter(v=>!hide||!bad.includes(v)).map(v=>shot(l,v)),...(l.site?[shot(l,'site')]:[]));
+    const act=el('p',{className:'act'});
+    if(l.choice==='none')act.append(el('span',{textContent:t.rejected}));
+    act.append(l.choice?el('button',{textContent:t.undo,onclick:()=>decide(l,'')}):el('button',{textContent:t.none,onclick:()=>decide(l,'none')}));
+    if(hide)act.append(el('button',{textContent:t.more(bad.length),onclick(){opened.add(l.id);draw()}}));
+    return el('section',{},h,row,act);}));
   if(!list.length)$('main').append(el('p',{id:'empty',textContent:t.empty}));
 }
 async function load(){
