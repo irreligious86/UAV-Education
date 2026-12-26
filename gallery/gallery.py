@@ -50,7 +50,9 @@ def ideas(name, variants, decided):
     if not briefs:
         return [latest("ideas.json")[name]] if name in latest("ideas.json") else [], {}
     drawn = read(WORK / "records" / f"{name}.json").get("variants", {})
-    source = {v: i for v in variants for i, b in enumerate(briefs) if b["subject"] in drawn.get(v, {}).get("prompt", "")}
+    night = any(v.startswith("night-") for v in variants)   # where plain v1 is a December picture, the record's v1 is night-v1
+    source = {v: i for v in variants for i, b in enumerate(briefs)
+              if b["subject"] in drawn.get(v.removeprefix("night-") if v.startswith("night-") == night else "", {}).get("prompt", "")}
     return [{k: b[k] for k in ("point", "idea") + (("by",) if decided else ())} for b in briefs], source
 
 

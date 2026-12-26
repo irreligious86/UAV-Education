@@ -41,11 +41,13 @@
   "pick": "v10"
  },
  "ap-companion": {
-  "pick": "",
+  "pick": "v6",
   "bad": [
    "v1",
    "v2",
-   "v3"
+   "v3",
+   "v5",
+   "v7"
   ]
  },
  "ap-ekf": {
@@ -201,5 +203,23 @@
    "v3",
    "v4"
   ]
+ },
+ "mav-multi-vehicle": {
+  "pick": "v1",
+  "bad": [
+   "v3",
+   "v4"
+  ]
+ },
+ "ap-intro": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4",
+   "v5",
+   "v6"
+  ],
+  "pick": "v7"
  }
 }
