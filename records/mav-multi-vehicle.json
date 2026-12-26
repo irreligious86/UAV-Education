@@ -1,0 +1,41 @@
+{
+  "lesson": "mav-multi-vehicle",
+  "subject": "Three identical quadcopters hovering in the air, arranged like steps of a staircase: the left one lowest, the middle one higher, the right one highest, with wide gaps between them. Each has four arms, four spinning propellers and two landing skids.",
+  "must_show": "three identical quadcopters hovering at different heights",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 13084184,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three identical quadcopters hovering in the air, arranged like steps of a staircase: the left one lowest, the middle one higher, the right one highest, with wide gaps between them. Each has four arms, four spinning propellers and two landing skids. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1051
+    },
+    "v2": {
+      "seed": 13084185,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three identical quadcopters hovering in the air, arranged like steps of a staircase: the left one lowest, the middle one higher, the right one highest, with wide gaps between them. Each has four arms, four spinning propellers and two landing skids. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1153
+    },
+    "v3": {
+      "seed": 13084186,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three identical quadcopters hovering in the air, arranged like steps of a staircase: the left one lowest, the middle one higher, the right one highest, with wide gaps between them. Each has four arms, four spinning propellers and two landing skids. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.0963
+    },
+    "v4": {
+      "seed": 13084187,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three identical quadcopters hovering in the air, arranged like steps of a staircase: the left one lowest, the middle one higher, the right one highest, with wide gaps between them. Each has four arms, four spinning propellers and two landing skids. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1191
+    }
+  }
+}
