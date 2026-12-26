@@ -8,6 +8,16 @@
   "steps": 9,
   "source": "out/per-depth-avoid-z",
   "variants": {
+    "old-v3": {
+      "seed": 37102,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A compact stereo depth camera module, three-quarter close-up: a narrow horizontal bar-shaped aluminium housing with two identical round camera lenses at its ends and a small infrared projector window between them, a short USB cable. Plain unmarked machined metal. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v7": {
+      "seed": 37106,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A compact stereo depth camera module, three-quarter close-up: a narrow horizontal bar-shaped aluminium housing with two identical round camera lenses at its ends and a small infrared projector window between them, a short USB cable. Plain unmarked machined metal. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
     "old-v1": {
       "seed": 37100,
       "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A compact stereo depth camera module, three-quarter close-up: a narrow horizontal bar-shaped aluminium housing with two identical round camera lenses at its ends and a small infrared projector window between them, a short USB cable. Plain unmarked machined metal. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",

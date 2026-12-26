@@ -12,6 +12,16 @@
       "seed": 21100,
       "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A drone motor thrust test stand, three-quarter view from slightly above. One brushless outrunner motor with one two-blade propeller mounted horizontally on an aluminium L-bracket; the bracket sits on a single bar-shaped load cell bolted to a flat metal base plate; a small bare electronics board with thin wires beside it. Plain unmarked parts, laboratory measurement mood. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
       "silhouette_cut_by_crop": 0.0431
+    },
+    "old-v4": {
+      "seed": 21103,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A drone motor thrust test stand, three-quarter view from slightly above. One brushless outrunner motor with one two-blade propeller mounted horizontally on an aluminium L-bracket; the bracket sits on a single bar-shaped load cell bolted to a flat metal base plate; a small bare electronics board with thin wires beside it. Plain unmarked parts, laboratory measurement mood. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0512
+    },
+    "old-v8": {
+      "seed": 21107,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A drone motor thrust test stand, three-quarter view from slightly above. One brushless outrunner motor with one two-blade propeller mounted horizontally on an aluminium L-bracket; the bracket sits on a single bar-shaped load cell bolted to a flat metal base plate; a small bare electronics board with thin wires beside it. Plain unmarked parts, laboratory measurement mood. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0161
     }
   }
 }

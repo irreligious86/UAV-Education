@@ -8,6 +8,16 @@
   "steps": 9,
   "source": "out/per-mapping-z",
   "variants": {
+    "old-v8": {
+      "seed": 38107,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A surveying fixed-wing mapping drone in flight, seen from below at a three-quarter angle: long straight wing, slim fuselage, one tractor propeller, and a square window in the belly with a downward-looking camera lens visible inside. Plain unpainted composite. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": 0.0
+    },
+    "old-v9": {
+      "seed": 38108,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A surveying fixed-wing mapping drone in flight, seen from below at a three-quarter angle: long straight wing, slim fuselage, one tractor propeller, and a square window in the belly with a downward-looking camera lens visible inside. Plain unpainted composite. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+      "silhouette_cut_by_crop": -0.0
+    },
     "old-v2": {
       "seed": 38101,
       "prompt": "Black-and-white studio photograph of a single object photographed against black velvet. A surveying fixed-wing mapping drone in flight, seen from below at a three-quarter angle: long straight wing, slim fuselage, one tractor propeller, and a square window in the belly with a downward-looking camera lens visible inside. Plain unpainted composite. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
