@@ -24,7 +24,7 @@ f-power|A lithium polymer battery pack with a thick lead connected to a compact 
 f-safety|A pair of clear safety glasses, leather work gloves and a small fire extinguisher standing together, blank surfaces|glasses, gloves, extinguisher
 f-starter-kit|A pair of box-style FPV goggles with a head strap and a compact game-style RC controller with two sticks beside it|goggles and controller
 link-digital-video|A digital video air unit with metal cooling fins, a small camera on a coaxial cable and two short antennas|finned unit, camera, antennas
-link-edgetx|A handheld radio transmitter with two gimbal sticks, shoulder switches, a folding antenna and an empty dark color screen, front three-quarter view|radio with two sticks and a screen
+link-edgetx|A RadioMaster TX16S style drone radio transmitter, three-quarter view from the left: a wide black handheld controller with rounded side grips, two chrome gimbal sticks left and right, a large dark colour screen low in the middle, two round knobs and six toggle switches along the top edge, a folding antenna, a metal carry handle|RC transmitter with two sticks and a screen
 link-elrs|A plug-in radio transmitter module with a T-shaped antenna and cooling slots, beside it a tiny receiver board with a thin wire antenna|transmitter module and tiny receiver
 link-telemetry-radios|Two identical small telemetry radios in metal cases with straight whip antennas, one with a USB plug, one with a six-wire harness|two radios with whip antennas
 link-vtx|A small analog video transmitter board under a finned heatsink with a coaxial pigtail to a round mushroom-shaped antenna|transmitter with heatsink and a mushroom antenna
