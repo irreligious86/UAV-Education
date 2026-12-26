@@ -1,0 +1,42 @@
+{
+ "qwen": {
+  "1": {
+   "drawn": [
+    "ap-aux-tune",
+    "ap-logs",
+    "ap-osd-video",
+    "ap-plane-tuning",
+    "ap-sensors"
+   ],
+   "sent_back": [
+    "comp-esp32",
+    "ap-ahrs-choice",
+    "ap-companion",
+    "ap-intro",
+    "ap-outputs",
+    "ap-quick-calib",
+    "ap-safety-fs"
+   ]
+  }
+ },
+ "fable": {
+  "1": {
+   "drawn": [
+    "ap-aux-tune",
+    "ap-ahrs-choice",
+    "ap-intro",
+    "ap-osd-video",
+    "ap-outputs",
+    "ap-plane-tuning",
+    "ap-quick-calib",
+    "ap-safety-fs",
+    "ap-sensors"
+   ],
+   "sent_back": [
+    "comp-esp32",
+    "ap-companion",
+    "ap-logs"
+   ]
+  }
+ }
+}

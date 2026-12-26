@@ -1,0 +1,106 @@
+{
+ "ap-ahrs-choice": [
+  {
+   "point": "Читатель понимает, какой оценщик положения реально ведёт аппарат в ArduPilot, и выбирает оценщик и источники данных под свой аппарат.",
+   "idea": "Авиагоризонт — прибор, который отвечает на вопрос «куда я наклонён»; тот же ответ внутри автопилота даёт EKF3 или DCM. Один цельный прибор, знакомый по OSD.",
+   "subject": "A round aircraft attitude indicator instrument, the artificial horizon, seen from the front: a circular dial in a square bezel with four corner screws, the dial split into a light upper half and a dark lower half by a tilted horizon line, a small fixed aircraft symbol in the centre and one knob at the bottom.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-aux-tune": [
+  {
+   "point": "После урока читатель может назначить тумблеры и крутилки передатчика на функции ArduPilot без опасных комбинаций и подстроить один коэффициент в полёте.",
+   "idea": "A close-up of a three-position toggle switch and a rotary knob as they appear on an RC transmitter panel — the two physical controls the lesson is about.",
+   "subject": "Close-up of a dark plastic panel with two controls side by side: on the left a three-position metal toggle switch with a cylindrical base and a lever pointing upward, three small metal detent pins visible around the base; on the right a cylindrical rotary knob with a smooth flat top, mounted on a circular base.",
+   "by": "Qwen3.8 27B"
+  },
+  {
+   "point": "Читатель умеет назначать функции тумблерам и крутилкам пульта без опасных сочетаний и подстраивать один коэффициент ручкой прямо в полёте.",
+   "idea": "Крупно верхний угол пульта: трёхпозиционный тумблер и поворотная ручка, пальцы пилота поворачивают ручку. Это и есть те самые тумблер и крутилка, которым прошивка даёт роль.",
+   "subject": "Close-up of the upper left corner of a radio control transmitter: one long metal three-position toggle switch standing upright and one round ribbed rotary knob beside it. A thumb and index finger pinch the knob and turn it. The edge of a gimbal stick is visible below.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-intro": [
+  {
+   "point": "Читатель понимает, чем автопилот ArduPilot отличается от стабилизатора Betaflight: аппарат знает, где он находится, и умеет лететь без пилота.",
+   "idea": "Крупный гексакоптер с GPS на мачте и посадочными опорами — типичный аппарат ArduPilot, непохожий на гоночный квадрокоптер.",
+   "subject": "A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-logs": [
+  {
+   "point": "После урока читатель умеет последовательно разобрать бинарный лог ArduPilot, от вибрации до ошибок, и найти причину странного полёта.",
+   "idea": "Микро-SD-карта — физический носитель DataFlash-лога, «чёрного ящика» полёта; её изображение сразу говорит пилоту, что речь о данных, записанных на борту.",
+   "subject": "A micro SD card, rectangular shape with one corner cut at 45 degrees, gold contact pads on one long edge, small integrated circuit chip on the top surface, dark matte plastic body, shown upright",
+   "by": "Qwen3.8 27B"
+  }
+ ],
+ "ap-osd-video": [
+  {
+   "point": "Читатель умеет выбрать тип OSD, порт и опции MSP под свою видеосистему и настроить экраны и управление видеопередатчиком в ArduPilot.",
+   "idea": "Цифровой видеоблок: камера на плоском шлейфе и коробочка передатчика с двумя антеннами. Это железо, для которого настраивают MSP DisplayPort и OSD.",
+   "subject": "A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end.",
+   "by": "Fable 5.2"
+  },
+  {
+   "point": "После урока пилот понимает, какая комбинация параметров OSD_TYPE, SERIALn_PROTOCOL и MSP_OPTIONS нужна для каждой системы видеопередачи в ArduPilot.",
+   "idea": "FPV-очки — устройство, на экране которого пилот видит OSD-оверлей; они представляют конечную точку всей цепочки передачи данных от полётного контроллера.",
+   "subject": "Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center.",
+   "by": "Qwen3.8 27B"
+  }
+ ],
+ "ap-outputs": [
+  {
+   "point": "Читатель умеет разложить моторы, сервы, светодиодную ленту и реле по выходам конкретной платы так, чтобы контроллер армился с первого раза.",
+   "idea": "Три разных потребителя выходов лежат в ряд: бесколлекторный мотор, рулевая машинка и отрезок светодиодной ленты. Один и тот же выход может получить любую из этих ролей.",
+   "subject": "Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-plane-tuning": [
+  {
+   "point": "После урока пилот знает точный порядок настройки ArduPlane: сначала внутренние контуры (roll/pitch), затем TECS, L1 и посадка, и понимает, что нарушение этого порядка приводит к ошибочной диагностике.",
+   "idea": "A fixed-wing drone (the object being tuned) with its control surfaces — ailerons and elevator — clearly visible, reminding the pilot that tuning starts from these inner-loop surfaces outward.",
+   "subject": "A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin.",
+   "by": "Qwen3.8 27B"
+  },
+  {
+   "point": "Читатель знает порядок настройки самолёта в ArduPlane: подготовка, AUTOTUNE, TECS, навигация L1 и автоматическая посадка с выравниванием.",
+   "idea": "Модель самолёта в момент выравнивания перед касанием: нос приподнят, закрылки выпущены. Посадка — последний и самый наглядный этап настройки.",
+   "subject": "A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-quick-calib": [
+  {
+   "point": "Читатель умеет выполнить три обязательные калибровки после прошивки — акселерометр, компас и радио — и понять, что они приняты.",
+   "idea": "Квадрокоптер без пропеллеров поставлен на бок рядом со строительным уровнем: одно из шести положений калибровки акселерометра.",
+   "subject": "A quadcopter with its four propellers removed, standing on its left side balanced on two arms, so that its flat top plate is vertical and the four bare motors are visible. Next to it lies a short carpenter's spirit level with one bubble vial in the middle.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-safety-fs": [
+  {
+   "point": "Читатель рассматривает failsafe ArduPilot как систему: знает, что срабатывает, в каком порядке и как проверить каждый отказ в симуляторе до полёта.",
+   "idea": "Литиевый аккумулятор с воткнутой в балансировочный разъём пищалкой низкого напряжения: самый знакомый пилоту отказ и самый понятный сторож.",
+   "subject": "A rectangular LiPo flight battery pack with thick red and black wires ending in a yellow two-pin connector, and a thin multi-wire balance lead. A small low-voltage alarm buzzer with two round sounders and a dark blank display is plugged onto the balance lead plug.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-sensors": [
+  {
+   "point": "Читатель выбирает способ калибровки компаса под аппарат, проверяет её по числам и правильно раскладывает несколько аккумуляторов по мониторам.",
+   "idea": "Магнитный компас и трубка Пито лежат рядом: два датчика, которые настраивают на столе до первого полёта. Стрелочный компас понятнее безымянной платы магнитометра.",
+   "subject": "Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end.",
+   "by": "Fable 5.2"
+  },
+  {
+   "point": "После модуля читатель умеет выбрать метод калибровки компаса, проверить результат по числам и распределить несколько батарей по мониторам ArduPilot.",
+   "idea": "На столе лежат трубка Пито и LiPo-батарея — два из трёх датчиков, которые настраиваются на земле перед первым полётом, и оба сразу узнаваемы для пилота.",
+   "subject": "A pitot tube and a LiPo battery pack side by side. The pitot tube is a small metal cylinder with a rounded tip containing a single small hole and a tiny perpendicular side port near the tip. The LiPo battery pack is a flat rectangular pack with a two-pin connector on one end and a thin multi-pin balance lead.",
+   "by": "Qwen3.8 27B"
+  }
+ ]
+}

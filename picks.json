@@ -29,7 +29,8 @@
    "v4",
    "v5",
    "v6"
-  ]
+  ],
+  "pick": "v10"
  },
  "ap-companion": {
   "pick": "",
