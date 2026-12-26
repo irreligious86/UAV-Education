@@ -68,7 +68,11 @@
  "ap-ahrs-choice": {
   "pick": "v2",
   "bad": [
-   "v1"
+   "v1",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "ap-tuning": {
