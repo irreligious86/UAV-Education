@@ -1,0 +1,41 @@
+{
+  "lesson": "ap-outputs",
+  "subject": "Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs.",
+  "must_show": "brushless motor, servo and LED strip side by side",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 16253183,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1111
+    },
+    "v2": {
+      "seed": 16253184,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.001,
+      "subject_share": 0.1749
+    },
+    "v3": {
+      "seed": 16253185,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1645
+    },
+    "v4": {
+      "seed": 16253186,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.181
+    }
+  }
+}
