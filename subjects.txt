@@ -1,0 +1,148 @@
+ap-ahrs-choice|A mechanical gyroscope with a spinning brass rotor inside three nested metal gimbal rings, standing on a small round base|gimbal rings and one rotor
+ap-aux-tune|Close-up of the top edge of a handheld radio controller: a row of metal toggle switches of different lengths and two ribbed rotary knobs, matte black plastic|toggle switches and knobs
+ap-companion|A small blank black single-board computer and a small square flight controller board side by side, joined by one thin four-wire cable with white plugs|two separate boards joined by a cable
+ap-ekf|A cutaway of a small round GPS antenna puck, a tiny barometer sensor with foam and a tiny square inertial sensor board, three thin cables running together into one small black box|three sensors and one box
+ap-heavy|One thick carbon fibre tube arm end of a heavy drone with two large brushless motors mounted back to back, one facing up and one facing down, each motor with one large two-blade carbon propeller|two motors back to back on one arm
+ap-intro|An autopilot module: a small smooth black anodised cube on a carrier board with rows of empty white connectors along the edges|a cube on a carrier board
+ap-logs|A microSD memory card, completely blank, half inserted into the metal slot of a small square circuit board, macro view|a memory card and a slot
+ap-lua|A blank mechanical keyboard with keys without any characters and a small square circuit board connected to it by a USB cable|keyboard without letters
+ap-missions|A folded paper relief map of hills with contour lines and no lettering, five metal map pins connected by a taut thread that forms a route|pins connected by a thread
+ap-notify|A short flexible strip of small square light-emitting diodes, all glowing, and a small round black piezo buzzer beside it|LED strip and round buzzer
+ap-osd-video|A pair of box-shaped FPV video goggles with four short antennas, three-quarter view, blank matte shell|goggles with antennas
+ap-outputs|Three small servo motors with white plastic arms, their three-wire cables plugged side by side into a row of pin headers on a small circuit board|servo motors plugged into a board
+ap-plane-tuning|A small unmanned airplane with a high straight wing and a tractor propeller in a gentle banked turn, ailerons slightly deflected, no cockpit and no windows, plain white foam|unmanned airplane, no cockpit
+ap-quick-calib|A small square flight controller board balanced exactly on a machinist's cube next to a bubble spirit level|board and spirit level
+ap-quick-firmware|A rugged field laptop with a completely black screen, a USB cable running from it to a small square circuit board|laptop with a blank screen, cable and board
+ap-quick-prearm|A small custom quadcopter with an exposed carbon X frame and four bare motors without any propellers, standing on the ground, four loose propellers lying in front of it|motors without propellers
+ap-safety-fs|An orange-red parachute canopy fully open above a small multicopter drone hanging on its lines|parachute carrying a drone
+ap-sensors|A thin metal pitot tube with a small airspeed sensor board attached through two soft silicone hoses|pitot tube, two hoses, small board
+ap-setup-plane|The tail of a small foam unmanned airplane: horizontal tail and fin with hinged elevator and rudder, metal pushrods and plastic control horns, a small servo in the fuselage|elevator, rudder and pushrods
+ap-setup-scratch|Unassembled parts of a quadcopter laid out in a row: carbon frame plates, four brushless motors, one square circuit board, a few hex screws|loose drone parts in a row
+ap-sitl|A laptop with an open lid, a small transparent wireframe glass model of a quadcopter hovering just above its keyboard, the screen is dark and empty|laptop and a glass drone model
+ap-tuning|A small custom quadcopter with carbon arms tilted sharply to one side in flight, four spinning two-blade propellers slightly blurred|quadcopter tilted in flight with four propellers
+ap-vtol-anatomy|A straight unmanned airplane wing segment with a carbon tube boom clamped under it, on the boom a vertical lift motor with a horizontal two-blade propeller|wing, boom and one lift motor
+ap-vtol-modes|A tilting motor mount on a carbon tube: a brushless motor with a two-blade propeller held in a pivoting metal bracket, halfway between vertical and horizontal, a servo linkage beside it|pivoting motor mount
+bf-adjustments|Macro of one large ribbed rotary knob and one three-position metal toggle switch on a matte black panel, two fingers turning the knob|a knob and a switch
+bf-arming-safety|A red guarded toggle switch: a metal toggle under a raised hinged safety cover, on a small plain black plate|safety switch with raised cover
+bf-blackbox|A small rectangular flash memory module board with one big black chip and four thin wires, lying on top of a thick orange aviation flight recorder box, all surfaces blank|small board and recorder box
+bf-cli-automation|A braided USB cable tied in one neat loop, one end in a small square circuit board, the other end in a small black serial adapter|cable, board and adapter
+bf-custom|A square flight controller circuit board under a metal bench magnifier, a pair of steel tweezers holding one black microchip above it|tweezers holding a chip above a board
+bf-failsafe|A handheld radio transmitter lying down with its antenna folded and unscrewed, the loose antenna next to it|radio transmitter and separate antenna
+bf-features-tour|A small carbon quadcopter lying upside down on the ground on its propellers, battery side up, three-quarter view|quadcopter upside down
+bf-filters|A set of three round metal laboratory sieves with meshes from coarse to fine, stacked and slightly offset, a few steel balls on the top one|sieves with different mesh
+bf-gps-setup|A small square GPS module with a beige ceramic patch antenna in the centre and four thin wires, macro view, blank|ceramic patch antenna and wires
+bf-hd-osd-video|A tiny FPV camera with a wide round lens in a metal cage, a coaxial ribbon cable leading to a small finned video transmitter module with two short antennas|camera, cable and transmitter
+bf-led-buzzer|A carbon drone arm with a brushless motor at the end and a short strip of glowing square light-emitting diodes along its side|drone arm with an LED strip
+bf-modes-osd|One lens of a pair of FPV goggles seen from the inside, eye side view, soft foam padding around two round lenses, blank dark displays|goggles seen from the eye side with two lenses
+bf-motor-balance|A brushless motor without a propeller held in a small aluminium clamp, a tiny piece of plain tape on the side of its bell, a miniature vibration sensor glued to the clamp|motor in a clamp
+bf-pid-reg-in-bf|Three precision screwdrivers of different sizes standing beside three small round metal trimmer knobs on a plain metal block|three knobs and three screwdrivers
+bf-pid|A steel ball resting exactly in the centre of a long balance beam with a pivot in the middle, a small servo and a linkage under one end|ball on a beam
+bf-rates-rc|A thumb on a metal gimbal stick of a radio controller, macro view of the open aluminium gimbal mechanism with bearings and springs|control stick mechanism
+bf-rpm-filter|A large three-blade ten inch drone propeller on a brushless motor, side view, blades razor sharp, thin carbon arm|one motor with one propeller
+bf-servos-pwm|One metal-gear servo motor with its case opened, showing the train of brass gears and the small motor, a plastic servo arm on top|servo with visible gears
+bf-tuning-method|Two identical brushless motors standing on the two pans of a classic balance scale|balance scale with two motors
+comp-esp32|A small microcontroller development board with a square metal radio shield, a printed zigzag antenna and two rows of pins, completely blank metal, a small breadboard with a few jumper wires|small board with a metal shield and pins
+comp-field-updates|Two identical blank solid-state memory modules side by side in a metal dual slot holder, one of them half pulled out|two identical modules in two slots
+comp-intro|A stack of two circuit boards on brass standoffs: a small square flight controller at the bottom and a larger single-board computer with a finned heatsink on top|two stacked boards with standoffs
+comp-jetson-nano|A compact embedded computer module on a carrier board, dominated by a tall black finned aluminium heatsink, blank ports along one side|large finned heatsink on a board
+comp-mavlink|Two small telemetry radio modules with stub antennas facing each other, one with a USB plug and one with a thin wire harness|two radio modules with antennas
+comp-own-distro|A blank microSD card above a small single-board computer, with a set of plain metal building blocks stacked into a small tower next to it|memory card, board and stacked blocks
+comp-resilient-linux|A small single-board computer inside an open rugged aluminium enclosure with rubber seals and a small supercapacitor bank, lid leaning beside it|computer in an open metal enclosure
+emb-basics|Macro of a square black microcontroller chip with many fine metal legs on all four sides, blank top, soldered to a plain dark board, a small quartz crystal can beside it|square chip with many legs and a crystal
+emb-protocols|Four thin probe hooks of a logic analyser clipped to the pins of a small circuit board, coloured wires leading to a small blank black box|probe clips on pins and a box
+eng-career|An open hard-shell technician case with foam cut-outs holding a small quadcopter, a hand controller, a screwdriver set and a rolled blank certificate with a ribbon|tool case with a drone
+eng-ci-configs|A neat row of four identical small square flight controller boards on a metal test fixture, each connected with its own USB cable to one hub|several identical boards on a test fixture
+eng-docs|A thick ring binder with blank pages, a steel ruler, a mechanical pencil and a vernier caliper lying on top|binder, ruler, pencil, caliper
+eng-systems|An exploded view of a brushless motor: bell, magnets, shaft, bearings, stator and base separated along one axis in a straight line|motor parts separated along one axis
+fw-reading|A round magnifying glass on a stand above a dark circuit board with a single black microchip, the chip enlarged in the lens|magnifying glass above a chip
+mav-component|A small custom sensor board with a round metal gas sensor and a tiny microcontroller, a four-wire cable leading to a square autopilot box with connectors|sensor board and autopilot box joined by a cable
+mav-multi-vehicle|Three identical small quadcopters flying in a triangular formation at different heights, seen from the front, well separated|three drones in formation
+mav-protocol|A long chain of plain metal links, one link in the middle is a small closed padlock, macro view|chain with a padlock
+mav-routing|A small blank metal network router with four antennas, several cables fanning out from it to three small radio modules|router with cables to several modules
+mav-sdk|An open toolbox with three different plug adapters and connector cables laid out in a row in front of it|toolbox and three adapters
+mav-services|A row of old-style brass and black telephone switchboard jacks with three patch cords plugged in, no markings|patch cords in jacks
+nav-vtrn|A small downward-facing camera on a gimbal arm above a detailed relief terrain model with a river and hills|camera above a terrain model
+payload-gimbal|A three-axis camera gimbal hanging from a vibration damping plate with rubber balls, ball-shaped camera housing with one big lens, brushless joint motors|three-axis gimbal with a camera
+per-camera|Four different small board cameras in a row, from a tiny lens module with a flat ribbon cable to a larger metal industrial camera|several different cameras in a row
+per-cv|A small industrial camera with a large lens looking at a plain cube, a sphere and a cone standing in front of it|camera and three geometric solids
+per-edge-ml|A small plug-in neural accelerator card with one square chip and a heatsink, being inserted into the slot of a compact computer board, blank|accelerator card and a slot
+per-geometry|A camera lens cut in half lengthwise, showing all the glass elements inside the metal barrel|lens cutaway with glass elements
+per-tracking|A camera on a two-axis pan and tilt mount with two small servos, aimed at a small toy car on the ground|pan-tilt camera and a small car
+per-vision-pipeline|A flat black and white checkerboard calibration panel on a tripod in front of a small camera on a carbon plate|checkerboard panel and camera
+per-visual-nav|A small optical flow sensor module with one tiny lens and a stereo pair of cameras on a carbon rail, underside view|small sensor and two cameras on a rail
+per-yolo|A small camera drone's front camera macro with a big lens, in front of it a row of miniature models: a car, a truck, a person, a tree|camera and miniature models
+aero-stability|A foam unmanned glider model with long straight wings balanced on two fingertips of a wooden balancing stand, exactly level|airplane balanced on a stand
+ctl-allocation|Top view of a hexacopter frame made of six carbon tubes joined at a round central hub, six bare motors at the ends, no propellers|six arms and six motors
+des-sizing|A digital kitchen scale with a blank dark display, on it a large drone battery pack, beside it a big brushless motor and a long carbon propeller|scale, battery, motor and propeller
+el-bench-power|A bench laboratory power supply with two round knobs, a blank dark display and red and black banana sockets, two cables with crocodile clips|power supply with knobs and two cables
+el-dronecan|Three small blank modules daisy-chained one after another with short four-wire twisted cables, a tiny terminator plug on the last one|modules in a chain connected by cables
+el-emi|A thick pair of tightly twisted power wires, a clip-on ferrite ring around them, and a square of copper shielding foil|twisted wires and a ferrite ring
+el-kicad|An unpopulated bare printed circuit board in plain matte black with gold pads and fine copper traces, completely without text, next to two loose components and a coil|bare circuit board with gold pads
+el-peripherals|A bundle of small silicone wires with tiny white plastic plugs of three, four and six pins, one plug entering a socket on a small board edge|small plugs and a socket
+el-power-design|A square power distribution board with thick solder pads, a heavy battery lead with a yellow two-pin connector, a large electrolytic capacitor and a small voltage regulator module with a coil|battery lead, capacitor, regulator module
+el-redundancy|Two identical power modules side by side feeding one autopilot box through two separate cables|two identical modules and one box
+rf-link-quality|A handheld antenna analyser with a blank dark screen, a coaxial connector on top and a small antenna screwed onto it|handheld meter with an antenna
+est-alt-sources|A small laser rangefinder module with two round lenses, a tiny barometer board covered with a cube of open-cell foam|rangefinder with two lenses and a foam cube
+est-attitude|An aircraft artificial horizon ball gimbal instrument without markings: a half black half white sphere inside a round metal bezel, tilted|sphere half dark half light in a bezel
+est-kalman|Two different measuring instruments, a mechanical dial indicator and a small laser distance meter, both pointing at the same small metal cube, no digits|two instruments measuring one cube
+est-sensors|Strong macro of an opened micro-electromechanical inertial sensor chip: a silicon die with comb-like structures and thin gold bond wires in a square package|silicon die with comb structures and bond wires
+nav-indoor|Four small ultra-wideband radio beacons on short tripods arranged in a square around a tiny ducted quadcopter|four beacons on tripods and a small drone
+nav-resilience|A round choke-ring GNSS antenna with concentric metal rings, three-quarter view, on a short pole|concentric metal rings
+nav-terrain|A small unmanned airplane without cockpit flying low above a sculpted relief model of steep hills|airplane above hills
+diag-logs|An open notebook with blank pages, a broken propeller blade, a blank memory card and a magnifying glass on it|broken propeller, memory card and magnifying glass
+diag-troubleshooting|A multimeter with a blank dark display, its two probes touching the terminals of a small drone motor controller board|multimeter and probes on a board
+eng-method-101|A drawing compass, a steel set square and a mechanical pencil on a blank sheet of paper with a simple small propeller lying on it|compass, set square and propeller
+f-esc-firmware|A small square electronic speed controller board with twelve large black power transistors in rows, thick solder pads at the corners and two thick battery wires, blank black surface|board with rows of transistors and two thick wires
+f-regulations|A plain reflective pilot vest, a whistle on a cord and a small drone landing pad folded in half, a small quadcopter beside them|vest, whistle and drone
+f-remote-id-security|A small blank broadcast beacon module with a stub antenna and a heavy closed steel padlock beside it|beacon module and padlock
+inav-adjustments|A radio controller seen from the front at a low angle, two gimbal sticks and two side sliders, blank matte shell and an empty dark screen|controller with two sticks
+inav-blackbox|A roll of blank paper chart recorder tape with one smooth ink curve and a metal recorder pen touching it|chart recorder pen and a curve
+inav-cli-backup|Three identical blank USB flash drives in a row and a small square flight controller board, one drive connected to it by a short cable|flash drives and a board
+inav-geozones-landing|A ring of short orange traffic cones on the ground around a flat round landing pad, low angle|cones around a landing pad
+inav-gps|A GPS puck on a short folding mast mounted on a small carbon frame plate, next to a classic brass pocket compass with an unmarked dial|GPS puck and a brass compass
+inav-intro|A small flying wing made of plain grey foam with two vertical fins and one pusher motor, resting on the ground, three-quarter front view|flying wing with fins, no cockpit
+inav-ipf|A set of plain wooden and metal logic puzzle blocks with pegs and sockets, joined in a branching line, no characters|blocks joined in a branching line
+inav-led-pinio-beeper|A tiny relay board with one blue-black relay cube, a small bright navigation light and a round piezo buzzer, joined with thin wires|relay, light and buzzer
+inav-mc-tuning|A long-range seven inch quadcopter with slender carbon arms and a GPS puck at the rear, hovering, four two-blade propellers|quadcopter with a GPS puck
+inav-missions|A small tripod-mounted field tablet with a blank dark screen, a few metal waypoint flags on short poles standing in a line that leads away from it|line of small flags
+inav-mixer-vtol|A foam airplane wing panel seen from behind with two hinged control surfaces, each driven by a servo, pushrod and horn, one surface up and one down|wing panel with two control surfaces
+inav-osd-hd|A compact digital FPV air unit with metal cooling fins, a small camera on a coaxial cable and a pair of antennas, beside a pair of slim goggles|goggles and an air unit with a camera
+inav-sensors-extra|Four small sensor modules in a row: a round ultrasonic pair, a tiny laser rangefinder, a pitot tube with a hose, a small bead temperature probe on a wire|several different sensors in a row
+inav-setup-scratch|A bare carbon quadcopter with no propellers on a soldering mat, wires open, a small GPS puck, a soldering iron on a stand beside it|quadcopter without propellers and a soldering iron
+inav-setup-wing|The underside of a foam flying wing with an open equipment bay: battery, small board, receiver and two servos inside|open bay in a wing with electronics
+inav-telemetry-gcs|A field ground station: a directional flat panel antenna on a tripod with a cable to a small rugged laptop with a blank dark screen|panel antenna on a tripod and a laptop
+inav-wing|A hand launching a grey foam flying wing drone, the arm stretched forward, side view|hand holding a flying wing
+link-elrs-start|A tiny radio receiver board with a thin T-shaped wire antenna, lying on a fingertip, macro view|tiny receiver with a T-shaped antenna
+link-protocols|A small radio receiver module connected by a three-wire cable to an oscilloscope with a dark screen showing only one square wave line|receiver and a square wave
+tx-lua-firmware|A color-screen handheld radio controller held in two hands, the screen glowing evenly and empty|controller held in two hands
+tx-lua-widgets|A detached small rectangular display module showing only plain empty rounded tiles of different sizes, a flat ribbon cable behind it|display with empty tiles
+math-linalg-rot|Three polished metal rods joined at right angles at one corner like coordinate axes, a small transparent cube rotated between them|three perpendicular rods and a cube
+math-ode-dyn|A steel mass hanging on a coil spring with a damper cylinder beside it, mounted in a small metal frame|spring, mass and damper
+math-prob-est|A Galton board: rows of pegs above a row of narrow bins filled with small steel balls forming a bell shape|pegs and balls in bins forming a bell shape
+px4-architecture|Several small identical black modules plugged into one long bare backplane bus rail with gold contacts, two modules lifted out|modules plugged into a common rail
+px4-camera-gimbal|A mirrorless survey camera with a blank body mounted on a two-axis carbon gimbal frame, a small cable from the hot shoe|survey camera in a gimbal frame
+px4-companion-jetson|A compact computer module with a flat finned heatsink and a fan, mounted on carbon plate next to an autopilot box, joined with a thin cable|computer with a fan and an autopilot box
+px4-console-params|A small blank USB to serial adapter with six thin jumper wires clipped onto a debug connector of an autopilot box|serial adapter with wires and an autopilot box
+px4-control|Three nested metal rings of different size turning on perpendicular axes, a small quadcopter model fixed in the innermost ring|drone model inside nested rings
+px4-hardware-peripherals|An autopilot box in the centre with cables spreading out to a GPS puck, a small laser rangefinder, a pitot tube and a telemetry radio|autopilot box with cables to several sensors
+px4-intro|A slim rectangular aluminium autopilot unit on a baseboard with many empty small connectors, matte black, blank|autopilot with many connectors
+px4-logs|A rolled out strip of plain paper with several smooth parallel ink curves, a pair of steel dividers measuring the distance between two peaks|dividers on curves
+px4-outputs-servos|A line of four servo motors on a metal rail, each with its arm turned to a different angle|four servos with arms at different angles
+px4-rc-tuning|A handheld radio controller seen from above at an angle, folded antenna, six small toggle switches along the shoulders, blank dark screen|controller with shoulder switches
+px4-ros2|Two circuit boards standing upright facing each other, joined by a flat wide bridge cable with many parallel wires|two boards joined by a wide cable
+px4-safety-return|A small quadcopter descending vertically onto a round plain landing pad with one bright ring around its edge|drone above a landing pad
+px4-setup-scratch|A quadcopter with round carbon tube arms and landing legs, motors without propellers, an autopilot box in the middle of the top plate|quadcopter with landing legs, no propellers
+px4-setup-vtol|A tailsitter unmanned aircraft standing vertically on its tail, a short thick wing with two motors and two propellers on the leading edge, no cockpit|wing standing vertically on its tail
+ros2-app-arch|Four transparent glass boxes connected in a row by short metal tubes, a small gear mechanism visible inside each box|connected transparent boxes with gears
+ros2-ardupilot|An autopilot cube on a carrier board joined by two separate cables to one single-board computer, both blank|two cables between two devices
+ros2-basics|Six small metal spheres connected by thin rods into an irregular network model|spheres connected by rods
+ros2-from-ros1|An old bulky beige computer board with big chips on the left and a small modern compact computer board on the right, a cable bridge between them|an old large board and a small new board
+ros2-nav|A small quadcopter with a round spinning lidar sensor on top flying between two tree trunks|drone with a lidar between tree trunks
+ros2-px4|A small blank computer board on top of an open quadcopter frame, connected by a cable to an autopilot box below, seen from the side, no propellers|computer and autopilot on a drone frame
+ctl-guidance|A smooth curved steel rail track with a small marble rolling along its S-shaped bend|ball on an S-shaped rail
+ctl-signals|A steel tuning fork on a wooden resonator box, its two prongs slightly blurred by vibration|tuning fork on a box
+ctl-sysid|A small electrodynamic vibration shaker: a round heavy metal body with a short rod on top holding a small carbon drone arm with an accelerometer|shaker with a part fixed on top
+ctl-theory|An inverted pendulum on a small cart on a straight rail, the thin rod standing upright with a metal ball at its end|upright rod on a cart
+data-python|A laptop with an evenly dark screen showing only one smooth glowing wave curve, a blank memory card on its keyboard|laptop with a curve
+tools-gazebo|A miniature test world on a flat square base: a few small trees, box-shaped buildings, a ramp, and a tiny quadcopter hovering above it|miniature world with a tiny drone
+tools-overview|A neat row of drone workshop tools: hex drivers, a propeller wrench, tweezers, side cutters and a soldering iron|workshop tools in a row
