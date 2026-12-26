@@ -50,6 +50,38 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.1109,
       "subject_share": 0.3484
+    },
+    "v7": {
+      "seed": 1,
+      "prompt": "Keep this radio controller exactly as it is, same angle, same light, same body, screen, knobs and antennas. Replace the two cross-shaped direction pads with two RC transmitter stick gimbals: each a round recessed metal gimbal ring with one tall thin upright knurled aluminium stick in its centre. Remove all lettering and logos, leave plain matte black plastic.",
+      "model": "FLUX.2 klein edit of v5",
+      "secs": 23.7,
+      "silhouette_cut_by_crop": 0.087,
+      "subject_share": 0.3847
+    },
+    "v8": {
+      "seed": 2,
+      "prompt": "Keep this radio controller exactly as it is, same angle, same light, same body, screen, knobs and antennas. Replace the two cross-shaped direction pads with two RC transmitter stick gimbals: each a round recessed metal gimbal ring with one tall thin upright knurled aluminium stick in its centre. Remove all lettering and logos, leave plain matte black plastic.",
+      "model": "FLUX.2 klein edit of v5",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.087,
+      "subject_share": 0.3847
+    },
+    "v9": {
+      "seed": 3,
+      "prompt": "Keep this radio controller exactly as it is, same angle, same light, same body, screen, knobs and antennas. Replace the two cross-shaped direction pads with two RC transmitter stick gimbals: each a round recessed metal gimbal ring with one tall thin upright knurled aluminium stick in its centre. Remove all lettering and logos, leave plain matte black plastic.",
+      "model": "FLUX.2 klein edit of v5",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0875,
+      "subject_share": 0.3847
+    },
+    "v10": {
+      "seed": 4,
+      "prompt": "Keep this radio controller exactly as it is, same angle, same light, same body, screen, knobs and antennas. Replace the two cross-shaped direction pads with two RC transmitter stick gimbals: each a round recessed metal gimbal ring with one tall thin upright knurled aluminium stick in its centre. Remove all lettering and logos, leave plain matte black plastic.",
+      "model": "FLUX.2 klein edit of v5",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0871,
+      "subject_share": 0.3845
     }
   }
 }
