@@ -110,10 +110,6 @@ Generated on Alex's PC (`kind: render`, same licence, source = the prompt record
 | ap-payload | a multirotor lowering a parcel on a winch line | `ap-payload.json` |
 | ap-quadplane | a quadplane: wing, tail, lift props on booms | `ap-quadplane.json` |
 | per-landing | a carbon quad with a downward camera | `per-landing.json` |
-| bf-motor-balance | a brushless motor with an open, slotted bell and a shaft, a two-blade propeller lying next to it | `bf-motor-balance.json` |
-| el-emi | a power board with a large capacitor and a coil, a thick power wire arching over it | `el-emi.json` |
-| bf-custom | a square flight controller board with one large microcontroller in the middle | `bf-custom.json` |
-| diag-troubleshooting | a quadcopter with its electronics exposed on a carbon frame, spare propellers lying beside it | `diag-troubleshooting.json` |
 
 ## Making a render (no photograph, no network)
 

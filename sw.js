@@ -73,7 +73,7 @@ const SHARED = {
 "m/bf-cli.html":
 "e8ea7e4c9b",
 "m/bf-custom.html":
-"140e5c89e0",
+"51b41dee36",
 "m/bf-failsafe.html":
 "e44cc024c3",
 "m/bf-features-tour.html":
@@ -91,7 +91,7 @@ const SHARED = {
 "m/bf-modes-osd.html":
 "b08adcef82",
 "m/bf-motor-balance.html":
-"1c8afe8314",
+"676335cf89",
 "m/bf-pid-reg-in-bf.html":
 "b1a443e812",
 "m/bf-pid.html":
@@ -143,7 +143,7 @@ const SHARED = {
 "m/diag-logs.html":
 "244de542aa",
 "m/diag-troubleshooting.html":
-"edefe6f8fd",
+"9868b58e2c",
 "m/el-battery-packs.html":
 "fe993c4c29",
 "m/el-bench-power.html":
@@ -151,7 +151,7 @@ const SHARED = {
 "m/el-dronecan.html":
 "d170ddd92a",
 "m/el-emi.html":
-"d82366b422",
+"398bacd6c9",
 "m/el-kicad.html":
 "6baee050f2",
 "m/el-measure.html":
@@ -3749,7 +3749,7 @@ const TREES = {
 "uk/m/bf-cli.html":
 "712b189bfc",
 "uk/m/bf-custom.html":
-"a343f0b5df",
+"b86a926ef4",
 "uk/m/bf-failsafe.html":
 "e1e14eccb0",
 "uk/m/bf-features-tour.html":
@@ -3767,7 +3767,7 @@ const TREES = {
 "uk/m/bf-modes-osd.html":
 "535c1d8a28",
 "uk/m/bf-motor-balance.html":
-"cfe4d5c604",
+"198923c3e6",
 "uk/m/bf-pid-reg-in-bf.html":
 "b4905952a0",
 "uk/m/bf-pid.html":
@@ -3819,7 +3819,7 @@ const TREES = {
 "uk/m/diag-logs.html":
 "2803402f9a",
 "uk/m/diag-troubleshooting.html":
-"66d087d140",
+"a3e4d7cc57",
 "uk/m/el-battery-packs.html":
 "8898d1d991",
 "uk/m/el-bench-power.html":
@@ -3827,7 +3827,7 @@ const TREES = {
 "uk/m/el-dronecan.html":
 "ebb440c94a",
 "uk/m/el-emi.html":
-"2dea84bd4f",
+"8fac653243",
 "uk/m/el-kicad.html":
 "247839ffc3",
 "uk/m/el-measure.html":
@@ -4955,7 +4955,7 @@ const TREES = {
 "en/m/bf-cli.html":
 "ffe0de6293",
 "en/m/bf-custom.html":
-"91b81a3f70",
+"47b4555677",
 "en/m/bf-failsafe.html":
 "564ddb4c95",
 "en/m/bf-features-tour.html":
@@ -4973,7 +4973,7 @@ const TREES = {
 "en/m/bf-modes-osd.html":
 "c389af6346",
 "en/m/bf-motor-balance.html":
-"1555702194",
+"1050f99020",
 "en/m/bf-pid-reg-in-bf.html":
 "aba0c33586",
 "en/m/bf-pid.html":
@@ -5025,7 +5025,7 @@ const TREES = {
 "en/m/diag-logs.html":
 "53e3fed407",
 "en/m/diag-troubleshooting.html":
-"ebf8d2ca5f",
+"9d5686a3dd",
 "en/m/el-battery-packs.html":
 "84bbf29494",
 "en/m/el-bench-power.html":
@@ -5033,7 +5033,7 @@ const TREES = {
 "en/m/el-dronecan.html":
 "ca4eb94921",
 "en/m/el-emi.html":
-"fa96935f24",
+"49eef86a70",
 "en/m/el-kicad.html":
 "38669fe84e",
 "en/m/el-measure.html":

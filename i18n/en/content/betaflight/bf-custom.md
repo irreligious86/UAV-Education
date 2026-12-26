@@ -6,14 +6,6 @@ readingTime: 40 min
 firmware: Betaflight 4.5 (checked against 4.5.3, Configurator 10.10) and 2025.12 (2025.12.5) / ArduPilot 4.5+
 status: published
 added: 2026-11-07
-image:
-  src: bf-custom.webp
-  kind: render
-  alt: "A square flight controller board with one large microcontroller in the middle"
-  caption: "The microcontroller's flash is finite: a custom build decides what goes into it"
-  license: CC BY-NC-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
-  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/bf-custom.json
 tags:
   - cloud build
   - build

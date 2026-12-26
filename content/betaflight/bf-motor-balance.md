@@ -6,14 +6,6 @@ readingTime: 45 мин
 firmware: Betaflight 4.5 (сверено с исходником 4.5.3 и 4.5.5); миксер Quad X и поля лога в 2025.12 те же
 status: published
 added: 2026-11-25
-image:
-  src: bf-motor-balance.webp
-  kind: render
-  alt: "Бесколлекторный мотор с прорезями в колоколе и валом, рядом лежит двухлопастный винт"
-  caption: "Мотор и винт: вибрацию сначала лечат здесь, а уже потом в PID"
-  license: CC BY-NC-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
-  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/bf-motor-balance.json
 tags:
   - Betaflight
   - Blackbox
@@ -33,7 +25,7 @@ related:
 next:
   - bf-pid
 source: i18n/en/content/betaflight/bf-motor-balance.md
-source_hash: 5c71f72be2a7
+source_hash: 323ad5923782
 ---
 
 ## summary
