@@ -25,7 +25,7 @@ SHAPE = {"type": "object", "properties": {k: {"type": "string"} for k in ("point
 
 def ask(lesson, seed):
     text = f"Title: {lesson['title']['en']}\nIn Russian: {lesson['title']['ru']}\n\nSummary: {lesson['summary']}\n\nSections: {lesson['headings']}\n\nBeginning of the lesson:\n{lesson['theory']}"
-    body = {"model": MODEL, "stream": False, "think": True, "format": SHAPE, "keep_alive": "10m",
+    body = {"model": MODEL, "stream": False, "think": "low", "format": SHAPE, "keep_alive": "10m",
             "messages": [{"role": "system", "content": RULES}, {"role": "user", "content": text}],
             "options": {"num_ctx": 10240, "num_predict": 5000, "temperature": 0.7, "seed": seed}}
     request = urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
