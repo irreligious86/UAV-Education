@@ -6,14 +6,6 @@ readingTime: 40 min
 firmware: any firmware
 status: published
 added: 2026-11-08
-image:
-  src: diag-troubleshooting.webp
-  kind: render
-  alt: "A quadcopter with its electronics exposed on a carbon frame, spare propellers lying beside it"
-  caption: "The drone won't fly: go through the causes one by one and confirm each with a fact"
-  license: CC BY-NC-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
-  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/diag-troubleshooting.json
 tags:
   - troubleshooting
   - faults

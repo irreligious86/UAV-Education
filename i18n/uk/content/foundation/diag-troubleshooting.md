@@ -6,14 +6,6 @@ readingTime: 40 хв
 firmware: будь-яка прошивка
 status: published
 added: 2026-11-08
-image:
-  src: diag-troubleshooting.webp
-  kind: render
-  alt: "Квадрокоптер із відкритою електронікою на карбоновій рамі, поруч лежать запасні гвинти"
-  caption: "Дрон не летить: перебираємо причини по одній і кожну підтверджуємо фактом"
-  license: CC BY-NC-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
-  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/diag-troubleshooting.json
 tags:
   - діагностика
   - несправності
@@ -28,7 +20,7 @@ related:
 next:
   - bf-blackbox
 source: i18n/en/content/foundation/diag-troubleshooting.md
-source_hash: d10070ca97bd
+source_hash: 8a113652a678
 ---
 
 ## summary
