@@ -779,6 +779,7 @@ def render_home(model: dict) -> str:
       <h1 class="gc-display">{_("Инженерный курс по БПЛА")}</h1>
       <p class="home-hero__lead">{_("От «почему он летает» до настройки по логам, автономных миссий и своего кода на борту.")}
       {_('Выбери прошивку и иди по шагам от простого к сложному — или пройди инженерный путь по трекам. Нужна конкретная тема — <a href="pages/search.html">поиск</a> или <a href="ref/index.html">справочник</a>.')}</p>
+      <p><a class="gc-tag home-hero__3d" data-state="ok" href="pages/course-3d.html">{_("Структура курса в 3D")} →</a></p>
       <div class="home-hero__stats">
         <span class="gc-tag">{_("Модулей: {n} ({c} в ядре + {e} по выбору)", n=len(model["modules"]), c=len(core), e=len(model["modules"]) - len(core))}</span>
       </div>
@@ -1921,7 +1922,7 @@ def render_account(model: dict) -> str:
         <a class="gc-card" href="progress.html#notes"><strong>Конспекты</strong><div class="gc-muted">твои заметки к урокам и разделам, поиск и выгрузка</div></a>
         <a class="gc-card" href="exam.html" data-acc-exams><strong>Экзамены</strong><div class="gc-muted">экзамены курса: начать, сдать, посмотреть результат</div></a>
         <a class="gc-card" href="admin.html" data-acc-admin hidden><strong>Админка</strong><div class="gc-muted">роли, группы, экзамены, обратная связь</div></a>
-        <a class="gc-card" href="course-3d.html" data-acc-super hidden><strong>Структура курса в 3D</strong><div class="gc-muted">дерево курса: треки, элективы и модули</div></a>
+        <a class="gc-card" href="course-3d.html"><strong>Структура курса в 3D</strong><div class="gc-muted">дерево курса: треки, элективы и модули</div></a>
       </div>
       <div class="acc-lists">
         <div><p class="gc-label gc-muted">Последние закладки</p><div data-nb-list="bookmarks" data-nb-compact="5"></div></div>
@@ -2077,8 +2078,8 @@ def render_competencies() -> str:
 
 
 def render_course_3d(model: dict) -> str:
-    """Course structure as a 3D tree (assets/course-3d.js, assets/course-3d-page.js), opened from the account page by
-    the superadmin. The <details> tree is the same structure without scripts; the scene reads api/v1/curriculum.json."""
+    """Course structure as a 3D tree (assets/course-3d.js, assets/course-3d-page.js), opened from the home page and
+    the account page, no account needed. The <details> tree is the same structure without scripts; the scene reads api/v1/curriculum.json."""
     base = "../"
 
     def group(g: dict) -> str:

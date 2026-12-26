@@ -3,7 +3,7 @@ const LANG = new URL(self.location.href).searchParams.get("lang") || "ru";
 // file: content hash; the source-language tree and shared assets, then one tree per other language
 const SHARED = {
 "index.html":
-"736010ddb0",
+"2c5ba4f2da",
 "manifest.webmanifest":
 "",
 "m/aero-stability.html":
@@ -419,7 +419,7 @@ const SHARED = {
 "pages/about.html":
 "2590045844",
 "pages/account.html":
-"9ca23ce3a0",
+"7ba87e6710",
 "pages/admin.html":
 "4eab36c432",
 "pages/checklists.html":
@@ -1209,7 +1209,7 @@ const SHARED = {
 "projects/proj-web-gcs.html":
 "e641b98ed5",
 "assets/account-page.js":
-"58b7442372",
+"7d5951a5ba",
 "assets/account.js":
 "27e98fe076",
 "assets/admin-page.js":
@@ -3583,7 +3583,7 @@ const SHARED = {
 "assets/search.js":
 "b23c2dae23",
 "assets/site.css":
-"9cb68fb2a5",
+"3c821e9fc9",
 "assets/uav-quiz.js":
 "b420caee98",
 "assets/uav-tasks.js":
@@ -3681,7 +3681,7 @@ const TREES = {
 "uk/cap/cap-tune-by-logs.html":
 "f1723dfac6",
 "uk/index.html":
-"973f89f088",
+"8fb17b5ad0",
 "uk/m/aero-stability.html":
 "879fff2271",
 "uk/m/aero-wing.html":
@@ -4067,7 +4067,7 @@ const TREES = {
 "uk/pages/about.html":
 "c66476ba7b",
 "uk/pages/account.html":
-"26bf9b3b1d",
+"ab02fd0615",
 "uk/pages/admin.html":
 "dfb5d4d83a",
 "uk/pages/checklists.html":
@@ -4887,7 +4887,7 @@ const TREES = {
 "en/cap/cap-tune-by-logs.html":
 "af7a92a4f5",
 "en/index.html":
-"3d75302de4",
+"7c075de8b6",
 "en/m/aero-stability.html":
 "eca75e8fb0",
 "en/m/aero-wing.html":
@@ -5273,7 +5273,7 @@ const TREES = {
 "en/pages/about.html":
 "9770fa074d",
 "en/pages/account.html":
-"bceae33400",
+"b1e8daad56",
 "en/pages/admin.html":
 "1a8aa19b41",
 "en/pages/checklists.html":

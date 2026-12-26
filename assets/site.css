@@ -72,6 +72,7 @@
 .home-hero__lead { font-size: 17px; line-height: 26px; }
 .home-hero__stats { display: flex; flex-wrap: wrap; gap: var(--gc-space-2); }
 .home-hero__note { font-size: 13px; }
+a.home-hero__3d { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--gc-space-4); font-size: 15px; text-decoration: none; }
 
 .track > * + * { margin-top: var(--gc-space-3); }
 .track__goal { font-size: 16px; }
