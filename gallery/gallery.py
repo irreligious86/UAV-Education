@@ -3,8 +3,8 @@
 
     python3 gallery.py [hero-work folder]      http://127.0.0.1:8795, this PC only
 
-preview/<lesson>-v<N>.jpg, lessons.json (titles), picks.json (what Claude proposes or sorts out) and published.json (live) are in the hero-work folder;
-fresher copies of the last two are taken from GitHub every five minutes. Decisions are saved in decisions.json beside
+preview/<lesson>-v<N>.jpg, lessons.json (titles), picks.json (what Claude proposes or sorts out), published.json (live), ideas.json (point and idea of
+every lesson) and briefs.json (lessons with two brief writers) are in the hero-work folder; fresher copies of all but the titles are taken from GitHub every five minutes. Decisions are saved in decisions.json beside
 the hero-work folder: {lesson: {"choice": "v2" or "none", "time": ...}}. Nothing is published from here.
 """
 import json, re, sys, threading, time, urllib.request
@@ -31,7 +31,7 @@ def read(path):
 
 def refresh():
     while True:
-        for name in ("picks.json", "published.json"):
+        for name in ("picks.json", "published.json", "ideas.json", "briefs.json"):
             try:
                 with urllib.request.urlopen(ONLINE + name, timeout=20) as answer:
                     online[name] = json.load(answer)
@@ -42,6 +42,16 @@ def refresh():
 
 def latest(name):
     return online.get(name) or read(WORK / name)
+
+
+def ideas(name, variants, decided):
+    """The point and the idea behind the pictures, and which brief each variant was drawn from. The writer stays hidden until the decision."""
+    briefs = latest("briefs.json").get(name)
+    if not briefs:
+        return [latest("ideas.json")[name]] if name in latest("ideas.json") else [], {}
+    drawn = read(WORK / "records" / f"{name}.json").get("variants", {})
+    source = {v: i for v in variants for i, b in enumerate(briefs) if b["subject"] in drawn.get(v, {}).get("prompt", "")}
+    return [{k: b[k] for k in ("point", "idea") + (("by",) if decided else ())} for b in briefs], source
 
 
 def pictures():
@@ -59,6 +69,7 @@ def pictures():
             lesson["time"] = max(lesson["time"], file.stat().st_mtime)
     for lesson in found.values():
         lesson["variants"].sort(key=lambda v: (v != lesson["pick"], v in lesson["bad"], int(re.search(r"\d+", v)[0])))
+        lesson["ideas"], lesson["source"] = ideas(lesson["id"], lesson["variants"], lesson["choice"])
     return {"total": len(titles), "lessons": sorted((x for x in found.values() if x["variants"]), key=lambda x: (not x["pick"], -x["time"])),
             "settings": read(SETTINGS)}
 

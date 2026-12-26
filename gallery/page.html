@@ -15,6 +15,8 @@ main{padding:24px;display:grid;gap:32px}
 section h2{font-size:17px;margin:0 0 10px}
 section h2 small{color:var(--dim);font-weight:400}
 section h2 a{color:var(--ok);font-weight:400;margin-left:10px}
+.why{max-width:100ch;margin:0 0 8px}
+.why b{color:var(--dim);font-weight:400}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 figure{margin:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
 figure.live{border-color:var(--ok)}
@@ -34,9 +36,9 @@ dialog::backdrop{background:#000c}
 <main></main><dialog><img alt=""></dialog>
 <script>
 'use strict';
-const T={en:{h:'Lesson Pictures',count:(a,b)=>`decided: ${a} of ${b} lessons`,todo:'To decide',yes:'Approved',no:'Rejected',all:'All',open:'open the lesson',empty:'Nothing here. The page updates itself.',ok:'Approve',none:'Reject all',undo:'Undo',site:'now on the site',best:"Claude's choice",bad:'sorted out by Claude',more:n=>`Show ${n} sorted out by Claude`,approved:'approved',rejected:'All variants rejected',fail:'Not saved. Is the program still running?'},
-ru:{h:'Картинки к урокам',count:(a,b)=>`решено уроков: ${a} из ${b}`,todo:'Ждут решения',yes:'Одобрены',no:'Отклонены',all:'Все',open:'открыть урок',empty:'Здесь пусто. Страница обновляется сама.',ok:'Одобрить',none:'Отклонить все',undo:'Отменить решение',site:'сейчас на сайте',best:'выбор Claude',bad:'отсеяно Claude',more:n=>`Показать отсеянные Claude: ${n}`,approved:'одобрено',rejected:'Все варианты отклонены',fail:'Не сохранилось. Программа ещё запущена?'},
-uk:{h:'Картинки до уроків',count:(a,b)=>`вирішено уроків: ${a} з ${b}`,todo:'Чекають рішення',yes:'Схвалені',no:'Відхилені',all:'Усі',open:'відкрити урок',empty:'Тут порожньо. Сторінка оновлюється сама.',ok:'Схвалити',none:'Відхилити всі',undo:'Скасувати рішення',site:'зараз на сайті',best:'вибір Claude',bad:'відсіяно Claude',more:n=>`Показати відсіяні Claude: ${n}`,approved:'схвалено',rejected:'Усі варіанти відхилено',fail:'Не збереглося. Програма ще працює?'}};
+const T={en:{h:'Lesson Pictures',count:(a,b)=>`decided: ${a} of ${b} lessons`,todo:'To decide',yes:'Approved',no:'Rejected',all:'All',open:'open the lesson',empty:'Nothing here. The page updates itself.',ok:'Approve',none:'Reject all',undo:'Undo',site:'now on the site',best:"Claude's choice",bad:'sorted out by Claude',more:n=>`Show ${n} sorted out by Claude`,approved:'approved',rejected:'All variants rejected',point:'Point of the lesson',idea:'Idea',by:'written by',fail:'Not saved. Is the program still running?'},
+ru:{h:'Картинки к урокам',count:(a,b)=>`решено уроков: ${a} из ${b}`,todo:'Ждут решения',yes:'Одобрены',no:'Отклонены',all:'Все',open:'открыть урок',empty:'Здесь пусто. Страница обновляется сама.',ok:'Одобрить',none:'Отклонить все',undo:'Отменить решение',site:'сейчас на сайте',best:'выбор Claude',bad:'отсеяно Claude',more:n=>`Показать отсеянные Claude: ${n}`,approved:'одобрено',rejected:'Все варианты отклонены',point:'Смысл урока',idea:'Идея',by:'автор',fail:'Не сохранилось. Программа ещё запущена?'},
+uk:{h:'Картинки до уроків',count:(a,b)=>`вирішено уроків: ${a} з ${b}`,todo:'Чекають рішення',yes:'Схвалені',no:'Відхилені',all:'Усі',open:'відкрити урок',empty:'Тут порожньо. Сторінка оновлюється сама.',ok:'Схвалити',none:'Відхилити всі',undo:'Скасувати рішення',site:'зараз на сайті',best:'вибір Claude',bad:'відсіяно Claude',more:n=>`Показати відсіяні Claude: ${n}`,approved:'схвалено',rejected:'Усі варіанти відхилено',point:'Суть уроку',idea:'Ідея',by:'автор',fail:'Не збереглося. Програма ще працює?'}};
 const $=q=>document.querySelector(q),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 let lang='en',show='todo',opened=new Set(),data={lessons:[],total:0},seen='',ready=false;
 const save=()=>fetch('settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:lang,colors:AppColors.current})});
@@ -48,8 +50,8 @@ async function decide(l,choice){
 function shot(l,v){
   const t=T[lang],src=`preview/${l.id}-${v}.jpg`,bad=l.bad.includes(v),mine=l.choice===v,name=`${l.title[lang]||l.id}, ${v}`;
   const zoom=el('button',{className:'zoom',onclick(){const i=$('dialog img');i.src=src;i.alt=name;$('dialog').showModal()}},el('img',{src,alt:name,loading:'lazy'}));
-  const note=v==='site'?t.site:mine?`${v}, ${t.approved}`:bad?`${v}, ${t.bad}`:v===l.pick?`${v}, ${t.best}`:v;
-  const cap=el('figcaption',{},el('span',{textContent:note}));
+  const note=v==='site'?t.site:mine?`${v}, ${t.approved}`:bad?`${v}, ${t.bad}`:v===l.pick?`${v}, ${t.best}`:v,from=l.ideas.length>1&&v in l.source?`${t.idea} ${'ABC'[l.source[v]]}: `:'';
+  const cap=el('figcaption',{},el('span',{textContent:from+note}));
   if(v!=='site'&&!mine)cap.append(el('button',{textContent:t.ok,onclick:()=>decide(l,v)}));
   return el('figure',{className:mine?'live':''},zoom,cap);
 }
@@ -63,12 +65,14 @@ function draw(){
   $('main').replaceChildren(...list.map(l=>{
     const site={en:'en/',ru:'',uk:'uk/'}[lang],bad=l.variants.filter(v=>l.bad.includes(v)&&v!==l.choice),hide=bad.length&&!opened.has(l.id);
     const h=el('h2',{},(l.title[lang]||l.id)+' ',el('small',{textContent:l.id}),el('a',{href:`https://learn.voron-cloud.uk/${site}m/${l.id}.html`,target:'_blank',rel:'noopener',textContent:t.open}));
+    const line=(k,v)=>el('p',{className:'why'},el('b',{textContent:k+': '}),el('span',{lang:'ru',textContent:v}));
+    const why=l.ideas.flatMap((x,i)=>{const n=l.ideas.length>1?' '+'ABC'[i]:'';return [line(t.point+n,x.point),line(t.idea+n+(x.by?`, ${t.by} ${x.by}`:''),x.idea)]});
     const row=el('div',{className:'row'},...l.variants.filter(v=>!hide||!bad.includes(v)).map(v=>shot(l,v)),...(l.site?[shot(l,'site')]:[]));
     const act=el('p',{className:'act'});
     if(l.choice==='none')act.append(el('span',{textContent:t.rejected}));
     act.append(l.choice?el('button',{textContent:t.undo,onclick:()=>decide(l,'')}):el('button',{textContent:t.none,onclick:()=>decide(l,'none')}));
     if(hide)act.append(el('button',{textContent:t.more(bad.length),onclick(){opened.add(l.id);draw()}}));
-    return el('section',{},h,row,act);}));
+    return el('section',{},h,...why,row,act);}));
   if(!list.length)$('main').append(el('p',{id:'empty',textContent:t.empty}));
 }
 async function load(){
