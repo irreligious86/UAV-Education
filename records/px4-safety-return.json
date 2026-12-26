@@ -1,0 +1,41 @@
+{
+  "lesson": "px4-safety-return",
+  "subject": "A quadcopter with four arms, four propellers and two landing skids descending vertically, its skids a few centimetres above a round flat folding landing pad. The pad is a plain disc with one concentric ring and no letters.",
+  "must_show": "quadcopter just above a round landing pad",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 475828,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids descending vertically, its skids a few centimetres above a round flat folding landing pad. The pad is a plain disc with one concentric ring and no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.1038,
+      "subject_share": 0.2378
+    },
+    "v2": {
+      "seed": 475829,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids descending vertically, its skids a few centimetres above a round flat folding landing pad. The pad is a plain disc with one concentric ring and no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.1326,
+      "subject_share": 0.305
+    },
+    "v3": {
+      "seed": 475830,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids descending vertically, its skids a few centimetres above a round flat folding landing pad. The pad is a plain disc with one concentric ring and no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.158,
+      "subject_share": 0.3412
+    },
+    "v4": {
+      "seed": 475831,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids descending vertically, its skids a few centimetres above a round flat folding landing pad. The pad is a plain disc with one concentric ring and no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.1123,
+      "subject_share": 0.2756
+    }
+  }
+}
