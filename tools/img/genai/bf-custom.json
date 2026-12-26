@@ -1,0 +1,13 @@
+{
+  "lesson": "bf-custom",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps, res_multistep/simple, cfg 1, AuraFlow shift 3; background removed with BiRefNet-general (rembg, MIT); every variant looked at by Claude",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 9651397,
+  "style_prefix": "Black-and-white studio photograph of a single object photographed against black velvet.",
+  "prompt": "A small microcontroller board seen from a top-down view, slightly tilted to show its components. The board is rectangular with a central square processor chip, surrounded by a ring of smaller components. There are several LEDs and a few resistors scattered around. The edges of the board are lined with gold-plated headers. The overall design is clean and uncluttered, focusing on the central processing unit and its immediate peripherals. The whole object is inside the frame with a margin around it. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, no text, no logos.",
+  "picked": "v1: a square board with one large blank microcontroller; 1 of 6 chosen",
+  "mask": "make_hero_mask.py --crop 0.42 --silhouette"
+}

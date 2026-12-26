@@ -6,6 +6,14 @@ readingTime: 30 мин
 firmware: любая прошивка
 status: published
 added: 2026-11-08
+image:
+  src: el-emi.webp
+  kind: render
+  alt: "Плата питания с большим конденсатором и дросселем, над ней дугой идёт толстый силовой провод"
+  caption: "Силовые провода, дроссели и фронты переключения: откуда берутся помехи на борту"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/el-emi.json
 tags:
   - помехи
   - EMI
@@ -18,7 +26,7 @@ related:
 next:
   - rf-antennas
 source: i18n/en/content/electronics/el-emi.md
-source_hash: 628096d93ffc
+source_hash: 4e961d595521
 ---
 
 ## summary
