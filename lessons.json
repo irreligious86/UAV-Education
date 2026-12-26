@@ -59,10 +59,20 @@
 "ru": "Выходы ArduPilot: SERVOn_FUNCTION, таймерные группы, DShot/BDShot, BLHeli, сервы, GPIO и реле",
 "uk": "Виходи ArduPilot: SERVOn_FUNCTION, таймерні групи, DShot/BDShot, BLHeli, серви, GPIO і реле"
 },
+"ap-payload": {
+"en": "Payload in ArduPilot: camera, gimbal, relay, release and winch, wiring and parameters",
+"ru": "Полезная нагрузка в ArduPilot: камера, подвес, реле, сброс и лебёдка — проводка и параметры",
+"uk": "Корисне навантаження в ArduPilot: камера, підвіс, реле, скидання і лебідка — проводка і параметри"
+},
 "ap-plane-tuning": {
 "en": "Tuning ArduPlane: fixed-wing AUTOTUNE, TECS, L1 navigation, landing",
 "ru": "Тюнинг ArduPlane: AUTOTUNE крыла, TECS, навигация L1, посадка",
 "uk": "Тюнінг ArduPlane: AUTOTUNE крила, TECS, навігація L1, посадка"
+},
+"ap-quadplane": {
+"en": "QuadPlane and tilt-rotor VTOL",
+"ru": "QuadPlane и tilt-rotor VTOL",
+"uk": "QuadPlane і tilt-rotor VTOL"
 },
 "ap-quick-calib": {
 "en": "ArduPilot in brief: accelerometer, compass and radio calibration",
@@ -139,6 +149,11 @@
 "ru": "Автоматизация CLI по serial: грабли",
 "uk": "Автоматизація CLI через serial: граблі"
 },
+"bf-cli": {
+"en": "The CLI and resource remapping in Betaflight",
+"ru": "CLI и ремаппинг ресурсов в Betaflight",
+"uk": "CLI і ремапінг ресурсів у Betaflight"
+},
 "bf-custom": {
 "en": "Custom firmware builds",
 "ru": "Свои сборки прошивок",
@@ -169,6 +184,11 @@
 "ru": "Цифровое видео на Betaflight: DJI, Walksnail, HDZero — подключение, OSD и настройка",
 "uk": "Цифрове відео на Betaflight: DJI, Walksnail, HDZero — підключення, OSD і налаштування"
 },
+"bf-intro": {
+"en": "Introduction to Betaflight",
+"ru": "Введение в Betaflight",
+"uk": "Вступ до Betaflight"
+},
 "bf-led-buzzer": {
 "en": "LEDs, the beeper and beacons: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon",
 "ru": "Светодиоды, пищалка и маячки: LED_STRIP, `led` / `color` / `mode_color`, beeper, DShot beacon",
@@ -194,6 +214,11 @@
 "ru": "Настройка PID по данным",
 "uk": "Налаштування PID за даними"
 },
+"bf-ports": {
+"en": "Ports and the receiver: UART setup and connecting the RC link",
+"ru": "Порты и приёмник: настройка UART и подключение RC-линка",
+"uk": "Порти і приймач: налаштування UART і підключення RC-лінка"
+},
 "bf-rates-rc": {
 "en": "Rates, RC smoothing and feedforward: from the stick to the setpoint",
 "ru": "Рейты, RC smoothing и feedforward: от стика до setpoint",
@@ -208,6 +233,11 @@
 "en": "Servos, PWM and timers: `resource SERVO`, `servo`, `smix`, SERVO_TILT and channel forwarding",
 "ru": "Сервы, PWM и таймеры: `resource SERVO`, `servo`, `smix`, SERVO_TILT и channel forwarding",
 "uk": "Серви, PWM і таймери: `resource SERVO`, `servo`, `smix`, SERVO_TILT і channel forwarding"
+},
+"bf-setup-scratch": {
+"en": "Betaflight from scratch: from a blank board to the first hover",
+"ru": "Betaflight с нуля: от пустой платы до первого висения",
+"uk": "Betaflight з нуля: від порожньої плати до першого зависання"
 },
 "bf-tuning-method": {
 "en": "The A/B method: tuning as an experiment",
@@ -243,6 +273,11 @@
 "en": "Your own onboard distribution: Buildroot, Yocto or a customised Raspberry Pi OS",
 "ru": "Свой бортовой дистрибутив: Buildroot, Yocto или собранная Raspberry Pi OS",
 "uk": "Власний бортовий дистрибутив: Buildroot, Yocto або зібрана Raspberry Pi OS"
+},
+"comp-raspberry": {
+"en": "Raspberry Pi + ArduPilot",
+"ru": "Raspberry Pi + ArduPilot",
+"uk": "Raspberry Pi + ArduPilot"
 },
 "comp-resilient-linux": {
 "en": "Resilient onboard Linux: degradation, store-and-forward, read-only root, watchdogs",
@@ -334,15 +369,35 @@
 "ru": "Компьютерное зрение: от OpenCV до нейросетей",
 "uk": "Комп'ютерний зір: від OpenCV до нейромереж"
 },
+"per-depth-avoid": {
+"en": "Depth and obstacle avoidance: sensors, OBSTACLE_DISTANCE, algorithms",
+"ru": "Глубина и обход препятствий: датчики, OBSTACLE_DISTANCE, алгоритмы",
+"uk": "Глибина й обхід перешкод: датчики, OBSTACLE_DISTANCE, алгоритми"
+},
 "per-edge-ml": {
 "en": "ML on board: budget, quantization, evaluation, maintenance",
 "ru": "ML на борту: бюджет, квантование, оценка, сопровождение",
 "uk": "ML на борту: бюджет, квантування, оцінювання, супровід"
 },
+"per-fpv-footage": {
+"en": "Filming with FPV: action camera, ND filters, Gyroflow and DVR",
+"ru": "Съёмка с FPV: экшн-камера, ND-фильтры, Gyroflow и DVR",
+"uk": "Зйомка з FPV: екшн-камера, ND-фільтри, Gyroflow і DVR"
+},
 "per-geometry": {
 "en": "Camera geometry: from a pixel to a point on the ground",
 "ru": "Геометрия камеры: от пикселя до точки на земле",
 "uk": "Геометрія камери: від пікселя до точки на землі"
+},
+"per-landing": {
+"en": "Precision landing on a marker: ArUco, LANDING_TARGET, PLND",
+"ru": "Точная посадка по маркеру: ArUco, LANDING_TARGET, PLND",
+"uk": "Точна посадка за маркером: ArUco, LANDING_TARGET, PLND"
+},
+"per-mapping": {
+"en": "Mapping: survey, georeferencing, photogrammetry",
+"ru": "Картографирование: съёмка, геопривязка, фотограмметрия",
+"uk": "Картографування: зйомка, геоприв'язка, фотограмметрія"
 },
 "per-tracking": {
 "en": "Target tracking and control",
@@ -369,6 +424,11 @@
 "ru": "Самолёт: устойчивость, центровка, статический запас, поляра",
 "uk": "Літак: стійкість, центрування, статичний запас, поляра"
 },
+"aero-wing": {
+"en": "Wing aerodynamics and fixed-wing modes",
+"ru": "Аэродинамика крыла и самолётные режимы",
+"uk": "Аеродинаміка крила та літакові режими"
+},
 "ctl-allocation": {
 "en": "Mixer and control allocation: the matrix, saturation, PX4 Control Allocation, tilted motors",
 "ru": "Миксер и распределение управления: матрица, насыщение, PX4 Control Allocation, наклонные моторы",
@@ -378,6 +438,16 @@
 "en": "Designing for the mission: requirements → mass, energy, thrust, configuration",
 "ru": "Проектирование под задачу: ТЗ → масса, энергия, тяга, конфигурация",
 "uk": "Проєктування під задачу: ТЗ → маса, енергія, тяга, конфігурація"
+},
+"des-thrust-stand": {
+"en": "Thrust stand: load cell + HX711, current, RPM, efficiency",
+"ru": "Тяговый стенд: тензодатчик + HX711, ток, обороты, КПД",
+"uk": "Тяговий стенд: тензодатчик + HX711, струм, оберти, ККД"
+},
+"el-battery-packs": {
+"en": "Li-Ion and LiFePO4 packs: cells, spot welding, BMS",
+"ru": "Сборки Li-Ion и LiFePO4: элементы, сварка, BMS",
+"uk": "Збірки Li-Ion і LiFePO4: елементи, зварювання, BMS"
 },
 "el-bench-power": {
 "en": "Power on the bench: lab supply, electronic load and temperature",
@@ -399,6 +469,11 @@
 "ru": "Проектирование платы в KiCad: от схемы до заказа, разводка для ЭМС",
 "uk": "Проєктування плати в KiCad: від схеми до замовлення, розведення для ЕМС"
 },
+"el-measure": {
+"en": "Measurements: multimeter, oscilloscope, logic analyzer",
+"ru": "Измерения: мультиметр, осциллограф, логический анализатор",
+"uk": "Вимірювання: мультиметр, осцилограф, логічний аналізатор"
+},
 "el-peripherals": {
 "en": "Connecting peripherals: UART, I2C, CAN in practice",
 "ru": "Подключение периферии: UART, I2C, CAN на практике",
@@ -414,6 +489,21 @@
 "ru": "Резервирование на борту: X8, гекса, питание и сигналы",
 "uk": "Резервування на борту: X8, гекса, живлення й сигнали"
 },
+"el-wiring": {
+"en": "Soldering, harnesses and reliable connections",
+"ru": "Пайка, жгуты и надёжность соединений",
+"uk": "Паяння, джгути й надійність з'єднань"
+},
+"rf-antennas": {
+"en": "Antennas, polarization and radiation patterns",
+"ru": "Антенны, поляризация и диаграммы направленности",
+"uk": "Антени, поляризація й діаграми спрямованості"
+},
+"rf-link-budget": {
+"en": "Radio link budget and range",
+"ru": "Бюджет радиолинка и дальность",
+"uk": "Бюджет радіолінка й дальність"
+},
 "rf-link-quality": {
 "en": "Radio link quality: interference, harmonics, SWR and the settings that matter",
 "ru": "Качество радиолинка: помехи, гармоники, КСВ и настройки, которые решают",
@@ -428,6 +518,11 @@
 "en": "Attitude: Euler angles, quaternions, complementary filter",
 "ru": "Ориентация: углы Эйлера, кватернионы, комплементарный фильтр",
 "uk": "Орієнтація: кути Ейлера, кватерніони, комплементарний фільтр"
+},
+"est-gnss": {
+"en": "GNSS: how GPS works, errors, RTK",
+"ru": "GNSS: как работает GPS, ошибки, RTK",
+"uk": "GNSS: як працює GPS, похибки, RTK"
 },
 "est-kalman": {
 "en": "The Kalman filter made simple, and the EKF",
@@ -449,6 +544,11 @@
 "ru": "Устойчивость навигации и связи к помехам",
 "uk": "Стійкість навігації та зв'язку до завад"
 },
+"nav-rtk": {
+"en": "RTK/PPK: base and rover, NTRIP, moving baseline, GPS yaw",
+"ru": "RTK/PPK: база и ровер, NTRIP, moving baseline, GPS yaw",
+"uk": "RTK/PPK: база і ровер, NTRIP, moving baseline, GPS yaw"
+},
 "nav-terrain": {
 "en": "Terrain following: terrain data, rangefinder, TERRAIN_*, safety",
 "ru": "Следование рельефу: terrain data, дальномер, TERRAIN_*, безопасность",
@@ -469,10 +569,60 @@
 "ru": "Инженерный метод 101: требования, архитектура, тесты, документация",
 "uk": "Інженерний метод 101: вимоги, архітектура, тести, документація"
 },
+"f-aero-props": {
+"en": "Propeller Aerodynamics and Powertrain Selection",
+"ru": "Аэродинамика пропеллера и подбор силовой установки",
+"uk": "Аеродинаміка пропелера і підбір силової установки"
+},
+"f-components-choice": {
+"en": "Choosing Components for the Mission and Budget",
+"ru": "Выбор компонентов под задачу и бюджет",
+"uk": "Вибір компонентів під задачу і бюджет"
+},
+"f-electricity-101": {
+"en": "Electricity and Measurements 101",
+"ru": "Электричество и измерения 101",
+"uk": "Електрика і вимірювання 101"
+},
 "f-esc-firmware": {
 "en": "ESC Firmware: Bluejay, AM32, BLHeli_32 and ESC Setup",
 "ru": "Прошивка ESC: Bluejay, AM32, BLHeli_32 и настройка регулятора",
 "uk": "Прошивка ESC: Bluejay, AM32, BLHeli_32 і налаштування регулятора"
+},
+"f-fc-sensors": {
+"en": "Flight Controller and Sensors",
+"ru": "Полётный контроллер и сенсоры",
+"uk": "Польотний контролер і сенсори"
+},
+"f-frame-mech": {
+"en": "Frame, Mechanics and Vibration",
+"ru": "Рама, механика и вибрации",
+"uk": "Рама, механіка і вібрації"
+},
+"f-mechanics": {
+"en": "Flight Mechanics: Forces, Moments, Equations of Motion",
+"ru": "Механика полёта: силы, моменты, уравнения движения",
+"uk": "Механіка польоту: сили, моменти, рівняння руху"
+},
+"f-micro-whoop": {
+"en": "Whoops and micros: 1S/2S, AIO, SPI receivers and connectors",
+"ru": "Вупы и микро: 1S/2S, AIO, SPI-приёмники и разъёмы",
+"uk": "Вупи й мікро: 1S/2S, AIO, SPI-приймачі та роз'єми"
+},
+"f-motors-esc": {
+"en": "Motors, ESCs and DShot",
+"ru": "Моторы, ESC и DShot",
+"uk": "Мотори, ESC і DShot"
+},
+"f-physics": {
+"en": "How a Multirotor Flies",
+"ru": "Как летает мультиротор",
+"uk": "Як літає мультиротор"
+},
+"f-power": {
+"en": "Power: LiPo, Li-Ion, BEC",
+"ru": "Питание: LiPo, Li-Ion, BEC",
+"uk": "Живлення: LiPo, Li-Ion, BEC"
 },
 "f-regulations": {
 "en": "Regulations, Zones and Operator Responsibility",
@@ -483,6 +633,46 @@
 "en": "Remote ID and Aircraft Security: Broadcast, MAVLink Signing, Firmware Protection",
 "ru": "Remote ID и безопасность аппарата: трансляция, подпись MAVLink, защита прошивки",
 "uk": "Remote ID і безпека апарата: трансляція, підпис MAVLink, захист прошивки"
+},
+"f-safety": {
+"en": "Safety and the Pre-Flight Check",
+"ru": "Безопасность и предполётный чек",
+"uk": "Безпека і передпольотна перевірка"
+},
+"f-starter-kit": {
+"en": "The first kit: radio, goggles, aircraft and budget",
+"ru": "Первый комплект: пульт, очки, аппарат и бюджет",
+"uk": "Перший комплект: пульт, окуляри, апарат і бюджет"
+},
+"ops-applications": {
+"en": "Application segments: agriculture, inspection, delivery, shows",
+"ru": "Прикладные сегменты: агро, инспекция, доставка, шоу",
+"uk": "Прикладні сегменти: агро, інспекція, доставка, шоу"
+},
+"ops-case-studies": {
+"en": "Analysis of Real Accidents",
+"ru": "Разбор реальных аварий",
+"uk": "Розбір реальних аварій"
+},
+"ops-field": {
+"en": "Field Operations and Teamwork",
+"ru": "Полевые операции и работа команды",
+"uk": "Польові операції та робота команди"
+},
+"ops-maintenance": {
+"en": "Maintenance and Reliability: Logs, Battery Life, Schedule, MTBF",
+"ru": "Обслуживание и надёжность: журналы, ресурс батарей, регламент, MTBF",
+"uk": "Обслуговування і надійність: журнали, ресурс батарей, регламент, MTBF"
+},
+"ops-pilot-training": {
+"en": "How to learn to fly: simulator, acro and the first hundred batteries",
+"ru": "Как научиться летать: симулятор, акро и первые сто батарей",
+"uk": "Як навчитися літати: симулятор, акро й перші сто батарей"
+},
+"ops-weather": {
+"en": "Weather and Flight Planning: Wind, Density Altitude, Cold, Icing",
+"ru": "Погода и планирование полёта: ветер, плотностная высота, холод, обледенение",
+"uk": "Погода і планування польоту: вітер, густинна висота, холод, обмерзання"
 },
 "inav-adjustments": {
 "en": "INAV in-flight adjustments: adjrange, stick commands, profiles, the OSD menu",
@@ -569,15 +759,40 @@
 "ru": "Крыло на INAV: миксер, автозапуск, autotune",
 "uk": "Крило на INAV: міксер, автозапуск, autotune"
 },
+"link-digital-video": {
+"en": "Digital FPV video: DJI, Walksnail, HDZero, OpenIPC",
+"ru": "Цифровое FPV-видео: DJI, Walksnail, HDZero, OpenIPC",
+"uk": "Цифрове FPV-відео: DJI, Walksnail, HDZero, OpenIPC"
+},
+"link-edgetx": {
+"en": "An EdgeTX radio: models, mixes, telemetry and modules",
+"ru": "Пульт на EdgeTX: модели, миксы, телеметрия и модули",
+"uk": "Пульт на EdgeTX: моделі, мікси, телеметрія і модулі"
+},
 "link-elrs-start": {
 "en": "ExpressLRS from zero: hardware, flashing, binding, flight controller",
 "ru": "ExpressLRS с нуля: железо, прошивка, бинд, полётный контроллер",
 "uk": "ExpressLRS з нуля: залізо, прошивка, бінд, польотний контролер"
 },
+"link-elrs": {
+"en": "ExpressLRS: packet rate, telemetry, LQ",
+"ru": "ExpressLRS: packet rate, телеметрия, LQ",
+"uk": "ExpressLRS: packet rate, телеметрія, LQ"
+},
 "link-protocols": {
 "en": "SBUS, CRSF and UART inversion",
 "ru": "SBUS, CRSF и инверсия UART",
 "uk": "SBUS, CRSF та інверсія UART"
+},
+"link-telemetry-radios": {
+"en": "Telemetry radios: SiK, RFD900, ELRS MAVLink, IP radios and LTE",
+"ru": "Телеметрийные радиомодемы: SiK, RFD900, ELRS MAVLink, IP-радио и LTE",
+"uk": "Телеметрійні радіомодеми: SiK, RFD900, ELRS MAVLink, IP-радіо і LTE"
+},
+"link-vtx": {
+"en": "VTX tables and changing the video channel",
+"ru": "VTX-таблицы и смена видеоканала",
+"uk": "VTX-таблиці й зміна відеоканалу"
 },
 "tx-lua-firmware": {
 "en": "Radio scripts for each firmware: Betaflight, INAV, ArduPilot, PX4",

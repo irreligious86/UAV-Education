@@ -15,7 +15,7 @@ WORK = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/ai/uav-imggen/hero-work"
 SHARED = Path.home() / ".local/share/app-color-schemes"
 SETTINGS = Path.home() / ".config/lesson-pictures.json"
 LIVE = "https://raw.githubusercontent.com/irreligious86/UAV-Education/hero-work/published.json"
-NAME = re.compile(r"([a-z0-9-]+?)-((?:night-)?v\d+)\.jpg")
+NAME = re.compile(r"([a-z0-9-]+?)-((?:night-|old-)?v\d+)\.jpg")
 online = {}
 
 
@@ -46,7 +46,7 @@ def pictures():
             lesson["variants"].append(match[2])
             lesson["time"] = max(lesson["time"], file.stat().st_mtime)
     for lesson in found.values():
-        lesson["variants"].sort(key=lambda v: (v.startswith("night"), int(re.search(r"\d+", v)[0])))
+        lesson["variants"].sort(key=lambda v: (not v.startswith("v"), int(re.search(r"\d+", v)[0])))
     return {"total": len(titles), "lessons": sorted(found.values(), key=lambda x: -x["time"]), "settings": read(SETTINGS)}
 
 
