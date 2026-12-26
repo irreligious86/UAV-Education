@@ -1,7 +1,7 @@
 {
   "lesson": "ap-plane-tuning",
-  "subject": "A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin.",
-  "must_show": "Fixed-wing airplane, propeller, ailerons, elevator",
+  "subject": "A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare.",
+  "must_show": "high-wing model airplane nose-up with flaps down",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.3,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.1631
+    },
+    "v5": {
+      "seed": 1242280,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1351
+    },
+    "v6": {
+      "seed": 1242281,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0039,
+      "subject_share": 0.1731
+    },
+    "v7": {
+      "seed": 1242282,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0528,
+      "subject_share": 0.2404
+    },
+    "v8": {
+      "seed": 1242283,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0001,
+      "subject_share": 0.155
     }
   }
 }
