@@ -1,0 +1,34 @@
+{
+  "lesson": "ap-heavy",
+  "subject": "One thick carbon fibre tube arm end of a heavy drone with two large brushless motors mounted back to back, one facing up and one facing down, each motor with one large two-blade carbon propeller",
+  "must_show": "two motors back to back on one arm",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 2177693,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. One thick carbon fibre tube arm end of a heavy drone with two large brushless motors mounted back to back, one facing up and one facing down, each motor with one large two-blade carbon propeller. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 28.4,
+      "silhouette_cut_by_crop": 0.0038,
+      "subject_share": 0.1146
+    },
+    "v2": {
+      "seed": 2177694,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. One thick carbon fibre tube arm end of a heavy drone with two large brushless motors mounted back to back, one facing up and one facing down, each motor with one large two-blade carbon propeller. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1118
+    },
+    "v3": {
+      "seed": 2177695,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. One thick carbon fibre tube arm end of a heavy drone with two large brushless motors mounted back to back, one facing up and one facing down, each motor with one large two-blade carbon propeller. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.0962
+    }
+  }
+}
