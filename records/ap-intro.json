@@ -1,7 +1,7 @@
 {
   "lesson": "ap-intro",
-  "subject": "An autopilot module: a small smooth black anodised cube on a carrier board with rows of empty white connectors along the edges",
-  "must_show": "a cube on a carrier board",
+  "subject": "A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath.",
+  "must_show": "hexacopter with six propellers and GPS mast",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -29,6 +29,34 @@
       "secs": 25.0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.0791
+    },
+    "v4": {
+      "seed": 8729499,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0098,
+      "subject_share": 0.1665
+    },
+    "v5": {
+      "seed": 8729500,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.006,
+      "subject_share": 0.1737
+    },
+    "v6": {
+      "seed": 8729501,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0074,
+      "subject_share": 0.1824
+    },
+    "v7": {
+      "seed": 8729502,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0017,
+      "subject_share": 0.1784
     }
   }
 }
