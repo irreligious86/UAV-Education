@@ -1,0 +1,41 @@
+{
+  "lesson": "ap-plane-tuning",
+  "subject": "A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin.",
+  "must_show": "Fixed-wing airplane, propeller, ailerons, elevator",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 1242276,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 27.0,
+      "silhouette_cut_by_crop": 0.0237,
+      "subject_share": 0.2556
+    },
+    "v2": {
+      "seed": 1242277,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0616,
+      "subject_share": 0.2531
+    },
+    "v3": {
+      "seed": 1242278,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1483
+    },
+    "v4": {
+      "seed": 1242279,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1631
+    }
+  }
+}
