@@ -1,0 +1,34 @@
+{
+  "lesson": "ap-ahrs-choice",
+  "subject": "A mechanical gyroscope with a spinning brass rotor inside three nested metal gimbal rings, standing on a small round base",
+  "must_show": "gimbal rings and one rotor",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 14293187,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. A mechanical gyroscope with a spinning brass rotor inside three nested metal gimbal rings, standing on a small round base. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 30.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.0438
+    },
+    "v2": {
+      "seed": 14293188,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. A mechanical gyroscope with a spinning brass rotor inside three nested metal gimbal rings, standing on a small round base. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 25.0,
+      "silhouette_cut_by_crop": 0.0036,
+      "subject_share": 0.0475
+    },
+    "v3": {
+      "seed": 14293189,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. A mechanical gyroscope with a spinning brass rotor inside three nested metal gimbal rings, standing on a small round base. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 25.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.0474
+    }
+  }
+}

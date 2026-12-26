@@ -1,0 +1,34 @@
+{
+  "lesson": "ap-aux-tune",
+  "subject": "Close-up of the top edge of a handheld radio controller: a row of metal toggle switches of different lengths and two ribbed rotary knobs, matte black plastic",
+  "must_show": "toggle switches and knobs",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 2200186,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. Close-up of the top edge of a handheld radio controller: a row of metal toggle switches of different lengths and two ribbed rotary knobs, matte black plastic. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 28.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1497
+    },
+    "v2": {
+      "seed": 2200187,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. Close-up of the top edge of a handheld radio controller: a row of metal toggle switches of different lengths and two ribbed rotary knobs, matte black plastic. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1283
+    },
+    "v3": {
+      "seed": 2200188,
+      "prompt": "Black-and-white studio photograph of a single object photographed against black velvet, wide composition, the whole subject fits inside the middle third of the frame height with empty space above and below. Close-up of the top edge of a handheld radio controller: a row of metal toggle switches of different lengths and two ribbed rotary knobs, matte black plastic. The object hovers in empty black space with nothing around it, the whole background is solid black. Soft key light from the upper left and a thin rim light outline the object. Realistic materials, sharp focus, all surfaces blank, no text, no logos.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2355
+    }
+  }
+}
