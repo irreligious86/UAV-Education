@@ -1,7 +1,7 @@
 {
   "lesson": "ap-companion",
-  "subject": "A small blank black single-board computer and a small square flight controller board side by side, joined by one thin four-wire cable with white plugs",
-  "must_show": "two separate boards joined by a cable",
+  "subject": "A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter.",
+  "must_show": "quadcopter joined to laptop by one USB cable",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -29,6 +29,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.1019
+    },
+    "v4": {
+      "seed": 3677412,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0127,
+      "subject_share": 0.2384
+    },
+    "v5": {
+      "seed": 3677413,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0106,
+      "subject_share": 0.2088
+    },
+    "v6": {
+      "seed": 3677414,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2204
+    },
+    "v7": {
+      "seed": 3677415,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2927
     }
   }
 }
