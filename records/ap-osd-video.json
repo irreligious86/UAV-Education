@@ -1,0 +1,41 @@
+{
+  "lesson": "ap-osd-video",
+  "subject": "Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center.",
+  "must_show": "FPV goggles with two eyepiece openings and head strap",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 9873603,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0161,
+      "subject_share": 0.3159
+    },
+    "v2": {
+      "seed": 9873604,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3776
+    },
+    "v3": {
+      "seed": 9873605,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3857
+    },
+    "v4": {
+      "seed": 9873606,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.4195
+    }
+  }
+}
