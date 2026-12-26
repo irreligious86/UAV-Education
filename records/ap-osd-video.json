@@ -1,7 +1,7 @@
 {
   "lesson": "ap-osd-video",
-  "subject": "Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center.",
-  "must_show": "FPV goggles with two eyepiece openings and head strap",
+  "subject": "A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end.",
+  "must_show": "FPV camera on ribbon cable to transmitter with antennas",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 26.1,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.4195
+    },
+    "v5": {
+      "seed": 9873607,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.1,
+      "silhouette_cut_by_crop": 0.091,
+      "subject_share": 0.2057
+    },
+    "v6": {
+      "seed": 9873608,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.028,
+      "subject_share": 0.4567
+    },
+    "v7": {
+      "seed": 9873609,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.1136,
+      "subject_share": 0.2691
+    },
+    "v8": {
+      "seed": 9873610,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.3,
+      "silhouette_cut_by_crop": 0.0022,
+      "subject_share": 0.4747
     }
   }
 }
