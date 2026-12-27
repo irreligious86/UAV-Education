@@ -1,0 +1,41 @@
+{
+  "lesson": "payload-gimbal",
+  "subject": "A white quadcopter hovering level, seen from the side: four arms, four spinning propellers, two long landing legs. Under its nose hangs a ball-shaped camera with one large round lens pointing down. Under the centre of its body a plain cardboard box hangs on one short rope.",
+  "must_show": "hovering quadcopter, ball camera, hanging cardboard box",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 13076200,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter hovering level, seen from the side: four arms, four spinning propellers, two long landing legs. Under its nose hangs a ball-shaped camera with one large round lens pointing down. Under the centre of its body a plain cardboard box hangs on one short rope. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0036,
+      "subject_share": 0.1902
+    },
+    "v2": {
+      "seed": 13076201,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter hovering level, seen from the side: four arms, four spinning propellers, two long landing legs. Under its nose hangs a ball-shaped camera with one large round lens pointing down. Under the centre of its body a plain cardboard box hangs on one short rope. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0012,
+      "subject_share": 0.2089
+    },
+    "v3": {
+      "seed": 13076202,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter hovering level, seen from the side: four arms, four spinning propellers, two long landing legs. Under its nose hangs a ball-shaped camera with one large round lens pointing down. Under the centre of its body a plain cardboard box hangs on one short rope. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1921
+    },
+    "v4": {
+      "seed": 13076203,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter hovering level, seen from the side: four arms, four spinning propellers, two long landing legs. Under its nose hangs a ball-shaped camera with one large round lens pointing down. Under the centre of its body a plain cardboard box hangs on one short rope. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1847
+    }
+  }
+}
