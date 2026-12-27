@@ -120,6 +120,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.3904
+    },
+    "v17": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the headset on the right with box-style FPV goggles: a bulky opaque light grey rectangular box with a flat closed front, no lens, no nose notch, two short stub antennas on top and an elastic head strap. Keep the drone unchanged.",
+      "edit_of": "v10",
+      "model": "FLUX.2 klein edit of v10",
+      "secs": 19.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2156
+    },
+    "v18": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the headset on the right with box-style FPV goggles: a bulky opaque light grey rectangular box with a flat closed front, no lens, no nose notch, two short stub antennas on top and an elastic head strap. Keep the drone unchanged.",
+      "edit_of": "v10",
+      "model": "FLUX.2 klein edit of v10",
+      "secs": 18.1,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2066
+    },
+    "v19": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the headset on the right with box-style FPV goggles: a bulky opaque light grey rectangular box with a flat closed front, no lens, no nose notch, two short stub antennas on top and an elastic head strap. Keep the drone unchanged.",
+      "edit_of": "v10",
+      "model": "FLUX.2 klein edit of v10",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2093
     }
   }
 }
