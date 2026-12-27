@@ -1,0 +1,41 @@
+{
+  "lesson": "inav-intro",
+  "subject": "Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear.",
+  "must_show": "quadcopter next to tailless flying wing",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 6962226,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1309
+    },
+    "v2": {
+      "seed": 6962227,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0231,
+      "subject_share": 0.1924
+    },
+    "v3": {
+      "seed": 6962228,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0432,
+      "subject_share": 0.2013
+    },
+    "v4": {
+      "seed": 6962229,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1825
+    }
+  }
+}
