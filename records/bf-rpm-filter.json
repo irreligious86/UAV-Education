@@ -1,0 +1,41 @@
+{
+  "lesson": "bf-rpm-filter",
+  "subject": "Two quadcopters standing side by side, seen from the front three-quarter view. The left one is large, with long arms and four very big two-blade propellers that nearly touch each other. The right one is less than half its size, with four small three-blade propellers.",
+  "must_show": "large quadcopter with big propellers beside small one",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 250358,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two quadcopters standing side by side, seen from the front three-quarter view. The left one is large, with long arms and four very big two-blade propellers that nearly touch each other. The right one is less than half its size, with four small three-blade propellers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.149
+    },
+    "v2": {
+      "seed": 250359,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two quadcopters standing side by side, seen from the front three-quarter view. The left one is large, with long arms and four very big two-blade propellers that nearly touch each other. The right one is less than half its size, with four small three-blade propellers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1419
+    },
+    "v3": {
+      "seed": 250360,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two quadcopters standing side by side, seen from the front three-quarter view. The left one is large, with long arms and four very big two-blade propellers that nearly touch each other. The right one is less than half its size, with four small three-blade propellers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1666
+    },
+    "v4": {
+      "seed": 250361,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two quadcopters standing side by side, seen from the front three-quarter view. The left one is large, with long arms and four very big two-blade propellers that nearly touch each other. The right one is less than half its size, with four small three-blade propellers. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1653
+    }
+  }
+}
