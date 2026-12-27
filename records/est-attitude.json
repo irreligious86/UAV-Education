@@ -1,0 +1,41 @@
+{
+  "lesson": "est-attitude",
+  "subject": "A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings.",
+  "must_show": "hand-tilted quadcopter beside gyroscope in gimbal rings",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 9672086,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0544,
+      "subject_share": 0.1356
+    },
+    "v2": {
+      "seed": 9672087,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1152
+    },
+    "v3": {
+      "seed": 9672088,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0527,
+      "subject_share": 0.1765
+    },
+    "v4": {
+      "seed": 9672089,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0088,
+      "subject_share": 0.1428
+    }
+  }
+}
