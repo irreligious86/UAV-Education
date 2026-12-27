@@ -1,7 +1,7 @@
 {
   "lesson": "bf-features-tour",
-  "subject": "A five-inch FPV racing quadcopter lying upside down: it rests on its four three-blade propellers and its top plate, the flat underside of the X-shaped carbon frame and the bottoms of four motors face upward, a battery strap hangs loose.",
-  "must_show": "FPV quadcopter lying upside down on its propellers",
+  "subject": "A black RC transmitter seen at a three-quarter angle. Two control sticks rise from the top. On the visible left side panel, two small silver toggle switches are set one above the other. The body is smooth matte black plastic.",
+  "must_show": "RC transmitter, two sticks, two toggle switches",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -44,6 +44,34 @@
       "secs": 0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.1882
+    },
+    "v6": {
+      "seed": 14528287,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black RC transmitter seen at a three-quarter angle. Two control sticks rise from the top. On the visible left side panel, two small silver toggle switches are set one above the other. The body is smooth matte black plastic. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0591,
+      "subject_share": 0.2234
+    },
+    "v7": {
+      "seed": 14528288,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black RC transmitter seen at a three-quarter angle. Two control sticks rise from the top. On the visible left side panel, two small silver toggle switches are set one above the other. The body is smooth matte black plastic. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.015,
+      "subject_share": 0.2092
+    },
+    "v8": {
+      "seed": 14528289,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black RC transmitter seen at a three-quarter angle. Two control sticks rise from the top. On the visible left side panel, two small silver toggle switches are set one above the other. The body is smooth matte black plastic. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.002,
+      "subject_share": 0.1677
+    },
+    "v9": {
+      "seed": 14528290,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black RC transmitter seen at a three-quarter angle. Two control sticks rise from the top. On the visible left side panel, two small silver toggle switches are set one above the other. The body is smooth matte black plastic. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0049,
+      "subject_share": 0.2205
     }
   }
 }
