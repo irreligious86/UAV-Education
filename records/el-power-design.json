@@ -1,0 +1,41 @@
+{
+  "lesson": "el-power-design",
+  "subject": "A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter.",
+  "must_show": "quadcopter beside brick battery pack with thick lead",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 16026618,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0162,
+      "subject_share": 0.209
+    },
+    "v2": {
+      "seed": 16026619,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0005,
+      "subject_share": 0.1777
+    },
+    "v3": {
+      "seed": 16026620,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0017,
+      "subject_share": 0.2026
+    },
+    "v4": {
+      "seed": 16026621,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2039
+    }
+  }
+}
