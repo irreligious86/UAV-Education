@@ -64,6 +64,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0268,
       "subject_share": 0.4238
+    },
+    "v9": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A bench oscilloscope: a wide box with a large screen on the left and a few big round knobs on the right. The screen is bright light grey and shows one thick dark line of square pulses of unequal width, without any text. One thick cable runs from the oscilloscope to a small white quadcopter standing beside it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the line on the oscilloscope screen with one clean square wave: flat tops, flat bottoms and vertical edges, pulses of unequal width. Remove all lettering on the case, leave plain metal.",
+      "edit_of": "v4",
+      "model": "FLUX.2 klein edit of v4",
+      "secs": 20.1,
+      "silhouette_cut_by_crop": 0.0032,
+      "subject_share": 0.4283
+    },
+    "v10": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A bench oscilloscope: a wide box with a large screen on the left and a few big round knobs on the right. The screen is bright light grey and shows one thick dark line of square pulses of unequal width, without any text. One thick cable runs from the oscilloscope to a small white quadcopter standing beside it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the line on the oscilloscope screen with one clean square wave: flat tops, flat bottoms and vertical edges, pulses of unequal width. Remove all lettering on the case, leave plain metal.",
+      "edit_of": "v4",
+      "model": "FLUX.2 klein edit of v4",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0032,
+      "subject_share": 0.4288
+    },
+    "v11": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A bench oscilloscope: a wide box with a large screen on the left and a few big round knobs on the right. The screen is bright light grey and shows one thick dark line of square pulses of unequal width, without any text. One thick cable runs from the oscilloscope to a small white quadcopter standing beside it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the line on the oscilloscope screen with one clean square wave: flat tops, flat bottoms and vertical edges, pulses of unequal width. Remove all lettering on the case, leave plain metal.",
+      "edit_of": "v4",
+      "model": "FLUX.2 klein edit of v4",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0032,
+      "subject_share": 0.4277
     }
   }
 }
