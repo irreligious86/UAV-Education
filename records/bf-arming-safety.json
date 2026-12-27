@@ -64,6 +64,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0023,
       "subject_share": 0.1849
+    },
+    "v9": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped frame standing on the surface with all four propellers removed: four arms, each ending in a round motor with a bare top and no propeller. In front of it lies an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Remove all four propellers from the drone, leaving four bare round motors. On the remote control replace the two round fan-like wheels with two stick gimbals, each a round recessed ring with one tall thin upright metal stick. Keep everything else.",
+      "edit_of": "v2",
+      "model": "FLUX.2 klein edit of v2",
+      "secs": 19.0,
+      "silhouette_cut_by_crop": 0.0796,
+      "subject_share": 0.1678
+    },
+    "v10": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped frame standing on the surface with all four propellers removed: four arms, each ending in a round motor with a bare top and no propeller. In front of it lies an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Remove all four propellers from the drone, leaving four bare round motors. On the remote control replace the two round fan-like wheels with two stick gimbals, each a round recessed ring with one tall thin upright metal stick. Keep everything else.",
+      "edit_of": "v2",
+      "model": "FLUX.2 klein edit of v2",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0763,
+      "subject_share": 0.168
+    },
+    "v11": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped frame standing on the surface with all four propellers removed: four arms, each ending in a round motor with a bare top and no propeller. In front of it lies an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Remove all four propellers from the drone, leaving four bare round motors. On the remote control replace the two round fan-like wheels with two stick gimbals, each a round recessed ring with one tall thin upright metal stick. Keep everything else.",
+      "edit_of": "v2",
+      "model": "FLUX.2 klein edit of v2",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0797,
+      "subject_share": 0.1663
     }
   }
 }
