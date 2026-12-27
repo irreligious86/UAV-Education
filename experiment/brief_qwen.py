@@ -35,6 +35,8 @@ def ask(lesson, seed):
     brief = json.loads(re.search(r"\{.*\}", reply["message"]["content"], re.S)[0])
     if not all(isinstance(brief.get(k), str) and brief[k].strip() for k in SHAPE["required"]):
         raise ValueError("a field is missing")
+    if not all(re.search("[А-Яа-я]", brief[k]) for k in ("point", "idea")):
+        raise ValueError("point or idea is not in Russian")
     return {k: " ".join(brief[k].replace("|", ",").split()) for k in SHAPE["required"]} | {"tokens": reply.get("eval_count")}
 
 

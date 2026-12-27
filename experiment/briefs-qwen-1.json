@@ -1,0 +1,110 @@
+{
+ "ap-aux-tune": {
+  "point": "После урока читатель может назначить тумблеры и крутилки передатчика на функции ArduPilot без опасных комбинаций и подстроить один коэффициент в полёте.",
+  "idea": "A close-up of a three-position toggle switch and a rotary knob as they appear on an RC transmitter panel — the two physical controls the lesson is about.",
+  "subject": "Close-up of a dark plastic panel with two controls side by side: on the left a three-position metal toggle switch with a cylindrical base and a lever pointing upward, three small metal detent pins visible around the base; on the right a cylindrical rotary knob with a smooth flat top, mounted on a circular base.",
+  "must_show": "three-position toggle switch and rotary knob",
+  "tokens": 1170,
+  "seed": 1,
+  "secs": 45
+ },
+ "comp-esp32": {
+  "point": "ESP32 — это дешёвый и быстрый модуль, который через UART, Wi-Fi и BLE выполняет три роли в системе дрона: периферия, мост MAVLink и компаньон радиостанции.",
+  "idea": "A single ESP32 development board — the physical 'small companion' the lesson describes. Its exposed pin headers (UART, I2C), USB port and antenna make it immediately recognisable as the device that connects to sensors, a flight controller and a radio.",
+  "subject": "An ESP32 development board, a small rectangular printed circuit board. A square black chip in the center. Two rows of pin headers along the long edges. A USB-C connector on one short end. A small metal antenna on the other short end. A few small surface-mount resistors and capacitors on the surface.",
+  "must_show": "ESP32 development board with pin headers and USB port",
+  "tokens": 1653,
+  "seed": 1,
+  "secs": 58
+ },
+ "ap-ahrs-choice": {
+  "point": "Пилот понимает, что AP_AHRS — единый фронтенд, выбирающий активный бэкенд (DCM, EKF3, EKF2), и знает, как выбрать нужный для своего летательного аппарата.",
+  "idea": "Роторный переключатель с тремя позициями — физический аналог того, как один фронтенд AP_AHRS выбирает один из нескольких бэкендов оценки ориентации и позиции.",
+  "subject": "A rotary selector switch: a short cylindrical metal shaft with a flat pointer on top, mounted in a circular metal bezel with three small notches around its outer edge. The pointer is angled to one of the notches. Bare metal, no markings.",
+  "must_show": "rotary selector switch with pointer and three notches",
+  "tokens": 1427,
+  "seed": 1,
+  "secs": 51
+ },
+ "ap-companion": {
+  "point": "Ученик понимает, как companion-компьютер физически и логически подключается к полётному контроллеру через последовательный порт и отправляет ему целевые команды в режиме GUIDED.",
+  "idea": "Плата полётного контроллера (Pixhawk) с коротким плоским кабелем, вставленным в один из разъёмов последовательного порта на краю платы. Это физический «шнур», через который companion общается с ArduPilot, — то, что пилот видит при подключении companion-компьютера.",
+  "subject": "A square flight controller circuit board with a large square processor chip in the center, a USB port on one edge, and several small pin headers along the edges. A short flat cable with a small plug is inserted into one of the pin headers on the right edge, the cable extending outward.",
+  "must_show": "flight controller board, cable in serial header",
+  "tokens": 1564,
+  "seed": 1,
+  "secs": 56
+ },
+ "ap-intro": {
+  "point": "ArduPilot — это полноценный автопилот, который знает положение, направление и действия дрона без пилота, а не просто стабилизатор как Betaflight.",
+  "idea": "Полётный контроллер Pixhawk — физическое воплощение ArduPilot — с GPS-модулем сверху, что подчёркивает способность знать своё положение и лететь автономно, а не просто стабилизировать.",
+  "subject": "A Pixhawk 6C flight controller board: a square PCB with a smaller square GPS module stacked on top connected by a short cable, multiple port connectors along the edges, a USB-C port on one side, and a small circular pressure sensor on the board surface.",
+  "must_show": "Pixhawk flight controller with GPS module on top",
+  "tokens": 1086,
+  "seed": 1,
+  "secs": 39
+ },
+ "ap-logs": {
+  "point": "После урока читатель умеет последовательно разобрать бинарный лог ArduPilot, от вибрации до ошибок, и найти причину странного полёта.",
+  "idea": "Микро-SD-карта — физический носитель DataFlash-лога, «чёрного ящика» полёта; её изображение сразу говорит пилоту, что речь о данных, записанных на борту.",
+  "subject": "A micro SD card, rectangular shape with one corner cut at 45 degrees, gold contact pads on one long edge, small integrated circuit chip on the top surface, dark matte plastic body, shown upright",
+  "must_show": "micro SD card with notched corner and contact pads",
+  "tokens": 1457,
+  "seed": 1,
+  "secs": 52
+ },
+ "ap-osd-video": {
+  "point": "После урока пилот понимает, какая комбинация параметров OSD_TYPE, SERIALn_PROTOCOL и MSP_OPTIONS нужна для каждой системы видеопередачи в ArduPilot.",
+  "idea": "FPV-очки — устройство, на экране которого пилот видит OSD-оверлей; они представляют конечную точку всей цепочки передачи данных от полётного контроллера.",
+  "subject": "Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center.",
+  "must_show": "FPV goggles with two eyepiece openings and head strap",
+  "tokens": 1960,
+  "seed": 1,
+  "secs": 69
+ },
+ "ap-outputs": {
+  "point": "После модуля читатель может распланировать моторы, сервы, LED-ленту и реле по конкретным выходам платы так, чтобы контроллер взлетел с первого раза.",
+  "idea": "A flight controller board with its output pin headers is the physical object every drone pilot associates with assigning functions to outputs. Showing the board with its rows of headers makes the lesson's subject — mapping functions to physical pads — immediately visible.",
+  "subject": "A square flight controller printed circuit board with a large square microcontroller chip in the center, six rows of four gold pin headers along the edges, a micro USB port on one side, a small black cylindrical buzzer near one corner, and small surface-mount components scattered across the board surface.",
+  "must_show": "flight controller board with multiple pin headers",
+  "tokens": 1543,
+  "seed": 1,
+  "secs": 55
+ },
+ "ap-plane-tuning": {
+  "point": "После урока пилот знает точный порядок настройки ArduPlane: сначала внутренние контуры (roll/pitch), затем TECS, L1 и посадка, и понимает, что нарушение этого порядка приводит к ошибочной диагностике.",
+  "idea": "A fixed-wing drone (the object being tuned) with its control surfaces — ailerons and elevator — clearly visible, reminding the pilot that tuning starts from these inner-loop surfaces outward.",
+  "subject": "A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin.",
+  "must_show": "Fixed-wing airplane, propeller, ailerons, elevator",
+  "tokens": 906,
+  "seed": 1,
+  "secs": 33
+ },
+ "ap-quick-calib": {
+  "point": "После прошивки ArduPilot необходимо выполнить три обязательные калибровки — акселерометра, компаса и радио — иначе летательный аппарат не сможет взлететь.",
+  "idea": "На изображении — плата полётного контроллера, объект всех трёх калибровок; пилот сразу узнаёт её как устройство, которое нужно откалибровать перед первым полётом.",
+  "subject": "A rectangular flight controller board seen from above at a slight angle. A USB Type-C connector on one short edge. Two rows of pin connectors along the long edges. A small circular sensor and a small square chip on the surface. The board is a single solid rectangular piece.",
+  "must_show": "flight controller board, USB connector, pin connectors",
+  "tokens": 2003,
+  "seed": 1,
+  "secs": 70
+ },
+ "ap-safety-fs": {
+  "point": "Пилот понимает, как семь независимых фоллсейфов ArduPilot срабатывают, взаимодействуют между собой и как протестировать каждый сценарий в SITL перед полётом.",
+  "idea": "A drone flight controller board (Pixhawk-style) — the physical component that monitors all seven failsafes and executes protective actions, making it the embodiment of the lesson's topic.",
+  "subject": "A small square drone flight controller PCB, USB Type-C port on one edge, two rows of pin headers along adjacent edges, a small circular connector pad in one corner, a few small surface-mount components scattered on the surface, no text or labels visible",
+  "must_show": "drone flight controller board",
+  "tokens": 1496,
+  "seed": 1,
+  "secs": 53
+ },
+ "ap-sensors": {
+  "point": "После модуля читатель умеет выбрать метод калибровки компаса, проверить результат по числам и распределить несколько батарей по мониторам ArduPilot.",
+  "idea": "На столе лежат трубка Пито и LiPo-батарея — два из трёх датчиков, которые настраиваются на земле перед первым полётом, и оба сразу узнаваемы для пилота.",
+  "subject": "A pitot tube and a LiPo battery pack side by side. The pitot tube is a small metal cylinder with a rounded tip containing a single small hole and a tiny perpendicular side port near the tip. The LiPo battery pack is a flat rectangular pack with a two-pin connector on one end and a thin multi-pin balance lead.",
+  "must_show": "pitot tube and LiPo battery pack",
+  "tokens": 1833,
+  "seed": 1,
+  "secs": 65
+ }
+}
