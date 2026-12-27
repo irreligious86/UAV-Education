@@ -1,7 +1,7 @@
 {
   "lesson": "diag-logs",
-  "subject": "A crashed quadcopter lying tilted: one of its four arms is snapped and bent away, two propellers have broken blades. Behind it stands an open laptop whose screen shows one glowing curve that runs level from the left and then drops steeply straight down near the right side, without any text.",
-  "must_show": "crashed quadcopter, laptop curve dropping steeply",
+  "subject": "A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down.",
+  "must_show": "quadcopter broken in two pieces, laptop curve dropping",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 26.1,
       "silhouette_cut_by_crop": 0.0436,
       "subject_share": 0.1421
+    },
+    "v5": {
+      "seed": 2037860,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0447,
+      "subject_share": 0.3628
+    },
+    "v6": {
+      "seed": 2037861,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1598,
+      "subject_share": 0.18
+    },
+    "v7": {
+      "seed": 2037862,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0698,
+      "subject_share": 0.3642
+    },
+    "v8": {
+      "seed": 2037863,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0096,
+      "subject_share": 0.3395
     }
   }
 }
