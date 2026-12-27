@@ -34,5 +34,311 @@
   "tokens": 2894,
   "seed": 1,
   "secs": 102
+ },
+ "ap-companion": {
+  "point": "После этого урока читатель может подключить бортовой компьютер к контроллеру ArduPilot по последовательному порту и отправлять команды на позицию и скорость из кода в режиме GUIDED.",
+  "idea": "Квадрокоптер с небольшим прямоугольным блоком (бортовой компьютер в корпусе) на верхней части центрального корпуса — физическая конфигурация, в которой код на companion по serial-линии управляет полётом.",
+  "subject": "A white quadcopter drone with four arms and four propellers, seen from a three-quarter angle. On top of the central body, a small dark rectangular box sits flat, about half the size of the body. The box is plain, no text, no markings.",
+  "must_show": "quadcopter drone, small rectangular box on top of the body",
+  "tokens": 2151,
+  "seed": 1,
+  "secs": 77
+ },
+ "ap-intro": {
+  "point": "ArduPilot — это полный автопилот, дающий дрону автономность: он знает, где находится, куда летит и что делать без пилота, управляется через наземную станцию.",
+  "idea": "Квадрокоптер, соединённый USB-кабелем с ноутбуком, на экране которого видна толстая тёмная кривая — маршрут. Это показывает ключевую концепцию ArduPilot: дрон летит по миссии, заданной в наземной станции.",
+  "subject": "A white quadcopter drone with four arms and four propellers, connected by one short USB cable to an open laptop. The laptop screen is bright light grey with one thick dark curved line across it. The drone sits to the left of the laptop, the laptop is open facing the viewer.",
+  "must_show": "quadcopter, USB cable, laptop, curved line on screen",
+  "tokens": 1356,
+  "seed": 1,
+  "secs": 48
+ },
+ "ap-logs": {
+  "point": "После урока пилот знает, как скачать лог ArduPilot и по порядку разобрать, что произошло в полёте — от вибрации до ошибок EKF.",
+  "idea": "Дрон рядом с открытым ноутбуком, на экране которого видны кривые полёта — сразу понятно, что лог разбирают на компьютере.",
+  "subject": "A white quadcopter drone with four arms and four propellers sits on the left. To its right, an open laptop faces the viewer, its bright light grey screen showing three thick dark curves that rise and fall over time.",
+  "must_show": "quadcopter drone and open laptop with curves on screen",
+  "tokens": 1725,
+  "seed": 1,
+  "secs": 61
+ },
+ "ap-osd-video": {
+  "point": "После урока читатель понимает, какой бэкенд OSD, какой протокол порта и какие параметры MSP нужны для каждой системы очков (DJI, HDZero, Walksnail, аналоговая MAX7456), и как настраивается управление VTX.",
+  "idea": "FPV-очки с видимым на фронтальной панели небольшим ярким экраном, на котором нарисованы несколько толстых тёмных угловатых знаков — это и есть OSD: наложение символов на видео. Очки — тот самый объект, на который выводится OSD.",
+  "subject": "A pair of FPV goggles, a bulky opaque rectangular box worn over the eyes, shown from the front. On the front face, a small rectangular bright light-grey panel contains three thick dark angular shapes arranged in a row. No text, no numbers, no letters.",
+  "must_show": "FPV goggles with OSD symbols on front screen",
+  "tokens": 2177,
+  "seed": 2,
+  "secs": 75
+ },
+ "ap-outputs": {
+  "point": "После урока читатель может назначить функции (SERVOn_FUNCTION), протоколы и таймерные группы на выходы конкретного полётного контроллера так, чтобы он заармировался с первого раза.",
+  "idea": "Показан квадрокоптер и сервопривод — два главных типа устройств, к которым подключаются выходы полётного контроллера. Зритель видит именно тех «потребителей», которым назначаются SERVOn_FUNCTION.",
+  "subject": "quadcopter drone with four straight arms and four propellers, placed beside a small model servo with a rectangular grey body, a short cylindrical section, and a white plastic horn on top",
+  "must_show": "quadcopter with four arms and propellers, plus a servo with a horn",
+  "tokens": 2091,
+  "seed": 1,
+  "secs": 74
+ },
+ "ap-quick-calib": {
+  "point": "После прошивки ArduPilot необходимо выполнить три обязательные калибровки — акселерометра, компаса и радио — в Mission Planner, иначе коптер не запустится.",
+  "idea": "Квадрокоптер лежит на боку — это позиция калибровки акселерометра — рядом с открытым ноутбуком, что показывает процесс калибровки в Mission Planner по USB.",
+  "subject": "A white quadcopter drone with four arms and four propellers lying on its side, next to an open laptop. The laptop screen is bright light grey with two thick dark curved lines on it.",
+  "must_show": "quadcopter on its side, laptop with curved lines on screen",
+  "tokens": 1919,
+  "seed": 1,
+  "secs": 67
+ },
+ "ap-safety-fs": {
+  "point": "Студент понимает, как семь независимых failsafes ArduPilot взаимодействуют как система, как работает геозона, и как провести FMEA полёта с тестированием в SITL.",
+  "idea": "Белый квадрокоптер, стоящий внутри большого круглого кольца — наглядное представление геозоны (виртуальной границы полёта), прямо названной в заголовке урока.",
+  "subject": "A white quadcopter drone with four arms and four propellers, standing upright inside a large thin circular ring, like a hula hoop on its edge. The ring stands vertically, the drone is centered within it on the same flat surface.",
+  "must_show": "quadcopter drone centered inside a large circular ring",
+  "tokens": 2193,
+  "seed": 1,
+  "secs": 77
+ },
+ "ap-sensors": {
+  "point": "После модуля читатель выбирает метод калибровки компаса, проверяет результат по числам и распределяет несколько батарей по мониторам для корректной работы failsafe и OSD.",
+  "idea": "Белый квадрокоптер с трубкой Пито на носу и две батареи рядом — три физических датчика, которые настраиваются на столе перед первым полётом: компас в полётном контроллере, датчик скорости воздуха и мониторинг батарей.",
+  "subject": "A white quadcopter drone with four arms and four propellers. A short thick tube (pitot probe) extends forward from its nose. Two rectangular battery packs with a strap around each sit side by side to the right of the drone.",
+  "must_show": "quadcopter, pitot tube on nose, two battery packs",
+  "tokens": 2407,
+  "seed": 2,
+  "secs": 83
+ },
+ "ap-setup-plane": {
+  "point": "После урока читатель сможет настроить фиксированное крыло на ArduPlane с нуля: назначить функции рулевых поверхностей, проверить направление сервоприводов, настроить датчик скорости и failsafe для крыла.",
+  "idea": "Пенопластовый самолёт-пушер и радиоуправление рядом — это то, что пилот видит на рабочем столе при настройке крыла с нуля, и что отличает тему от настройки квадрокоптера.",
+  "subject": "A small foam high-wing pusher airplane drone with a rectangular fuselage, flat rectangular wings on top, and a small three-blade propeller at the rear, placed next to an RC transmitter which is a rectangular box with two vertical sticks, one on each side.",
+  "must_show": "fixed-wing foam drone and RC transmitter with two sticks",
+  "tokens": 1994,
+  "seed": 2,
+  "secs": 68
+ },
+ "ap-sitl": {
+  "point": "После урока читатель умеет запускать SITL, подключать наземную станцию, управлять дроном из скрипта и понимать, что симуляция доказывает, а что требует реального полёта.",
+  "idea": "Дрон и ноутбук бок о бок: дрон — то, что вы бы летали, ноутбук — где он на самом деле живёт в SITL. Заголовок «дрон без дрона» плюс картинка говорят: дрон существует внутри ноутбука, а не в воздухе.",
+  "subject": "A white quadcopter drone with four arms and four propellers on the left, and an open laptop on the right with a bright light grey screen. Both are whole, complete objects placed side by side.",
+  "must_show": "quadcopter drone and open laptop side by side",
+  "tokens": 1778,
+  "seed": 1,
+  "secs": 62
+ },
+ "bf-arming-safety": {
+  "point": "Пилот умеет диагностировать причину, по которой дрон не армится, и понимает, как работают защиты от runaway takeoff и yaw spin.",
+  "idea": "Дрон лежит на поверхности рядом с пультом — тот самый момент, когда пилот пытается заармить, а дрон не взлетает.",
+  "subject": "A white quadcopter drone with four arms and four propellers, resting on a flat surface. To its right, an RC transmitter with two sticks pointing up. Both are at rest.",
+  "must_show": "Drone on the ground, RC transmitter beside it.",
+  "tokens": 1997,
+  "seed": 1,
+  "secs": 70
+ },
+ "bf-features-tour": {
+  "point": "Пилот понимает, какие дополнительные режимы и функции есть в Betaflight и как они активируются через переключатели передатчика.",
+  "idea": "RC-передатчик с видимыми переключателями — именно на этих переключателях пилот назначает и активирует все режимы Betaflight (turtle, 3D, launch control и др.), поэтому передатчик с переключателями — физический объект, через который реализуется тема урока.",
+  "subject": "A black RC transmitter seen at a three-quarter angle. Two control sticks rise from the top. On the visible left side panel, two small silver toggle switches are set one above the other. The body is smooth matte black plastic.",
+  "must_show": "RC transmitter, two sticks, two toggle switches",
+  "tokens": 2456,
+  "seed": 2,
+  "secs": 84
+ },
+ "bf-gps-setup": {
+  "point": "После урока читатель понимает, какой GPS-модуль (M8 или M10) выбрать, как подключить и сконфигурировать его в Betaflight, и как записывается домашняя точка.",
+  "idea": "Дрон с видимым GPS-модулем на верхней части рамы — читатель сразу видит, о чём речь: физический модуль, о котором идёт урок.",
+  "subject": "A white quadcopter drone with four arms and four propellers. On top of the central frame, a small square GPS module with a flat square patch antenna on its upper surface, sitting flush on the frame.",
+  "must_show": "quadcopter drone, GPS module with patch antenna on top",
+  "tokens": 1722,
+  "seed": 1,
+  "secs": 61
+ },
+ "bf-modes-osd": {
+  "point": "После урока читатель понимает, как переключатели AUX-каналов на передатчике управляют режимами полёта и как настроить OSD в очках для осмысленной информации о состоянии дрона.",
+  "idea": "На картинке передатчик с видимыми переключателями (режимы) рядом с FPV-очками (OSD). Пилот сразу узнаёт оба предмета и понимает, что урок о том, что выставляешь руками и что видишь в очках.",
+  "subject": "An RC transmitter for drones, a rectangular body with two control sticks on top, a small bright light grey screen in the center, and three small rectangular toggle switches on the left side. Beside it, a pair of FPV goggles, a bulky opaque rectangular box with two dark lens openings on the front face.",
+  "must_show": "RC transmitter with switches, FPV goggles",
+  "tokens": 2320,
+  "seed": 3,
+  "secs": 79
+ },
+ "bf-motor-balance": {
+  "point": "По неравным значениям выхлопа четырёх моторов в логe стабильного полёта можно найти механическую причину (ЦМ, слабый мотор, винт) до того, как трогать PID.",
+  "idea": "Квадрокоптер рядом с ноутбуком, на экране которого четыре столбца разной высоты — это наглядно показывает суть урока: по логу видно, что моторы дают неравные значения, и значит, есть механический перекос.",
+  "subject": "A white quadcopter drone with four arms and four propellers, standing beside an open laptop. The laptop screen is bright light grey and shows four thick dark vertical bars of clearly different heights, like a simple bar chart. The bars are arranged in a row.",
+  "must_show": "quadcopter drone and laptop with four bars of different heights",
+  "tokens": 932,
+  "seed": 1,
+  "secs": 33
+ },
+ "bf-rpm-filter": {
+  "point": "Ученик понимает, почему RPM-фильтр не работает на низких оборотах 10-дюймового дрона и как проверить по Blackbox-данным, что фильтр реально покрывает рабочий диапазон оборотов моторов.",
+  "idea": "На фото — 10-дюймовый квадрокоптер с крупными винтами и ноутбук, на экране которого кривая частоты мотора лежит ниже горизонтальной линии порога фильтра. Зритель сразу видит суть кейса: мотор крутится ниже минимальной частоты RPM-фильтра, поэтому фильтр не работает и дрон «свистит».",
+  "subject": "A quadcopter drone with four arms and four large propellers, positioned to the left. To the right, an open laptop. The laptop screen is bright light grey, showing one thick dark horizontal line across the middle and one thick dark curve staying below the line.",
+  "must_show": "quadcopter with large propellers, laptop with curve below a line",
+  "tokens": 1821,
+  "seed": 3,
+  "secs": 62
+ },
+ "bf-failsafe": {
+  "point": "После урока пилот понимает двухстадийный процесс failsafe в Betaflight и умеет безопасно протестировать его с помощью выключателя на передатчике.",
+  "idea": "Кадкоптер снижается в полёте (наклонён, пропеллеры вращаются), а на земле рядом лежит передатчик — пилот сработал выключатель, и дрон выполняет процедуру failsafe.",
+  "subject": "A white quadcopter drone with four arms and four propellers, tilted at a slight angle as if descending in flight, positioned above the ground. On the ground below it, an RC transmitter with two control sticks pointing up and a small toggle switch on its top surface.",
+  "must_show": "quadcopter descending, RC transmitter with toggle switch",
+  "tokens": 1502,
+  "seed": 1,
+  "secs": 53
+ },
+ "comp-jetson-nano": {
+  "point": "Пилот понимает реальные ограничения Jetson Nano как компаньона — по питанию, нагреву и вычислительной мощности — и может спроектировать систему, которая не упрётся в эти пределы.",
+  "idea": "Белый квадрокоптер и рядом с ним небольшая прямоугольная коробка с круглым вентилятором на верхней панели и круглым разъёмом питания на боку, соединённые одним коротким кабелем. Это показывает компаньона как физический объект с реальными ограничениями по нагреву и питанию, которые и есть суть урока.",
+  "subject": "A white quadcopter drone with four arms and four propellers, and beside it a small rectangular box with a small round fan on its top surface and a round barrel power jack on its side, connected to the drone by one short black cable.",
+  "must_show": "quadcopter, small box with fan on top, one cable between them",
+  "tokens": 2286,
+  "seed": 1,
+  "secs": 80
+ },
+ "diag-logs": {
+  "point": "Лог после инцидента читается строго в определённом порядке: сначала целостность, потом причина отключения моторов, затем что изменилось до этого, и лишь потом вибрация и навигация.",
+  "idea": "Показан дрон, слегка поваленный на бок (инцидент произошёл), подключённый USB-кабелем к открытому ноутбуку, на экране которого видны жирные тёмные кривые — это лог. Зритель видит именно процесс разбора лога после инцидента.",
+  "subject": "A black quadcopter drone with four arms and four propellers, slightly tilted on its side, connected by a single black USB cable to an open laptop. The laptop screen is bright light grey with several thick dark curves crossing it.",
+  "must_show": "quadcopter, USB cable, open laptop, dark curves on screen",
+  "tokens": 1269,
+  "seed": 2,
+  "secs": 43
+ },
+ "diag-troubleshooting": {
+  "point": "После урока пилот умеет системно диагностировать причину, почему дрон не взлетает, начиная с сообщений прошивки и исключая ветви по одной.",
+  "idea": "Дрон без пропеллеров подключён USB-кабелем к ноутбуку, на экране которого тёмные линии — вывод CLI-статуса, с которого начинается системная диагностика.",
+  "subject": "A white quadcopter drone with four arms and four motor pods, no propellers, connected by a single USB cable to an open laptop. The laptop screen is bright light grey with four simple thick dark horizontal lines of varying lengths arranged vertically.",
+  "must_show": "quadcopter without props, USB cable, laptop with dark lines",
+  "tokens": 1514,
+  "seed": 1,
+  "secs": 53
+ },
+ "el-bench-power": {
+  "point": "Умение безопасно запитать плату от лабораторного блока с ограничением тока, прогрузить BEC электронной нагрузкой и пересчитать потери в ваттах в температуру.",
+  "idea": "Лабораторный блок питания с двумя ручками и дисплеем, два толстых провода уходят к небольшой плате полётного контроллера — читатель видит главное действие урока: блок запитывает плату на стенде.",
+  "subject": "A rectangular laboratory bench power supply, front panel facing viewer, two large circular rotary knobs side by side in the upper half, a small bright light-grey rectangular display below them. Two thick insulated wires from the lower front terminals extend to the right and connect to a small flat rectangular circuit board with a single square chip in its center.",
+  "must_show": "Lab power supply, two knobs, small circuit board, two wires",
+  "tokens": 1993,
+  "seed": 1,
+  "secs": 70
+ },
+ "el-power-design": {
+  "point": "После урока читатель умеет рассчитать силовую цепь дрона: подобрать BEC по току, выбрать сечение проводов, понять происхождение просадок и пульсаций, и правильно выбрать конденсатор на шину.",
+  "idea": "LiPo-батарея и крупный цилиндрический конденсатор рядом — два ключевых элемента силовой цепи, которые пилот узнаёт мгновенно; вместе они говорят о проектировании питания борта.",
+  "subject": "A rectangular LiPo battery pack with two thick wires ending in a small cylindrical barrel connector, lying flat. Next to it, a large cylindrical electrolytic capacitor standing upright, slightly taller than the battery. Both objects are plain, no markings.",
+  "must_show": "LiPo battery pack and a large cylindrical electrolytic capacitor",
+  "tokens": 1883,
+  "seed": 1,
+  "secs": 66
+ },
+ "emb-protocols": {
+  "point": "После урока читатель понимает, как данные передаются по проводам на уровне отдельных битов (UART, I2C, SPI, CAN), и умеет написать драйвер датчика с нуля.",
+  "idea": "Дрон, подключённый кабелем к ноутбуку, на экране которого видны ступенчатые цифровые сигналы — это визуализация того, что происходит на проводах при обмене данными между контроллером и периферией.",
+  "subject": "A small white quadcopter drone with four arms and four propellers, connected by one black USB cable to an open laptop. The laptop screen is bright light grey and shows two thick dark step-like curves running horizontally, resembling a digital signal waveform with flat segments and sharp vertical transitions.",
+  "must_show": "quadcopter drone, laptop, step-like digital signal curves on screen",
+  "tokens": 1439,
+  "seed": 1,
+  "secs": 51
+ },
+ "est-attitude": {
+  "point": "Урок объясняет, как автопилот дрона непрерывно определяет свою ориентацию в пространстве, сливая данные гироскопа и акселерометра через кватернионы и комплементарный фильтр.",
+  "idea": "Наклонённый дрон визуально передаёт саму суть «ориентации»: дрон не горизонтален, он имеет конкретное положение в пространстве, которое автопилот должен определить и удержать.",
+  "subject": "A white quadcopter drone tilted at thirty-five degrees of roll, viewed from a three-quarter angle. Four arms extend from a central body, each ending in a propeller. A small camera pod hangs below the center. A short vertical antenna sits on top of the body.",
+  "must_show": "tilted quadcopter, four arms, four propellers",
+  "tokens": 2208,
+  "seed": 2,
+  "secs": 76
+ },
+ "f-remote-id-security": {
+  "point": "Инженер понимает, что его аппарат обязан транслировать идентификатор и координаты (Remote ID) и что канал управления должен быть защищён от посторонних команд через подпись MAVLink и защиту прошивки.",
+  "idea": "Квадрокоптер с небольшим прямоугольным модулем Remote ID, установленным на раме — физический объект, который пилот сразу узнаёт как устройство трансляции идентификатора; название урока связывает его с темой безопасности.",
+  "subject": "A white quadcopter drone with four arms and four propellers, viewed from above at a slight angle. A small rectangular box module is attached to the top of the central body, slightly smaller than the body.",
+  "must_show": "quadcopter drone with small rectangular module on its body",
+  "tokens": 2220,
+  "seed": 1,
+  "secs": 77
+ },
+ "inav-gps": {
+  "point": "После урока пилот понимает, как GPS, компас и барометр совместно обеспечивают RTH, и может настроить безопасный возврат дрона.",
+  "idea": "Дрон на масте с GPS-модулем парит над круглой посадочной площадкой — читатель сразу видит, что это возврат на дом (RTH), ключевую тему урока.",
+  "subject": "A white quadcopter drone with four arms and four propellers, a small rectangular GPS module on a thin vertical mast above the body. Below the drone, a flat light-grey circular disc on the ground. The drone hovers directly above the disc.",
+  "must_show": "quadcopter with GPS mast above a circular landing pad",
+  "tokens": 1552,
+  "seed": 1,
+  "secs": 54
+ },
+ "inav-intro": {
+  "point": "INAV — это прошивка, добавляющая навигацию (удержание позиции, RTH, миссии, fixed-wing) на те же полётные контроллеры и в том же конфигураторе, что и Betaflight.",
+  "idea": "Квадрокоптер с GPS-модулем на корпусе: GPS — это то самое оборудование, которое делает INAV区别于 от Betaflight и является визуальным символом навигационной прошивки.",
+  "subject": "A white quadcopter drone with four arms and four propellers, a small flat cylindrical puck mounted on top of its central body, viewed from a three-quarter angle.",
+  "must_show": "quadcopter with small GPS puck on top",
+  "tokens": 1358,
+  "seed": 2,
+  "secs": 46
+ },
+ "inav-wing": {
+  "point": "После урока читатель понимает, как настроить летающее крыло на INAV: миксер, режимы, автозапуск и autotune, и почему оно ведёт себя иначе, чем квадрокоптер.",
+  "idea": "Летающее крыло рядом с открытым ноутбуком, на экране которого видны кривые — это наглядно показывает процесс настройки бортового ПО для фиксированного крыла, что и есть тема урока.",
+  "subject": "A flat flying wing drone: two long rectangular wings forming a single flat airframe, two small elevon surfaces at the wingtips, one propeller mounted in the center, no fuselage, no landing gear, placed beside an open laptop with a bright light grey screen showing three thick dark curves",
+  "must_show": "flying wing drone and laptop with curves on screen",
+  "tokens": 1576,
+  "seed": 1,
+  "secs": 55
+ },
+ "mav-multi-vehicle": {
+  "point": "Управляя несколькими дронами, нужно уметь адресовать команды конкретному аппарату, обеспечивать их разнесение в пространстве, выстраивать строй и контролировать конфликты.",
+  "idea": "Два дрона летят рядом в строю — это сразу показывает, что речь о нескольких аппаратах, которые нужно различать и удерживать на безопасной дистанции.",
+  "subject": "Two white quadcopter drones, side by side at the same height, facing the same direction. Each drone has a central body, four arms extending outward, and one propeller at the tip of each arm. The drones are close together but clearly separate, with a visible gap between them.",
+  "must_show": "Two quadcopter drones flying side by side in formation",
+  "tokens": 1234,
+  "seed": 1,
+  "secs": 44
+ },
+ "nav-indoor": {
+  "point": "После урока читатель знает, как дать EKF позицию без GNSS через оптический поток, UWB, motion capture или внешнюю навигацию по MAVLink, и в каких ловушках (кадр координат, задержка, сбросы, origin) можно утонуть при первом запуске.",
+  "idea": "Квадрокоптер с видимым под корпусом датчиком оптического потока — пилот сразу понимает: навигация здесь не по спутникам, а по земле, что и есть суть урока.",
+  "subject": "A white quadcopter drone with four arms and four propellers, viewed from a low front-three-quarter angle. Mounted on the center of its underside is a small black rectangular optical flow sensor box with a single circular glass lens on its bottom face. The drone is shown in mid-air, slightly tilted, as if flying at low altitude.",
+  "must_show": "quadcopter drone with optical flow sensor underneath",
+  "tokens": 2070,
+  "seed": 1,
+  "secs": 73
+ },
+ "payload-gimbal": {
+  "point": "После урока ученик понимает, как подвес стабилизирует и направляет камеру независимо от наклона аппарата, и как подключить его к автопилоту.",
+  "idea": "Белый квадрокоптер с подвесом камеры, висящим под центром: ученик сразу видит, что камера закреплена на отдельном стабилизированном узле, а не просто приклеена к корпусу — это и есть предмет урока.",
+  "subject": "A white quadcopter drone, four arms, four propellers, viewed from a low three-quarter angle. Below its center hangs a camera gimbal: a small rectangular camera held in a short bracket, with one small cylindrical motor housing on each side of the bracket, all pointing straight down.",
+  "must_show": "quadcopter drone with camera gimbal hanging below center",
+  "tokens": 1446,
+  "seed": 2,
+  "secs": 49
+ },
+ "per-tracking": {
+  "point": "После урока читатель понимает, как построить замкнутый контур слежения за целью: от ошибки в кадре до команды скорости, с учётом задержек и защитных ограничений.",
+  "idea": "Дрон с камерой, наведённой на цель (куб) снизу, — классическая сцена target tracking, которую пилот узнаёт сразу.",
+  "subject": "A white quadcopter drone with four arms and four propellers, a small dark camera lens on its underside pointing downward. Below and slightly to the right, a single plain cube on a flat surface. The drone hovers above the cube, its camera aimed directly at it.",
+  "must_show": "quadcopter drone with camera, cube target below it",
+  "tokens": 1692,
+  "seed": 3,
+  "secs": 58
+ },
+ "px4-hardware-peripherals": {
+  "point": "После урока читатель умеет назначать периферийные устройства на порты Pixhawk 6X через параметры и проверять, что драйверы запущены.",
+  "idea": "Модуль GPS — самый узнаваемый периферийный модуль дрона, первый в списке заголовка; он сразу говорит пилоту о подключении внешних устройств к полётному контроллеру.",
+  "subject": "A small rectangular GPS module. On top, a flat circular ceramic patch antenna, dark and glossy, wider than the body below. The body is a compact rectangular box. On one short side of the box, a small flat edge connector protrudes.",
+  "must_show": "GPS module with circular antenna disc on top",
+  "tokens": 2361,
+  "seed": 1,
+  "secs": 83
+ },
+ "ros2-basics": {
+  "point": "Читатель понимает, как на борту дрона независимые программные процессы (узлы) обмениваются данными через топики, почему подписка может молчать из-за несовместимости QoS-профилей, и как записывать и воспроизводить весь трафик.",
+  "idea": "Белый квадрокоптер с маленьким чёрным прямоугольным модулем компьютера на корпусе: пилот сразу узнаёт дрон с companion-компьютером — это и есть то, на чём «на борту» живут узлы, топики и bag.",
+  "subject": "A small white quadcopter drone, four arms, four propellers, viewed from above at a slight angle. On top of the drone's central body sits a small black rectangular box, the size of a matchbox, with a single short thick black cable connecting the box to the drone body.",
+  "must_show": "quadcopter drone with a small black rectangular box on top",
+  "tokens": 2417,
+  "seed": 1,
+  "secs": 84
  }
 }
