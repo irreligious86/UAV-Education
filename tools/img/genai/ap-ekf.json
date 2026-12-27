@@ -1,0 +1,22 @@
+{
+  "lesson": "ap-ekf",
+  "description_approved_by_owner": "2026-12-27",
+  "model": "Z-Image Turbo bf16 (Apache 2.0), ComfyUI, 9 steps; repair: FLUX.2 klein 4B",
+  "size": [
+    1792,
+    1024
+  ],
+  "seed": 101,
+  "prompt": "Realistic close-up photograph of an old ship navigator's chart table at night, seen from the side and slightly above. An old paper nautical chart lies flat on a dark wooden table, with coastlines and faint depth contours, no readable text. Several thin straight pencil lines drawn across the chart cross at one single point in the centre. One leg of a pair of brass navigation dividers stands with its needle point exactly on that crossing point. Next to it lies a round brass pocket compass with a white dial and a single needle. Warm light of a lamp outside the frame falls only on the middle of the chart, the edges of the picture sink into deep darkness. Shallow depth of field, sharp focus on the crossing point. Calm, concentrated, quiet mood. No people.",
+  "repair": {
+    "seed": 2,
+    "prompt": "Keep this photograph exactly as it is: same map, same brass dividers, same angle, same light. Change only two things. In the round brass compass remove all the crossing needles and the star, and put one single slender magnetic needle through the centre of the white dial, one half red, the other half dark steel; keep the fine degree ticks around the edge. Remove the small printed text blocks and labels from the map, leave plain old paper there; keep the coastline and the pencil lines."
+  },
+  "picked": "a101 of 8, then repair k2 of 4: the dividers stand exactly on the crossing of the lines; the compass had four needles, the repair left one and removed most of the lettering.",
+  "band": {
+    "tool": "tools/img/make_scene_band.py",
+    "top": 0.16,
+    "crop": 0.372,
+    "accent": ".653,.06 .678,.06 .682,.17 .69,.25 .70,.40 .715,.5 .71,.62 .67,.6 .655,.40 .645,.28 .57,.54 .545,.54 .60,.35 .625,.25 .622,.19 .65,.15/.71,.6 .75,.5 .8,.45 .87,.45 .92,.52 .92,.6 .86,.67 .79,.67 .77,.72 .71,.7"
+  }
+}

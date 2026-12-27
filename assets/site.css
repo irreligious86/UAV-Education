@@ -930,6 +930,8 @@ a.gc-card:hover strong { color: color-mix(in srgb, var(--glow) 70%, var(--gc-ink
 :root[data-theme="night-ops"] .gc-tag[data-state="critical"] { font-weight: 700; border-width: 2px; }
 :root[data-theme="night-ops"] .rubric__good { font-weight: 700; }   /* good and bad differ by weight, not hue */
 :root[data-theme="night-ops"] .lesson-hero__art--duo::after { background: linear-gradient(168deg, #ff5a4a 0%, #ff3324 70%, #c01a10 110%); }   /* no white highlights */
+:root[data-theme="night-ops"] .lesson-hero__art--scene::before { background-image: linear-gradient(#ff3324, #ff3324), var(--hero); background-blend-mode: multiply; }
+:root[data-theme="night-ops"] .lesson-hero__art--scene::after { display: none; }   /* red light only */
 :root[data-theme="night-ops"] .lang-switch__menu a:hover, :root[data-theme="night-ops"] .lang-switch__menu a:focus-visible { background: rgba(255, 51, 36, .10); }
 :root[data-theme="night-ops"] img { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(.7); }   /* photos lose their colour too */
 
@@ -1158,7 +1160,7 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
    paints it with the section hue, so it sits right in every theme, dark or light. */
 .lesson-hero { position: relative; margin: 0 0 var(--gc-space-3); border: 1px solid var(--gc-line);
   border-radius: var(--gc-radius-md); overflow: hidden; background: var(--gc-surface-100); }
-.lesson-hero__art { height: clamp(132px, 24vw, 232px); background-color: var(--sec, var(--gc-accent-hud));
+.lesson-hero__art { height: clamp(132px, 24vw, 237px); background-color: var(--sec, var(--gc-accent-hud));
   /* The ink is not flat: the section hue, pulled toward the page's own text colour at the top and toward the HUD
      accent at the bottom, so the band has depth before the drawing's own shading does (Alex, 2026-12-07). Mixing
      in --gc-ink is what keeps the shaded areas readable on a light theme, where the bare section hue is a pastel
@@ -1185,6 +1187,15 @@ html[data-auth="guest"] body.nb-panel-open { margin-right: 0; }
   -webkit-mask-mode: luminance; mask-mode: luminance; }
 /* a render has its own shading down to the bench: the fade only softens the last strip, or a light page washes it out */
 .lesson-hero__art--duo ~ .lesson-hero__fade { background: linear-gradient(to bottom, transparent 82%, var(--gc-surface-100) 100%); }
+/* A scene is a toned photograph (Alex, 2026-12-27: between the drawings and a full-colour photo). The page paints it in
+   the section hue and keeps its light and shadow; the metal and other accents lie above it in their own colour. */
+.lesson-hero__art--scene { position: relative; background: none; -webkit-mask: none; mask: none; }
+.lesson-hero__art--scene::before, .lesson-hero__art--scene::after { content: ""; position: absolute; inset: 0; }
+.lesson-hero__art--scene::before { background: linear-gradient(168deg, var(--sec, var(--gc-accent-hud)), var(--gc-accent-hud) 115%),
+    var(--hero) center / contain no-repeat; background-blend-mode: color;
+  -webkit-mask: var(--hero) center / contain no-repeat; mask: var(--hero) center / contain no-repeat; }
+.lesson-hero__art--scene::after { background: var(--hero-accent, none) center / contain no-repeat; }
+.lesson-hero__art--scene ~ .lesson-hero__fade { display: none; }   /* the file fades out at its own edges */
 .lesson-hero__grid, .lesson-hero__fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
 .lesson-hero__grid { opacity: 0.3;
   background-image: repeating-linear-gradient(to right, var(--gc-line) 0 1px, transparent 1px 56px),
