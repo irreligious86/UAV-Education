@@ -1,0 +1,41 @@
+{
+  "lesson": "ap-setup-plane",
+  "subject": "A white radio-controlled model airplane standing on three wheels, seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, one aileron tilted up and the other down. Next to it stands an RC transmitter with two control sticks.",
+  "must_show": "whole model airplane on wheels beside RC transmitter",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 83767,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white radio-controlled model airplane standing on three wheels, seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, one aileron tilted up and the other down. Next to it stands an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0137,
+      "subject_share": 0.1617
+    },
+    "v2": {
+      "seed": 83768,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white radio-controlled model airplane standing on three wheels, seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, one aileron tilted up and the other down. Next to it stands an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0108,
+      "subject_share": 0.144
+    },
+    "v3": {
+      "seed": 83769,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white radio-controlled model airplane standing on three wheels, seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, one aileron tilted up and the other down. Next to it stands an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0046,
+      "subject_share": 0.1691
+    },
+    "v4": {
+      "seed": 83770,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white radio-controlled model airplane standing on three wheels, seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, one aileron tilted up and the other down. Next to it stands an RC transmitter with two control sticks. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.009,
+      "subject_share": 0.2049
+    }
+  }
+}
