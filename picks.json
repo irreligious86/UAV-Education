@@ -209,7 +209,7 @@
   ]
  },
  "px4-safety-return": {
-  "pick": "v4",
+  "pick": "v1",
   "bad": []
  },
  "diag-logs": {
