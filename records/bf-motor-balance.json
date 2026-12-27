@@ -64,6 +64,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.3237,
       "subject_share": 0.1214
+    },
+    "v9": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering, seen exactly from the side, its four propellers blurred by spinning. A large brick-shaped battery pack is strapped on top far behind the centre, overhanging the rear of the frame by half its length. The tail of the quadcopter hangs visibly lower than the nose. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the brick block on top of the drone with a smooth black rectangular battery pack held by one strap, shifted to the right so that it overhangs the rear of the body. Tilt nothing else, keep the drone unchanged.",
+      "edit_of": "v2",
+      "model": "FLUX.2 klein edit of v2",
+      "secs": 19.1,
+      "silhouette_cut_by_crop": 0.0033,
+      "subject_share": 0.173
+    },
+    "v10": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering, seen exactly from the side, its four propellers blurred by spinning. A large brick-shaped battery pack is strapped on top far behind the centre, overhanging the rear of the frame by half its length. The tail of the quadcopter hangs visibly lower than the nose. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the brick block on top of the drone with a smooth black rectangular battery pack held by one strap, shifted to the right so that it overhangs the rear of the body. Tilt nothing else, keep the drone unchanged.",
+      "edit_of": "v2",
+      "model": "FLUX.2 klein edit of v2",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0034,
+      "subject_share": 0.173
+    },
+    "v11": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering, seen exactly from the side, its four propellers blurred by spinning. A large brick-shaped battery pack is strapped on top far behind the centre, overhanging the rear of the frame by half its length. The tail of the quadcopter hangs visibly lower than the nose. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the brick block on top of the drone with a smooth black rectangular battery pack held by one strap, shifted to the right so that it overhangs the rear of the body. Tilt nothing else, keep the drone unchanged.",
+      "edit_of": "v2",
+      "model": "FLUX.2 klein edit of v2",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0033,
+      "subject_share": 0.173
     }
   }
 }
