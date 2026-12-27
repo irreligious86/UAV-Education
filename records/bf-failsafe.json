@@ -1,0 +1,41 @@
+{
+  "lesson": "bf-failsafe",
+  "subject": "A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it.",
+  "must_show": "tilted falling FPV quadcopter with motionless propellers",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 5512531,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0011,
+      "subject_share": 0.1443
+    },
+    "v2": {
+      "seed": 5512532,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.001,
+      "subject_share": 0.121
+    },
+    "v3": {
+      "seed": 5512533,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.116
+    },
+    "v4": {
+      "seed": 5512534,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0031,
+      "subject_share": 0.1503
+    }
+  }
+}
