@@ -1,0 +1,41 @@
+{
+  "lesson": "inav-gps",
+  "subject": "A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter.",
+  "must_show": "quadcopter flying toward RC transmitter in foreground",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 978452,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.1967,
+      "subject_share": 0.1704
+    },
+    "v2": {
+      "seed": 978453,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1989,
+      "subject_share": 0.221
+    },
+    "v3": {
+      "seed": 978454,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1328,
+      "subject_share": 0.1761
+    },
+    "v4": {
+      "seed": 978455,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1857,
+      "subject_share": 0.228
+    }
+  }
+}
