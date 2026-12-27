@@ -132,5 +132,23 @@
    ]
   },
   "passed_3f": 11
+ },
+ "final": {
+  "fable": {
+   "lessons_drawn": 40,
+   "variants": 185,
+   "lessons_passed": 20,
+   "passed_only_after_klein_repair": [
+    "ap-osd-video",
+    "inav-intro",
+    "emb-protocols"
+   ]
+  },
+  "qwen": {
+   "lessons_drawn": 36,
+   "variants": 144,
+   "lessons_passed": 10
+  },
+  "proposed_lessons": 24
  }
 }

@@ -1,20 +1,31 @@
 {
  "bf-motor-balance": {
-  "pick": "v1",
+  "pick": "night-v5",
   "bad": [
    "night-v1",
+   "night-v10",
+   "night-v11",
    "night-v2",
    "night-v3",
-   "night-v4"
+   "night-v4",
+   "night-v6",
+   "night-v7",
+   "night-v8",
+   "night-v9"
   ]
  },
  "diag-troubleshooting": {
-  "pick": "v1",
+  "pick": "",
   "bad": [
    "night-v1",
    "night-v2",
    "night-v3",
-   "night-v4"
+   "night-v4",
+   "night-v5",
+   "night-v6",
+   "night-v7",
+   "night-v8",
+   "v1"
   ]
  },
  "el-emi": {
@@ -54,10 +65,12 @@
   "pick": "v6",
   "bad": [
    "v1",
+   "v11",
    "v2",
    "v3",
    "v5",
-   "v7"
+   "v7",
+   "v8"
   ]
  },
  "ap-ekf": {
@@ -78,21 +91,26 @@
   ]
  },
  "ap-ahrs-choice": {
-  "pick": "v2",
+  "pick": "",
   "bad": [
    "v1",
    "v10",
    "v11",
    "v12",
+   "v13",
+   "v14",
+   "v15",
+   "v16",
    "v5",
    "v6",
    "v7",
    "v8",
-   "v9"
+   "v9",
+   "v2"
   ]
  },
  "ap-tuning": {
-  "pick": "",
+  "pick": "night-v4",
   "bad": [
    "night-v1",
    "night-v2",
@@ -103,9 +121,16 @@
   "pick": "",
   "bad": [
    "night-v1",
+   "night-v10",
+   "night-v11",
    "night-v2",
    "night-v3",
    "night-v4",
+   "night-v5",
+   "night-v6",
+   "night-v7",
+   "night-v8",
+   "night-v9",
    "v1"
   ]
  },
@@ -116,6 +141,10 @@
    "night-v2",
    "night-v3",
    "night-v4",
+   "night-v5",
+   "night-v6",
+   "night-v7",
+   "night-v8",
    "v1"
   ]
  },
@@ -144,6 +173,10 @@
    "night-v2",
    "night-v3",
    "night-v4",
+   "night-v6",
+   "night-v7",
+   "night-v8",
+   "night-v9",
    "v2"
   ]
  },
@@ -166,12 +199,18 @@
   ]
  },
  "ap-setup-plane": {
-  "pick": "",
+  "pick": "night-v8",
   "bad": [
    "night-v1",
+   "night-v10",
+   "night-v11",
    "night-v2",
    "night-v3",
    "night-v4",
+   "night-v5",
+   "night-v6",
+   "night-v7",
+   "night-v9",
    "v12"
   ]
  },
@@ -185,12 +224,19 @@
  "comp-esp32": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
+   "v12",
+   "v13",
+   "v14",
    "v2",
    "v3",
    "v4",
    "v5",
    "v6",
-   "v7"
+   "v7",
+   "v8",
+   "v9"
   ]
  },
  "ap-logs": {
@@ -198,6 +244,8 @@
    "v1",
    "v10",
    "v11",
+   "v13",
+   "v15",
    "v2",
    "v3",
    "v4",
@@ -214,6 +262,11 @@
    "v10",
    "v11",
    "v12",
+   "v13",
+   "v14",
+   "v15",
+   "v16",
+   "v17",
    "v2",
    "v3",
    "v4",
@@ -222,7 +275,8 @@
    "v7",
    "v8",
    "v9"
-  ]
+  ],
+  "pick": "v18"
  },
  "ap-sensors": {
   "bad": [
@@ -230,6 +284,10 @@
    "v10",
    "v11",
    "v12",
+   "v13",
+   "v14",
+   "v15",
+   "v16",
    "v2",
    "v3",
    "v4",
@@ -250,7 +308,8 @@
    "v6",
    "v7",
    "v8",
-   "v9"
+   "v9",
+   "v2"
   ],
   "pick": "v12"
  },
@@ -261,48 +320,64 @@
  "diag-logs": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
+   "v12",
    "v2",
    "v3",
    "v4",
    "v5",
    "v6",
    "v7",
-   "v8"
+   "v8",
+   "v9"
   ]
  },
  "mav-multi-vehicle": {
   "pick": "v1",
   "bad": [
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v8"
   ]
  },
  "ap-intro": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
    "v2",
    "v3",
    "v4",
    "v5",
-   "v6"
+   "v6",
+   "v8"
   ],
   "pick": "v7"
  },
  "ap-outputs": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
+   "v12",
    "v2",
    "v3",
    "v4",
    "v5",
    "v6",
    "v7",
-   "v8"
+   "v8",
+   "v9"
   ]
  },
  "ap-safety-fs": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
    "v2",
    "v3",
    "v4",
@@ -314,14 +389,22 @@
  "ap-quick-calib": {
   "bad": [
    "v2",
-   "v3"
+   "v3",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ],
   "pick": "v1"
  },
  "ap-sitl": {
   "bad": [
    "v1",
-   "v2"
+   "v2",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ],
   "pick": "v3"
  },
@@ -330,29 +413,48 @@
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "bf-modes-osd": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8",
+   "v9"
   ]
  },
  "bf-rpm-filter": {
   "bad": [
    "v1",
    "v2",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ],
   "pick": "v3"
  },
  "comp-jetson-nano": {
   "bad": [
    "v2",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ],
   "pick": "v1"
  },
@@ -369,29 +471,48 @@
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "emb-protocols": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
    "v2",
    "v3",
-   "v4"
-  ]
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
+  ],
+  "pick": "v9"
  },
  "est-attitude": {
   "bad": [
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "f-remote-id-security": {
   "bad": [
    "v1",
-   "v2"
+   "v2",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ],
   "pick": "v3"
  },
@@ -400,23 +521,36 @@
    "v1",
    "v2",
    "v3",
-   "v4"
-  ]
+   "v4",
+   "v5",
+   "v7"
+  ],
+  "pick": "v8"
  },
  "inav-intro": {
   "bad": [
    "v1",
+   "v11",
    "v2",
    "v3",
-   "v4"
-  ]
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
+  ],
+  "pick": "v10"
  },
  "inav-wing": {
   "bad": [
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "nav-indoor": {
@@ -424,20 +558,31 @@
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "payload-gimbal": {
   "bad": [
    "v1",
-   "v3"
+   "v3",
+   "v5",
+   "v6",
+   "v8"
   ],
   "pick": "v2"
  },
  "per-tracking": {
   "bad": [
    "v2",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ],
   "pick": "v3"
  },
@@ -453,7 +598,10 @@
   "bad": [
    "v1",
    "v2",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v8"
   ],
   "pick": "v3"
  }
