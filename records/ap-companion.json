@@ -1,7 +1,7 @@
 {
   "lesson": "ap-companion",
-  "subject": "A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter.",
-  "must_show": "quadcopter joined to laptop by one USB cable",
+  "subject": "A white quadcopter drone with four arms and four propellers, seen from a three-quarter angle. On top of the central body, a small dark rectangular box sits flat, about half the size of the body. The box is plain, no text, no markings.",
+  "must_show": "quadcopter drone, small rectangular box on top of the body",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -57,6 +57,34 @@
       "secs": 25.3,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.2927
+    },
+    "v8": {
+      "seed": 3677416,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, seen from a three-quarter angle. On top of the central body, a small dark rectangular box sits flat, about half the size of the body. The box is plain, no text, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0058,
+      "subject_share": 0.1978
+    },
+    "v9": {
+      "seed": 3677417,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, seen from a three-quarter angle. On top of the central body, a small dark rectangular box sits flat, about half the size of the body. The box is plain, no text, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0131,
+      "subject_share": 0.2126
+    },
+    "v10": {
+      "seed": 3677418,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, seen from a three-quarter angle. On top of the central body, a small dark rectangular box sits flat, about half the size of the body. The box is plain, no text, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0053,
+      "subject_share": 0.1879
+    },
+    "v11": {
+      "seed": 3677419,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, seen from a three-quarter angle. On top of the central body, a small dark rectangular box sits flat, about half the size of the body. The box is plain, no text, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0064,
+      "subject_share": 0.189
     }
   }
 }
