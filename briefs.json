@@ -2,8 +2,8 @@
  "ap-ahrs-choice": [
   {
    "point": "Читатель понимает, какой оценщик положения реально ведёт аппарат в ArduPilot, и выбирает оценщик и источники данных под свой аппарат.",
-   "idea": "Авиагоризонт — прибор, который отвечает на вопрос «куда я наклонён»; тот же ответ внутри автопилота даёт EKF3 или DCM. Один цельный прибор, знакомый по OSD.",
-   "subject": "A round aircraft attitude indicator instrument, the artificial horizon, seen from the front: a circular dial in a square bezel with four corner screws, the dial split into a light upper half and a dark lower half by a tilted horizon line, a small fixed aircraft symbol in the centre and one knob at the bottom.",
+   "idea": "Два одинаковых квадрокоптера висят рядом: один ровно, второй заметно накренён. Две оценки положения одного аппарата расходятся — какой из них верить?",
+   "subject": "Two identical white quadcopters hovering side by side at the same height, each with four arms, four spinning propellers and two landing skids. The left one hovers perfectly level. The right one is tilted strongly to one side and nose-down.",
    "by": "Fable 5.2"
   }
  ],
@@ -38,45 +38,45 @@
   },
   {
    "point": "Читатель умеет достать лог DataFlash с карты и разобрать полёт по порядку: от вибраций до ошибок.",
-   "idea": "Квадрокоптер после полёта стоит рядом с раскрытым ноутбуком, на экране светятся кривые полёта, из ноутбука торчит карта памяти: лог достали и разбирают.",
-   "subject": "A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop.",
+   "idea": "Квадрокоптер после полёта стоит на столе слева от раскрытого ноутбука, на светлом экране три жирные кривые полёта: лог разбирают.",
+   "subject": "A white quadcopter with four arms, four propellers and two landing skids stands on the surface to the left of an open laptop computer, clearly apart from it. The laptop screen is bright light grey and shows three thick dark wavy curves running from left to right one above another, without any text.",
    "by": "Fable 5.2"
   }
  ],
  "ap-osd-video": [
   {
-   "point": "Читатель умеет выбрать тип OSD, порт и опции MSP под свою видеосистему и настроить экраны и управление видеопередатчиком в ArduPilot.",
-   "idea": "Цифровой видеоблок: камера на плоском шлейфе и коробочка передатчика с двумя антеннами. Это железо, для которого настраивают MSP DisplayPort и OSD.",
-   "subject": "A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end.",
-   "by": "Fable 5.2"
-  },
-  {
    "point": "После урока пилот понимает, какая комбинация параметров OSD_TYPE, SERIALn_PROTOCOL и MSP_OPTIONS нужна для каждой системы видеопередачи в ArduPilot.",
    "idea": "FPV-очки — устройство, на экране которого пилот видит OSD-оверлей; они представляют конечную точку всей цепочки передачи данных от полётного контроллера.",
    "subject": "Pair of FPV goggles viewed from the front. Two dark rectangular eyepiece openings side by side within a single rigid frame. A curved head strap extends from the top and sides of the frame. A small chin rest protrudes from the bottom center.",
    "by": "Qwen3.8 27B"
+  },
+  {
+   "point": "Читатель умеет выбрать тип OSD, порт и опции MSP под свою видеосистему и настроить экраны и управление видеопередатчиком в ArduPilot.",
+   "idea": "Квадрокоптер с камерой на носу и рядом FPV-очки: картинка и OSD идут с борта в очки пилота.",
+   "subject": "A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas.",
+   "by": "Fable 5.2"
   }
  ],
  "ap-outputs": [
   {
    "point": "Читатель умеет разложить моторы, сервы, светодиодную ленту и реле по выходам конкретной платы так, чтобы контроллер армился с первого раза.",
-   "idea": "Три разных потребителя выходов лежат в ряд: бесколлекторный мотор, рулевая машинка и отрезок светодиодной ленты. Один и тот же выход может получить любую из этих ролей.",
-   "subject": "Three objects in a row. A brushless outrunner motor with a cylindrical bell and three thick wires. A rectangular RC servo with a cross-shaped horn on top and a thin three-wire lead. A short straight piece of LED strip with a row of six square LEDs.",
+   "idea": "Квадрокоптер с вращающимися винтами и ярко горящими огнями под каждым лучом: и моторы, и подсветка — это выходы контроллера с назначенной ролью.",
+   "subject": "A white quadcopter with four arms and two landing skids hovering, seen from slightly below. Its four propellers are blurred by spinning. Under each of the four arms a long straight bar of bright white light glows along the whole length of the arm.",
    "by": "Fable 5.2"
   }
  ],
  "ap-plane-tuning": [
   {
+   "point": "Читатель знает порядок настройки самолёта в ArduPlane: подготовка, AUTOTUNE, TECS, навигация L1 и автоматическая посадка с выравниванием.",
+   "idea": "Модель самолёта в момент выравнивания перед касанием: нос приподнят, колёса вот-вот коснутся земли. Посадка — последний этап настройки.",
+   "subject": "A white radio-controlled model airplane seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, a tail with a fin, three small wheels. The nose is raised a few degrees and the rear wheels hang lowest, as in a landing flare.",
+   "by": "Fable 5.2"
+  },
+  {
    "point": "После урока пилот знает точный порядок настройки ArduPlane: сначала внутренние контуры (roll/pitch), затем TECS, L1 и посадка, и понимает, что нарушение этого порядка приводит к ошибочной диагностике.",
    "idea": "A fixed-wing drone (the object being tuned) with its control surfaces — ailerons and elevator — clearly visible, reminding the pilot that tuning starts from these inner-loop surfaces outward.",
    "subject": "A small fixed-wing remote-controlled airplane, shown in side profile. A fuselage with a single propeller on the nose. Two straight wings with visible ailerons on the trailing edges. A horizontal stabilizer with an elevator at the rear. A vertical fin.",
    "by": "Qwen3.8 27B"
-  },
-  {
-   "point": "Читатель знает порядок настройки самолёта в ArduPlane: подготовка, AUTOTUNE, TECS, навигация L1 и автоматическая посадка с выравниванием.",
-   "idea": "Модель самолёта в момент выравнивания перед касанием: нос приподнят, закрылки выпущены. Посадка — последний и самый наглядный этап настройки.",
-   "subject": "A radio-controlled model airplane with a high straight wing seen from the side: one propeller on the nose, a conventional tail with a fin and a horizontal stabilizer, three wheels, flaps lowered at the wing trailing edge. The nose is raised a few degrees and the main wheels hang lowest, as in a landing flare.",
-   "by": "Fable 5.2"
   }
  ],
  "ap-quick-calib": [
@@ -90,23 +90,23 @@
  "ap-safety-fs": [
   {
    "point": "Читатель рассматривает failsafe ArduPilot как систему: знает, что срабатывает, в каком порядке и как проверить каждый отказ в симуляторе до полёта.",
-   "idea": "Литиевый аккумулятор с воткнутой в балансировочный разъём пищалкой низкого напряжения: самый знакомый пилоту отказ и самый понятный сторож.",
-   "subject": "A rectangular LiPo flight battery pack with thick red and black wires ending in a yellow two-pin connector, and a thin multi-wire balance lead. A small low-voltage alarm buzzer with two round sounders and a dark blank display is plugged onto the balance lead plug.",
+   "idea": "Квадрокоптер с остановленными винтами спускается под раскрытым куполом парашюта: отказ случился, но аппарат цел, потому что на него был ответ.",
+   "subject": "A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body.",
    "by": "Fable 5.2"
   }
  ],
  "ap-sensors": [
   {
-   "point": "Читатель выбирает способ калибровки компаса под аппарат, проверяет её по числам и правильно раскладывает несколько аккумуляторов по мониторам.",
-   "idea": "Магнитный компас и трубка Пито лежат рядом: два датчика, которые настраивают на столе до первого полёта. Стрелочный компас понятнее безымянной платы магнитометра.",
-   "subject": "Two objects side by side. A round handheld magnetic compass with a transparent cover, a dial with plain tick marks and a long pointed needle. A slim metal pitot tube with a small opening at its tip and two soft silicone hoses attached to its rear end.",
-   "by": "Fable 5.2"
-  },
-  {
    "point": "После модуля читатель умеет выбрать метод калибровки компаса, проверить результат по числам и распределить несколько батарей по мониторам ArduPilot.",
    "idea": "На столе лежат трубка Пито и LiPo-батарея — два из трёх датчиков, которые настраиваются на земле перед первым полётом, и оба сразу узнаваемы для пилота.",
    "subject": "A pitot tube and a LiPo battery pack side by side. The pitot tube is a small metal cylinder with a rounded tip containing a single small hole and a tiny perpendicular side port near the tip. The LiPo battery pack is a flat rectangular pack with a two-pin connector on one end and a thin multi-pin balance lead.",
    "by": "Qwen3.8 27B"
+  },
+  {
+   "point": "Читатель выбирает способ калибровки компаса под аппарат, проверяет её по числам и правильно раскладывает несколько аккумуляторов по мониторам.",
+   "idea": "Две руки держат крупный квадрокоптер носом вниз на вытянутых руках: так аппарат вращают при калибровке компаса.",
+   "subject": "Two hands with outstretched arms hold a large white quadcopter by its two landing skids, turned so that its nose points straight down and its flat top faces the viewer. Four arms and four propellers are fully visible, a round dome sits in the centre of the top.",
+   "by": "Fable 5.2"
   }
  ],
  "px4-safety-return": [
@@ -120,8 +120,8 @@
  "diag-logs": [
   {
    "point": "Читатель разбирает лог после инцидента в одном порядке для четырёх прошивок: цел ли лог, кто остановил моторы, что изменилось перед этим, и только потом вибрации и навигация.",
-   "idea": "Разбитый квадрокоптер лежит перед ноутбуком, на экране одна кривая идёт ровно и резко обрывается вниз: момент инцидента, который ищут в логе.",
-   "subject": "A crashed quadcopter lying tilted: one of its four arms is snapped and bent away, two propellers have broken blades. Behind it stands an open laptop whose screen shows one glowing curve that runs level from the left and then drops steeply straight down near the right side, without any text.",
+   "idea": "Квадрокоптер разломан на две части, за ним ноутбук, на экране кривая идёт ровно и резко падает вниз: момент инцидента ищут в логе.",
+   "subject": "A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down.",
    "by": "Fable 5.2"
   }
  ],
@@ -146,6 +146,206 @@
    "point": "Читатель умеет подключить бортовой компьютер к полётному контроллеру и управлять аппаратом из кода в режиме GUIDED с защитой от замолчавшего компаньона.",
    "idea": "Квадрокоптер и раскрытый ноутбук соединены одним кабелем USB: по проводу код командует автопилотом.",
    "subject": "A quadcopter with four arms, four propellers and two landing skids standing next to an open laptop computer with a dark blank screen. One single thin USB cable runs from the side of the laptop to the body of the quadcopter.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "comp-esp32": [
+  {
+   "point": "Читатель понимает три роли ESP32 на борту и у пульта и знает, как подключить его по UART и не оставить включённый Wi-Fi в полёте.",
+   "idea": "Пульт с двумя стиками и рядом стоящий смартфон с простыми полосками на экране: радиокомпаньон на ESP32 показывает телеметрию пульта и настраивается с телефона.",
+   "subject": "An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-setup-plane": [
+  {
+   "point": "Читатель проходит настройку самолёта на ArduPlane от пустого контроллера до первого полёта и дважды проверяет направление рулей.",
+   "idea": "Модель самолёта стоит на колёсах, элероны отклонены в разные стороны, рядом пульт: проверка направления рулей перед первым вылетом.",
+   "subject": "A white radio-controlled model airplane standing on three wheels, seen from the front three-quarter view, the whole wingspan inside the frame: smooth closed nose with one propeller, no windows, no cockpit, a high straight wing, one aileron tilted up and the other down. Next to it stands an RC transmitter with two control sticks.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-sitl": [
+  {
+   "point": "Читатель умеет запустить настоящую прошивку ArduPilot на компьютере, подключить наземную станцию и скрипт и проверять опасные сценарии без железа.",
+   "idea": "Раскрытый ноутбук, на клавиатуре стоит маленький квадрокоптер, на экране жирная линия маршрута: дрон летает внутри компьютера.",
+   "subject": "An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ap-tuning": [
+  {
+   "point": "Читатель знает семь шагов настройки ArduCopter в правильном порядке и умеет поставить notch-фильтр, который следит за оборотами моторов.",
+   "idea": "Квадрокоптер висит, резко накренившись в рывке AutoTune, под ним ноутбук с кривой шума и одним острым пиком — тем, который вырезает notch.",
+   "subject": "A white quadcopter hovering low, banked sharply to one side, its four propellers blurred by spinning. Below and beside it stands an open laptop computer whose screen is bright light grey and shows one thick dark curve that is low and flat with a single tall narrow peak in the middle, without any text.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-arming-safety": [
+  {
+   "point": "Читатель умеет прочитать флаги запрета арма в Betaflight, снять их по одному и провести первый арм без пропеллеров.",
+   "idea": "Квадрокоптер стоит на земле без единого пропеллера, перед ним пульт: первый арм и проверку моторов делают только так.",
+   "subject": "A quadcopter with an X-shaped frame standing on the surface with all four propellers removed: four arms, each ending in a round motor with a bare top and no propeller. In front of it lies an RC transmitter with two control sticks.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-gps-setup": [
+  {
+   "point": "Читатель умеет выбрать и подключить модуль u-blox, проверить спутники и убедиться, что домашняя точка записана правильно.",
+   "idea": "Квадрокоптер стоит на земле, на его хвосте хорошо заметна квадратная белая плитка антенны GPS: до взлёта он ждёт спутники и записывает дом.",
+   "subject": "A quadcopter with an X-shaped dark frame, four motors and four three-blade propellers standing on the surface, seen from above and behind. On the rear end of its top sits one flat square white tile, clearly visible and as wide as the frame, with a single small dot in its centre.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-modes-osd": [
+  {
+   "point": "Читатель умеет разложить режимы по тумблерам и собрать OSD, который предупреждает заранее, а не сообщает о случившемся.",
+   "idea": "Пульт с тумблерами и FPV-очки лежат рядом: режимы живут на тумблерах пульта, OSD пилот видит в очках.",
+   "subject": "Two objects side by side. An RC transmitter with two control sticks and four toggle switches standing up along its top edge. FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide elastic head strap, a foam face pad and two stub antennas on its front.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-motor-balance": [
+  {
+   "point": "Читатель умеет по разнице средних выходов моторов в логе найти механическую причину — смещённый центр тяжести, слабый мотор или повреждённый пропеллер — до настройки PID.",
+   "idea": "Квадрокоптер висит с тяжёлым аккумулятором, сдвинутым далеко назад за раму: центр тяжести смещён, задние моторы работают за передние.",
+   "subject": "A quadcopter hovering, seen exactly from the side, its four propellers blurred by spinning. A large brick-shaped battery pack is strapped on top far behind the centre, overhanging the rear of the frame by half its length. The tail of the quadcopter hangs visibly lower than the nose.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-rpm-filter": [
+  {
+   "point": "Читатель умеет проверить по данным Blackbox, покрывает ли RPM-фильтр реальные обороты моторов, и понимает роль числа полюсов и нижней границы фильтра.",
+   "idea": "Большой квадрокоптер с огромными винтами рядом с маленьким гоночным: большие винты крутятся медленно, и фильтр, настроенный на малыша, до них не достаёт.",
+   "subject": "Two quadcopters standing side by side, seen from the front three-quarter view. The left one is large, with long arms and four very big two-blade propellers that nearly touch each other. The right one is less than half its size, with four small three-blade propellers.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "bf-failsafe": [
+  {
+   "point": "Читатель понимает две стадии failsafe в Betaflight, выбирает процедуру под свой дрон и безопасно проверяет её тумблером.",
+   "idea": "FPV-квадрокоптер падает в воздухе с остановленными винтами: процедура DROP, то, что произойдёт при потере связи, если failsafe не настроить.",
+   "subject": "A five-inch FPV racing quadcopter falling through the air, tilted steeply nose-down and rolled to one side. Its four three-blade propellers are completely still, every blade sharp and clearly separate. A loose battery strap end and a thin antenna trail upward behind it.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "comp-jetson-nano": [
+  {
+   "point": "Читатель понимает, что могут и чего не могут два разных Jetson Nano, сколько они потребляют и как греются, и выбирает плату под задачу.",
+   "idea": "Квадрокоптер несёт на спине блок с большим ребристым радиатором и вентилятором, спереди камера: бортовой компьютер, которому главное — питание и тепло.",
+   "subject": "A quadcopter with four arms, four propellers and two landing skids. On top of its body is mounted a square block covered by a large black finned aluminium heatsink with one round cooling fan in its centre. A small camera with a round lens is fixed at the front.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "diag-troubleshooting": [
+  {
+   "point": "Читатель ищет неисправность по дереву, подтверждая каждый шаг фактом — показанием мультиметра, сообщением прошивки или строкой лога, — а не перебором догадок.",
+   "idea": "Квадрокоптер стоит на земле с неподвижными винтами, из корпуса поднимается струйка дыма: он не взлетает, и причину предстоит найти.",
+   "subject": "A white quadcopter with four arms and two landing skids standing on the surface, its four propellers completely still. A thick plume of pale smoke rises straight up from the centre of its body and curls above it.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "el-bench-power": [
+  {
+   "point": "Читатель умеет запитать новую плату от лабораторного блока с ограничением тока, нагрузить BEC электронной нагрузкой и пересчитать потери в температуру.",
+   "idea": "Квадрокоптер без пропеллеров стоит рядом с лабораторным блоком питания и подключён к нему одним толстым кабелем вместо аккумулятора.",
+   "subject": "A quadcopter with its four propellers removed stands beside a lab bench power supply: a plain box as tall as the quadcopter, with two large round knobs on its front and a blank light grey window. One thick cable runs from the front of the box to the body of the quadcopter.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "el-power-design": [
+  {
+   "point": "Читатель умеет посчитать токи по веткам, выбрать BEC и сечение проводов и понимает, почему конденсатор с низким ESR на силовой шине обязателен.",
+   "idea": "Квадрокоптер стоит на земле, рядом лежит его большой аккумулятор с толстым силовым проводом, протянутым к корпусу: отсюда начинается всё питание борта.",
+   "subject": "A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "emb-protocols": [
+  {
+   "point": "Читатель понимает, как выглядят биты UART, I2C, SPI и CAN на проводе, и может написать драйвер датчика с обработкой ошибок.",
+   "idea": "Осциллограф со светлым экраном и жирной линией прямоугольных импульсов соединён одним кабелем с квадрокоптером: биты протокола на проводе.",
+   "subject": "A bench oscilloscope: a wide box with a large screen on the left and a few big round knobs on the right. The screen is bright light grey and shows one thick dark line of square pulses of unequal width, without any text. One thick cable runs from the oscilloscope to a small white quadcopter standing beside it.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "est-attitude": [
+  {
+   "point": "Читатель понимает, почему углы Эйлера ломаются и прошивки считают в кватернионах, и как комплементарный фильтр объединяет гироскоп и акселерометр.",
+   "idea": "Рука держит маленький квадрокоптер наклонённым сразу по крену и тангажу, рядом стоит гироскоп в кольцах подвеса: ориентация аппарата и прибор, который её измеряет.",
+   "subject": "A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "f-remote-id-security": [
+  {
+   "point": "Читатель знает, что и как передаёт Remote ID, как работает подпись MAVLink 2 и где аппарат уязвим для постороннего управления.",
+   "idea": "Квадрокоптер висит в воздухе, на переднем плане стоит смартфон, на экране которого он отмечен точкой в кольце: аппарат в полёте виден каждому.",
+   "subject": "A white quadcopter with four arms and four spinning propellers hovering in the upper part of the frame. In the foreground a large smartphone stands upright, its screen bright light grey with one thick dark ring and a single thick dark dot in the centre of the ring, without any text.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "inav-gps": [
+  {
+   "point": "Читатель умеет подключить и проверить GPS, компас и барометр в INAV и настроить RTH — главную настройку безопасности, она же failsafe.",
+   "idea": "Квадрокоптер с куполом GPS на мачте летит обратно к пульту, стоящему на переднем плане: возврат домой, главная настройка INAV.",
+   "subject": "A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "inav-intro": [
+  {
+   "point": "Читатель понимает место INAV между Betaflight и ArduPilot: навигация на недорогом контроллере и поддержка крыльев.",
+   "idea": "Квадрокоптер и летающее крыло стоят рядом: одна прошивка, две платформы, и крыло — то, чего Betaflight не умеет.",
+   "subject": "Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "inav-wing": [
+  {
+   "point": "Читатель умеет настроить летающее крыло на INAV: миксер и реверсы элевонов, режимы, запуск с руки через autolaunch и autotune.",
+   "idea": "Рука поднимает летающее крыло перед броском, толкающий винт сзади: момент автозапуска, первая секунда полёта крыла.",
+   "subject": "One raised hand grips a white foam flying wing from below by its middle, holding it level above shoulder height, ready to throw it forward. The whole wingspan is inside the frame: a swept tailless shape with no cockpit, two small winglets on the wingtips and one propeller at the rear.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "nav-indoor": [
+  {
+   "point": "Читатель знает четыре способа дать EKF положение без спутников и ловушки первого запуска: системы координат, задержку, сбросы и начало координат.",
+   "idea": "Квадрокоптер с защитой винтов висит низко над ковриком в крупную шахматную клетку: без спутников он держит место по узору пола под собой.",
+   "subject": "A small white quadcopter with four propellers, each enclosed in a round protective guard ring, hovering low and level. Directly beneath it lies a large square floor mat with a bold checkerboard pattern of big light and dark squares, wider than the quadcopter.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "payload-gimbal": [
+  {
+   "point": "Читатель умеет подключить подвес по MAVLink Gimbal v2, управлять им и камерой и безопасно сбрасывать груз с учётом центра тяжести.",
+   "idea": "Квадрокоптер висит ровно, под носом шар камеры на подвесе, под брюхом на коротком тросе картонная коробка: камера и груз — его полезная нагрузка.",
+   "subject": "A white quadcopter hovering level, seen from the side: four arms, four spinning propellers, two long landing legs. Under its nose hangs a ball-shaped camera with one large round lens pointing down. Under the centre of its body a plain cardboard box hangs on one short rope.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "per-tracking": [
+  {
+   "point": "Читатель умеет замкнуть контур «камера — ошибка в кадре — команда скорости» так, чтобы он не раскачивался и не улетал при потере цели.",
+   "idea": "Квадрокоптер висит и смотрит наклонённой камерой на радиоуправляемую машинку перед собой: следящий аппарат и его цель.",
+   "subject": "A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "px4-hardware-peripherals": [
+  {
+   "point": "Читатель подключает периферию PX4 по одной схеме: выбрать порт или включить драйвер параметром, перезагрузить, проверить командами status и listener.",
+   "idea": "Квадрокоптер стоит на высоких опорах: над корпусом большой круглый GPS на мачте, сзади длинная антенна телеметрии — периферия, которую подключают к контроллеру.",
+   "subject": "A white quadcopter with four arms, four propellers and tall landing legs standing on the surface, seen from the side. A large round flat disc sits on a tall thin mast above the centre of its body, and one long straight antenna rises vertically from the rear of the body.",
+   "by": "Fable 5.2"
+  }
+ ],
+ "ros2-basics": [
+  {
+   "point": "Читатель понимает устройство бортового софта на ROS 2: узлы и топики, QoS, системы координат tf2 и запись bag, — в объёме, нужном offboard-узлу.",
+   "idea": "Квадрокоптер несёт цилиндрический лидар сверху и стереокамеру глубины спереди: датчики, ради готовых узлов которых на борт ставят ROS 2.",
+   "subject": "A research quadcopter with four arms and four propellers. On top of its body sits a short cylindrical lidar sensor with a dark band around its side. At the front is mounted a wide flat depth camera bar with two round lenses set far apart.",
    "by": "Fable 5.2"
   }
  ]

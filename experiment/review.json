@@ -47,6 +47,43 @@
     "mav-multi-vehicle",
     "ap-companion"
    ]
+  },
+  "subjects-3f.txt": {
+   "drawn": [
+    "comp-esp32",
+    "ap-ahrs-choice",
+    "ap-logs",
+    "ap-osd-video",
+    "ap-outputs",
+    "ap-plane-tuning",
+    "ap-safety-fs",
+    "ap-sensors",
+    "ap-setup-plane",
+    "ap-sitl",
+    "ap-tuning",
+    "bf-arming-safety",
+    "bf-gps-setup",
+    "bf-modes-osd",
+    "bf-motor-balance",
+    "bf-rpm-filter",
+    "bf-failsafe",
+    "comp-jetson-nano",
+    "diag-logs",
+    "diag-troubleshooting",
+    "el-bench-power",
+    "el-power-design",
+    "emb-protocols",
+    "est-attitude",
+    "f-remote-id-security",
+    "inav-gps",
+    "inav-intro",
+    "inav-wing",
+    "nav-indoor",
+    "payload-gimbal",
+    "per-tracking",
+    "px4-hardware-peripherals",
+    "ros2-basics"
+   ]
   }
  }
 }
