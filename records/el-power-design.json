@@ -1,7 +1,7 @@
 {
   "lesson": "el-power-design",
-  "subject": "A quadcopter with four arms and four propellers standing on the surface, seen from the side. Next to it lies a large flat brick-shaped battery pack wrapped in smooth plastic, about as long as the quadcopter body. One short thick two-wire lead runs from the end of the pack to the quadcopter.",
-  "must_show": "quadcopter beside brick battery pack with thick lead",
+  "subject": "A rectangular LiPo battery pack with two thick wires ending in a small cylindrical barrel connector, lying flat. Next to it, a large cylindrical electrolytic capacitor standing upright, slightly taller than the battery. Both objects are plain, no markings.",
+  "must_show": "LiPo battery pack and a large cylindrical electrolytic capacitor",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.2039
+    },
+    "v5": {
+      "seed": 16026622,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A rectangular LiPo battery pack with two thick wires ending in a small cylindrical barrel connector, lying flat. Next to it, a large cylindrical electrolytic capacitor standing upright, slightly taller than the battery. Both objects are plain, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0002,
+      "subject_share": 0.1773
+    },
+    "v6": {
+      "seed": 16026623,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A rectangular LiPo battery pack with two thick wires ending in a small cylindrical barrel connector, lying flat. Next to it, a large cylindrical electrolytic capacitor standing upright, slightly taller than the battery. Both objects are plain, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0078,
+      "subject_share": 0.1943
+    },
+    "v7": {
+      "seed": 16026624,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A rectangular LiPo battery pack with two thick wires ending in a small cylindrical barrel connector, lying flat. Next to it, a large cylindrical electrolytic capacitor standing upright, slightly taller than the battery. Both objects are plain, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0037,
+      "subject_share": 0.1841
+    },
+    "v8": {
+      "seed": 16026625,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A rectangular LiPo battery pack with two thick wires ending in a small cylindrical barrel connector, lying flat. Next to it, a large cylindrical electrolytic capacitor standing upright, slightly taller than the battery. Both objects are plain, no markings. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.186
     }
   }
 }
