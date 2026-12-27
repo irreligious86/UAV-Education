@@ -1,0 +1,41 @@
+{
+  "lesson": "diag-troubleshooting",
+  "subject": "A white quadcopter with four arms and two landing skids standing on the surface, its four propellers completely still. A thick plume of pale smoke rises straight up from the centre of its body and curls above it.",
+  "must_show": "grounded quadcopter with smoke rising from its body",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 5016978,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and two landing skids standing on the surface, its four propellers completely still. A thick plume of pale smoke rises straight up from the centre of its body and curls above it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0035,
+      "subject_share": 0.1114
+    },
+    "v2": {
+      "seed": 5016979,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and two landing skids standing on the surface, its four propellers completely still. A thick plume of pale smoke rises straight up from the centre of its body and curls above it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0526,
+      "subject_share": 0.1271
+    },
+    "v3": {
+      "seed": 5016980,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and two landing skids standing on the surface, its four propellers completely still. A thick plume of pale smoke rises straight up from the centre of its body and curls above it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0724,
+      "subject_share": 0.1192
+    },
+    "v4": {
+      "seed": 5016981,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and two landing skids standing on the surface, its four propellers completely still. A thick plume of pale smoke rises straight up from the centre of its body and curls above it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0593,
+      "subject_share": 0.1371
+    }
+  }
+}
