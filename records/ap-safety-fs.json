@@ -1,7 +1,7 @@
 {
   "lesson": "ap-safety-fs",
-  "subject": "A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body.",
-  "must_show": "quadcopter hanging under open round parachute",
+  "subject": "A white quadcopter drone with four arms and four propellers, standing upright inside a large thin circular ring, like a hula hoop on its edge. The ring stands vertically, the drone is centered within it on the same flat surface.",
+  "must_show": "quadcopter drone centered inside a large circular ring",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -64,6 +64,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0085,
       "subject_share": 0.3027
+    },
+    "v9": {
+      "seed": 15068018,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing upright inside a large thin circular ring, like a hula hoop on its edge. The ring stands vertically, the drone is centered within it on the same flat surface. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0665,
+      "subject_share": 0.1462
+    },
+    "v10": {
+      "seed": 15068019,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing upright inside a large thin circular ring, like a hula hoop on its edge. The ring stands vertically, the drone is centered within it on the same flat surface. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0597,
+      "subject_share": 0.0988
+    },
+    "v11": {
+      "seed": 15068020,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing upright inside a large thin circular ring, like a hula hoop on its edge. The ring stands vertically, the drone is centered within it on the same flat surface. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0481,
+      "subject_share": 0.1025
+    },
+    "v12": {
+      "seed": 15068021,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing upright inside a large thin circular ring, like a hula hoop on its edge. The ring stands vertically, the drone is centered within it on the same flat surface. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0876,
+      "subject_share": 0.1373
     }
   }
 }
