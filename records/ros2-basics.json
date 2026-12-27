@@ -1,7 +1,7 @@
 {
   "lesson": "ros2-basics",
-  "subject": "A research quadcopter with four arms and four propellers. On top of its body sits a short cylindrical lidar sensor with a dark band around its side. At the front is mounted a wide flat depth camera bar with two round lenses set far apart.",
-  "must_show": "quadcopter with cylindrical lidar and two-lens depth camera",
+  "subject": "A small white quadcopter drone, four arms, four propellers, viewed from above at a slight angle. On top of the drone's central body sits a small black rectangular box, the size of a matchbox, with a single short thick black cable connecting the box to the drone body.",
+  "must_show": "quadcopter drone with a small black rectangular box on top",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0336,
       "subject_share": 0.201
+    },
+    "v5": {
+      "seed": 778718,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone, four arms, four propellers, viewed from above at a slight angle. On top of the drone's central body sits a small black rectangular box, the size of a matchbox, with a single short thick black cable connecting the box to the drone body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0087,
+      "subject_share": 0.1552
+    },
+    "v6": {
+      "seed": 778719,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone, four arms, four propellers, viewed from above at a slight angle. On top of the drone's central body sits a small black rectangular box, the size of a matchbox, with a single short thick black cable connecting the box to the drone body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0085,
+      "subject_share": 0.2063
+    },
+    "v7": {
+      "seed": 778720,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone, four arms, four propellers, viewed from above at a slight angle. On top of the drone's central body sits a small black rectangular box, the size of a matchbox, with a single short thick black cable connecting the box to the drone body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0215,
+      "subject_share": 0.1735
+    },
+    "v8": {
+      "seed": 778721,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone, four arms, four propellers, viewed from above at a slight angle. On top of the drone's central body sits a small black rectangular box, the size of a matchbox, with a single short thick black cable connecting the box to the drone body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0142,
+      "subject_share": 0.193
     }
   }
 }
