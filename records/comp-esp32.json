@@ -85,6 +85,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.0911
+    },
+    "v12": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the round fan-like wheel of the radio transmitter with an RC transmitter stick gimbal: a round recessed ring with one tall thin upright metal stick in the centre. Remove all lettering.",
+      "edit_of": "v4",
+      "model": "FLUX.2 klein edit of v4",
+      "secs": 19.1,
+      "silhouette_cut_by_crop": 0.0642,
+      "subject_share": 0.3004
+    },
+    "v13": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the round fan-like wheel of the radio transmitter with an RC transmitter stick gimbal: a round recessed ring with one tall thin upright metal stick in the centre. Remove all lettering.",
+      "edit_of": "v4",
+      "model": "FLUX.2 klein edit of v4",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0643,
+      "subject_share": 0.3006
+    },
+    "v14": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the round fan-like wheel of the radio transmitter with an RC transmitter stick gimbal: a round recessed ring with one tall thin upright metal stick in the centre. Remove all lettering.",
+      "edit_of": "v4",
+      "model": "FLUX.2 klein edit of v4",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0641,
+      "subject_share": 0.3005
     }
   }
 }
