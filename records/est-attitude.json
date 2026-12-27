@@ -1,7 +1,7 @@
 {
   "lesson": "est-attitude",
-  "subject": "A hand holds a small quadcopter with four arms and four propellers by its body, tilted strongly both sideways and nose-up. Beside it on a small round stand is a mechanical gyroscope: a metal rotor disc on an axle inside three nested metal gimbal rings.",
-  "must_show": "hand-tilted quadcopter beside gyroscope in gimbal rings",
+  "subject": "A white quadcopter drone tilted at thirty-five degrees of roll, viewed from a three-quarter angle. Four arms extend from a central body, each ending in a propeller. A small camera pod hangs below the center. A short vertical antenna sits on top of the body.",
+  "must_show": "tilted quadcopter, four arms, four propellers",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0088,
       "subject_share": 0.1428
+    },
+    "v5": {
+      "seed": 9672090,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone tilted at thirty-five degrees of roll, viewed from a three-quarter angle. Four arms extend from a central body, each ending in a propeller. A small camera pod hangs below the center. A short vertical antenna sits on top of the body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0018,
+      "subject_share": 0.2034
+    },
+    "v6": {
+      "seed": 9672091,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone tilted at thirty-five degrees of roll, viewed from a three-quarter angle. Four arms extend from a central body, each ending in a propeller. A small camera pod hangs below the center. A short vertical antenna sits on top of the body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0083,
+      "subject_share": 0.1744
+    },
+    "v7": {
+      "seed": 9672092,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone tilted at thirty-five degrees of roll, viewed from a three-quarter angle. Four arms extend from a central body, each ending in a propeller. A small camera pod hangs below the center. A short vertical antenna sits on top of the body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1589
+    },
+    "v8": {
+      "seed": 9672093,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone tilted at thirty-five degrees of roll, viewed from a three-quarter angle. Four arms extend from a central body, each ending in a propeller. A small camera pod hangs below the center. A short vertical antenna sits on top of the body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0032,
+      "subject_share": 0.1709
     }
   }
 }
