@@ -17,7 +17,53 @@
     "ap-quick-calib",
     "ap-safety-fs"
    ]
-  }
+  },
+  "subjects-3q.txt": {
+   "drawn": [
+    "comp-esp32",
+    "ap-ahrs-choice",
+    "ap-companion",
+    "ap-intro",
+    "ap-logs",
+    "ap-osd-video",
+    "ap-outputs",
+    "ap-quick-calib",
+    "ap-safety-fs",
+    "ap-sensors",
+    "ap-setup-plane",
+    "ap-sitl",
+    "bf-arming-safety",
+    "bf-features-tour",
+    "bf-gps-setup",
+    "bf-modes-osd",
+    "bf-motor-balance",
+    "bf-rpm-filter",
+    "bf-failsafe",
+    "comp-jetson-nano",
+    "diag-logs",
+    "diag-troubleshooting",
+    "el-power-design",
+    "emb-protocols",
+    "est-attitude",
+    "f-remote-id-security",
+    "inav-gps",
+    "inav-intro",
+    "inav-wing",
+    "mav-multi-vehicle",
+    "nav-indoor",
+    "payload-gimbal",
+    "per-tracking",
+    "ros2-basics"
+   ]
+  },
+  "3_sent_back": [
+   "el-bench-power",
+   "px4-hardware-peripherals"
+  ],
+  "failed": [
+   "ap-tuning",
+   "px4-safety-return"
+  ]
  },
  "fable": {
   "1": {

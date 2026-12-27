@@ -271,7 +271,7 @@
  },
  "inav-intro": {
   "point": "INAV — это прошивка, добавляющая навигацию (удержание позиции, RTH, миссии, fixed-wing) на те же полётные контроллеры и в том же конфигураторе, что и Betaflight.",
-  "idea": "Квадрокоптер с GPS-модулем на корпусе: GPS — это то самое оборудование, которое делает INAV区别于 от Betaflight и является визуальным символом навигационной прошивки.",
+  "idea": "Квадрокоптер с GPS-модулем на корпусе: GPS — это то самое оборудование, которое отличает INAV от Betaflight и является визуальным символом навигационной прошивки.",
   "subject": "A white quadcopter drone with four arms and four propellers, a small flat cylindrical puck mounted on top of its central body, viewed from a three-quarter angle.",
   "must_show": "quadcopter with small GPS puck on top",
   "tokens": 1358,
