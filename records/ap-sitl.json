@@ -1,7 +1,7 @@
 {
   "lesson": "ap-sitl",
-  "subject": "An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text.",
-  "must_show": "small quadcopter standing on open laptop keyboard",
+  "subject": "A white quadcopter drone with four arms and four propellers on the left, and an open laptop on the right with a bright light grey screen. Both are whole, complete objects placed side by side.",
+  "must_show": "quadcopter drone and open laptop side by side",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.1842,
       "subject_share": 0.5392
+    },
+    "v5": {
+      "seed": 16759466,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers on the left, and an open laptop on the right with a bright light grey screen. Both are whole, complete objects placed side by side. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3176
+    },
+    "v6": {
+      "seed": 16759467,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers on the left, and an open laptop on the right with a bright light grey screen. Both are whole, complete objects placed side by side. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2807
+    },
+    "v7": {
+      "seed": 16759468,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers on the left, and an open laptop on the right with a bright light grey screen. Both are whole, complete objects placed side by side. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3608
+    },
+    "v8": {
+      "seed": 16759469,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers on the left, and an open laptop on the right with a bright light grey screen. Both are whole, complete objects placed side by side. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2324
     }
   }
 }
