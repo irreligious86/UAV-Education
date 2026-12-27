@@ -130,6 +130,7 @@
     "px4-hardware-peripherals",
     "ros2-basics"
    ]
-  }
+  },
+  "passed_3f": 11
  }
 }

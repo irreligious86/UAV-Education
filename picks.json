@@ -1,11 +1,21 @@
 {
  "bf-motor-balance": {
   "pick": "v1",
-  "bad": []
+  "bad": [
+   "night-v1",
+   "night-v2",
+   "night-v3",
+   "night-v4"
+  ]
  },
  "diag-troubleshooting": {
   "pick": "v1",
-  "bad": []
+  "bad": [
+   "night-v1",
+   "night-v2",
+   "night-v3",
+   "night-v4"
+  ]
  },
  "el-emi": {
   "pick": "",
@@ -71,27 +81,41 @@
   "pick": "v2",
   "bad": [
    "v1",
+   "v10",
+   "v11",
+   "v12",
    "v5",
    "v6",
    "v7",
-   "v8"
+   "v8",
+   "v9"
   ]
  },
  "ap-tuning": {
   "pick": "",
   "bad": [
+   "night-v1",
+   "night-v2",
    "v1"
   ]
  },
  "bf-arming-safety": {
   "pick": "",
   "bad": [
+   "night-v1",
+   "night-v2",
+   "night-v3",
+   "night-v4",
    "v1"
   ]
  },
  "bf-failsafe": {
   "pick": "",
   "bad": [
+   "night-v1",
+   "night-v2",
+   "night-v3",
+   "night-v4",
    "v1"
   ]
  },
@@ -114,7 +138,7 @@
   ]
  },
  "bf-features-tour": {
-  "pick": "",
+  "pick": "night-v5",
   "bad": [
    "night-v1",
    "night-v2",
@@ -144,6 +168,10 @@
  "ap-setup-plane": {
   "pick": "",
   "bad": [
+   "night-v1",
+   "night-v2",
+   "night-v3",
+   "night-v4",
    "v12"
   ]
  },
@@ -158,12 +186,18 @@
   "bad": [
    "v1",
    "v2",
-   "v3"
+   "v3",
+   "v4",
+   "v5",
+   "v6",
+   "v7"
   ]
  },
  "ap-logs": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
    "v2",
    "v3",
    "v4",
@@ -171,42 +205,54 @@
    "v6",
    "v7",
    "v8"
-  ]
+  ],
+  "pick": "v12"
  },
  "ap-osd-video": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
+   "v12",
    "v2",
    "v3",
    "v4",
    "v5",
    "v6",
    "v7",
-   "v8"
+   "v8",
+   "v9"
   ]
  },
  "ap-sensors": {
   "bad": [
    "v1",
+   "v10",
+   "v11",
+   "v12",
    "v2",
    "v3",
    "v4",
    "v5",
    "v6",
    "v7",
-   "v8"
+   "v8",
+   "v9"
   ]
  },
  "ap-plane-tuning": {
   "bad": [
    "v1",
+   "v10",
    "v3",
    "v4",
    "v5",
    "v6",
    "v7",
-   "v8"
-  ]
+   "v8",
+   "v9"
+  ],
+  "pick": "v12"
  },
  "px4-safety-return": {
   "pick": "v1",
@@ -217,7 +263,11 @@
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "mav-multi-vehicle": {
@@ -243,7 +293,11 @@
    "v1",
    "v2",
    "v3",
-   "v4"
+   "v4",
+   "v5",
+   "v6",
+   "v7",
+   "v8"
   ]
  },
  "ap-safety-fs": {
@@ -251,8 +305,11 @@
    "v1",
    "v2",
    "v3",
-   "v4"
-  ]
+   "v4",
+   "v5",
+   "v7"
+  ],
+  "pick": "v8"
  },
  "ap-quick-calib": {
   "bad": [
@@ -260,5 +317,144 @@
    "v3"
   ],
   "pick": "v1"
+ },
+ "ap-sitl": {
+  "bad": [
+   "v1",
+   "v2"
+  ],
+  "pick": "v3"
+ },
+ "bf-gps-setup": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "bf-modes-osd": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "bf-rpm-filter": {
+  "bad": [
+   "v1",
+   "v2",
+   "v4"
+  ],
+  "pick": "v3"
+ },
+ "comp-jetson-nano": {
+  "bad": [
+   "v2",
+   "v4"
+  ],
+  "pick": "v1"
+ },
+ "el-bench-power": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "el-power-design": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "emb-protocols": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "est-attitude": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "f-remote-id-security": {
+  "bad": [
+   "v1",
+   "v2"
+  ],
+  "pick": "v3"
+ },
+ "inav-gps": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "inav-intro": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "inav-wing": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "nav-indoor": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "payload-gimbal": {
+  "bad": [
+   "v1",
+   "v3"
+  ],
+  "pick": "v2"
+ },
+ "per-tracking": {
+  "bad": [
+   "v2",
+   "v4"
+  ],
+  "pick": "v3"
+ },
+ "px4-hardware-peripherals": {
+  "bad": [
+   "v1",
+   "v2",
+   "v3",
+   "v4"
+  ]
+ },
+ "ros2-basics": {
+  "bad": [
+   "v1",
+   "v2",
+   "v4"
+  ],
+  "pick": "v3"
  }
 }
