@@ -1,7 +1,7 @@
 {
   "lesson": "diag-logs",
-  "subject": "A white quadcopter broken into two separate pieces lying apart: the body with three arms and three propellers lies tilted, and the fourth arm with its motor and propeller lies detached beside it. Behind them stands an open laptop, its screen bright light grey with one thick dark curve that runs level and then drops straight down.",
-  "must_show": "quadcopter broken in two pieces, laptop curve dropping",
+  "subject": "A black quadcopter drone with four arms and four propellers, slightly tilted on its side, connected by a single black USB cable to an open laptop. The laptop screen is bright light grey with several thick dark curves crossing it.",
+  "must_show": "quadcopter, USB cable, open laptop, dark curves on screen",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -64,6 +64,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0096,
       "subject_share": 0.3395
+    },
+    "v9": {
+      "seed": 2037864,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black quadcopter drone with four arms and four propellers, slightly tilted on its side, connected by a single black USB cable to an open laptop. The laptop screen is bright light grey with several thick dark curves crossing it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.23
+    },
+    "v10": {
+      "seed": 2037865,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black quadcopter drone with four arms and four propellers, slightly tilted on its side, connected by a single black USB cable to an open laptop. The laptop screen is bright light grey with several thick dark curves crossing it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0556,
+      "subject_share": 0.1725
+    },
+    "v11": {
+      "seed": 2037866,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black quadcopter drone with four arms and four propellers, slightly tilted on its side, connected by a single black USB cable to an open laptop. The laptop screen is bright light grey with several thick dark curves crossing it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.004,
+      "subject_share": 0.2698
+    },
+    "v12": {
+      "seed": 2037867,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A black quadcopter drone with four arms and four propellers, slightly tilted on its side, connected by a single black USB cable to an open laptop. The laptop screen is bright light grey with several thick dark curves crossing it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0623,
+      "subject_share": 0.4435
     }
   }
 }
