@@ -1,7 +1,7 @@
 {
   "lesson": "ap-sensors",
-  "subject": "Two hands with outstretched arms hold a large white quadcopter by its two landing skids, turned so that its nose points straight down and its flat top faces the viewer. Four arms and four propellers are fully visible, a round dome sits in the centre of the top.",
-  "must_show": "two hands holding large quadcopter nose-down",
+  "subject": "A white quadcopter drone with four arms and four propellers. A short thick tube (pitot probe) extends forward from its nose. Two rectangular battery packs with a strap around each sit side by side to the right of the drone.",
+  "must_show": "quadcopter, pitot tube on nose, two battery packs",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -92,6 +92,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0167,
       "subject_share": 0.2284
+    },
+    "v13": {
+      "seed": 11392833,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers. A short thick tube (pitot probe) extends forward from its nose. Two rectangular battery packs with a strap around each sit side by side to the right of the drone. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1823
+    },
+    "v14": {
+      "seed": 11392834,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers. A short thick tube (pitot probe) extends forward from its nose. Two rectangular battery packs with a strap around each sit side by side to the right of the drone. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.196
+    },
+    "v15": {
+      "seed": 11392835,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers. A short thick tube (pitot probe) extends forward from its nose. Two rectangular battery packs with a strap around each sit side by side to the right of the drone. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0124,
+      "subject_share": 0.2136
+    },
+    "v16": {
+      "seed": 11392836,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers. A short thick tube (pitot probe) extends forward from its nose. Two rectangular battery packs with a strap around each sit side by side to the right of the drone. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1606
     }
   }
 }
