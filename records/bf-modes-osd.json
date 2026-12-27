@@ -64,6 +64,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0027,
       "subject_share": 0.2821
+    },
+    "v9": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two objects side by side. An RC transmitter with two control sticks and four toggle switches standing up along its top edge. FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide elastic head strap, a foam face pad and two stub antennas on its front. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. On the radio transmitter replace the two round fan-like wheels with two RC transmitter stick gimbals, each a round recessed ring with one tall thin upright metal stick in the centre, and remove all lettering. Replace the ski goggles with box-style FPV goggles: a bulky opaque black rectangular box with a flat closed front, no lens, no nose notch, two short stub antennas, the same head strap.",
+      "edit_of": "v3",
+      "model": "FLUX.2 klein edit of v3",
+      "secs": 19.1,
+      "silhouette_cut_by_crop": 0.0025,
+      "subject_share": 0.2784
+    },
+    "v10": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two objects side by side. An RC transmitter with two control sticks and four toggle switches standing up along its top edge. FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide elastic head strap, a foam face pad and two stub antennas on its front. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. On the radio transmitter replace the two round fan-like wheels with two RC transmitter stick gimbals, each a round recessed ring with one tall thin upright metal stick in the centre, and remove all lettering. Replace the ski goggles with box-style FPV goggles: a bulky opaque black rectangular box with a flat closed front, no lens, no nose notch, two short stub antennas, the same head strap.",
+      "edit_of": "v3",
+      "model": "FLUX.2 klein edit of v3",
+      "secs": 19.3,
+      "silhouette_cut_by_crop": 0.0023,
+      "subject_share": 0.2763
+    },
+    "v11": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two objects side by side. An RC transmitter with two control sticks and four toggle switches standing up along its top edge. FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide elastic head strap, a foam face pad and two stub antennas on its front. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. On the radio transmitter replace the two round fan-like wheels with two RC transmitter stick gimbals, each a round recessed ring with one tall thin upright metal stick in the centre, and remove all lettering. Replace the ski goggles with box-style FPV goggles: a bulky opaque black rectangular box with a flat closed front, no lens, no nose notch, two short stub antennas, the same head strap.",
+      "edit_of": "v3",
+      "model": "FLUX.2 klein edit of v3",
+      "secs": 18.1,
+      "silhouette_cut_by_crop": 0.0016,
+      "subject_share": 0.2771
     }
   }
 }
