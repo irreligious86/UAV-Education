@@ -1,7 +1,7 @@
 {
   "lesson": "per-tracking",
-  "subject": "A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car.",
-  "must_show": "hovering quadcopter camera aimed at small RC car",
+  "subject": "A white quadcopter drone with four arms and four propellers, a small dark camera lens on its underside pointing downward. Below and slightly to the right, a single plain cube on a flat surface. The drone hovers above the cube, its camera aimed directly at it.",
+  "must_show": "quadcopter drone with camera, cube target below it",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0339,
       "subject_share": 0.2049
+    },
+    "v5": {
+      "seed": 3438415,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small dark camera lens on its underside pointing downward. Below and slightly to the right, a single plain cube on a flat surface. The drone hovers above the cube, its camera aimed directly at it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0674,
+      "subject_share": 0.1731
+    },
+    "v6": {
+      "seed": 3438416,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small dark camera lens on its underside pointing downward. Below and slightly to the right, a single plain cube on a flat surface. The drone hovers above the cube, its camera aimed directly at it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0359,
+      "subject_share": 0.1566
+    },
+    "v7": {
+      "seed": 3438417,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small dark camera lens on its underside pointing downward. Below and slightly to the right, a single plain cube on a flat surface. The drone hovers above the cube, its camera aimed directly at it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0611,
+      "subject_share": 0.1971
+    },
+    "v8": {
+      "seed": 3438418,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small dark camera lens on its underside pointing downward. Below and slightly to the right, a single plain cube on a flat surface. The drone hovers above the cube, its camera aimed directly at it. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0508,
+      "subject_share": 0.1876
     }
   }
 }
