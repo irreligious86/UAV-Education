@@ -1,0 +1,41 @@
+{
+  "lesson": "per-tracking",
+  "subject": "A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car.",
+  "must_show": "hovering quadcopter camera aimed at small RC car",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 3438411,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0403,
+      "subject_share": 0.1737
+    },
+    "v2": {
+      "seed": 3438412,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.018,
+      "subject_share": 0.1778
+    },
+    "v3": {
+      "seed": 3438413,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.046,
+      "subject_share": 0.1669
+    },
+    "v4": {
+      "seed": 3438414,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter hovering low with four arms and four propellers, a camera on its nose tilted downward. A short distance in front of it and lower stands a small radio-controlled toy car with four large wheels. The camera lens points straight at the car. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0339,
+      "subject_share": 0.2049
+    }
+  }
+}
