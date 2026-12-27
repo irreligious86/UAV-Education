@@ -1,0 +1,82 @@
+{
+  "a101": {
+    "prompt": "Realistic close-up photograph of an old ship navigator's chart table at night, seen from the side and slightly above. An old paper nautical chart lies flat on a dark wooden table, with coastlines and faint depth contours, no readable text. Several thin straight pencil lines drawn across the chart cross at one single point in the centre. One leg of a pair of brass navigation dividers stands with its needle point exactly on that crossing point. Next to it lies a round brass pocket compass with a white dial and a single needle. Warm light of a lamp outside the frame falls only on the middle of the chart, the edges of the picture sink into deep darkness. Shallow depth of field, sharp focus on the crossing point. Calm, concentrated, quiet mood. No people.",
+    "seed": 101,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "a102": {
+    "prompt": "Realistic close-up photograph of an old ship navigator's chart table at night, seen from the side and slightly above. An old paper nautical chart lies flat on a dark wooden table, with coastlines and faint depth contours, no readable text. Several thin straight pencil lines drawn across the chart cross at one single point in the centre. One leg of a pair of brass navigation dividers stands with its needle point exactly on that crossing point. Next to it lies a round brass pocket compass with a white dial and a single needle. Warm light of a lamp outside the frame falls only on the middle of the chart, the edges of the picture sink into deep darkness. Shallow depth of field, sharp focus on the crossing point. Calm, concentrated, quiet mood. No people.",
+    "seed": 102,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "a103": {
+    "prompt": "Realistic close-up photograph of an old ship navigator's chart table at night, seen from the side and slightly above. An old paper nautical chart lies flat on a dark wooden table, with coastlines and faint depth contours, no readable text. Several thin straight pencil lines drawn across the chart cross at one single point in the centre. One leg of a pair of brass navigation dividers stands with its needle point exactly on that crossing point. Next to it lies a round brass pocket compass with a white dial and a single needle. Warm light of a lamp outside the frame falls only on the middle of the chart, the edges of the picture sink into deep darkness. Shallow depth of field, sharp focus on the crossing point. Calm, concentrated, quiet mood. No people.",
+    "seed": 103,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "a104": {
+    "prompt": "Realistic close-up photograph of an old ship navigator's chart table at night, seen from the side and slightly above. An old paper nautical chart lies flat on a dark wooden table, with coastlines and faint depth contours, no readable text. Several thin straight pencil lines drawn across the chart cross at one single point in the centre. One leg of a pair of brass navigation dividers stands with its needle point exactly on that crossing point. Next to it lies a round brass pocket compass with a white dial and a single needle. Warm light of a lamp outside the frame falls only on the middle of the chart, the edges of the picture sink into deep darkness. Shallow depth of field, sharp focus on the crossing point. Calm, concentrated, quiet mood. No people.",
+    "seed": 104,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "b201": {
+    "prompt": "Cinematic still life photograph, night, a single pool of warm lamplight on an antique sea chart. In the middle of the light a brass drafting divider stands upright on the paper, its sharp tips touching the spot where four thin pencil lines meet. A small open brass compass with one slender needle rests on the chart beside it. Around the pool of light everything fades into black, a hint of cold blue fog behind a dark window far in the background. Macro lens, shallow depth of field, fine paper texture, worn brass, realistic. No lettering, no people.",
+    "seed": 201,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "b202": {
+    "prompt": "Cinematic still life photograph, night, a single pool of warm lamplight on an antique sea chart. In the middle of the light a brass drafting divider stands upright on the paper, its sharp tips touching the spot where four thin pencil lines meet. A small open brass compass with one slender needle rests on the chart beside it. Around the pool of light everything fades into black, a hint of cold blue fog behind a dark window far in the background. Macro lens, shallow depth of field, fine paper texture, worn brass, realistic. No lettering, no people.",
+    "seed": 202,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "b203": {
+    "prompt": "Cinematic still life photograph, night, a single pool of warm lamplight on an antique sea chart. In the middle of the light a brass drafting divider stands upright on the paper, its sharp tips touching the spot where four thin pencil lines meet. A small open brass compass with one slender needle rests on the chart beside it. Around the pool of light everything fades into black, a hint of cold blue fog behind a dark window far in the background. Macro lens, shallow depth of field, fine paper texture, worn brass, realistic. No lettering, no people.",
+    "seed": 203,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  },
+  "b204": {
+    "prompt": "Cinematic still life photograph, night, a single pool of warm lamplight on an antique sea chart. In the middle of the light a brass drafting divider stands upright on the paper, its sharp tips touching the spot where four thin pencil lines meet. A small open brass compass with one slender needle rests on the chart beside it. Around the pool of light everything fades into black, a hint of cold blue fog behind a dark window far in the background. Macro lens, shallow depth of field, fine paper texture, worn brass, realistic. No lettering, no people.",
+    "seed": 204,
+    "steps": 9,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "Z-Image Turbo bf16"
+  }
+}
