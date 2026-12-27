@@ -1,7 +1,7 @@
 {
   "lesson": "ap-safety-fs",
-  "subject": "A rectangular LiPo flight battery pack with thick red and black wires ending in a yellow two-pin connector, and a thin multi-wire balance lead. A small low-voltage alarm buzzer with two round sounders and a dark blank display is plugged onto the balance lead plug.",
-  "must_show": "LiPo battery with low-voltage buzzer on balance lead",
+  "subject": "A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body.",
+  "must_show": "quadcopter hanging under open round parachute",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0102,
       "subject_share": 0.4749
+    },
+    "v5": {
+      "seed": 15068014,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0016,
+      "subject_share": 0.3979
+    },
+    "v6": {
+      "seed": 15068015,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0216,
+      "subject_share": 0.3373
+    },
+    "v7": {
+      "seed": 15068016,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.112,
+      "subject_share": 0.383
+    },
+    "v8": {
+      "seed": 15068017,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms and four motionless propellers hanging level under a large open round parachute canopy, seen from the side. Four straight cords run from the canopy rim down to the top of the quadcopter body. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0085,
+      "subject_share": 0.3027
     }
   }
 }
