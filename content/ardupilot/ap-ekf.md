@@ -6,6 +6,14 @@ readingTime: 25 мин
 firmware: ArduPilot 4.7 (сверено с 4.7.3)
 status: published
 added: 2026-11-07
+image:
+  src: ap-ekf.webp
+  kind: scene
+  alt: "Стол штурмана: на морской карте карандашные линии сходятся в одной точке, в ней стоит ножка латунного циркуля, рядом латунный компас с одной стрелкой"
+  caption: "Штурман сводит разные линии в одну точку, EKF делает то же с датчиками"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ap-ekf.json
 tags:
   - EKF3
   - навигация
@@ -17,7 +25,7 @@ related:
 next:
   - ap-ahrs-choice
 source: i18n/en/content/ardupilot/ap-ekf.md
-source_hash: 991a57f6b0c6
+source_hash: 707ff8f72497
 ---
 
 ## summary
