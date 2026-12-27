@@ -1,7 +1,7 @@
 {
   "lesson": "inav-gps",
-  "subject": "A white quadcopter with a round GPS dome on a short mast on top, flying toward the viewer, nose tilted down, its four propellers blurred. In the foreground, large and seen from behind, an RC transmitter with two control sticks stands upright with its antenna pointing at the quadcopter.",
-  "must_show": "quadcopter flying toward RC transmitter in foreground",
+  "subject": "A white quadcopter drone with four arms and four propellers, a small rectangular GPS module on a thin vertical mast above the body. Below the drone, a flat light-grey circular disc on the ground. The drone hovers directly above the disc.",
+  "must_show": "quadcopter with GPS mast above a circular landing pad",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.1857,
       "subject_share": 0.228
+    },
+    "v5": {
+      "seed": 978456,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small rectangular GPS module on a thin vertical mast above the body. Below the drone, a flat light-grey circular disc on the ground. The drone hovers directly above the disc. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0975,
+      "subject_share": 0.2062
+    },
+    "v6": {
+      "seed": 978457,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small rectangular GPS module on a thin vertical mast above the body. Below the drone, a flat light-grey circular disc on the ground. The drone hovers directly above the disc. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0632,
+      "subject_share": 0.1668
+    },
+    "v7": {
+      "seed": 978458,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small rectangular GPS module on a thin vertical mast above the body. Below the drone, a flat light-grey circular disc on the ground. The drone hovers directly above the disc. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0626,
+      "subject_share": 0.2007
+    },
+    "v8": {
+      "seed": 978459,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, a small rectangular GPS module on a thin vertical mast above the body. Below the drone, a flat light-grey circular disc on the ground. The drone hovers directly above the disc. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0144,
+      "subject_share": 0.1927
     }
   }
 }
