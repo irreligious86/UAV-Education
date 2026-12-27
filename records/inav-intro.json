@@ -64,6 +64,33 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0084,
       "subject_share": 0.1742
+    },
+    "v9": {
+      "seed": 1,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the glider on the right with a white foam flying wing drone: a swept triangular tailless wing with two small upright winglets at the tips and one pusher propeller at the rear, no fuselage, no cockpit. Keep the small quadcopter on the left unchanged.",
+      "edit_of": "v1",
+      "model": "FLUX.2 klein edit of v1",
+      "secs": 19.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1083
+    },
+    "v10": {
+      "seed": 2,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the glider on the right with a white foam flying wing drone: a swept triangular tailless wing with two small upright winglets at the tips and one pusher propeller at the rear, no fuselage, no cockpit. Keep the small quadcopter on the left unchanged.",
+      "edit_of": "v1",
+      "model": "FLUX.2 klein edit of v1",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1118
+    },
+    "v11": {
+      "seed": 3,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two aircraft side by side, both whole inside the frame. On the left a quadcopter with an X-shaped frame, four motors and four propellers. On the right a white foam flying wing: a swept triangular shape with no tail, no cockpit, two small winglets on the wingtips and one propeller at the rear. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names. Keep this picture exactly as it is, same angle, same light. Replace the glider on the right with a white foam flying wing drone: a swept triangular tailless wing with two small upright winglets at the tips and one pusher propeller at the rear, no fuselage, no cockpit. Keep the small quadcopter on the left unchanged.",
+      "edit_of": "v1",
+      "model": "FLUX.2 klein edit of v1",
+      "secs": 18.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1073
     }
   }
 }
