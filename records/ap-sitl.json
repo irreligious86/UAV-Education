@@ -1,0 +1,41 @@
+{
+  "lesson": "ap-sitl",
+  "subject": "An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text.",
+  "must_show": "small quadcopter standing on open laptop keyboard",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 16759462,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0819,
+      "subject_share": 0.2322
+    },
+    "v2": {
+      "seed": 16759463,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1569,
+      "subject_share": 0.4665
+    },
+    "v3": {
+      "seed": 16759464,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0467,
+      "subject_share": 0.3949
+    },
+    "v4": {
+      "seed": 16759465,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An open laptop computer seen from the front three-quarter view. A small white quadcopter with four arms and four propellers stands in the middle of the laptop keyboard. The screen behind it is bright light grey and shows one thick dark line forming a closed rectangular loop, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1842,
+      "subject_share": 0.5392
+    }
+  }
+}
