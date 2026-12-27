@@ -1,7 +1,7 @@
 {
   "lesson": "ap-outputs",
-  "subject": "A white quadcopter with four arms and two landing skids hovering, seen from slightly below. Its four propellers are blurred by spinning. Under each of the four arms a long straight bar of bright white light glows along the whole length of the arm.",
-  "must_show": "hovering quadcopter with glowing light bars under arms",
+  "subject": "quadcopter drone with four straight arms and four propellers, placed beside a small model servo with a rectangular grey body, a short cylindrical section, and a white plastic horn on top",
+  "must_show": "quadcopter with four arms and propellers, plus a servo with a horn",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -64,6 +64,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0012,
       "subject_share": 0.1543
+    },
+    "v9": {
+      "seed": 16253191,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. quadcopter drone with four straight arms and four propellers, placed beside a small model servo with a rectangular grey body, a short cylindrical section, and a white plastic horn on top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1607
+    },
+    "v10": {
+      "seed": 16253192,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. quadcopter drone with four straight arms and four propellers, placed beside a small model servo with a rectangular grey body, a short cylindrical section, and a white plastic horn on top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1718
+    },
+    "v11": {
+      "seed": 16253193,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. quadcopter drone with four straight arms and four propellers, placed beside a small model servo with a rectangular grey body, a short cylindrical section, and a white plastic horn on top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1593
+    },
+    "v12": {
+      "seed": 16253194,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. quadcopter drone with four straight arms and four propellers, placed beside a small model servo with a rectangular grey body, a short cylindrical section, and a white plastic horn on top. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0031,
+      "subject_share": 0.1794
     }
   }
 }
