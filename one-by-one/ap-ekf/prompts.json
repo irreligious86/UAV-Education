@@ -78,5 +78,49 @@
       1024
     ],
     "model": "Z-Image Turbo bf16"
+  },
+  "a101-k1": {
+    "prompt": "Keep this photograph exactly as it is: same map, same brass dividers, same angle, same light. Change only two things. In the round brass compass remove all the crossing needles and the star, and put one single slender magnetic needle through the centre of the white dial, one half red, the other half dark steel; keep the fine degree ticks around the edge. Remove the small printed text blocks and labels from the map, leave plain old paper there; keep the coastline and the pencil lines.",
+    "edit_of": "a101",
+    "seed": 1,
+    "steps": 4,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "FLUX.2 klein 4B"
+  },
+  "a101-k2": {
+    "prompt": "Keep this photograph exactly as it is: same map, same brass dividers, same angle, same light. Change only two things. In the round brass compass remove all the crossing needles and the star, and put one single slender magnetic needle through the centre of the white dial, one half red, the other half dark steel; keep the fine degree ticks around the edge. Remove the small printed text blocks and labels from the map, leave plain old paper there; keep the coastline and the pencil lines.",
+    "edit_of": "a101",
+    "seed": 2,
+    "steps": 4,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "FLUX.2 klein 4B"
+  },
+  "a101-k3": {
+    "prompt": "Keep this photograph exactly as it is: same map, same brass dividers, same angle, same light. Change only two things. In the round brass compass remove all the crossing needles and the star, and put one single slender magnetic needle through the centre of the white dial, one half red, the other half dark steel; keep the fine degree ticks around the edge. Remove the small printed text blocks and labels from the map, leave plain old paper there; keep the coastline and the pencil lines.",
+    "edit_of": "a101",
+    "seed": 3,
+    "steps": 4,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "FLUX.2 klein 4B"
+  },
+  "a101-k4": {
+    "prompt": "Keep this photograph exactly as it is: same map, same brass dividers, same angle, same light. Change only two things. In the round brass compass remove all the crossing needles and the star, and put one single slender magnetic needle through the centre of the white dial, one half red, the other half dark steel; keep the fine degree ticks around the edge. Remove the small printed text blocks and labels from the map, leave plain old paper there; keep the coastline and the pencil lines.",
+    "edit_of": "a101",
+    "seed": 4,
+    "steps": 4,
+    "size": [
+      1792,
+      1024
+    ],
+    "model": "FLUX.2 klein 4B"
   }
 }
