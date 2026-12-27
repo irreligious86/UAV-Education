@@ -1,0 +1,41 @@
+{
+  "lesson": "bf-gps-setup",
+  "subject": "A quadcopter with an X-shaped dark frame, four motors and four three-blade propellers standing on the surface, seen from above and behind. On the rear end of its top sits one flat square white tile, clearly visible and as wide as the frame, with a single small dot in its centre.",
+  "must_show": "quadcopter with square white GPS tile at rear",
+  "model": "Z-Image Turbo bf16",
+  "size": [
+    1792,
+    1024
+  ],
+  "steps": 9,
+  "variants": {
+    "v1": {
+      "seed": 11182412,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped dark frame, four motors and four three-blade propellers standing on the surface, seen from above and behind. On the rear end of its top sits one flat square white tile, clearly visible and as wide as the frame, with a single small dot in its centre. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0051,
+      "subject_share": 0.1623
+    },
+    "v2": {
+      "seed": 11182413,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped dark frame, four motors and four three-blade propellers standing on the surface, seen from above and behind. On the rear end of its top sits one flat square white tile, clearly visible and as wide as the frame, with a single small dot in its centre. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0083,
+      "subject_share": 0.1676
+    },
+    "v3": {
+      "seed": 11182414,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped dark frame, four motors and four three-blade propellers standing on the surface, seen from above and behind. On the rear end of its top sits one flat square white tile, clearly visible and as wide as the frame, with a single small dot in its centre. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0087,
+      "subject_share": 0.1655
+    },
+    "v4": {
+      "seed": 11182415,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A quadcopter with an X-shaped dark frame, four motors and four three-blade propellers standing on the surface, seen from above and behind. On the rear end of its top sits one flat square white tile, clearly visible and as wide as the frame, with a single small dot in its centre. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.005,
+      "subject_share": 0.1737
+    }
+  }
+}
