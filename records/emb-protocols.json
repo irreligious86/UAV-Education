@@ -1,7 +1,7 @@
 {
   "lesson": "emb-protocols",
-  "subject": "A bench oscilloscope: a wide box with a large screen on the left and a few big round knobs on the right. The screen is bright light grey and shows one thick dark line of square pulses of unequal width, without any text. One thick cable runs from the oscilloscope to a small white quadcopter standing beside it.",
-  "must_show": "oscilloscope with square pulse line, cabled to quadcopter",
+  "subject": "A small white quadcopter drone with four arms and four propellers, connected by one black USB cable to an open laptop. The laptop screen is bright light grey and shows two thick dark step-like curves running horizontally, resembling a digital signal waveform with flat segments and sharp vertical transitions.",
+  "must_show": "quadcopter drone, laptop, step-like digital signal curves on screen",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0031,
       "subject_share": 0.4269
+    },
+    "v5": {
+      "seed": 6994208,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone with four arms and four propellers, connected by one black USB cable to an open laptop. The laptop screen is bright light grey and shows two thick dark step-like curves running horizontally, resembling a digital signal waveform with flat segments and sharp vertical transitions. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.041,
+      "subject_share": 0.406
+    },
+    "v6": {
+      "seed": 6994209,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone with four arms and four propellers, connected by one black USB cable to an open laptop. The laptop screen is bright light grey and shows two thick dark step-like curves running horizontally, resembling a digital signal waveform with flat segments and sharp vertical transitions. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.1419,
+      "subject_share": 0.1644
+    },
+    "v7": {
+      "seed": 6994210,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone with four arms and four propellers, connected by one black USB cable to an open laptop. The laptop screen is bright light grey and shows two thick dark step-like curves running horizontally, resembling a digital signal waveform with flat segments and sharp vertical transitions. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0671,
+      "subject_share": 0.4298
+    },
+    "v8": {
+      "seed": 6994211,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A small white quadcopter drone with four arms and four propellers, connected by one black USB cable to an open laptop. The laptop screen is bright light grey and shows two thick dark step-like curves running horizontally, resembling a digital signal waveform with flat segments and sharp vertical transitions. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0268,
+      "subject_share": 0.4238
     }
   }
 }
