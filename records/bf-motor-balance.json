@@ -1,7 +1,7 @@
 {
   "lesson": "bf-motor-balance",
-  "subject": "A quadcopter hovering, seen exactly from the side, its four propellers blurred by spinning. A large brick-shaped battery pack is strapped on top far behind the centre, overhanging the rear of the frame by half its length. The tail of the quadcopter hangs visibly lower than the nose.",
-  "must_show": "side view quadcopter, battery overhanging rear, tail low",
+  "subject": "A white quadcopter drone with four arms and four propellers, standing beside an open laptop. The laptop screen is bright light grey and shows four thick dark vertical bars of clearly different heights, like a simple bar chart. The bars are arranged in a row.",
+  "must_show": "quadcopter drone and laptop with four bars of different heights",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0097,
       "subject_share": 0.237
+    },
+    "v5": {
+      "seed": 2337445,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing beside an open laptop. The laptop screen is bright light grey and shows four thick dark vertical bars of clearly different heights, like a simple bar chart. The bars are arranged in a row. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0006,
+      "subject_share": 0.3236
+    },
+    "v6": {
+      "seed": 2337446,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing beside an open laptop. The laptop screen is bright light grey and shows four thick dark vertical bars of clearly different heights, like a simple bar chart. The bars are arranged in a row. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0121,
+      "subject_share": 0.0766
+    },
+    "v7": {
+      "seed": 2337447,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing beside an open laptop. The laptop screen is bright light grey and shows four thick dark vertical bars of clearly different heights, like a simple bar chart. The bars are arranged in a row. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.037,
+      "subject_share": 0.1875
+    },
+    "v8": {
+      "seed": 2337448,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, standing beside an open laptop. The laptop screen is bright light grey and shows four thick dark vertical bars of clearly different heights, like a simple bar chart. The bars are arranged in a row. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.3237,
+      "subject_share": 0.1214
     }
   }
 }
