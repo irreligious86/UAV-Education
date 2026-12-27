@@ -1,7 +1,7 @@
 {
   "lesson": "ap-logs",
-  "subject": "A quadcopter with four arms, four propellers and two landing skids standing beside an open laptop computer. The laptop screen shows three simple glowing wavy curves running from left to right one above another, without any text. A small memory card sticks out of a slot in the side of the laptop.",
-  "must_show": "quadcopter beside laptop showing glowing flight curves",
+  "subject": "A white quadcopter with four arms, four propellers and two landing skids stands on the surface to the left of an open laptop computer, clearly apart from it. The laptop screen is bright light grey and shows three thick dark wavy curves running from left to right one above another, without any text.",
+  "must_show": "quadcopter beside laptop with three thick curves",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -64,6 +64,34 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.1756
+    },
+    "v9": {
+      "seed": 10432659,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and two landing skids stands on the surface to the left of an open laptop computer, clearly apart from it. The laptop screen is bright light grey and shows three thick dark wavy curves running from left to right one above another, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3339
+    },
+    "v10": {
+      "seed": 10432660,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and two landing skids stands on the surface to the left of an open laptop computer, clearly apart from it. The laptop screen is bright light grey and shows three thick dark wavy curves running from left to right one above another, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0063,
+      "subject_share": 0.2899
+    },
+    "v11": {
+      "seed": 10432661,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and two landing skids stands on the surface to the left of an open laptop computer, clearly apart from it. The laptop screen is bright light grey and shows three thick dark wavy curves running from left to right one above another, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1391
+    },
+    "v12": {
+      "seed": 10432662,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and two landing skids stands on the surface to the left of an open laptop computer, clearly apart from it. The laptop screen is bright light grey and shows three thick dark wavy curves running from left to right one above another, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3235
     }
   }
 }
