@@ -1,7 +1,7 @@
 {
   "lesson": "ap-osd-video",
-  "subject": "A digital FPV video air unit: a small cube-shaped camera with a round glass lens, connected by one flat ribbon cable to a flat rectangular transmitter box with cooling fins on top and two short stick antennas rising from one end.",
-  "must_show": "FPV camera on ribbon cable to transmitter with antennas",
+  "subject": "A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas.",
+  "must_show": "quadcopter with nose camera beside box FPV goggles",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -64,6 +64,34 @@
       "secs": 25.3,
       "silhouette_cut_by_crop": 0.0022,
       "subject_share": 0.4747
+    },
+    "v9": {
+      "seed": 9873611,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2303
+    },
+    "v10": {
+      "seed": 9873612,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2177
+    },
+    "v11": {
+      "seed": 9873613,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0086,
+      "subject_share": 0.1995
+    },
+    "v12": {
+      "seed": 9873614,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0155,
+      "subject_share": 0.2496
     }
   }
 }
