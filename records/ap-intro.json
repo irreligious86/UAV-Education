@@ -1,7 +1,7 @@
 {
   "lesson": "ap-intro",
-  "subject": "A large hexacopter drone seen from a three-quarter view: six arms radiating from a central body, six two-blade propellers, a round GPS puck on a short mast above the centre, and two landing skids on long legs underneath.",
-  "must_show": "hexacopter with six propellers and GPS mast",
+  "subject": "A white quadcopter drone with four arms and four propellers, connected by one short USB cable to an open laptop. The laptop screen is bright light grey with one thick dark curved line across it. The drone sits to the left of the laptop, the laptop is open facing the viewer.",
+  "must_show": "quadcopter, USB cable, laptop, curved line on screen",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -57,6 +57,34 @@
       "secs": 25.3,
       "silhouette_cut_by_crop": 0.0017,
       "subject_share": 0.1784
+    },
+    "v8": {
+      "seed": 8729503,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, connected by one short USB cable to an open laptop. The laptop screen is bright light grey with one thick dark curved line across it. The drone sits to the left of the laptop, the laptop is open facing the viewer. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0414,
+      "subject_share": 0.2538
+    },
+    "v9": {
+      "seed": 8729504,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, connected by one short USB cable to an open laptop. The laptop screen is bright light grey with one thick dark curved line across it. The drone sits to the left of the laptop, the laptop is open facing the viewer. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.278
+    },
+    "v10": {
+      "seed": 8729505,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, connected by one short USB cable to an open laptop. The laptop screen is bright light grey with one thick dark curved line across it. The drone sits to the left of the laptop, the laptop is open facing the viewer. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0012,
+      "subject_share": 0.3369
+    },
+    "v11": {
+      "seed": 8729506,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, connected by one short USB cable to an open laptop. The laptop screen is bright light grey with one thick dark curved line across it. The drone sits to the left of the laptop, the laptop is open facing the viewer. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0073,
+      "subject_share": 0.3703
     }
   }
 }
