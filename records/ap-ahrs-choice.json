@@ -1,7 +1,7 @@
 {
   "lesson": "ap-ahrs-choice",
-  "subject": "A round aircraft attitude indicator instrument, the artificial horizon, seen from the front: a circular dial in a square bezel with four corner screws, the dial split into a light upper half and a dark lower half by a tilted horizon line, a small fixed aircraft symbol in the centre and one knob at the bottom.",
-  "must_show": "artificial horizon dial with tilted horizon line",
+  "subject": "Two identical white quadcopters hovering side by side at the same height, each with four arms, four spinning propellers and two landing skids. The left one hovers perfectly level. The right one is tilted strongly to one side and nose-down.",
+  "must_show": "two identical quadcopters, one level, one tilted",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -64,6 +64,34 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.2555
+    },
+    "v9": {
+      "seed": 14293195,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two identical white quadcopters hovering side by side at the same height, each with four arms, four spinning propellers and two landing skids. The left one hovers perfectly level. The right one is tilted strongly to one side and nose-down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1179
+    },
+    "v10": {
+      "seed": 14293196,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two identical white quadcopters hovering side by side at the same height, each with four arms, four spinning propellers and two landing skids. The left one hovers perfectly level. The right one is tilted strongly to one side and nose-down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1311
+    },
+    "v11": {
+      "seed": 14293197,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two identical white quadcopters hovering side by side at the same height, each with four arms, four spinning propellers and two landing skids. The left one hovers perfectly level. The right one is tilted strongly to one side and nose-down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1048
+    },
+    "v12": {
+      "seed": 14293198,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. Two identical white quadcopters hovering side by side at the same height, each with four arms, four spinning propellers and two landing skids. The left one hovers perfectly level. The right one is tilted strongly to one side and nose-down. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1068
     }
   }
 }
