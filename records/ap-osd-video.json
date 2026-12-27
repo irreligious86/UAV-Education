@@ -1,7 +1,7 @@
 {
   "lesson": "ap-osd-video",
-  "subject": "A white quadcopter with four arms, four propellers and a small camera with a round lens on its nose stands beside a pair of FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide head strap, a foam face pad and two stub antennas.",
-  "must_show": "quadcopter with nose camera beside box FPV goggles",
+  "subject": "A pair of FPV goggles, a bulky opaque rectangular box worn over the eyes, shown from the front. On the front face, a small rectangular bright light-grey panel contains three thick dark angular shapes arranged in a row. No text, no numbers, no letters.",
+  "must_show": "FPV goggles with OSD symbols on front screen",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -92,6 +92,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0155,
       "subject_share": 0.2496
+    },
+    "v13": {
+      "seed": 9873615,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A pair of FPV goggles, a bulky opaque rectangular box worn over the eyes, shown from the front. On the front face, a small rectangular bright light-grey panel contains three thick dark angular shapes arranged in a row. No text, no numbers, no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.4896
+    },
+    "v14": {
+      "seed": 9873616,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A pair of FPV goggles, a bulky opaque rectangular box worn over the eyes, shown from the front. On the front face, a small rectangular bright light-grey panel contains three thick dark angular shapes arranged in a row. No text, no numbers, no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3709
+    },
+    "v15": {
+      "seed": 9873617,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A pair of FPV goggles, a bulky opaque rectangular box worn over the eyes, shown from the front. On the front face, a small rectangular bright light-grey panel contains three thick dark angular shapes arranged in a row. No text, no numbers, no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.4048
+    },
+    "v16": {
+      "seed": 9873618,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A pair of FPV goggles, a bulky opaque rectangular box worn over the eyes, shown from the front. On the front face, a small rectangular bright light-grey panel contains three thick dark angular shapes arranged in a row. No text, no numbers, no letters. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.3904
     }
   }
 }
