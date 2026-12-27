@@ -1,7 +1,7 @@
 {
   "lesson": "bf-arming-safety",
-  "subject": "A quadcopter with an X-shaped frame standing on the surface with all four propellers removed: four arms, each ending in a round motor with a bare top and no propeller. In front of it lies an RC transmitter with two control sticks.",
-  "must_show": "quadcopter without any propellers, RC transmitter in front",
+  "subject": "A white quadcopter drone with four arms and four propellers, resting on a flat surface. To its right, an RC transmitter with two sticks pointing up. Both are at rest.",
+  "must_show": "Drone on the ground, RC transmitter beside it.",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0595,
       "subject_share": 0.1755
+    },
+    "v5": {
+      "seed": 14724829,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, resting on a flat surface. To its right, an RC transmitter with two sticks pointing up. Both are at rest. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0086,
+      "subject_share": 0.1824
+    },
+    "v6": {
+      "seed": 14724830,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, resting on a flat surface. To its right, an RC transmitter with two sticks pointing up. Both are at rest. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0016,
+      "subject_share": 0.1905
+    },
+    "v7": {
+      "seed": 14724831,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, resting on a flat surface. To its right, an RC transmitter with two sticks pointing up. Both are at rest. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1816
+    },
+    "v8": {
+      "seed": 14724832,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A white quadcopter drone with four arms and four propellers, resting on a flat surface. To its right, an RC transmitter with two sticks pointing up. Both are at rest. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0023,
+      "subject_share": 0.1849
     }
   }
 }
