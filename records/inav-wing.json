@@ -1,7 +1,7 @@
 {
   "lesson": "inav-wing",
-  "subject": "One raised hand grips a white foam flying wing from below by its middle, holding it level above shoulder height, ready to throw it forward. The whole wingspan is inside the frame: a swept tailless shape with no cockpit, two small winglets on the wingtips and one propeller at the rear.",
-  "must_show": "raised hand holding whole flying wing for launch",
+  "subject": "A flat flying wing drone: two long rectangular wings forming a single flat airframe, two small elevon surfaces at the wingtips, one propeller mounted in the center, no fuselage, no landing gear, placed beside an open laptop with a bright light grey screen showing three thick dark curves",
+  "must_show": "flying wing drone and laptop with curves on screen",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.0738
+    },
+    "v5": {
+      "seed": 14779393,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A flat flying wing drone: two long rectangular wings forming a single flat airframe, two small elevon surfaces at the wingtips, one propeller mounted in the center, no fuselage, no landing gear, placed beside an open laptop with a bright light grey screen showing three thick dark curves. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.198
+    },
+    "v6": {
+      "seed": 14779394,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A flat flying wing drone: two long rectangular wings forming a single flat airframe, two small elevon surfaces at the wingtips, one propeller mounted in the center, no fuselage, no landing gear, placed beside an open laptop with a bright light grey screen showing three thick dark curves. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0111,
+      "subject_share": 0.1528
+    },
+    "v7": {
+      "seed": 14779395,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A flat flying wing drone: two long rectangular wings forming a single flat airframe, two small elevon surfaces at the wingtips, one propeller mounted in the center, no fuselage, no landing gear, placed beside an open laptop with a bright light grey screen showing three thick dark curves. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0136,
+      "subject_share": 0.199
+    },
+    "v8": {
+      "seed": 14779396,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. A flat flying wing drone: two long rectangular wings forming a single flat airframe, two small elevon surfaces at the wingtips, one propeller mounted in the center, no fuselage, no landing gear, placed beside an open laptop with a bright light grey screen showing three thick dark curves. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0021,
+      "subject_share": 0.1678
     }
   }
 }
