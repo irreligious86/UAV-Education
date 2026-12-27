@@ -1,7 +1,7 @@
 {
   "lesson": "bf-modes-osd",
-  "subject": "Two objects side by side. An RC transmitter with two control sticks and four toggle switches standing up along its top edge. FPV video goggles: a bulky opaque rectangular box worn over the eyes, with a wide elastic head strap, a foam face pad and two stub antennas on its front.",
-  "must_show": "RC transmitter with switches and box FPV goggles",
+  "subject": "An RC transmitter for drones, a rectangular body with two control sticks on top, a small bright light grey screen in the center, and three small rectangular toggle switches on the left side. Beside it, a pair of FPV goggles, a bulky opaque rectangular box with two dark lens openings on the front face.",
+  "must_show": "RC transmitter with switches, FPV goggles",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -36,6 +36,34 @@
       "secs": 25.2,
       "silhouette_cut_by_crop": 0.0,
       "subject_share": 0.3161
+    },
+    "v5": {
+      "seed": 12607477,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter for drones, a rectangular body with two control sticks on top, a small bright light grey screen in the center, and three small rectangular toggle switches on the left side. Beside it, a pair of FPV goggles, a bulky opaque rectangular box with two dark lens openings on the front face. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 26.0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2879
+    },
+    "v6": {
+      "seed": 12607478,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter for drones, a rectangular body with two control sticks on top, a small bright light grey screen in the center, and three small rectangular toggle switches on the left side. Beside it, a pair of FPV goggles, a bulky opaque rectangular box with two dark lens openings on the front face. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.2098
+    },
+    "v7": {
+      "seed": 12607479,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter for drones, a rectangular body with two control sticks on top, a small bright light grey screen in the center, and three small rectangular toggle switches on the left side. Beside it, a pair of FPV goggles, a bulky opaque rectangular box with two dark lens openings on the front face. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.252
+    },
+    "v8": {
+      "seed": 12607480,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter for drones, a rectangular body with two control sticks on top, a small bright light grey screen in the center, and three small rectangular toggle switches on the left side. Beside it, a pair of FPV goggles, a bulky opaque rectangular box with two dark lens openings on the front face. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0027,
+      "subject_share": 0.2821
     }
   }
 }
