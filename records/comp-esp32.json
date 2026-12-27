@@ -1,7 +1,7 @@
 {
   "lesson": "comp-esp32",
-  "subject": "An ESP32 development board: narrow black board with a square metal shielded module with a zigzag antenna at one end, a micro USB port at the other and a row of pins along each side",
-  "must_show": "ESP32 dev board",
+  "subject": "An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text.",
+  "must_show": "RC transmitter beside smartphone showing thick bars",
   "model": "Z-Image Turbo bf16",
   "size": [
     1792,
@@ -29,6 +29,34 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0015,
       "subject_share": 0.2924
+    },
+    "v4": {
+      "seed": 6138192,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 28.9,
+      "silhouette_cut_by_crop": 0.064,
+      "subject_share": 0.3005
+    },
+    "v5": {
+      "seed": 6138193,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.048,
+      "subject_share": 0.337
+    },
+    "v6": {
+      "seed": 6138194,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0208,
+      "subject_share": 0.2545
+    },
+    "v7": {
+      "seed": 6138195,
+      "prompt": "Black-and-white studio product photograph. The subject is large and centred, completely inside the frame, with empty black space around it on all sides. An RC transmitter with two control sticks standing upright, seen from the front. Beside it a smartphone stands upright, as tall as the transmitter, its screen bright light grey with three thick dark horizontal bars of different length, without any text. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "secs": 25.2,
+      "silhouette_cut_by_crop": 0.0613,
+      "subject_share": 0.2839
     }
   }
 }

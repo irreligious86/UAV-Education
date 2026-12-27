@@ -36,6 +36,14 @@
       "secs": 26.0,
       "silhouette_cut_by_crop": 0.0102,
       "subject_share": 0.2046
+    },
+    "v5": {
+      "seed": 14528282,
+      "prompt": "Black-and-white studio product photograph, close view. The subject is large and centred, completely inside the frame: a wide object spans eighty percent of the frame width, a tall object no more than sixty percent of the frame height, with empty black space above and below. A five-inch FPV racing quadcopter lying upside down: it rests on its four three-blade propellers and its top plate, the flat underside of the X-shaped carbon frame and the bottoms of four motors face upward, a battery strap hangs loose. A real, familiar, correctly built object, instantly recognisable, accurate proportions, the right number of parts, nothing invented. Isolated on a solid black background. Soft key light from the upper left, thin rim light. Rich realistic materials, fine detail, sharp focus. All surfaces are plain and blank: no text, no letters, no logos, no brand names.",
+      "model": "Z-Image, turned by 180 degrees",
+      "secs": 0,
+      "silhouette_cut_by_crop": 0.0,
+      "subject_share": 0.1882
     }
   }
 }
