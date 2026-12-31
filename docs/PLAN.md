@@ -171,7 +171,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the texts agree with `ap-tuning` and `ap-heavy`; `examples/` is untouched; the changed inline script loads in SITL or the PR says it was not run
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S006 · Airplane test flights: stall and CG tests that prove something
+#### [x] S006 · Airplane test flights: stall and CG tests that prove something
 
 - **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself, and only for a pilot who already flies and lands in MANUAL, everybody else skips it; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability` (`FENCE_TYPE` 3, `FENCE_ALT_MAX` 120: the default ceiling is the test height; a fence RTL refuses mode changes until the breach is over, so the fence needs its own switch); `STALL_PREVENTION` limits only the bank; quiz question 4 of `aero-wing` repeats the FBWA claim; its self-contradiction on the aft CG.
 - **Files:** `aero-wing`, `aero-stability`

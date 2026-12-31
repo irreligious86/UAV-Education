@@ -7,9 +7,9 @@ const SHARED = {
 "manifest.webmanifest":
 "",
 "m/aero-stability.html":
-"a735cdb3ad",
+"83c39a7beb",
 "m/aero-wing.html":
-"464d745da0",
+"8a01592cc7",
 "m/ap-ahrs-choice.html":
 "716fc8cbf5",
 "m/ap-aux-tune.html":
@@ -477,7 +477,7 @@ const SHARED = {
 "quiz/aero-stability.json":
 "3916b5d1b5",
 "quiz/aero-wing.json":
-"57cf8ac6aa",
+"b7e5823d55",
 "quiz/ap-ahrs-choice.json":
 "b281f66505",
 "quiz/ap-aux-tune.json":
@@ -3683,9 +3683,9 @@ const TREES = {
 "uk/index.html":
 "8fb17b5ad0",
 "uk/m/aero-stability.html":
-"879fff2271",
+"b8b8f2ae65",
 "uk/m/aero-wing.html":
-"63e0d04634",
+"358cce0c74",
 "uk/m/ap-ahrs-choice.html":
 "6ef297860e",
 "uk/m/ap-aux-tune.html":
@@ -4143,7 +4143,7 @@ const TREES = {
 "uk/quiz/aero-stability.json":
 "c83876a080",
 "uk/quiz/aero-wing.json":
-"e454377b8b",
+"2b451dffd7",
 "uk/quiz/ap-ahrs-choice.json":
 "d25ff2de39",
 "uk/quiz/ap-aux-tune.json":
@@ -4889,9 +4889,9 @@ const TREES = {
 "en/index.html":
 "7c075de8b6",
 "en/m/aero-stability.html":
-"eca75e8fb0",
+"98a045bbe5",
 "en/m/aero-wing.html":
-"88d38ffb3d",
+"1ece04f714",
 "en/m/ap-ahrs-choice.html":
 "f58ad55632",
 "en/m/ap-aux-tune.html":
@@ -5349,7 +5349,7 @@ const TREES = {
 "en/quiz/aero-stability.json":
 "0edaa797dd",
 "en/quiz/aero-wing.json":
-"f207b17dab",
+"134c30ee86",
 "en/quiz/ap-ahrs-choice.json":
 "7e99fc4ec7",
 "en/quiz/ap-aux-tune.json":
