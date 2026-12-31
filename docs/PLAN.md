@@ -43,7 +43,7 @@ gh api 'repos/irreligious86/uav-education/pulls?state=open&per_page=50' --jq '.[
 **What to read.** The step, its prepared step file if the session has one (evidence and ready wording: check the quoted
 source line, then apply), the section of the prep note it names, the lesson, the source at the pinned tag. Do not
 read the whole register (62 000 tokens): `grep -n '<lesson id>' docs/audit/REGISTER.md`. The prep notes in
-`docs/audit/prep/2026-12-24/` are leads: CONFIRMED was seen in the source, SUSPECT was not. Line numbers are of
+`docs/audit/prep/2026-12-24/` are leads: CONFIRMED was seen in the source, SUSPECT was not. Where a note and a step disagree, the step wins. Line numbers are of
 `d6b37a11` and shift.
 
 The lab-card JSON in `docs/audit/lab-cards/` are old drafts and are not applied again (`docs/LABS.md`): edit the card in the
@@ -78,7 +78,7 @@ out of the title and mark the pull request ready. The body says what was checked
 **Review.** One fresh reviewer that did not write the change. It gets the pull request number, the exact SHA, the step
 text and the source links, and not the author's reasoning. It reads the diff without the generated files (command
 below), opens the primary source for every changed number and every safety line, and answers PASS or CHANGES NEEDED for that SHA. "Strong" in
-the step means the strongest model reviews. At most two rounds. If `main` moved after a PASS and the changed source
+the step means the strongest model the owner allows reviews. At most two rounds. If `main` moved after a PASS and the changed source
 files are byte-equal, a reviewer confirms the new SHA from that comparison alone and does not read again.
 
 ```
@@ -109,7 +109,8 @@ with PASS on that SHA and green CI. Who allows it:
 | A new danger to people | tell the owner at once; add its fix as a lettered step (`S012a`) right after the current one |
 | The step is wrong or too large | do the part that is right, correct the step here in the same pull request; new steps get a letter (`S031a`), numbers never change |
 
-**What keeps it cheap.** One branch at a time, cut from fresh `main`. A fresh session for every one to three steps: an old one pays for
+**What keeps it cheap.** Cut a branch from fresh `main`. Only while the CI of the previous step runs may the next
+branch start from its head, and only if that pull request needs no word: a branch that waits for the owner is never a base. A fresh session for every one to three steps: an old one pays for
 its whole history on each wake. One helper, the reviewer. Wait for CI in one shell loop, not by asking again and
 again. No second audit of what the register already covers. Bulk work on the cheaper model, reviews marked strong
 on the strongest one.
@@ -132,7 +133,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S001 · INAV wing: an abort that really stops the launch and RTH
 
-- **Do:** Replace the abort wording. Sticks first: MANUAL and the throttle stick are ignored while NAV LAUNCH runs; only a roll or pitch stick past half travel ends it (roll toward level, in a dive pull back; the throttle stick is already at zero, because MANUAL takes over at once), disarm is the last resort. Two more places of the same class: in `inav-geozones-landing` MANUAL does not end a geozone action while the mode switch still holds ANGLE, HORIZON, CRUISE or COURSE HOLD (7 places; the way out is a switch position with none of them); and in the hand, moving roll or pitch past the deadband with the throttle low cancels the launch mode without a word, so raising the throttle then starts the prop. RTH from the switch: take the switch out of RTH, then MANUAL. RTH from failsafe (switch or lost radio): signal back or switch off, and then a roll, pitch or yaw stick past `failsafe_stick_threshold`, otherwise the wing stays in RTH. Add the prop-off bench check of the launch abort to `inav-setup-wing` B7. In `inav-geozones-landing` the same phrase, and the claim that MANUAL cancels a landing: false while the RTH switch is on.
+- **Do:** Replace the abort wording. Sticks first: MANUAL and the throttle stick are ignored while NAV LAUNCH runs; only a roll or pitch stick past `nav_fw_launch_land_abort_deadband` ends it. The abort is therefore throttle to zero and roll or pitch past half travel together (roll toward level, in a dive pull back), then MANUAL, which takes over at once; disarm is the last resort. Two more places of the same class: in `inav-geozones-landing` MANUAL does not end a geozone action while the mode switch still holds ANGLE, HORIZON, CRUISE or COURSE HOLD (7 places; the way out is a switch position with none of them); and in the hand, moving roll or pitch past `nav_fw_launch_land_abort_deadband` with the throttle low cancels the launch mode without a word, so raising the throttle then starts the prop. RTH from the switch: take the switch out of RTH, then MANUAL. RTH from failsafe (switch or lost radio): signal back or switch off, and then a roll, pitch or yaw stick past `failsafe_stick_threshold`, otherwise the wing stays in RTH. Second pull request, `word`: the prop-off bench check of the launch abort in `inav-setup-wing` B7, and the sentence that the throttle must be raised for the throw to be detected. In `inav-geozones-landing` the same phrase, and the claim that MANUAL cancels a landing: false while the RTH switch is on.
 - **Files:** `inav-setup-wing`, `inav-wing`, `inav-geozones-landing`, `content/pages/setup-cards.html` and its copies in `i18n/`
 - **Read first:** prep `inav.md` section 0, D1 and D2 (source lines and ready wording); INAV tag 9.1.0 `navigation_fw_launch.c`, `navigation.c` `selectNavEventFromBoxModeInput()`, `fc_core.c`, `flight/failsafe.c` (`FAILSAFE_RETURN_TO_HOME`)
 - **Done when:** in RU, UK and EN no text offers MANUAL or zero throttle alone as the way out of a launch, or MANUAL alone as the way out of RTH; the wording quotes `nav_fw_launch_land_abort_deadband`; new register rows are `fixed`
@@ -164,7 +165,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S005 · ArduPilot Lua and in-flight tuning: three false safety nets
 
-- **Do:** `ap-lua`: `revert_param.lua` does not undo an active `TUNE` knob (the knob rewrites the value 3 times a second), the abort is the knob to the middle (`TUNE = 0` in flight freezes the last value); motor cut in the field only on an octocopter or X8; `esc_temp_guard.lua` acts once per arming and leaves the mode switch to the pilot; a new `PARAM_KEY` in the inline `fault_inject.lua` only: the key of `examples/lua-protection` holds settings of real vehicles. The first guard flight: "switch to LOITER" does nothing when the switch already stands on LOITER, because ArduPilot acts only on a change of the switch. `ap-aux-tune`: follow `ap-tuning` (5–10 m, steps up to 10 %).
+- **Do:** `ap-lua`: `revert_param.lua` does not undo an active `TUNE` knob (the knob rewrites the value 3 times a second), the abort is the knob to the middle (`TUNE = 0` in flight freezes the last value); motor cut in the field only on an octocopter or X8; until the script is changed the text says how to stop it (`RCx_OPTION = 316` high). Second pull request, `word`: `esc_temp_guard.lua` acts once per arming and leaves the mode switch to the pilot, and a new `PARAM_KEY` in the inline `fault_inject.lua` only: the key of `examples/lua-protection` holds settings of real vehicles. The first guard flight: "switch to LOITER" does nothing when the switch already stands on LOITER, because ArduPilot acts only on a change of the switch. `ap-aux-tune`: follow `ap-tuning` (5–10 m, steps up to 10 %).
 - **Files:** `ap-lua`, `ap-aux-tune`
 - **Read first:** prep `autonomy-estimation.md` section 0, D2, D3, D4, D8
 - **Done when:** the texts agree with `ap-tuning` and `ap-heavy`; `examples/` is untouched; the changed inline script loads in SITL or the PR says it was not run
@@ -172,7 +173,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S006 · Airplane test flights: stall and CG tests that prove something
 
-- **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability` (`FENCE_TYPE` 3, `FENCE_ALT_MAX` 120: the default ceiling is the test height; a fence RTL refuses mode changes until the breach is over, so the fence needs its own switch); `STALL_PREVENTION` limits only the bank; quiz question 4 of `aero-wing` repeats the FBWA claim; its self-contradiction on the aft CG.
+- **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself, and only for a pilot who already flies and lands in MANUAL, everybody else skips it; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability` (`FENCE_TYPE` 3, `FENCE_ALT_MAX` 120: the default ceiling is the test height; a fence RTL refuses mode changes until the breach is over, so the fence needs its own switch); `STALL_PREVENTION` limits only the bank; quiz question 4 of `aero-wing` repeats the FBWA claim; its self-contradiction on the aft CG.
 - **Files:** `aero-wing`, `aero-stability`
 - **Read first:** prep `autonomy-estimation.md` D6 and D7; prep `engineer-designer.md` section 2 `aero-stability`; tag Plane-4.7.3 `mode_fbwa.cpp`, `takeoff.cpp`
 - **Done when:** no CG test in FBWA is left in the course (`grep -ri 'dive test'`); heights agree in both lessons; three languages; register rows
@@ -324,7 +325,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S025 · The 30 m rule names the X8 everywhere (A-508)
 
-- **Do:** A script edits the one sentence in 55 lessons and the lab cards: "30 m for 7 inch and larger" also names the X8, as `f-safety` does. No other word changes.
+- **Do:** A script edits the one sentence in 55 lessons, their lab cards (in the lesson files) included: "30 m for 7 inch and larger" also names the X8, as `f-safety` does. No other word changes.
 - **Files:** 55 lessons × 3 languages
 - **Read first:** `f-safety` (the model sentence); register row A-508
 - **Done when:** a grep for the old sentence returns 0 in three languages; `check_number_parity.py` is clean; A-508 is `fixed`
@@ -1168,7 +1169,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 | 20 Dec | Audit all lessons, riskiest first. First interactivity item is spaced review; server sync and criteria tagging later. Licence unchanged (D1, A-030) |
 | 22 Dec | Earlier plans are cancelled. Images: local neural networks on the owner's machine. Global decisions: strongest model; bulk work: a cheaper one |
 | 23 Dec | Every practice step explains itself to a student with no development background. The course uses the imaginary Viking and ArduHEX. Missing scripts go to `examples/` with tests |
-| 24 Dec | Added explanations and warnings merge after review and green CI without a question; new lessons, code and changes to existing safety instructions need his word per pull request |
+| 24 Dec | Added explanations and warnings merge after review and green CI without a question; new lessons, code and changes to existing safety instructions need his word per pull request (for text that only gets stricter replaced on 30 Dec) |
 | 30 Dec | The work goes on in shifts: one session, up to three steps in a row, one reviewer. Safety text that only gets stricter merges after review and green CI; code, new material and anything looser wait for his word, collected once a day |
 
 No grades for new practice. English is the source language; `main` is protected. Cadence and usage limits are set by the
