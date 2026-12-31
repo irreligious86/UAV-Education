@@ -155,7 +155,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** both lessons name the failsafe settings before the first takeoff; the POSZ table agrees with the lesson's own quiz; three languages; register rows
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
+#### [x] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
 
 - **Do:** `inav-intro`: copy the switch layout of `inav-setup-scratch` (low position = no navigation mode). `inav-gps`, `inav-setup-scratch`: say that `failsafe_throttle` is 1000 (motors at zero) by default and that without an altitude estimate the copter then falls; how to choose a value (it belongs to the battery profile). `inav-setup-scratch` step 10 and card: after the radio-off test the mode switch alone does not end failsafe RTH, a stick movement is needed. `inav-missions`, `inav-sensors-extra`: the full distance rule (15 m; 30 m for 7 inch and larger, X8 and any wing).
 - **Files:** `inav-intro`, `inav-gps`, `inav-setup-scratch`, `inav-missions`, `inav-sensors-extra`
