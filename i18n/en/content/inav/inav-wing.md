@@ -25,7 +25,7 @@ A flying wing on INAV is the cheapest route to long-range flying with navigation
 `platform_type = AIRPLANE` opens up the airplane mixer (Flying Wing: two elevons, one motor), flaps, the fixed-wing modes and fixed-wing navigation. The quadcopter modes disappear.
 
 ### Fixed-wing modes
-- **MANUAL**: direct control of the servos, no stabilization. It must always be on a switch: it is the last resort.
+- **MANUAL**: direct control of the servos, no stabilization. It must always be on a switch: it is the last resort. It takes over at once from ANGLE, CRUISE or a mission, but not from RTH while the RTH switch is on, not from failsafe and not from a running autolaunch: first leave that state (step 3).
 - **ACRO**: rate stabilization.
 - **ANGLE / HORIZON**: self-leveling.
 - **NAV CRUISE**: holds heading and altitude, and the stick corrects the heading.
@@ -89,7 +89,7 @@ MANUAL on a switch; the CG as calculated; `platform_type = AIRPLANE`, the Flying
 > - **Expected result:** the elevon table for eight cases; throttle calculation and unit conversions; `fw_ff_roll` and `fw_ff_pitch` before and after Autotune
 > - **Pass criteria:** throttle 1600 climb, 1250 descent; with `pitch2thr` = 20 limited to 1700 and 1200; (3) 1500; radius 75 m, circle 471 m; 3 m/s; 0.5 s and 5 s; on hardware, in ANGLE on the ground the surfaces match the four bottom rows of the table, `fw_ff_roll` and `fw_ff_pitch` changed after autotune and saving; in full in the self-check at the end
 > - **Typical errors:** in ANGLE the surfaces help the bank: a reversal, fixed in the mixer, not on the radio; descent throttle written as 1550 (pitch sign forgotten); circle computed from 7500 m (the radius is in centimeters)
-> - **Safety:** step 1 prop off, battery only holding the wing; bench failsafe before the first flight; nobody within 30 m or in the throw line; arm with wing in hand, fingers clear of prop; no throw: disarm; bank over 45° or dive: MANUAL, throttle zero; CRUISE and RTH from 150–200 m only after a stable ANGLE circuit at ≥ 50 m; autotune at ≥ 50 m, oscillation: off
+> - **Safety:** step 1 prop off, battery only holding the wing; bench failsafe before the first flight; nobody within 30 m or in the throw line; arm with wing in hand, fingers clear of prop; no throw: disarm; bank over 45° or dive: throttle to zero and roll or pitch stick past half travel, then MANUAL (alone it does not end the launch); CRUISE and RTH from 150–200 m only after a stable ANGLE circuit at ≥ 50 m; autotune at ≥ 50 m, oscillation: off
 
 ### Step 1. Mixer and reverses
 1. `platform_type = AIRPLANE`, the Flying Wing preset, save.
@@ -104,9 +104,9 @@ MANUAL is on a separate switch. ARM is on a separate one. On a three-position sw
 
 ### Step 3. First flight
 1. Set the CG per the wing's manual (usually checked with fingers under the wing).
-2. Before the first flight: the bench failsafe test with the prop off (`inav-setup-wing`, B6), surfaces checked per step 1, nobody within 30 m and nobody in the throw direction. Arm only once you hold the wing ready to throw, gripping it ahead of the prop arc with fingers and wrist clear of it; do not swing or shake the armed wing (a sharp movement starts the motor); if you do not throw, disarm before lowering it. Abort per `inav-setup-wing` F2: a bank over 45° or a dive means MANUAL and throttle to zero. Activate NAV LAUNCH, arm, throw level and firmly.
+2. Before the first flight: the bench failsafe test with the prop off (`inav-setup-wing`, B6), surfaces checked per step 1, nobody within 30 m and nobody in the throw direction. Arm only once you hold the wing ready to throw, gripping it ahead of the prop arc with fingers and wrist clear of it; do not swing or shake the armed wing (a sharp movement starts the motor); if you do not throw, disarm before lowering it. Abort per `inav-setup-wing` F2: a bank over 45° or a dive means throttle to zero and the roll or pitch stick past half travel, then MANUAL; the MANUAL switch and the throttle stick alone do not end the launch. Activate NAV LAUNCH, arm, throw level and firmly.
 3. After the climb, switch to ANGLE and assess the trim: if the wing drifts, adjust the servo trims, not the stick.
-4. Only after a stable circuit at 50 m or more in ANGLE: a short CRUISE, then RTH from 150–200 m, finger on MANUAL.
+4. Only after a stable circuit at 50 m or more in ANGLE: a short CRUISE, then RTH from 150–200 m. The way out of RTH is the mode switch: back to ANGLE, and only then MANUAL if needed. While the switch stands on RTH, MANUAL does nothing.
 
 **An exercise without hardware: throttle in the climb and the autolaunch numbers.** Calculate with the throttle formula from the section “The default numbers and how to set them”:
 1. the throttle in a climb with `nav_fw_climb_angle` 20° and in a dive with `nav_fw_dive_angle` 15° at the defaults

@@ -41,7 +41,7 @@ It is selected with the `failsafe_procedure` setting:
 
 - `DROP` (the default): an immediate disarm, and the motors stop. Re-arming is possible after `failsafe_recovery_delay` of a stable signal (0.5 s by default in 4.5 and 2025.12) and with the ARM switch turned off.
 - `AUTO-LAND`: the sticks are centered, the throttle is set to `failsafe_throttle`, the Stage 1 modes are applied, and after `failsafe_landing_time` seconds (before 2025.12, `failsafe_off_delay`, in tenths of a second, default 10 = 1 s) the aircraft disarms. Re-arming is possible after `failsafe_recovery_delay` of a stable signal, as with DROP.
-- `GPS-RESCUE`: needs GPS; the drone flies home and lands. To regain control you need a signal for `failsafe_recovery_delay` and a stick deflection greater than `failsafe_stick_threshold` (30% of stick travel).
+- `GPS-RESCUE`: needs GPS; the drone flies home and lands. To regain control you need a signal for `failsafe_recovery_delay` and a stick deflection greater than `failsafe_stick_threshold` (30% of stick travel). The firmware must be built with the GPS option: in a build without it the CLI still accepts `GPS-RESCUE`; from 4.5.4 on it is replaced with `DROP`, and in 4.5.3 and older the board hangs on link loss (`bf-custom`).
 
 A subtlety: if the throttle was at minimum for ≥10 s before Stage 2, a simple disarm happens (except for GPS Rescue). Stage 2 is not possible for the first 5 s after boot.
 

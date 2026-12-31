@@ -131,7 +131,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 ### Stage 1. Live dangers first
 
-#### [ ] S001 · INAV wing: an abort that really stops the launch and RTH
+#### [x] S001 · INAV wing: an abort that really stops the launch and RTH
 
 - **Do:** Replace the abort wording. Sticks first: MANUAL and the throttle stick are ignored while NAV LAUNCH runs; only a roll or pitch stick past `nav_fw_launch_land_abort_deadband` ends it. The abort is therefore throttle to zero and roll or pitch past half travel together (roll toward level, in a dive pull back), then MANUAL, which takes over at once; disarm is the last resort. Two more places of the same class: in `inav-geozones-landing` MANUAL does not end a geozone action while the mode switch still holds ANGLE, HORIZON, CRUISE or COURSE HOLD (7 places; the way out is a switch position with none of them); and in the hand, moving roll or pitch past `nav_fw_launch_land_abort_deadband` with the throttle low cancels the launch mode without a word, so raising the throttle then starts the prop. RTH from the switch: take the switch out of RTH, then MANUAL. RTH from failsafe (switch or lost radio): signal back or switch off, and then a roll, pitch or yaw stick past `failsafe_stick_threshold`, otherwise the wing stays in RTH. Second pull request, `word`: the prop-off bench check of the launch abort in `inav-setup-wing` B7, and the sentence that the throttle must be raised for the throw to be detected. In `inav-geozones-landing` the same phrase, and the claim that MANUAL cancels a landing: false while the RTH switch is on.
 - **Files:** `inav-setup-wing`, `inav-wing`, `inav-geozones-landing`, `content/pages/setup-cards.html` and its copies in `i18n/`
@@ -139,7 +139,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** in RU, UK and EN no text offers MANUAL or zero throttle alone as the way out of a launch, or MANUAL alone as the way out of RTH; the wording quotes `nav_fw_launch_land_abort_deadband`; new register rows are `fixed`
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S002 · Betaflight up to 4.5.3 built without GPS: failsafe that hangs the board
+#### [x] S002 · Betaflight up to 4.5.3 built without GPS: failsafe that hangs the board
 
 - **Do:** Firmware up to and including 4.5.3 (4.3.2, 4.4.3 and 4.5.0 to 4.5.3 have the same code; 4.5.4 has the guard). A lost radio and the FAILSAFE switch both trigger it. If the simulator toolkit is there, reproduce it: `set failsafe_procedure = GPS-RESCUE`, arm, raise the throttle above `min_check`, stop the RC stream; expect the board to stop answering while armed. With the throttle never raised it just disarms and the test looks fine, so the student's bench test (props off) must raise it too. Then add to the lab: after any build without GPS and **after** restoring `diff all` (the old diff puts GPS-RESCUE back) set `failsafe_procedure = DROP` or AUTO-LAND, read it back, repeat the bench failsafe test, prefer 4.5.4 or newer (the course uses 4.5.5). One sentence each in the other two lessons and in stage 3 of `f-safety`.
 - **Files:** `bf-custom`, `bf-cli-automation`, `bf-failsafe`, `f-safety`
