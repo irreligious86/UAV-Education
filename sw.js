@@ -227,7 +227,7 @@ const SHARED = {
 "m/inav-cli-backup.html":
 "3c90437d87",
 "m/inav-geozones-landing.html":
-"0c104e7374",
+"eab45d1802",
 "m/inav-gps.html":
 "3c6cdbc5bc",
 "m/inav-intro.html":
@@ -249,11 +249,11 @@ const SHARED = {
 "m/inav-setup-scratch.html":
 "d6db414488",
 "m/inav-setup-wing.html":
-"d94c12d4a8",
+"52c946511e",
 "m/inav-telemetry-gcs.html":
 "183f7678c8",
 "m/inav-wing.html":
-"41c27d278c",
+"c272e675bf",
 "m/link-digital-video.html":
 "1891ce40d4",
 "m/link-edgetx.html":
@@ -457,7 +457,7 @@ const SHARED = {
 "pages/search.html":
 "ede0f7c56c",
 "pages/setup-cards.html":
-"37ade9c61f",
+"0e7796252a",
 "api/v1/competencies.json":
 "fe8171af41",
 "api/v1/curriculum.json":
@@ -3903,7 +3903,7 @@ const TREES = {
 "uk/m/inav-cli-backup.html":
 "8a816bd0be",
 "uk/m/inav-geozones-landing.html":
-"d6e5a166f4",
+"c8c2fb6bda",
 "uk/m/inav-gps.html":
 "05d7df490b",
 "uk/m/inav-intro.html":
@@ -3925,11 +3925,11 @@ const TREES = {
 "uk/m/inav-setup-scratch.html":
 "6c38bdb99f",
 "uk/m/inav-setup-wing.html":
-"acb6c20794",
+"721555a77e",
 "uk/m/inav-telemetry-gcs.html":
 "0268f4ee67",
 "uk/m/inav-wing.html":
-"3900fdf9fd",
+"ec667531e6",
 "uk/m/link-digital-video.html":
 "912b090a2a",
 "uk/m/link-edgetx.html":
@@ -4105,7 +4105,7 @@ const TREES = {
 "uk/pages/search.html":
 "4d71bb00da",
 "uk/pages/setup-cards.html":
-"89e3cca6d4",
+"4c297dfff9",
 "uk/path/ardupilot.html":
 "ead27400d9",
 "uk/path/betaflight.html":
@@ -5109,7 +5109,7 @@ const TREES = {
 "en/m/inav-cli-backup.html":
 "872868af3d",
 "en/m/inav-geozones-landing.html":
-"0d751fc6ac",
+"4810f852b9",
 "en/m/inav-gps.html":
 "ed417f97a2",
 "en/m/inav-intro.html":
@@ -5131,11 +5131,11 @@ const TREES = {
 "en/m/inav-setup-scratch.html":
 "cb54ed8675",
 "en/m/inav-setup-wing.html":
-"64ebe704f7",
+"bffe318d7e",
 "en/m/inav-telemetry-gcs.html":
 "dd1ea9eceb",
 "en/m/inav-wing.html":
-"76ae73f7a3",
+"703585a836",
 "en/m/link-digital-video.html":
 "9c51a4c661",
 "en/m/link-edgetx.html":
@@ -5311,7 +5311,7 @@ const TREES = {
 "en/pages/search.html":
 "5a26984149",
 "en/pages/setup-cards.html":
-"9a3b516cfd",
+"e171f7025c",
 "en/path/ardupilot.html":
 "dc69b0bbbd",
 "en/path/betaflight.html":
