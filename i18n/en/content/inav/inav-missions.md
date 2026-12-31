@@ -100,7 +100,7 @@ Altitude 60 m, 70% side overlap with a camera horizontal FOV of 84° (the swath 
 > - **Expected result:** two records of the mission with matching `wp` output; for each point, the RTH altitude above obstacles and the emergency landing place on RC and GPS loss
 > - **Pass criteria:** both methods give the same `wp`; generator first line `wp 0 1 504500000 305200000 3000 0 0 0 0`, last point `wp 3 4 0 0 0 1 0 0 165`; for each waypoint the RTH altitude above obstacles and the emergency landing place on RC and GPS loss are recorded; in full in the self-check at the end
 > - **Typical errors:** with the first point beyond `nav_wp_max_safe_distance` it will not arm; if `wp save` is not run, the list is empty after a reboot; with lat/lon swapped, the point already moves in the 1st–2nd digit
-> - **Safety:** only after checked RTH and failsafe; `nav_rth_altitude` above obstacles, `failsafe_mission_delay` set, the whole route in line of sight, nobody within 15 m of any leg; manual takeoff in ANGLE; to abort, switch NAV WP off
+> - **Safety:** only after checked RTH and failsafe; `nav_rth_altitude` above obstacles, `failsafe_mission_delay` set, the whole route in line of sight, nobody within 15 m of any leg (30 m for 7″ and larger, X8 and any wing); manual takeoff in ANGLE; to abort, switch NAV WP off
 
 ### Step 1. A mission in the configurator
 1. The Mission Control tab: place 3–4 waypoints, altitude 30 m relative to home.
@@ -153,7 +153,7 @@ Paste the output into the CLI, then compare it with what the Mission Control tab
 
 ### Step 3. Flight
 1. A 3D fix, home recorded, the mission loaded (`wp` shows the list).
-2. Only after RTH and failsafe have been tested (`inav-gps`, `inav-setup-scratch`), with `nav_rth_altitude` above every obstacle on the route, `failsafe_mission_delay` written down, the whole route in line of sight and nobody within 15 m of any leg: arm, ANGLE, take off by hand to a safe altitude.
+2. Only after RTH and failsafe have been tested (`inav-gps`, `inav-setup-scratch`), with `nav_rth_altitude` above every obstacle on the route, `failsafe_mission_delay` written down, the whole route in line of sight and nobody within 15 m of any leg (30 m for 7″ and larger, X8 and any wing): arm, ANGLE, take off by hand to a safe altitude.
 3. Activate NAV WP with the switch. Watch the waypoints being passed in the OSD.
 4. At any moment, turn NAV WP off and take control.
 
