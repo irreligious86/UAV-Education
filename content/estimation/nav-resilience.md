@@ -21,7 +21,7 @@ related:
 next:
   - ap-ekf
 source: i18n/en/content/estimation/nav-resilience.md
-source_hash: d4b0d9030666
+source_hash: 3af50833e847
 ---
 
 ## summary
@@ -44,7 +44,7 @@ GNSS и компас — самые уязвимые датчики на бор�
 ### Что делает прошивка сама
 - **ArduPilot**: GPS glitch-защита (ворота инноваций; когда позиция отбраковывается около 10 с или собственная неопределённость позиции фильтра больше `EK3_GLITCH_RAD`, 25 м по умолчанию, — сброс позиции к GPS), lane switch между ядрами EKF, **EKF failsafe** (`FS_EKF_ACTION`: 0 только сообщение, 1 Land если режим требует позицию, 2 AltHold если требует позицию, 3 Land из любого режима; порог `FS_EKF_THRESH`), **GPS failsafe** через EKF (при потере позиции в режиме, требующем её — переход в Land/AltHold), **yaw source fallback** (`EK3_SRC1_YAW = 3` GPS with compass fallback; GSF-оценка yaw по движению — `EK3_SRC1_YAW = 8` или автоматически при `COMPASS_USE = 0`). Dead reckoning по инерциалке и ветру — приемлемая точность на секунды на коптере без drag-фьюжна (`EK3_DRAG_BCOEF_*`), на десятки секунд на самолёте с датчиком скорости, а не на минуты.
 - **PX4**: `EKF2_GPS_CHECK` (маска проверок качества GPS), порог точности `COM_POS_FS_EPH`; при потере позиции в Position PX4 1.18 (как и 1.17) сам переходит в Altitude, а без оценки высоты — в Stabilized (до 1.17 это выбирал `COM_POSCTL_NAVL`: 0 — Altitude, 1 — Land; параметр удалён); в Mission и Hold при низкой точности позиции действует `COM_POS_LOW_ACT` (с 1.16, по умолчанию Return; порог `COM_POS_LOW_EPH` по умолчанию выключен); у u-blox есть встроенная детекция подавления (jamming detection; режим высокой чувствительности в 1.18 включает `GPS_UBX_JAM_DET`, по умолчанию 1), состояние — поле `jamming_state` в `sensor_gps`.
-- **INAV**: если позиции нет дольше `nav_position_timeout` (5 с; 0 — отключено) в RTH/WP — Emergency Landing: снижение со скоростью `nav_emerg_landing_speed` (5 м/с), пока высота валидна, до детектора посадки (`nav_disarm_on_landing`); `failsafe_throttle` используется, только когда нет и высоты; `failsafe_procedure` — реакция на потерю RC, не GPS; dead reckoning (`inav_allow_dead_reckoning`), `inav_allow_gps_fix_estimation` (только крыло: курс по компасу (без него курс быстро уходит), высота по баро, скорость — питот или постоянная `fw_reference_airspeed`, плюс ветер, оценённый до потери; фикс и дом должны быть до взлёта).
+- **INAV**: если позиции нет дольше `nav_position_timeout` (5 с; 0 — отключено) в RTH/WP — Emergency Landing: снижение со скоростью `nav_emerg_landing_speed` (5 м/с), пока высота валидна, до детектора посадки (`nav_disarm_on_landing`); `failsafe_throttle` используется, только когда нет и высоты (по умолчанию 1000 — моторы выключены); `failsafe_procedure` — реакция на потерю RC, не GPS; dead reckoning (`inav_allow_dead_reckoning`), `inav_allow_gps_fix_estimation` (только крыло: курс по компасу (без него курс быстро уходит), высота по баро, скорость — питот или постоянная `fw_reference_airspeed`, плюс ветер, оценённый до потери; фикс и дом должны быть до взлёта).
 
 {{diagram:gps-loss-ladder|Каждая прошивка по-своему спускается по ступеням деградации, но последняя ступень у всех — режим без позиции и пилот, который умеет им лететь, а выбор действия зависит от места полёта.}}
 
