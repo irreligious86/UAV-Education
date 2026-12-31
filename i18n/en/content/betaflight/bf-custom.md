@@ -133,6 +133,7 @@ After that the batch is reset. The accepted lines have already been applied in m
 2. After flashing, paste the whole `diff all` and read **all** the `###ERROR` lines.
 3. Explain every error: the option is not in the new build (that is fine if it was dropped deliberately) or the name was renamed between versions (then this is the wrong version, `bf-intro`).
 4. `save` by hand, reboot, then `diff all` once more and a line-by-line comparison with the original file (`git diff`).
+5. If the new build has no `GPS`: run `get failsafe_procedure`. The old `diff all` puts `GPS-RESCUE` back and the CLI accepts it without an error (the table of values is the same in every build), but the procedure itself is not in the firmware. In 4.5.3 and older the board then hangs on link loss while armed: the failsafe code repeats the same step forever (`flight/failsafe.c`), the flight controller no longer reacts to the sticks, the ARM switch or USB, and only disconnecting the power ends it. Set `set failsafe_procedure = DROP` (or `AUTO-LAND` with a chosen throttle, `bf-failsafe`), `save`, read it back and repeat the bench failsafe test. From 4.5.4 on the firmware changes such a value to `DROP` itself, so take 4.5.5 for a build without GPS. Either way the GPS RESCUE mode disappears from its switch without a message.
 
 A `diff all` cannot be carried between **versions** (4.5 → 2025.12) this way: setting names and meanings changed, and some lines will be accepted with a different result and no error (`bf-intro`, the table of renames).
 
@@ -176,10 +177,11 @@ A local build has no `BUILD_KEY`: there is no line in `status`, and Setup shows 
 4. Motors: DShot and bidir work, without props.
 5. The OSD is visible.
 6. `diff all` matches the backup in meaning.
+7. `get failsafe_procedure`: the procedure exists in this build (no `GPS-RESCUE` without `GPS`), and the bench failsafe test of `f-safety` is repeated before the first flight.
 
 The checklist goes into the aircraft log together with the commit hash and the `EXTRA_FLAGS`/`OPTIONS`.
 
-{{diagram:bf-custom-verify-flow|Six checks after a custom build: a silent receiver or a missing OSD is usually the build contents, not the wiring.}}
+{{diagram:bf-custom-verify-flow|Six checks of the build contents after a custom build (the failsafe test comes on top): a silent receiver or a missing OSD is usually the build contents, not the wiring.}}
 
 {{diagram:fw-build-paths|Which build path to choose: options — Cloud Build or custom.ardupilot.org, your own code — a local build.}}
 
@@ -198,7 +200,7 @@ The checklist goes into the aircraft log together with the commit hash and the `
 > - **Expected result:** a prediction for every line; the flash fill calculation; the sizes of the two builds; `version`/`status` output with the BUILD KEY; proof the subsystem is gone; the build configuration in git
 > - **Pass criteria:** all ten predictions match, “saved: no; after a second `save`, yes”; 450 KB on an F411 gives 93.8 % ± 0.1 %, 30 KB free (470 KB gives 97.9 %, 10 KB); in full in the self-check at the end
 > - **Typical errors:** expecting `feature LED_STRIP` to fail (it is enabled silently); expecting the non-error lines to be saved (an error blocks `save`); two builds of equal size (the flag missed the build)
-> - **Safety:** propellers off in all steps (only the CLI and the tabs are checked); the exercise and the calculation need no hardware and carry no physical risk
+> - **Safety:** propellers off in all steps (only the CLI and the tabs are checked); the exercise and the calculation need no hardware and carry no physical risk; if the reduced build has no `GPS`, check `failsafe_procedure` before anyone flies it (item 6 below)
 
 ### Betaflight: a build for a specific aircraft
 1. Firmware Flasher → the board target → the version. If the board is connected, the Configurator fills in the options of its current build; start from them.
@@ -206,6 +208,7 @@ The checklist goes into the aircraft log together with the commit hash and the `
 3. Expert Mode → Custom Defines, if you need something outside the lists: names without `USE_`, separated by a space.
 4. Build → Flash. After flashing, in the CLI, run `version` and `status` and save the output (the BUILD KEY is in `status`) to the drone's folder.
 5. Restore the config from a `diff all` of the **same** version, read all the `###ERROR` lines, then `save` by hand if the errors are explained.
+6. Failsafe, propellers off, before the first flight of the new build. `get failsafe_procedure` must name a procedure this build has: without `GPS` that is `DROP` or `AUTO-LAND`. Then the bench test: arm, raise the throttle above `min_check` (1050) for a moment and, within 10 s, switch the transmitter off. Without raising the throttle the board simply disarms after link loss and the test looks passed even with the wrong setting. Pass: with DROP the motors stop within about 1.5 s and the CLI still answers. **Abort:** if after 3 s the motors still spin or the board does not answer, disconnect the battery, then the USB cable; do not fly this build.
 
 ### ArduPilot: building from source
 ```
@@ -266,7 +269,7 @@ How to read it. On the left is your line, on the right the CLI's answer; in squa
 Section 2 of the same output is the room for the main code (the `FLASH1` region); the script reads its size from the linker scripts `src/link/stm32_flash_f411.ld` and `stm32_flash_f405.ld`: 480 KB on the F411, 992 KB on the F405. A 450 KB firmware on an F411 takes 93.8 % of `FLASH1` with 30 KB free: it passes the course guideline (a margin ≥ 5 %, 24 KB). 470 KB is 97.9 % with 10 KB free: it builds, but the guideline is not met. 490 KB does not fit: the linker will report a `FLASH1` overflow of 10 KB. Start removing with what is not on board: the second OSD type, extra receiver and telemetry protocols.
 
 ### Step 3. A lab on hardware
-Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps; only the CLI and the tabs are checked.
+Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps; only the CLI and the tabs are checked. If the build without `GPS` stays on the board, do item 6 of “a build for a specific aircraft” before flying.
 
 ### What you should get and what to record
 - **Betaflight.** After flashing the reduced build, `version` and `status` are saved to a file next to the config (the BUILD KEY lets you rebuild exactly the same firmware). The config is restored from a `diff all` of the same version, all `###ERROR` lines are explained, and the key settings are re-read with `get`. The settings of the disabled options are absent from the CLI: after a build without GPS, `get gps_provider` answers `INVALID NAME`, `help gps` answers `NO MATCHES FOR 'gps'`, and the Configurator has no GPS tab.
@@ -323,4 +326,5 @@ Self-check: the lab is complete when (without hardware) for all ten lines of ste
 - The `version` and `status` (BUILD KEY) output is saved after flashing
 - The config is restored from the same version; all `###ERROR` lines are read and explained
 - I check the build contents with `get` and `help`, not with `feature list`
+- After a build without GPS `failsafe_procedure` is not `GPS-RESCUE`, and the bench failsafe test is repeated with the throttle raised
 - I understand what I lose by disabling a subsystem
