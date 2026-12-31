@@ -155,7 +155,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** both lessons name the failsafe settings before the first takeoff; the POSZ table agrees with the lesson's own quiz; three languages; register rows
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
+#### [x] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
 
 - **Do:** `inav-intro`: copy the switch layout of `inav-setup-scratch` (low position = no navigation mode). `inav-gps`, `inav-setup-scratch`: say that `failsafe_throttle` is 1000 (motors at zero) by default and that without an altitude estimate the copter then falls; how to choose a value (it belongs to the battery profile). `inav-setup-scratch` step 10 and card: after the radio-off test the mode switch alone does not end failsafe RTH, a stick movement is needed. `inav-missions`, `inav-sensors-extra`: the full distance rule (15 m; 30 m for 7 inch and larger, X8 and any wing).
 - **Files:** `inav-intro`, `inav-gps`, `inav-setup-scratch`, `inav-missions`, `inav-sensors-extra`
@@ -171,7 +171,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the texts agree with `ap-tuning` and `ap-heavy`; `examples/` is untouched; the changed inline script loads in SITL or the PR says it was not run
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S006 · Airplane test flights: stall and CG tests that prove something
+#### [x] S006 · Airplane test flights: stall and CG tests that prove something
 
 - **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself, and only for a pilot who already flies and lands in MANUAL, everybody else skips it; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability` (`FENCE_TYPE` 3, `FENCE_ALT_MAX` 120: the default ceiling is the test height; a fence RTL refuses mode changes until the breach is over, so the fence needs its own switch); `STALL_PREVENTION` limits only the bank; quiz question 4 of `aero-wing` repeats the FBWA claim; its self-contradiction on the aft CG.
 - **Files:** `aero-wing`, `aero-stability`

@@ -36,7 +36,7 @@
       "explain": "The CG is ahead of the neutral point by 5–15% of the mean chord."
     },
     {
-      "q": "Dive test: after you release the sticks the plane keeps diving. This is:",
+      "q": "Dive test in MANUAL: after you release the sticks the plane keeps diving. This is:",
       "options": [
         "Too far forward a CG, the elevator is overloaded",
         "An aft CG, a small margin",
@@ -44,7 +44,7 @@
         "A wrong TECS setup"
       ],
       "answer": 1,
-      "explain": "A stable plane pulls out to level by itself."
+      "explain": "A stable plane pulls out to level by itself. In FBWA the autopilot would level it with any CG."
     },
     {
       "q": "In TECS, throttle controls:",
