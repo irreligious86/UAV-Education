@@ -163,7 +163,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** ANGLE is reachable from the same switch in `inav-intro`; the default 1000 and its effect are named in both lessons; three languages; register rows
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S005 · ArduPilot Lua and in-flight tuning: three false safety nets
+#### [x] S005 · ArduPilot Lua and in-flight tuning: three false safety nets
 
 - **Do:** `ap-lua`: `revert_param.lua` does not undo an active `TUNE` knob (the knob rewrites the value 3 times a second), the abort is the knob to the middle (`TUNE = 0` in flight freezes the last value); motor cut in the field only on an octocopter or X8; until the script is changed the text says how to stop it (`RCx_OPTION = 316` high). Second pull request, `word`: `esc_temp_guard.lua` acts once per arming and leaves the mode switch to the pilot, and a new `PARAM_KEY` in the inline `fault_inject.lua` only: the key of `examples/lua-protection` holds settings of real vehicles. The first guard flight: "switch to LOITER" does nothing when the switch already stands on LOITER, because ArduPilot acts only on a change of the switch. `ap-aux-tune`: follow `ap-tuning` (5–10 m, steps up to 10 %).
 - **Files:** `ap-lua`, `ap-aux-tune`
