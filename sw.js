@@ -7,9 +7,9 @@ const SHARED = {
 "manifest.webmanifest":
 "",
 "m/aero-stability.html":
-"fe012e5f64",
+"83c39a7beb",
 "m/aero-wing.html":
-"1fb172f226",
+"8a01592cc7",
 "m/ap-ahrs-choice.html":
 "716fc8cbf5",
 "m/ap-aux-tune.html":
@@ -3683,9 +3683,9 @@ const TREES = {
 "uk/index.html":
 "8fb17b5ad0",
 "uk/m/aero-stability.html":
-"bd715c4dea",
+"b8b8f2ae65",
 "uk/m/aero-wing.html":
-"046b65b235",
+"358cce0c74",
 "uk/m/ap-ahrs-choice.html":
 "6ef297860e",
 "uk/m/ap-aux-tune.html":
@@ -4889,9 +4889,9 @@ const TREES = {
 "en/index.html":
 "7c075de8b6",
 "en/m/aero-stability.html":
-"50ff8be661",
+"98a045bbe5",
 "en/m/aero-wing.html":
-"b66cebdfb7",
+"1ece04f714",
 "en/m/ap-ahrs-choice.html":
 "f58ad55632",
 "en/m/ap-aux-tune.html":
