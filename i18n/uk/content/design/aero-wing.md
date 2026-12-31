@@ -28,7 +28,7 @@ related:
 next:
   - ap-heavy
 source: i18n/en/content/design/aero-wing.md
-source_hash: 012592c78713
+source_hash: f867e1fce06c
 ---
 
 ## summary

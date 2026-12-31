@@ -21,7 +21,7 @@ related:
 next:
   - ap-plane-tuning
 source: i18n/en/content/design/aero-stability.md
-source_hash: b86c6a3838dd
+source_hash: 363d059a5b95
 ---
 
 ## summary
