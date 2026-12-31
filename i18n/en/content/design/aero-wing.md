@@ -46,7 +46,7 @@ A wing is stable in pitch if the center of gravity (CG) is ahead of the **neutra
 
 For a flying wing (no tailplane) the neutral point is ≈ 25% MAC (the quarter chord) with corrections for sweep; the CG goes at 15–20% MAC. Online CG calculators for wings (from span, root and tip chord, and sweep) do exactly this calculation. An aft CG gives sharp, twitchy responses and a tendency to spin; a forward CG gives a heavy nose, a high landing speed, and a need for a lot of up elevator.
 
-Ground check: balance it on your fingers or on stands at the calculated point with the battery and the whole payload. Flight check, the "dive test", **only in MANUAL**: in trimmed level flight put the plane into a shallow dive and center the stick: it pulls out to level by itself (with a forward CG sharply; with an aft CG it keeps diving or tucks under). In FBWA the test proves nothing: with the stick centered the autopilot itself demands zero pitch and levels the plane with any CG. The course judges the CG by `PIDP.I` in the cruise log (`aero-stability`, step 6).
+Ground check: balance it on your fingers or on stands at the calculated point with the battery and the whole payload. Flight check, the "dive test", **only in MANUAL**: in trimmed level flight put the plane into a shallow dive and center the stick: it pulls out to level by itself (with a forward CG sharply; with an aft CG it keeps diving or tucks under). In FBWA the test proves nothing: with the stick centered the autopilot itself demands zero pitch and levels the plane with any CG. The procedure is in step 4 of the `aero-stability` lab.
 
 ### Controls and modes
 Elevons (on a wing) mix elevator and ailerons; a conventional layout has separate surfaces. The autopilot stabilizes roll and pitch (`FBWA`), holds altitude and heading (`FBWB`, `CRUISE`), flies waypoints (`AUTO`), returns (`RTL`), and lands (the `AUTOLAND` mode, added in ArduPlane 4.7: a landing without a mission along the takeoff direction, with the approach point placed behind along the takeoff heading and offset by `AUTOLAND_DIR_OFF`; in a mission, `NAV_LAND`). Without an airspeed sensor the autopilot estimates airspeed from GPS and wind, which is worse in wind; with a pitot tube (`ARSPD_TYPE`, calibration with `ARSPD_AUTOCAL`, `ARSPD_RATIO`) it is accurate.
@@ -135,7 +135,7 @@ The defaults come from the source of the 4.7.2 tag (`ArduPlane/Parameters.cpp`, 
 > - **Goal:** calculate the wing (S, MAC, loading, V_s, cruise, turn), find the CG, run ArduPlane's formulas in a script, justify the parameters and check V_s against a flight
 > - **Equipment and software:** Python 3 (`wing_lab.py`), a neutral point calculator; for the field — the wing with an airspeed sensor or GPS, logs `TECS`, `ARSP`, `CTUN.NavPitch`
 > - **Input data:** span, root and tip chords, sweep and mass of your wing; the module's example — 0.4 m², 2 kg, C_Lmax 1.1
-> - **Steps:** 1–2 — paper (wing calculation, CG), 3 — calculation by script, 4 — paper (parameters), 5 — field, not on the first flight (stall onset in FBWA)
+> - **Steps:** 1–2 — paper (wing calculation, CG), 3 — calculation by script, 4 — paper (parameters), 5 — field, not on the first flight (stall onset in FBWA; dive test in MANUAL)
 > - **Expected result:** the calculation table; the CG point with a 10% MAC margin; measured and calculated stall speed; a line of justification for every airspeed and TECS parameter
 > - **Pass criteria:** ≈ 8.5, 12 and 10.1 m/s on the example; flight differs from the calculation by no more than 10–20%; `AIRSPEED_MIN` no lower than ~1.2·V_s; script: 8.53, 34.3° at 11 m/s, 11.89 m/s, 2.24 m; in full in the self-check at the end
 > - **Typical errors:** difference well above 20% — an error in C_Lmax or the airspeed measurement, trust the measurement; `AIRSPEED_MIN` equal to straight-flight V_s — no margin in a 45° turn; 45° at any airspeed in script block 3 — load factor as cos φ
@@ -273,7 +273,7 @@ ArduPlane:
 INAV: `nav_fw_*`. Justify every number with the calculation from steps 1 and 3.
 
 ### Step 5. Checking against a flight
-Not on the first flight: first `ap-setup-plane` and the first flight of `aero-stability` (trimmed, holds level by itself, RTL from the switch works). Then in FBWA at 100 m: slowly reduce the airspeed until the stall begins (wing rocking, a nose drop) and record the speed from the airspeed sensor or GPS; compare it with the calculated V_s (the difference is usually 10–20% because of C_Lmax and measurement errors). The CG is judged separately, by `PIDP.I` (`aero-stability`, step 6). Log: `TECS`, `ARSP`, `CTUN.NavPitch`.
+Not on the first flight: first `ap-setup-plane` and the first flight of `aero-stability` (trimmed, holds level by itself, RTL from the switch works). Then in FBWA at 100 m: slowly reduce the airspeed until the stall begins (wing rocking, a nose drop) and record the speed from the airspeed sensor or GPS; compare it with the calculated V_s (the difference is usually 10–20% because of C_Lmax and measurement errors). The CG dive test is separate and in MANUAL (`aero-stability`, step 4). Log: `TECS`, `ARSP`, `CTUN.NavPitch`.
 
 Procedure and abort. Start at 100 m above obstacles and be back in level flight by 60 m (course guidelines: a wing drop costs tens of meters); `STALL_PREVENTION` = 1, but in FBWA it limits only the bank and does not prevent a stall with the wings level; a spotter next to you, nobody within 30 m of the flight path. Reduce the airspeed smoothly, 1 m/s every few seconds, wings level. Abort: at the first sign of a stall (rocking, a nose drop, a wing dropping) apply throttle and push the stick forward until you are back at cruise speed. If the wing rolls off sharply (one wing panel stalling), stop testing this aircraft until the CG and its symmetry are checked. Acceptance criterion: two runs gave stall onset speeds that differ by no more than 1 m/s; their mean, with a small margin on top, is your `AIRSPEED_STALL`.
 
@@ -301,7 +301,7 @@ Self-check: the lab is done when your formulas give the same ≈ 8.5, 12, and 10
   - What to do: a higher `AIRSPEED_MIN`, limit the roll (`ROLL_LIMIT_DEG`), a higher cruise speed.
 - **Symptom:** twitchy in pitch, does not hold trim
   - Possible cause: an aft CG, a small margin.
-  - What to do: move the CG forward by 2–5% MAC, check `PIDP.I` in the cruise log (`aero-stability`, step 6).
+  - What to do: move the CG forward by 2–5% MAC, check with a dive test in MANUAL.
 - **Symptom:** it loses altitude while gaining airspeed in AUTO
   - Possible cause: `TECS_SPDWEIGHT` close to 2 with weak throttle, or `TECS_CLMB_MAX` set too high.
   - What to do: a real `TECS_CLMB_MAX` from a full-throttle test, SPDWEIGHT 1.
@@ -334,7 +334,7 @@ Self-check: the lab is done when your formulas give the same ≈ 8.5, 12, and 10
 ## checklist
 - I have calculated S, MAC, wing loading, and V_s for my wing
 - I know how V_s grows in a turn and why AIRSPEED_MIN ≥ 1.2 V_s
-- The CG is set with a 5–15% margin and checked by `PIDP.I` in the cruise log
+- The CG is set with a 5–15% margin and checked with a dive test in MANUAL or by `PIDP.I`
 - I understand TECS: throttle is energy, pitch is its distribution
 - I know that `AIRSPEED_*` is EAS, I set `AIRSPEED_STALL` from a measurement, and `ARSPD_USE` = 1 with a working sensor
 - The airspeed and TECS parameters are justified by calculation and checked against a flight
