@@ -154,7 +154,7 @@ value = TUNE_MIN + (TUNE_MAX − TUNE_MIN) · (n + 1) / 2
 | 58 | the System ID signal magnitude | — |
 | 13, 52–54 | helicopter only: external gyro, FF per axis | — |
 
-**What is saved.** Nothing. The value is written to the in-memory copy of the parameter (`set_kP`): the ground station shows it if you re-read the parameters, but after a reboot the saved value comes back. To keep what you found: without touching the knob, re-read the parameters, write the value from the ground station, then set `TUNE = 0`. If you simply set `TUNE = 0` in flight, the gain stays at the knob's last value until a reboot.
+**What is saved.** Nothing. The value is written to the in-memory copy of the parameter (`set_kP`): the ground station shows it if you re-read the parameters, but after a reboot the saved value comes back. To keep what you found: without touching the knob, re-read the parameters, write the value from the ground station, then set `TUNE = 0`. If you simply set `TUNE = 0` in flight, the gain stays at the knob's last value until a reboot. That is not an abort: first the knob to the middle.
 
 **Log.** `PTUN`:
 - `Param` (the number from `TUNE`)
@@ -212,7 +212,7 @@ Tuning the wing itself is covered in `ap-plane-tuning`.
 - **AUTOTUNE.** `17` engages AutoTune mode in HIGH and returns to the mode from the mode channel in the other positions; `180` switches between the tuned and the original gains after the tune. On Plane the fixed-wing autotune is `107`. The procedure itself is in `ap-tuning`.
 
 ### Safely tuning one gain
-1. Write down the current value from the ground station. The range is ±20% around it: for `ATC_RAT_RLL_D = 0.0036` that is `TUNE_MIN = 0.00288`, `TUNE_MAX = 0.00432`. Then the middle of the travel equals the original value, and the low-position trap costs only 20%.
+1. Write down the current value from the ground station. The range is ±10% around it for the first flight, the same step as in `ap-tuning`: for `ATC_RAT_RLL_D = 0.0036` that is `TUNE_MIN = 0.00324`, `TUNE_MAX = 0.00396`. Only if the whole travel was clean, widen it to ±20% (0.00288…0.00432), never more. Then the middle of the travel equals the original value, and the low-position trap costs only 10–20%.
 2. One axis, one number: `51` (roll D), not `21`, which writes one number to both axes and wipes out the difference left by AutoTune.
 3. Knob to the middle before applying power; after boot, check in the ground station that the value equals the original.
 4. Tune in a mode that uses this gain: there is no point turning `14` in Stabilize.
@@ -232,7 +232,7 @@ Tuning the wing itself is covered in `ap-plane-tuning`.
 > - **Expected result:** the call list with time, function and position; six `ATC_RAT_RLL_P` values and the position for 0.135; three errors with fixes
 > - **Pass criteria:** nine calls at 200, 200, 200, 1300, 2300, 3300, 5300, 6300, 7300 ms; 0.25, 0.05, 0.15, 0.2125, 0.10, 0.0875 (±0.0001), 1440 ± 1 µs; `RC_OPTIONS = 160`, 1316 ± 1 µs; hardware — every switch gives its `AUXF` record, HIGH at power-up does not arm, the gain reads the same after a reboot; in full in the self-check at the end
 > - **Typical errors:** times 1230, 2250, 3220 — 200 ms added without rounding up to a polling mark; 1200 and 1800 µs taken as LOW/HIGH — the thresholds are strict; 0.20 for 1750 µs — 1000…2000 used instead of `RC6_MIN…RC6_MAX`
-> - **Safety:** calculation — no physical risk; on hardware props off until item 4; power-up with the arming switch in HIGH must not arm; knob in the middle before power, ±20 % range; nobody within 15 m (30 m for 7″+), hover at 2–3 m in a mode that uses the gain; on oscillation or sluggish response knob to the middle and land
+> - **Safety:** calculation — no physical risk; on hardware props off until item 4; power-up with the arming switch in HIGH must not arm; knob in the middle before power, ±10 % range on the first flight; nobody within 15 m (30 m for 7″+), hover at 5–10 m in a mode that uses the gain; on oscillation or sluggish response knob to the middle and land
 
 The lab is a calculation exercise: you need neither a flight controller nor a simulator. All parameter files below are a training example assembled by hand; they are not a dump from a real vehicle. Every answer follows from the tables and formulas in the theory. An assumption for the timing: aux is read exactly at the 0, 100, 200 ms marks and so on, with mark 0 being the first receiver frame; in the real firmware the tick drifts by a few milliseconds.
 
@@ -333,7 +333,7 @@ ATC_RAT_PIT_D,0.0036
 Result: there are exactly three errors.
 1. `RC5_OPTION = 153` with `FLTMODE_CH = 5`: arming is refused with `PreArm: Mode channel and RC5_OPTION conflict`; move the arming function or change `FLTMODE_CH`.
 2. `RC9_REVERSED = 1` with `RC_OPTIONS = 32`: bit 7 (128) is not set, so the switch reversal has no effect, and the motors are stopped by the "up" position, not "down" as the pilot intended; it needs `RC_OPTIONS = 160`.
-3. `TUNE_MIN = 0`, `TUNE_MAX = 0.5`: the knob at the bottom gives P = 0 on roll and pitch, and at the top 0.5, which is 3.7 times the original; the original 0.135 is reached only at 1100 + 0.135 / 0.5 · 800 = 1316 µs. You need a ±20% range: 0.108…0.162
+3. `TUNE_MIN = 0`, `TUNE_MAX = 0.5`: the knob at the bottom gives P = 0 on roll and pitch, and at the top 0.5, which is 3.7 times the original; the original 0.135 is reached only at 1100 + 0.135 / 0.5 · 800 = 1316 µs. The outer limit is ±20%: 0.108…0.162
 The rest is correct: `220` is the second knob of 4.7, `TUNE2 = 48` changes only the pitch D within 0.0029…0.0043 (about ±20% of 0.0036), `300` goes with `SCR_ENABLE = 1`, and `94` and `28` are each assigned once.
 
 ### Moving to real hardware
@@ -342,7 +342,7 @@ The propellers are off until item 4.
 1. On the ground station's radio page, write down the value of every switch in every position: LOW must be below 1200 and HIGH above 1800 µs. For the knob, write its end values to `RCx_MIN` and `RCx_MAX` (the radio calibration).
 2. Assign the functions and reboot. Messages must not contain `PreArm` failures about `OPTION`.
 3. Flick every switch and check the line in Messages or the `AUXF` record in the log. Power up with the arming switch in HIGH: it must not arm.
-4. Tuning: follow the procedure from the theory, a ±20% range, the knob in the middle before applying power. Props go on only now; nobody within 15 m (30 m for 7″ and larger). Hover at 2–3 m in a mode that uses the gain and turn the knob slowly (abort: at the first oscillation or sluggish response, turn the knob back to the middle, the original value, and land); after landing, `PTUN.TunVal` in the log changes only within `TunMin…TunMax`.
+4. Tuning: follow the procedure from the theory, a ±10% range for the first flight, the knob in the middle before applying power. Fly only with the radio and battery failsafe tested (`f-safety`). Props go on only now; nobody within 15 m (30 m for 7″ and larger). Hover at 5–10 m in a mode that uses the gain and turn the knob slowly, not near the ground (abort: at the first oscillation or sluggish response, turn the knob back to the middle, the original value, and land; `TUNE = 0` or the `revert_param.lua` switch do not replace this, the first freezes the bad value, the second is overwritten by the knob); after landing, `PTUN.TunVal` in the log changes only within `TunMin…TunMax`.
 
 On hardware the work is done when every switch gives the expected `AUXF` record with the right position, powering up with the arming switch in HIGH does not arm, and the gain you found reads the same after being written and a reboot.
 

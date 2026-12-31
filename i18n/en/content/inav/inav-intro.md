@@ -179,7 +179,7 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 > - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behavior in POSHOLD and RTH
 > - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; in full in the self-check at the end
 > - **Typical errors:** with an uncalibrated compass or a wrong `align_mag`, POSHOLD “circles”; with home recorded in the wrong place, RTH goes the wrong way; a wing that is uncontrollable in MANUAL means servo reversal or the wrong mixer preset
-> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling means ANGLE and land
+> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling: mode switch down, ALTHOLD off, land in ANGLE
 
 ### Step 1. Platform and mixer
 1. Flash the board with INAV for the right target.
@@ -192,7 +192,7 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 3. GPS on a UART: the port and the baud rate are on the Ports tab, the protocol (usually UBLOX) on the GPS tab. In Configurator 9.1 the same tab has a preset for the module (M8, M9, M10 or Auto-detect GPS Type).
 
 ### Step 3. Modes
-ARM goes on a dedicated switch. ANGLE is the basic mode. NAV ALTHOLD, NAV POSHOLD and NAV RTH go on a three-position switch in order of increasing autonomy. For a fixed wing: MANUAL must be on a separate switch.
+ARM goes on a dedicated switch. ANGLE is on all the time (range 900–2100). NAV POSHOLD and NAV RTH go on one three-position switch: **low = neither of them, plain ANGLE; middle = NAV POSHOLD; high = NAV RTH**. NAV ALTHOLD goes on a separate two-position switch. The low position is your way out: a navigation mode ends only when its own switch position goes off; an ANGLE position on some other switch ends nothing (`navigation.c` never looks at it). Check on the Modes tab that in the low position only ANGLE is highlighted, with the ALTHOLD switch off too. The ready `aux` lines are in `inav-setup-scratch` (steps 11–12). For a fixed wing: MANUAL must be on a separate switch; it does not end RTH while the RTH position is on (`inav-wing`).
 
 ### Step 3b. Checking the estimator on the ground (before the first takeoff)
 INAV flies where it thinks it is flying; you can check that without props:
@@ -210,8 +210,8 @@ INAV flies where it thinks it is flying; you can check that without props:
 ### Step 4. First flight
 1. In an open area, wait for a 3D fix (the satellite count in the OSD).
 2. Arm, ANGLE, a short hover / a circuit.
-3. Only after step 3b has passed and `failsafe_procedure` and `nav_rth_altitude` are set; nobody within 15 m (30 m for 7″+). Switch to ALTHOLD, then POSHOLD at 5–10 m, finger on the ANGLE position. Watch how it holds.
-4. RTH from 30–50 m (it climbs to `nav_rth_altitude`), standing 15 m from home, ready to take over: any drift or circling means ANGLE and land.
+3. Only after step 3b has passed and `failsafe_procedure` and `nav_rth_altitude` are set; nobody within 15 m (30 m for 7″+). Switch to ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch (down = ANGLE); switch ALTHOLD off before POSHOLD. Watch how it holds.
+4. RTH from 30–50 m (it climbs to `nav_rth_altitude`), standing 15 m from home, ready to take over: any drift or circling: mode switch down, land in ANGLE.
 
 Self-check: the lab is done when, with the props off, the motors and servos respond to the right sticks; on the ground the OSD heading is within ±10° on all four sides, the distance to home when carried is within ±2 m over 20 m, the altitude when raised by 2 m reads 2 ± 0.5 m, and before the flight there is a 3D fix, ≥ 10 satellites and HDOP ≤ 1.5–2; in flight, ALTHOLD and POSHOLD at 5–10 m hold without drift or circling, RTH from 30–50 m has been flown, and notes on the behavior in POSHOLD and RTH are written down.
 

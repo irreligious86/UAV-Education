@@ -19,13 +19,19 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function gradeStudent(data) {
     data = window.UAVAccount.merge(data, {});
     var done = new Set(data.done), checks = new Set(data.checks);
-    var grades = {}, sum = 0, mastered = 0;
+    var grades = {}, sum = 0, started = 0, studied = 0, mastered = 0, total = model.meta.modules.length;
     model.meta.modules.forEach(function (m) {
       var g = window.UAVGrading.moduleGrade(m, { quiz: data.quiz[m.id] || null, checks: checks, done: done, tasks: data.tasks[m.id] || {},
                                                      evidence: data.evidence });
-      grades[m.id] = g; sum += g.score; if (g.credited) mastered++;
+      grades[m.id] = g; sum += g.score;
+      if (g.status !== "none") started++;
+      if (g.studied) studied++;
+      if (g.credited) mastered++;
     });
-    return { grades: grades, score: Math.round(sum / model.meta.modules.length), mastered: mastered, total: model.meta.modules.length };
+    // score: the mean over the started modules (null: none started); course: the mean over all of them, with a decimal,
+    // because one finished module out of the whole course rounds to 0
+    return { grades: grades, started: started, studied: studied, mastered: mastered, total: total,
+             score: started ? Math.round(sum / started) : null, course: (sum / total).toFixed(1) };
   }
 
   function roleCell(r) {
@@ -144,10 +150,13 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         T('<td data-label="Почта">') + esc(r.email) + "</td>" +
         T('<td data-label="Роль">') + roleCell(r) + "</td>" +
         T('<td data-label="Группы">') + groupCell(r) + "</td>" +
+        T('<td data-label="Начато">') + r.g.started + "</td>" +
+        T('<td data-label="Изучено">') + r.g.studied + "</td>" +
         T('<td data-label="Освоено">') + r.g.mastered + " / " + r.g.total + "</td>" +
-        T('<td data-label="Балл">') + r.g.score + "</td>" +
+        T('<td data-label="Средний балл">') + (r.g.score === null ? "—" : r.g.score) + "</td>" +
+        T('<td data-label="Курс">') + r.g.course + " %</td>" +
         T('<td data-label="Активность">') + when(r.updated_at) + "</td></tr>";
-    }).join("") || T('<tr><td colspan="7" class="gc-muted">Никого не нашлось</td></tr>');
+    }).join("") || T('<tr><td colspan="10" class="gc-muted">Никого не нашлось</td></tr>');
   }
 
   function renderDetail(id) {
@@ -201,8 +210,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   function csv() {
     var g = $("[data-adm-cohort]").value;
     var tag = g === "-" ? "-no-group" : g ? "-" + (slug(cohortName(g)) || "group") : "";
-    download([["username", "email", "role", "groups", "mastered", "total", "score", "updated_at"]].concat(visibleRows().map(function (r) {
-      return [r.username, r.email, r.role, groupsOf(r.id).map(cohortName).join("; "), r.g.mastered, r.g.total, r.g.score, r.updated_at || ""];
+    download([["username", "email", "role", "groups", "started", "studied", "mastered", "total", "score", "course_pct", "updated_at"]].concat(visibleRows().map(function (r) {
+      return [r.username, r.email, r.role, groupsOf(r.id).map(cohortName).join("; "), r.g.started, r.g.studied, r.g.mastered, r.g.total, r.g.score, r.g.course, r.updated_at || ""];
     })), "uav-students" + tag);
   }
 

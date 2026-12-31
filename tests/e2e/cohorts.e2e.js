@@ -41,12 +41,22 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
     { id: "u-adam", email: "adam@example.org", username: "adam", password: "adminpassword1", role: "admin", created_at: "2026-11-01T00:00:00Z" },
     { id: "u-bob", email: "bob@example.org", username: "bob", password: "studentpass1", role: "student", created_at: "2026-11-02T00:00:00Z" },
     { id: "u-cat", email: "cat@example.org", username: "cat", password: "studentpass2", role: "student", created_at: "2026-11-03T00:00:00Z" }
-  ], { "u-bob": { quiz: { "f-power": { correct: 8, total: 8 } } } }));
+  ], { "u-bob": { quiz: { "f-power": { correct: 8, total: 8 } }, tasks: { "f-power": { t1: true, t2: true } } } }));
 
-  // 1. admin creates two groups; a duplicate name is refused in plain Russian
+  // 0. a student's first lesson shows in the grades table: the quiz and both tasks are done, the lab is not
   await login("adam@example.org", "adminpassword1");
   await p.goto(`${BASE}/pages/admin.html`, { waitUntil: "networkidle" });
   await p.waitForSelector("[data-adm-rows] tr [data-detail]");
+  const total = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "api", "v1", "grading.json"), "utf8")).modules.length;
+  const course = (60 / total).toFixed(1);          // the lesson's score is 60: quiz 30 + tasks 30, lab 0 of 40 (assets/grading.js)
+  const row = (user) => p.$eval(`[data-adm-rows] tr:has([data-detail="${user}"])`, (tr) =>
+    Object.fromEntries([...tr.cells].slice(4, 9).map((td) => [td.dataset.label, td.textContent])));
+  assert.deepStrictEqual(await row("u-bob"), { "Начато": "1", "Изучено": "1", "Освоено": `0 / ${total}`, "Средний балл": "60", "Курс": `${course} %` });
+  assert.deepStrictEqual(await row("u-cat"), { "Начато": "0", "Изучено": "0", "Освоено": `0 / ${total}`, "Средний балл": "—", "Курс": "0.0 %" });
+  assert.strictEqual(await p.$$eval(".adm-table thead th", (t) => t.length), await p.$eval("[data-adm-rows] tr", (tr) => tr.cells.length));
+  ok("the grades table shows a student's first lesson: started, studied, mean score, share of the course");
+
+  // 1. admin creates two groups; a duplicate name is refused in plain Russian
   await createGroup("Весна-2027");
   await createGroup("Осень-2027");
   await p.waitForFunction(() => document.querySelectorAll("[data-adm-cohorts] li strong").length === 2);
@@ -81,9 +91,9 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
   const [dl] = await Promise.all([p.waitForEvent("download"), p.click("[data-adm-csv]")]);
   assert.match(dl.suggestedFilename(), /^uav-students-vesna-2027-\d{4}-\d{2}-\d{2}\.csv$/);
   const text = fs.readFileSync(await dl.path(), "utf8").replace(/^﻿/, "").trim().split("\n");
-  assert.strictEqual(text[0], "username,email,role,groups,mastered,total,score,updated_at");
+  assert.strictEqual(text[0], "username,email,role,groups,started,studied,mastered,total,score,course_pct,updated_at");
   assert.strictEqual(text.length, 2, text.join(" | "));
-  assert.match(text[1], /^bob,bob@example\.org,student,Весна-2027,/);
+  assert.ok(text[1].startsWith(`bob,bob@example.org,student,Весна-2027,1,1,0,${total},60,${course},`), text[1]);
   ok("CSV per group: only the group's students, with a groups column");
 
   // 4. filter survives a reload of the data; remove from the group; delete a group

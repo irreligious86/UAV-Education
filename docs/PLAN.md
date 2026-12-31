@@ -139,7 +139,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** in RU, UK and EN no text offers MANUAL or zero throttle alone as the way out of a launch, or MANUAL alone as the way out of RTH; the wording quotes `nav_fw_launch_land_abort_deadband`; new register rows are `fixed`
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S002 · Betaflight up to 4.5.3 built without GPS: failsafe that hangs the board
+#### [x] S002 · Betaflight up to 4.5.3 built without GPS: failsafe that hangs the board
 
 - **Do:** Firmware up to and including 4.5.3 (4.3.2, 4.4.3 and 4.5.0 to 4.5.3 have the same code; 4.5.4 has the guard). A lost radio and the FAILSAFE switch both trigger it. If the simulator toolkit is there, reproduce it: `set failsafe_procedure = GPS-RESCUE`, arm, raise the throttle above `min_check`, stop the RC stream; expect the board to stop answering while armed. With the throttle never raised it just disarms and the test looks fine, so the student's bench test (props off) must raise it too. Then add to the lab: after any build without GPS and **after** restoring `diff all` (the old diff puts GPS-RESCUE back) set `failsafe_procedure = DROP` or AUTO-LAND, read it back, repeat the bench failsafe test, prefer 4.5.4 or newer (the course uses 4.5.5). One sentence each in the other two lessons and in stage 3 of `f-safety`.
 - **Files:** `bf-custom`, `bf-cli-automation`, `bf-failsafe`, `f-safety`
@@ -147,7 +147,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the SITL run (or an honest "from source, not run") is written in the register row; `bf-custom` has the step before the first flight in three languages
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S003 · Indoor flight: failsafe that does not climb into the ceiling
+#### [x] S003 · Indoor flight: failsafe that does not climb into the ceiling
 
 - **Do:** Before the first indoor flight: `FS_THR_ENABLE = 3` (Land), battery failsafe actions Land, no RTL / SmartRTL / Auto on a switch. The bench test with props off proves only the receiver and the trigger: at zero throttle Copter disarms, whatever the setting; the action is read back from the parameter and shown in SITL. The abort for mocap or VIO height is Stabilize, not AltHold. Correct the table that gives a rangefinder as primary EKF height for precision landing and forest. Link the indoor rule from `ap-safety-fs`. `per-visual-nav` has the same two holes. On 4.7.3 a missing origin no longer stops the arming in Loiter, so it is not a guard.
 - **Files:** `nav-indoor`, `est-alt-sources`, `est-kalman`, `ap-safety-fs`, `per-visual-nav`
@@ -155,7 +155,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** both lessons name the failsafe settings before the first takeoff; the POSZ table agrees with the lesson's own quiz; three languages; register rows
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
+#### [x] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
 
 - **Do:** `inav-intro`: copy the switch layout of `inav-setup-scratch` (low position = no navigation mode). `inav-gps`, `inav-setup-scratch`: say that `failsafe_throttle` is 1000 (motors at zero) by default and that without an altitude estimate the copter then falls; how to choose a value (it belongs to the battery profile). `inav-setup-scratch` step 10 and card: after the radio-off test the mode switch alone does not end failsafe RTH, a stick movement is needed. `inav-missions`, `inav-sensors-extra`: the full distance rule (15 m; 30 m for 7 inch and larger, X8 and any wing).
 - **Files:** `inav-intro`, `inav-gps`, `inav-setup-scratch`, `inav-missions`, `inav-sensors-extra`
@@ -163,7 +163,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** ANGLE is reachable from the same switch in `inav-intro`; the default 1000 and its effect are named in both lessons; three languages; register rows
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S005 · ArduPilot Lua and in-flight tuning: three false safety nets
+#### [x] S005 · ArduPilot Lua and in-flight tuning: three false safety nets
 
 - **Do:** `ap-lua`: `revert_param.lua` does not undo an active `TUNE` knob (the knob rewrites the value 3 times a second), the abort is the knob to the middle (`TUNE = 0` in flight freezes the last value); motor cut in the field only on an octocopter or X8; until the script is changed the text says how to stop it (`RCx_OPTION = 316` high). Second pull request, `word`: `esc_temp_guard.lua` acts once per arming and leaves the mode switch to the pilot, and a new `PARAM_KEY` in the inline `fault_inject.lua` only: the key of `examples/lua-protection` holds settings of real vehicles. The first guard flight: "switch to LOITER" does nothing when the switch already stands on LOITER, because ArduPilot acts only on a change of the switch. `ap-aux-tune`: follow `ap-tuning` (5–10 m, steps up to 10 %).
 - **Files:** `ap-lua`, `ap-aux-tune`
@@ -171,7 +171,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the texts agree with `ap-tuning` and `ap-heavy`; `examples/` is untouched; the changed inline script loads in SITL or the PR says it was not run
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S006 · Airplane test flights: stall and CG tests that prove something
+#### [x] S006 · Airplane test flights: stall and CG tests that prove something
 
 - **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself, and only for a pilot who already flies and lands in MANUAL, everybody else skips it; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability` (`FENCE_TYPE` 3, `FENCE_ALT_MAX` 120: the default ceiling is the test height; a fence RTL refuses mode changes until the breach is over, so the fence needs its own switch); `STALL_PREVENTION` limits only the bank; quiz question 4 of `aero-wing` repeats the FBWA claim; its self-contradiction on the aft CG.
 - **Files:** `aero-wing`, `aero-stability`
