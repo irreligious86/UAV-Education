@@ -78,7 +78,7 @@ The drag polar: C_D = C_D0 + k·C_L², k = 1/(π·e·AR). C_D0 is the parasite d
 
 ## practice
 > **Lab card**
-> - **Goal:** compute the neutral point, CG and static margin of an airplane or flying wing, build the drag polar and confirm it with balancing, a glide test and the cruise `PIDP.I`
+> - **Goal:** compute the neutral point, CG and static margin of an airplane or flying wing, build the drag polar and confirm it with balancing, a dive test and a glide test
 > - **Equipment and software:** Python 3 (`aero_stability.py`); for hardware, your airplane (for example, a Skywalker 1830) in full flying trim, scales, a balancing stand, ArduPilot (FBWA, `CTUN`, `BARO`, `PIDP`, `RCOU` logs) or INAV with Blackbox
 > - **Input data:** Skywalker 1830 manual data (span 1830 mm, area 41.06 dm², CG 90–100 mm) and the step 1 assumptions; measured S_h and l_h of your airframe
 > - **Steps:** 1–3 are calculation (data, script, reading the result); then hardware: balancing and control surfaces without the propeller, and in the field the first flight in FBWA, glide test, later a dive test in MANUAL, and cruise log
