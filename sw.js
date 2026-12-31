@@ -421,7 +421,7 @@ const SHARED = {
 "pages/account.html":
 "7ba87e6710",
 "pages/admin.html":
-"4eab36c432",
+"35cedfc5a2",
 "pages/checklists.html":
 "c519b020bd",
 "pages/compare.html":
@@ -1213,7 +1213,7 @@ const SHARED = {
 "assets/account.js":
 "27e98fe076",
 "assets/admin-page.js":
-"ceb4447292",
+"6502ec3c92",
 "assets/app.js":
 "87b7d9c186",
 "assets/backend-config.js":
@@ -3559,9 +3559,9 @@ const SHARED = {
 "assets/history.js":
 "cfd6b47d37",
 "assets/i18n/en.js":
-"7c722e776a",
+"c83d526826",
 "assets/i18n/uk.js":
-"eb6cae9064",
+"655a1d5d5f",
 "assets/i18n.js":
 "b86437bea9",
 "assets/lesson-ref.js":
@@ -4069,7 +4069,7 @@ const TREES = {
 "uk/pages/account.html":
 "ab02fd0615",
 "uk/pages/admin.html":
-"dfb5d4d83a",
+"fb80a2024a",
 "uk/pages/checklists.html":
 "36b7d5c309",
 "uk/pages/compare.html":
@@ -5275,7 +5275,7 @@ const TREES = {
 "en/pages/account.html":
 "b1e8daad56",
 "en/pages/admin.html":
-"1a8aa19b41",
+"92aceebdee",
 "en/pages/checklists.html":
 "283917794f",
 "en/pages/compare.html":
