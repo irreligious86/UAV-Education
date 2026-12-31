@@ -131,7 +131,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 ### Stage 1. Live dangers first
 
-#### [ ] S001 · INAV wing: an abort that really stops the launch and RTH
+#### [x] S001 · INAV wing: an abort that really stops the launch and RTH
 
 - **Do:** Replace the abort wording. Sticks first: MANUAL and the throttle stick are ignored while NAV LAUNCH runs; only a roll or pitch stick past `nav_fw_launch_land_abort_deadband` ends it. The abort is therefore throttle to zero and roll or pitch past half travel together (roll toward level, in a dive pull back), then MANUAL, which takes over at once; disarm is the last resort. Two more places of the same class: in `inav-geozones-landing` MANUAL does not end a geozone action while the mode switch still holds ANGLE, HORIZON, CRUISE or COURSE HOLD (7 places; the way out is a switch position with none of them); and in the hand, moving roll or pitch past `nav_fw_launch_land_abort_deadband` with the throttle low cancels the launch mode without a word, so raising the throttle then starts the prop. RTH from the switch: take the switch out of RTH, then MANUAL. RTH from failsafe (switch or lost radio): signal back or switch off, and then a roll, pitch or yaw stick past `failsafe_stick_threshold`, otherwise the wing stays in RTH. Second pull request, `word`: the prop-off bench check of the launch abort in `inav-setup-wing` B7, and the sentence that the throttle must be raised for the throw to be detected. In `inav-geozones-landing` the same phrase, and the claim that MANUAL cancels a landing: false while the RTH switch is on.
 - **Files:** `inav-setup-wing`, `inav-wing`, `inav-geozones-landing`, `content/pages/setup-cards.html` and its copies in `i18n/`
