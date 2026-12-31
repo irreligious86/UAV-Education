@@ -18,7 +18,7 @@ related:
 next:
   - est-gnss
 source: i18n/en/content/estimation/est-kalman.md
-source_hash: 1d2fdde46a80
+source_hash: 9e8248ce887f
 ---
 
 ## summary
@@ -277,7 +277,7 @@ report()
 ## diagnostics
 - **Симптом:** `XKF4.SH` > 1 на зльоті
   - Можлива причина: баро під пропвошем/у потоці; заданого R (`EK3_ALT_M_NSE`) не вистачає, щоб покрити цю похибку.
-  - Що зробити: закрити баро поролоном, `EK3_ALT_M_NSE`, далекомір як джерело висоти поблизу землі.
+  - Що зробити: закрити баро поролоном, `EK3_ALT_M_NSE`, далекомір через `EK3_RNG_USE_HGT` біля рівного майданчика зльоту (не `EK3_SRC1_POSZ = 2`, див. `est-alt-sources`).
 - **Симптом:** інновації позиції зростають, потім «EKF variance» і failsafe
   - Можлива причина: GPS глітч/багатопроменевість, або компас бреше, і модель від'їжджає.
   - Що зробити: `GPS.NSats/HDOP`, `XKF4.SM`; джерела EKF, GPS check.

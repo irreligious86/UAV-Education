@@ -147,7 +147,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the SITL run (or an honest "from source, not run") is written in the register row; `bf-custom` has the step before the first flight in three languages
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S003 · Indoor flight: failsafe that does not climb into the ceiling
+#### [x] S003 · Indoor flight: failsafe that does not climb into the ceiling
 
 - **Do:** Before the first indoor flight: `FS_THR_ENABLE = 3` (Land), battery failsafe actions Land, no RTL / SmartRTL / Auto on a switch. The bench test with props off proves only the receiver and the trigger: at zero throttle Copter disarms, whatever the setting; the action is read back from the parameter and shown in SITL. The abort for mocap or VIO height is Stabilize, not AltHold. Correct the table that gives a rangefinder as primary EKF height for precision landing and forest. Link the indoor rule from `ap-safety-fs`. `per-visual-nav` has the same two holes. On 4.7.3 a missing origin no longer stops the arming in Loiter, so it is not a guard.
 - **Files:** `nav-indoor`, `est-alt-sources`, `est-kalman`, `ap-safety-fs`, `per-visual-nav`
