@@ -25,7 +25,7 @@ const SHARED = {
 "m/ap-logs.html":
 "1d4c4db972",
 "m/ap-lua.html":
-"15abf8abc7",
+"e752e14c69",
 "m/ap-missions.html":
 "3a78e0e209",
 "m/ap-notify.html":
@@ -3701,7 +3701,7 @@ const TREES = {
 "uk/m/ap-logs.html":
 "f119c31124",
 "uk/m/ap-lua.html":
-"b97988fe36",
+"f82f0c4de6",
 "uk/m/ap-missions.html":
 "276d833c47",
 "uk/m/ap-notify.html":
@@ -4907,7 +4907,7 @@ const TREES = {
 "en/m/ap-logs.html":
 "422ea7e91b",
 "en/m/ap-lua.html":
-"0b16341be3",
+"775c8d24c5",
 "en/m/ap-missions.html":
 "acf6f7b398",
 "en/m/ap-notify.html":
