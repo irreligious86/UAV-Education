@@ -275,7 +275,7 @@ In the log, `XKF4.SH` < 0.5 is a healthy flight, and > 1 means the height measur
 ## diagnostics
 - **Symptom:** `XKF4.SH` > 1 on takeoff
   - Possible cause: the baro is in prop wash or in the airflow; the configured R (`EK3_ALT_M_NSE`) is not enough to cover this error.
-  - What to do: cover the baro with foam, `EK3_ALT_M_NSE`, a rangefinder as the height source near the ground.
+  - What to do: cover the baro with foam, `EK3_ALT_M_NSE`, `EK3_RNG_USE_HGT` with a rangefinder near a flat take-off area (not `EK3_SRC1_POSZ = 2`, see `est-alt-sources`).
 - **Symptom:** position innovations grow, then "EKF variance" and a failsafe
   - Possible cause: a GPS glitch or multipath, or a lying compass, and the model drifts away.
   - What to do: `GPS.NSats/HDOP`, `XKF4.SM`; EKF sources, GPS check.
