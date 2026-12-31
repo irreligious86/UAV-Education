@@ -111,6 +111,27 @@ Generated on Alex's PC (`kind: render`, same licence, source = the prompt record
 | ap-quadplane | a quadplane: wing, tail, lift props on booms | `ap-quadplane.json` |
 | per-landing | a carbon quad with a downward camera | `per-landing.json` |
 
+Scenes (`kind: scene`, same licence, source = the prompt record in `tools/img/genai/`):
+
+| Lesson | Picture | Record |
+|---|---|---|
+| ap-ekf | a navigator's table: lines on a chart meet under brass dividers, a compass | `ap-ekf.json` |
+
+## Scenes: the reference style (Alex, 2026-12-27)
+
+`ap-ekf` is the reference for new pictures. A scene shows the meaning and the mood of the lesson, not just a part, and
+the subjects differ from lesson to lesson; a drone appears only where the lesson needs one. The order, one lesson at a
+time: read the title and, if needed, the first paragraphs; describe the picture; Alex approves the description; the
+local models draw it; Alex approves the result; only then it is published.
+
+The local model draws a whole scene in colour, 1792 x 1024, wide and low, with the subject in the middle.
+`tools/img/make_scene_band.py` turns it into the band: grey, slightly see-through, soft edges, painted by the page in the
+section hue (`.lesson-hero__art--scene`). `--accent` keeps chosen parts, such as brass, in their own colour in a second
+file. In `night-ops` everything is red. 
+Size (Alex, 2026-12-27): one height for the band on every lesson and page, 237 px at most, because a taller one takes the
+lesson's place. New scenes fill the width of the frame where that does not spoil the picture: at full width the band is
+about 3.7 : 1 (880 x 237), so describe a wide, low scene (`--crop 0.27`) with nothing important near the top and bottom.
+
 ## Making a render (no photograph, no network)
 
 1. `cd tools/img/render3d && npm install` once (three.js; `node_modules/` is ignored).

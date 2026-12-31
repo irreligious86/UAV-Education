@@ -1,13 +1,13 @@
 # Plan
 
-**The single current plan of the project.** Written 24 December 2026 from a whole-course analysis on `main` @
-`e9ff3f1a`; it replaces the plan of 22 December (`archive/plans-2026-12/PLAN-2026-12-22.md`). The work is cut into
-numbered steps. One step is one session, one pull request, one reviewer, about one hour. A session that knows
-nothing about the project takes the next step from this file and finishes it. Findings live in
+**The single current plan of the project.** Written 24 December 2026 from a whole-course analysis, revised
+31 December 2026 on `main` @ `0b729d747`; it replaces the plan of 22 December (`archive/plans-2026-12/PLAN-2026-12-22.md`). The work is cut into
+numbered steps. One step is one pull request of about one hour. One session does up to three steps in a row with one
+reviewer. A session that knows nothing about the project takes the next steps from this file and finishes them. Findings live in
 `docs/audit/REGISTER.md`; this file orders the work. If another document disagrees with this one about what to do
 next, this one wins.
 
-## 1. Where the course stands (24 Dec 2026, `main` @ `e9ff3f1a`)
+## 1. Where the course stands (31 Dec 2026, `main` @ `0b729d747`)
 
 | What | Number |
 |---|---|
@@ -20,7 +20,7 @@ next, this one wins.
 | Labs confirmed on real hardware | no record in the repository |
 
 **The most important result of the analysis.** Texts already on the site contain aborts that do not abort and
-failsafe settings that are dangerous as written: INAV wing launch and return to home, Betaflight 4.5.3 built without
+failsafe settings that are dangerous as written: INAV wing launch and return to home, Betaflight up to 4.5.3 built without
 GPS, indoor flight on ArduPilot. The wing sentence was added by an earlier safety review that never looked into the
 firmware. So stage 1 fixes the known cases and then checks every abort in the course against the source. All of
 this was read in firmware source; nothing was flown and most of it was not run in a simulator.
@@ -40,10 +40,15 @@ git fetch origin main && git show origin/main:docs/PLAN.md | grep -nE '^#### \[(
 gh api 'repos/irreligious86/uav-education/pulls?state=open&per_page=50' --jq '.[]|[.number,.draft,.title]|@tsv'
 ```
 
-**What to read.** The step, the section of the prep note it names, the lesson, the source at the pinned tag. Do not
+**What to read.** The step, its prepared step file if the session has one (evidence and ready wording: check the quoted
+source line, then apply), the section of the prep note it names, the lesson, the source at the pinned tag. Do not
 read the whole register (62 000 tokens): `grep -n '<lesson id>' docs/audit/REGISTER.md`. The prep notes in
 `docs/audit/prep/2026-12-24/` are leads: CONFIRMED was seen in the source, SUSPECT was not. Line numbers are of
 `d6b37a11` and shift.
+
+The lab-card JSON in `docs/audit/lab-cards/` are old drafts and are not applied again (`docs/LABS.md`): edit the card in the
+lesson. ArduPilot acts on the mode switch only when its position changes, so "switch to LOITER" does nothing when the
+switch already stands there; look for it in every abort.
 
 **Procedure AUDIT** (one lesson)
 
@@ -87,8 +92,9 @@ with PASS on that SHA and green CI. Who allows it:
 | "Merge" in the step | Meaning |
 |---|---|
 | `auto` | facts, translations, links, explanations, added warnings, notes: after PASS and green CI, no question |
-| `audit` | as `auto`, unless the diff changes an existing safety instruction or code: then the whole pull request waits for the owner's word |
-| `word` | code, platform, new material or an existing safety instruction: the owner's own word for this pull request |
+| `strict` | safety text that only gets stricter or loses a false promise: after PASS and green CI, no question. The reviewer confirms that no limit, check or working way out became weaker. Code, a new exercise and any loosened limit in the same step go into a second pull request, class `word` |
+| `audit` | as `auto` and `strict`; code or a loosened limit goes into a second pull request, class `word` |
+| `word` | code, workflows, platform, new material, anything that loosens a limit: the owner's own word for this pull request |
 
 **When it does not go to plan**
 
@@ -97,13 +103,13 @@ with PASS on that SHA and green CI. Who allows it:
 | The hour is over and the step is not | push, keep `WIP` in the title, write in the body what is done and what is next, and add the line "free to take"; the next run continues it |
 | CHANGES NEEDED twice, or the same step fails in two runs | change `WIP` to `STUCK` in the title, write the reason in the body, tell the owner in one line; the next run takes the next independent step |
 | Waiting for the owner's word | the pull request stays open and does not hold up the next run; steps that touch the same lessons wait |
-| Three pull requests wait for his word | take only steps marked `auto` or `audit`; if there are none, end the run without starting anything |
+| Three pull requests wait for his word | take only steps marked `auto`, `strict` or `audit`; if there are none, end the run without starting anything |
 | `main` moved and the branch conflicts | merge `main` locally, keep register rows of both sides, never hand-merge generated files: rebuild them |
 | A source or a site is blocked | try the raw file on GitHub at the tag; otherwise write "not verified" in the log row and go on |
 | A new danger to people | tell the owner at once; add its fix as a lettered step (`S012a`) right after the current one |
 | The step is wrong or too large | do the part that is right, correct the step here in the same pull request; new steps get a letter (`S031a`), numbers never change |
 
-**What keeps it cheap.** One branch at a time, cut from fresh `main`. A fresh session for every step: an old one pays for
+**What keeps it cheap.** One branch at a time, cut from fresh `main`. A fresh session for every one to three steps: an old one pays for
 its whole history on each wake. One helper, the reviewer. Wait for CI in one shell loop, not by asking again and
 again. No second audit of what the register already covers. Bulk work on the cheaper model, reviews marked strong
 on the strongest one.
@@ -126,55 +132,55 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S001 · INAV wing: an abort that really stops the launch and RTH
 
-- **Do:** Replace the abort wording. Launch: MANUAL and the throttle stick are ignored while NAV LAUNCH runs; only a roll or pitch stick past half travel ends it (roll toward level, in a dive pull back; the throttle stick is already at zero, because MANUAL takes over at once), disarm is the last resort. RTH from the switch: take the switch out of RTH, then MANUAL. RTH from failsafe (switch or lost radio): signal back or switch off, and then a roll, pitch or yaw stick past `failsafe_stick_threshold`, otherwise the wing stays in RTH. Add the prop-off bench check of the launch abort to `inav-setup-wing` B7. In `inav-geozones-landing` the same phrase, and the claim that MANUAL cancels a landing: false while the RTH switch is on. Change the lab card JSON too, or `apply_lab_cards.py` writes the old text back.
-- **Files:** `inav-setup-wing`, `inav-wing`, `inav-geozones-landing`, `docs/audit/lab-cards/inav-link.json`, `content/pages/setup-cards.html` and its copies in `i18n/`
+- **Do:** Replace the abort wording. Sticks first: MANUAL and the throttle stick are ignored while NAV LAUNCH runs; only a roll or pitch stick past half travel ends it (roll toward level, in a dive pull back; the throttle stick is already at zero, because MANUAL takes over at once), disarm is the last resort. Two more places of the same class: in `inav-geozones-landing` MANUAL does not end a geozone action while the mode switch still holds ANGLE, HORIZON, CRUISE or COURSE HOLD (7 places; the way out is a switch position with none of them); and in the hand, moving roll or pitch past the deadband with the throttle low cancels the launch mode without a word, so raising the throttle then starts the prop. RTH from the switch: take the switch out of RTH, then MANUAL. RTH from failsafe (switch or lost radio): signal back or switch off, and then a roll, pitch or yaw stick past `failsafe_stick_threshold`, otherwise the wing stays in RTH. Add the prop-off bench check of the launch abort to `inav-setup-wing` B7. In `inav-geozones-landing` the same phrase, and the claim that MANUAL cancels a landing: false while the RTH switch is on.
+- **Files:** `inav-setup-wing`, `inav-wing`, `inav-geozones-landing`, `content/pages/setup-cards.html` and its copies in `i18n/`
 - **Read first:** prep `inav.md` section 0, D1 and D2 (source lines and ready wording); INAV tag 9.1.0 `navigation_fw_launch.c`, `navigation.c` `selectNavEventFromBoxModeInput()`, `fc_core.c`, `flight/failsafe.c` (`FAILSAFE_RETURN_TO_HOME`)
 - **Done when:** in RU, UK and EN no text offers MANUAL or zero throttle alone as the way out of a launch, or MANUAL alone as the way out of RTH; the wording quotes `nav_fw_launch_land_abort_deadband`; new register rows are `fixed`
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S002 · Betaflight 4.5.3 built without GPS: failsafe that hangs the board
+#### [ ] S002 · Betaflight up to 4.5.3 built without GPS: failsafe that hangs the board
 
-- **Do:** First reproduce in Betaflight 4.5.3 SITL: `set failsafe_procedure = GPS-RESCUE`, arm, raise the throttle above `min_check`, then stop the RC stream; expect the board to stop answering while armed. With the throttle never raised it just disarms and the test looks fine, so the student's bench test (props off) must raise it too. Then add to the lab: after any build without GPS and **after** restoring `diff all` (the old diff puts GPS-RESCUE back) set `failsafe_procedure = DROP` or AUTO-LAND, read it back, repeat the bench failsafe test, prefer 4.5.5. One sentence each in the other two lessons.
-- **Files:** `bf-custom`, `bf-cli-automation`, `bf-failsafe`
+- **Do:** Firmware up to and including 4.5.3 (4.3.2, 4.4.3 and 4.5.0 to 4.5.3 have the same code; 4.5.4 has the guard). A lost radio and the FAILSAFE switch both trigger it. If the simulator toolkit is there, reproduce it: `set failsafe_procedure = GPS-RESCUE`, arm, raise the throttle above `min_check`, stop the RC stream; expect the board to stop answering while armed. With the throttle never raised it just disarms and the test looks fine, so the student's bench test (props off) must raise it too. Then add to the lab: after any build without GPS and **after** restoring `diff all` (the old diff puts GPS-RESCUE back) set `failsafe_procedure = DROP` or AUTO-LAND, read it back, repeat the bench failsafe test, prefer 4.5.4 or newer (the course uses 4.5.5). One sentence each in the other two lessons and in stage 3 of `f-safety`.
+- **Files:** `bf-custom`, `bf-cli-automation`, `bf-failsafe`, `f-safety`
 - **Read first:** prep `engineer-designer.md` section 0 item 1; Betaflight tag 4.5.3 `flight/failsafe.c`, `config/config.c`; build line in `bf-cli-automation`; arming over MSP in `bf-setup-scratch`
 - **Done when:** the SITL run (or an honest "from source, not run") is written in the register row; `bf-custom` has the step before the first flight in three languages
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S003 · Indoor flight: failsafe that does not climb into the ceiling
 
-- **Do:** Before the first indoor flight: `FS_THR_ENABLE = 3` (Land), battery failsafe actions Land, no RTL / SmartRTL / Auto on a switch, bench test with props off. The abort for mocap or VIO height is Stabilize, not AltHold. Correct the table that gives a rangefinder as primary EKF height for precision landing and forest. Link the indoor rule from `ap-safety-fs`.
-- **Files:** `nav-indoor`, `est-alt-sources`, `est-kalman`, `ap-safety-fs`
+- **Do:** Before the first indoor flight: `FS_THR_ENABLE = 3` (Land), battery failsafe actions Land, no RTL / SmartRTL / Auto on a switch. The bench test with props off proves only the receiver and the trigger: at zero throttle Copter disarms, whatever the setting; the action is read back from the parameter and shown in SITL. The abort for mocap or VIO height is Stabilize, not AltHold. Correct the table that gives a rangefinder as primary EKF height for precision landing and forest. Link the indoor rule from `ap-safety-fs`. `per-visual-nav` has the same two holes. On 4.7.3 a missing origin no longer stops the arming in Loiter, so it is not a guard.
+- **Files:** `nav-indoor`, `est-alt-sources`, `est-kalman`, `ap-safety-fs`, `per-visual-nav`
 - **Read first:** prep `autonomy-estimation.md` section 0, D1 and D5, and the `nav-indoor` part of section 2; tag Copter-4.7.3 `ArduCopter/Parameters.cpp`, `mode_rtl.cpp`, `system.cpp`
 - **Done when:** both lessons name the failsafe settings before the first takeoff; the POSZ table agrees with the lesson's own quiz; three languages; register rows
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S004 · INAV multirotor: a switch with a way out, and failsafe throttle
 
-- **Do:** `inav-intro`: copy the switch layout of `inav-setup-scratch` (low position = no navigation mode). `inav-gps`, `inav-setup-scratch`: say that `failsafe_throttle` is 1000 (motors at zero) by default and that without an altitude estimate the copter then falls; how to choose a value. `inav-missions`, `inav-sensors-extra`: the full distance rule (15 m; 30 m for 7 inch and larger, X8 and any wing).
+- **Do:** `inav-intro`: copy the switch layout of `inav-setup-scratch` (low position = no navigation mode). `inav-gps`, `inav-setup-scratch`: say that `failsafe_throttle` is 1000 (motors at zero) by default and that without an altitude estimate the copter then falls; how to choose a value (it belongs to the battery profile). `inav-setup-scratch` step 10 and card: after the radio-off test the mode switch alone does not end failsafe RTH, a stick movement is needed. `inav-missions`, `inav-sensors-extra`: the full distance rule (15 m; 30 m for 7 inch and larger, X8 and any wing).
 - **Files:** `inav-intro`, `inav-gps`, `inav-setup-scratch`, `inav-missions`, `inav-sensors-extra`
 - **Read first:** prep `inav.md` D3, section 2 `inav-gps`, section 3
 - **Done when:** ANGLE is reachable from the same switch in `inav-intro`; the default 1000 and its effect are named in both lessons; three languages; register rows
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S005 · ArduPilot Lua and in-flight tuning: three false safety nets
 
-- **Do:** `ap-lua`: `revert_param.lua` does not undo an active `TUNE` knob (the knob rewrites the value 3 times a second), the abort is the knob to the middle or `TUNE` off; motor cut in the field only on an octocopter or X8; `esc_temp_guard.lua` acts once per arming and leaves the mode switch to the pilot; different `PARAM_KEY` in the two scripts. `ap-aux-tune`: follow `ap-tuning` (5–10 m, steps up to 10 %).
-- **Files:** `ap-lua`, `ap-aux-tune`, `examples/lua-protection/` (key only)
+- **Do:** `ap-lua`: `revert_param.lua` does not undo an active `TUNE` knob (the knob rewrites the value 3 times a second), the abort is the knob to the middle (`TUNE = 0` in flight freezes the last value); motor cut in the field only on an octocopter or X8; `esc_temp_guard.lua` acts once per arming and leaves the mode switch to the pilot; a new `PARAM_KEY` in the inline `fault_inject.lua` only: the key of `examples/lua-protection` holds settings of real vehicles. The first guard flight: "switch to LOITER" does nothing when the switch already stands on LOITER, because ArduPilot acts only on a change of the switch. `ap-aux-tune`: follow `ap-tuning` (5–10 m, steps up to 10 %).
+- **Files:** `ap-lua`, `ap-aux-tune`
 - **Read first:** prep `autonomy-estimation.md` section 0, D2, D3, D4, D8
-- **Done when:** the four texts agree with `ap-tuning` and `ap-heavy`; `python3 -m pip install lupa`, then `python3 -m pytest examples/lua-protection` passes with 0 skipped; the changed inline script loads in SITL or the PR says it was not run
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **Done when:** the texts agree with `ap-tuning` and `ap-heavy`; `examples/` is untouched; the changed inline script loads in SITL or the PR says it was not run
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S006 · Airplane test flights: stall and CG tests that prove something
 
-- **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability`; its self-contradiction on the aft CG.
+- **Do:** `aero-wing`: the stall test not on the first flight and at 100 m; with `TKOFF_THR_MINACC = 0` the prop can start in the hand (link `ap-setup-plane`). `aero-wing` and `aero-stability`: the dive test for the CG only in MANUAL, because FBWA levels the wing itself; the acceptance criterion changes with it; failsafe and geofence line in the first-flight card of `aero-stability` (`FENCE_TYPE` 3, `FENCE_ALT_MAX` 120: the default ceiling is the test height; a fence RTL refuses mode changes until the breach is over, so the fence needs its own switch); `STALL_PREVENTION` limits only the bank; quiz question 4 of `aero-wing` repeats the FBWA claim; its self-contradiction on the aft CG.
 - **Files:** `aero-wing`, `aero-stability`
 - **Read first:** prep `autonomy-estimation.md` D6 and D7; prep `engineer-designer.md` section 2 `aero-stability`; tag Plane-4.7.3 `mode_fbwa.cpp`, `takeoff.cpp`
 - **Done when:** no CG test in FBWA is left in the course (`grep -ri 'dive test'`); heights agree in both lessons; three languages; register rows
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S007 · comp-mavlink: a script that says "failed" while the vehicle arms, and its audit
 
-- **Do:** The helper must match the ACK to the command it sent. Then finish the full audit of this short lesson (procedure AUDIT).
+- **Do:** The helper must match the ACK to the command it sent, print the result, and listen a little longer after a refusal, because Copter sends the reason after the ACK. A refused arm answers `Arm:`, not `PreArm:`: correct the pass criterion. Then finish the full audit of this short lesson (procedure AUDIT).
 - **Files:** `comp-mavlink`
 - **Read first:** prep `engineer-designer.md` section 0 item 2, section 2
 - **Done when:** the script runs against SITL, or against a stub that acknowledges everything, and prints what the lesson shows; audit log row
@@ -182,7 +188,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S008 · mav-multi-vehicle: stop with BRAKE, repeat a lost command, and its audit
 
-- **Do:** LOITER from a script with no pilot descends: use BRAKE, as `per-tracking` does. One lost packet must not leave a vehicle without commands. Then finish the full audit (procedure AUDIT).
+- **Do:** LOITER from a script with no pilot descends: use BRAKE, as `per-tracking` does. One lost packet must not leave a vehicle without commands. The supervisor must skip vehicles on the ground (it fires there and is then used up), and at half the threshold the second vehicle stops too. Then finish the full audit (procedure AUDIT).
 - **Files:** `mav-multi-vehicle`
 - **Read first:** prep `engineer-designer.md` section 0 item 3, section 2
 - **Done when:** the supervisor uses BRAKE and repeats a command that got no ACK, shown against SITL or a stub; the lesson agrees with `per-tracking`; audit log row
@@ -194,7 +200,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Files:** `bf-rates-rc`, `data-python`, `bf-adjustments`, register
 - **Read first:** prep `inav.md` section 3, A-435 (ready wording in three languages); prep `four-audits.patch` (made on `49b487f6`; its register context moved)
 - **Done when:** `audit_status.py` counts all four lessons; flips, rolls and stabs start from 15 m everywhere in the course; three languages
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S010 · Make every later step cheaper: register merge, faster CI, no flaky downloads
 
@@ -222,75 +228,75 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 #### [ ] S013 · Do the aborts abort? Betaflight: setup and failsafe
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. In `bf-features-tour` and `bf-led-buzzer` add: the `aux` and `adjrange` lines overwrite your own slots (ARM included), run `diff all` first.
-- **Files:** `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. In `bf-features-tour` and `bf-led-buzzer` add: the `aux` and `adjrange` lines overwrite your own slots (ARM included), run `diff all` first.
+- **Files:** `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`
 - **Read first:** prep `inav.md` section 3 (A-435); prep `student-path.md` box at the top; tags Betaflight 2025.12.5 and 4.5.3
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-betaflight-1.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** S009 · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** S009 · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S014 · Do the aborts abort? Betaflight: tuning and the rest
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of the other lessons of `content/betaflight`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
-- **Files:** the other lessons of `content/betaflight`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of the other lessons of `content/betaflight`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
+- **Files:** the other lessons of `content/betaflight`
 - **Read first:** prep `inav.md` section 3 (A-435); prep `student-path.md` box at the top; tags Betaflight 2025.12.5 and 4.5.3
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-betaflight-2.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** S009 · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** S009 · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S015 · Do the aborts abort? INAV and wing design
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `content/inav` and `content/design`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
-- **Files:** `content/inav` and `content/design`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/inav` and `content/design`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
+- **Files:** `content/inav` and `content/design`
 - **Read first:** prep `inav.md` section 0; tag INAV 9.1.0
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-inav.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** S001, S004, S006 · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** S001, S004, S006 · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S016 · Do the aborts abort? ArduPilot: setup, failsafe, simulator
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
-- **Files:** `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
+- **Files:** `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`
 - **Read first:** prep `autonomy-estimation.md` section 0; tag Copter-4.7.3
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-ardupilot-1.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S017 · Do the aborts abort? ArduPilot: tuning, VTOL, Lua
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of the other lessons of `content/ardupilot`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical traps: a script that forces its mode again, a switch that failsafe overrides.
-- **Files:** the other lessons of `content/ardupilot`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of the other lessons of `content/ardupilot`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical traps: a script that forces its mode again, a switch that failsafe overrides.
+- **Files:** the other lessons of `content/ardupilot`
 - **Read first:** prep `autonomy-estimation.md` section 0; tag Copter-4.7.3
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-ardupilot-2.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** S005 · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** S005 · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S018 · Do the aborts abort? PX4 and ROS 2
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `content/px4` and `content/ros2`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
-- **Files:** `content/px4` and `content/ros2`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/px4` and `content/ros2`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
+- **Files:** `content/px4` and `content/ros2`
 - **Read first:** prep `autonomy-estimation.md` section 0; tag PX4 v1.18.0
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-px4.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S019 · Do the aborts abort? estimation and navigation
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `content/estimation`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical trap: AltHold when the height source is the one that failed.
-- **Files:** `content/estimation`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/estimation`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical trap: AltHold when the height source is the one that failed.
+- **Files:** `content/estimation`
 - **Read first:** prep `autonomy-estimation.md` section 0; tag Copter-4.7.3
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-estimation.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** S003 · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** S003 · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S020 · Do the aborts abort? companion computers
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `content/companion`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical trap: LOITER from a script with no pilot.
-- **Files:** `content/companion`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/companion`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical trap: LOITER from a script with no pilot.
+- **Files:** `content/companion`
 - **Read first:** prep `engineer-designer.md` section 0
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-companion.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** S008 · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** S008 · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S021 · Do the aborts abort? foundation, electronics, radio, tools
 
-- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards of `content/foundation`, `content/electronics`, `content/link`, `content/tools`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Mostly bench work: check that the named action really removes power or stops the motor.
-- **Files:** `content/foundation`, `content/electronics`, `content/link`, `content/tools`, `docs/audit/lab-cards/`
+- **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/foundation`, `content/electronics`, `content/link`, `content/tools`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Mostly bench work: check that the named action really removes power or stops the motor.
+- **Files:** `content/foundation`, `content/electronics`, `content/link`, `content/tools`
 - **Read first:** `f-safety`; tags of the lesson
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-rest.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
-- **After:** — · **Merge:** word · **Review:** strong · **Size:** M
+- **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
 #### [ ] S022 · Simulator toolkit once for all later sessions
 
@@ -319,10 +325,10 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 #### [ ] S025 · The 30 m rule names the X8 everywhere (A-508)
 
 - **Do:** A script edits the one sentence in 55 lessons and the lab cards: "30 m for 7 inch and larger" also names the X8, as `f-safety` does. No other word changes.
-- **Files:** 55 lessons × 3 languages, `docs/audit/lab-cards/`
+- **Files:** 55 lessons × 3 languages
 - **Read first:** `f-safety` (the model sentence); register row A-508
 - **Done when:** a grep for the old sentence returns 0 in three languages; `check_number_parity.py` is clean; A-508 is `fixed`
-- **After:** S010 · **Merge:** word · **Review:** normal · **Size:** M
+- **After:** S010 · **Merge:** strict · **Review:** normal · **Size:** M
 
 ### Stage 2. Audit, high risk
 
@@ -1148,7 +1154,6 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 | # | Question | Recommendation | Steps |
 |--:|---|---|---|
-| 1 | May a safety instruction that only gets stricter merge after a strong review and green CI, without a separate word? | Yes. A looser one, code and new material keep waiting for the word | stage 1, audits |
 | 2 | Name ArduPilot's own motor-loss settings before the X8 motor-failure test (A-304)? | Yes, if step S023 confirms them in the simulator | S024 |
 | 3 | Final exams for v1.0 (D6): public questions only, or private ones? | Public only, called a timed final review and not a certificate | S116 |
 | 4 | The table of path order: 17 of the 25 lessons get a place, 8 are optional, radio lessons enter the ArduPilot path | Yes | S062 |
@@ -1164,7 +1169,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 | 22 Dec | Earlier plans are cancelled. Images: local neural networks on the owner's machine. Global decisions: strongest model; bulk work: a cheaper one |
 | 23 Dec | Every practice step explains itself to a student with no development background. The course uses the imaginary Viking and ArduHEX. Missing scripts go to `examples/` with tests |
 | 24 Dec | Added explanations and warnings merge after review and green CI without a question; new lessons, code and changes to existing safety instructions need his word per pull request |
-| 24 Dec | One small step at a time, one executor, one reviewer |
+| 30 Dec | The work goes on in shifts: one session, up to three steps in a row, one reviewer. Safety text that only gets stricter merges after review and green CI; code, new material and anything looser wait for his word, collected once a day |
 
 No grades for new practice. English is the source language; `main` is protected. Cadence and usage limits are set by the
 owner in chat and are not recorded here.
@@ -1178,7 +1183,7 @@ owner in chat and are not recorded here.
 | One hour on the server: gate, backup off the server, second administrator, phone sign-up, invite and reset | the page of commands from step S115 | before stage 6 |
 | Try the Windows entry on his own PC | step S056 | 15 minutes, after S056 |
 | Labs on real hardware: first `bf-failsafe`, `bf-arming-safety`, `inav-setup-wing`, `ap-safety-fs`, `el-battery-packs` | one row below per run | any time; does not block the tag |
-| Hero images: 148 lessons, questions G1 to G3 in `docs/LESSON-IMAGES.md` | his machine | does not block the tag |
+| Hero images: 147 lessons, questions G1 to G3 in `docs/LESSON-IMAGES.md` | his machine | does not block the tag |
 
 | Lesson | Run by | Date | Hardware or SITL | Result |
 |---|---|---|---|---|
@@ -1224,3 +1229,4 @@ never affect grades.
 | Date | Change |
 |---|---|
 | 24 Dec 2026 | Plan of 22 Dec replaced by numbered one-hour steps. Its queue: Q1 → S011; Q2 and Q6 → stages 1, 2 and 4; Q3 → S109, S110; Q4, Q16 done; Q5 done (audited 24 Dec); Q7 → S011, S116; Q8 done (#210); Q9 → S112, S113; Q10 → S117 to S122; Q11 → S116; Q12 → S115; Q13, Q15 → section 6; Q14 → stage 6 |
+| 31 Dec 2026 | Merged with `main` @ `0b729d747`. Class `strict` added (decision 1 taken). Steps S001 to S008 corrected after their evidence was re-derived from the firmware source; lab-card JSON taken out of the steps |

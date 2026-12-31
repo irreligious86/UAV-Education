@@ -6,6 +6,14 @@ readingTime: 25 min
 firmware: ArduPilot 4.7 (checked against 4.7.3)
 status: published
 added: 2026-11-07
+image:
+  src: ap-ekf.webp
+  kind: scene
+  alt: "A navigator's table: pencil lines on a sea chart meet in one point, a leg of brass dividers stands on it, a brass compass with a single needle lies beside"
+  caption: "A navigator brings different lines to one point, the EKF does the same with sensors"
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0
+  source_url: https://github.com/irreligious86/UAV-Education/blob/main/tools/img/genai/ap-ekf.json
 tags:
   - EKF3
   - navigation

@@ -17,7 +17,7 @@ orders the work. If another document disagrees with this one about what to do ne
 | Lessons never fact-audited, by block | engineer 24, autonomy 16, integrator 14, inav 13, perception 11, estimation 9, px4 8, operator 6, designer 4, ros2 4, electronics 3, math 3, foundation 2 |
 | Audit register | 232 findings: 209 closed, 23 active (0 critical, 0 high, 2 medium, 21 low) |
 | Stale translations | 2 (quiz `bf-modes-osd`, lesson `comp-field-updates`; text is current, source hash is not stamped) |
-| Hero images | 43 / 191 |
+| Hero images | 44 / 191 |
 | Labs confirmed on real hardware | no record in the repository |
 | Open PRs | #39 (reliability, 119 commits behind `main`), #51 (A-209); #85 (UI redesign) is being merged |
 | Unmerged branches with work | `fix-emi-vtx-notes`, `mobile-long-words` (overlaps #85) |
@@ -65,7 +65,7 @@ one agent session that ends in one PR. Take the top open item unless the owner s
 
 To the tag: about 60–70 runs, about 40 of them audit.
 
-**Images** are outside the queue: 148 lessons have no hero image. They are produced by local neural networks on
+**Images** are outside the queue: 147 lessons have no hero image. They are produced by local neural networks on
 the owner's machine when he chooses; an agent only places delivered files and credits per
 `docs/LESSON-IMAGES.md`. Open questions G1–G3 (licence, scope, batch approval) stay with the owner.
 
