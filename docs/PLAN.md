@@ -235,7 +235,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-betaflight-1.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S009 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S014 · Do the aborts abort? Betaflight: tuning and the rest
+#### [x] S014 · Do the aborts abort? Betaflight: tuning and the rest
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of the other lessons of `content/betaflight`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** the other lessons of `content/betaflight`
