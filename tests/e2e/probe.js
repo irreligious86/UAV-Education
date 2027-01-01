@@ -27,7 +27,7 @@ async function tabs() {
 async function cdp(tab, method, params) {
   const ws = new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((r) => { ws.onopen = r; });
-  const answer = new Promise((r) => { ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id === 1) r(d.result); }; });
+  const answer = new Promise((r) => { ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id === 1) r(d.result && Object.keys(d.result).length ? d.result : d); }; });
   ws.send(JSON.stringify({ id: 1, method, params }));
   const result = await answer;
   ws.close();
