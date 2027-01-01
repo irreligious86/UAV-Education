@@ -99,7 +99,7 @@ const SHARED = {
 "m/bf-ports.html":
 "8d26875dc5",
 "m/bf-rates-rc.html":
-"135004e300",
+"6106bb406e",
 "m/bf-rpm-filter.html":
 "9bd622a268",
 "m/bf-servos-pwm.html":
@@ -3775,7 +3775,7 @@ const TREES = {
 "uk/m/bf-ports.html":
 "588722245a",
 "uk/m/bf-rates-rc.html":
-"70bf464ce0",
+"f01d325070",
 "uk/m/bf-rpm-filter.html":
 "816e7436dc",
 "uk/m/bf-servos-pwm.html":
@@ -4981,7 +4981,7 @@ const TREES = {
 "en/m/bf-ports.html":
 "dea3d6533e",
 "en/m/bf-rates-rc.html":
-"72eb8c4b98",
+"e4e59a6b5e",
 "en/m/bf-rpm-filter.html":
 "1c55425690",
 "en/m/bf-servos-pwm.html":
