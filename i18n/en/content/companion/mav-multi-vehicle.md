@@ -47,7 +47,7 @@ Strategies, from simple to complex:
 1. **Altitude layers**: each vehicle has its own altitude, with ≥ 10 m separation plus the altitude error. Works as long as the vehicles do not change altitude (takeoff and landing are handled separately, one at a time).
 2. **Sectors and corridors**: each vehicle in its own geofence (`FENCE_*` on each), with transitions along dedicated corridors.
 3. **Time separation**: takeoff, landing, and passing shared points on a schedule.
-4. **Supervisor**: watches pairwise distances in real time and stops a conflict (LOITER/BRAKE for the lower-priority vehicle).
+4. **Supervisor**: watches pairwise distances in real time and stops a conflict (BRAKE for the lower-priority vehicle, then for the other one if it keeps closing; not LOITER, which descends without a pilot at the throttle, see `per-tracking`).
 5. **Built-in avoidance**: ArduPilot can avoid aircraft using ADS-B (`AVD_*`, `ADSB_VEHICLE` messages); feeding it the positions of your own fleet from the companion is a workable technique that you must test in SITL before flying.
 
 ### Formation
@@ -64,7 +64,7 @@ Strategies, from simple to complex:
 ### Place in the system
 
 - **Receives:** a unique sysid and its own link for each vehicle (`mav-routing`); the GNSS position with its error (`est-gnss`); each vehicle's own failsafes (`ap-safety-fs`).
-- **Provides:** GUIDED targets for each vehicle (`ap-companion`); the supervisor's LOITER/BRAKE commands to the lower-priority vehicle; altitude layers and return points for the system documentation (`eng-systems`).
+- **Provides:** GUIDED targets for each vehicle (`ap-companion`); the supervisor's BRAKE commands to the lower-priority vehicle; altitude layers and return points for the system documentation (`eng-systems`).
 - **If you get this wrong:** two vehicles with the same sysid → the GCS sees one "jumping" vehicle, and a command goes to both (`mav-routing`). A vehicle that does not know "its own" GCS → another station's heartbeat keeps it "connected", and the GCS failsafe never triggers (`ap-safety-fs`).
 
 ## practice
@@ -74,7 +74,7 @@ Strategies, from simple to complex:
 > - **Input data:** none; the launch command is in the theory section, the supervisor code in the text of the third step (`MIN_H = 15` m, port 14560)
 > - **Steps:** 1–4 are SITL (three vehicles and RTL altitudes, routing, the supervisor and a conflict, FOLLOW); 5 is paper (distance calculation compared with the supervisor result)
 > - **Expected result:** a routing diagram (sysids, ports, connections); the supervisor trigger distance and the minimum distance after it; the follower's lag from the log and its behavior when the leader is lost; the minimum distance calculation
-> - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in LOITER; the calculation on the theory numbers gives about 60 m; the full list is in the self-check at the end
+> - **Pass criteria:** three sysids, `RTL_ALT_M` 30/40/50 m; “conflict …” at less than 15 m horizontally and 5 m vertically, the higher sysid put in BRAKE and keeping its height; the calculation on the theory numbers gives about 60 m; the full list is in the self-check at the end
 > - **Typical errors:** the follower does not follow because SITL runs without `--mcast` or `FOLL_SYSID` is not set; the calculation leaves out the braking time and position errors, so the distance comes out too small; one vehicle “jumps” in the GCS because two vehicles have the same sysid
 > - **Safety:** SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so never run it on a machine or router carrying a real vehicle, and check in the GCS that only the three SITL sysids are visible; real FOLLOW flights are outside this module
 
@@ -85,15 +85,17 @@ Start three copters with the command from the theory section. In MAVProxy (`vehi
 Set up mavlink-router (or MAVProxy `--out`) so that the GCS, the supervisor, and the logger all receive the streams of all three. Write down the layout: sysids, ports, who connects where.
 
 ### Step 3. Supervisor
-A script watches pairwise distances and, on a conflict, switches the lower-priority vehicle of the pair to LOITER, the one with the larger sysid (the lab's rule: a lower number means a higher priority; in the code this is `b`, the second element of the sorted pair):
+A script watches pairwise distances and, on a conflict, switches the lower-priority vehicle of the pair to BRAKE, the one with the larger sysid (the lab's rule: a lower number means a higher priority; in the code this is `b`, the second element of the sorted pair):
 ```python
 import math, time
 from pymavlink import mavutil
 
 m = mavutil.mavlink_connection("udpin:0.0.0.0:14560", source_system=250)
 MIN_H, MIN_V, STALE = 15.0, 5.0, 2.0          # m, m, s
-LOITER = 5                                     # custom mode ArduCopter
-pos, held = {}, set()
+AIR, REPEAT = 2.0, 0.5                         # m: lower is "on the ground"; s between repeats
+BRAKE = 17                                     # custom mode ArduCopter: stops and holds, needs no pilot
+SET_MODE = mavutil.mavlink.MAV_CMD_DO_SET_MODE
+pos, mode, sent = {}, {}, {}
 
 def sep(a, b):
     dn = (b[0] - a[0]) * 111_320
@@ -101,22 +103,32 @@ def sep(a, b):
     return math.hypot(dn, de), abs(b[2] - a[2])
 
 while True:
-    msg = m.recv_match(type="GLOBAL_POSITION_INT", blocking=True, timeout=1)
+    msg = m.recv_match(type=["GLOBAL_POSITION_INT", "HEARTBEAT", "COMMAND_ACK"], blocking=True, timeout=1)
     if msg is None:
         continue
-    pos[msg.get_srcSystem()] = (msg.lat / 1e7, msg.lon / 1e7, msg.relative_alt / 1000, time.time())
-    now = time.time()
-    live = sorted(k for k, v in pos.items() if now - v[3] < STALE)
+    sysid, kind, now = msg.get_srcSystem(), msg.get_type(), time.time()
+    if kind == "HEARTBEAT" and msg.get_srcComponent() == 1:
+        if msg.custom_mode == BRAKE and mode.get(sysid) != BRAKE:
+            print(f"vehicle {sysid} is in BRAKE")
+        mode[sysid] = msg.custom_mode
+    if kind == "COMMAND_ACK" and msg.command == SET_MODE and msg.result != 0:
+        print(f"vehicle {sysid} refused BRAKE: result {msg.result}")
+    if kind != "GLOBAL_POSITION_INT":
+        continue
+    pos[sysid] = (msg.lat / 1e7, msg.lon / 1e7, msg.relative_alt / 1000, now)
+    live = sorted(k for k, v in pos.items() if now - v[3] < STALE and v[2] > AIR)
     for i, a in enumerate(live):
         for b in live[i + 1:]:
             h, v = sep(pos[a], pos[b])
-            if h < MIN_H and v < MIN_V and b not in held:
-                print(f"conflict {a}-{b}: {h:.1f} m / {v:.1f} m → LOITER for {b}")
-                m.mav.command_long_send(b, 1, mavutil.mavlink.MAV_CMD_DO_SET_MODE, 0,
-                    mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, LOITER, 0, 0, 0, 0, 0)
-                held.add(b)
+            # b stops first; if a still flies at it, a stops too
+            for who, limit in ((b, MIN_H), (a, MIN_H / 2)):
+                if h < limit and v < MIN_V and mode.get(who) != BRAKE and now - sent.get(who, 0) > REPEAT:
+                    print(f"conflict {a}-{b}: {h:.1f} m / {v:.1f} m → BRAKE for {who}")
+                    m.mav.command_long_send(who, 1, SET_MODE, 0,
+                        mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, BRAKE, 0, 0, 0, 0, 0)
+                    sent[who] = now
 ```
-**How to run it and how to read it.** This is a small Python program that plays a traffic supervisor: it listens to the positions of all vehicles and orders one of a pair into LOITER when the two come too close. It works with the three simulated copters from step 1, so leave `sim_vehicle.py` running. Save the block as `supervisor.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word). It needs Python 3 and the pymavlink library: `python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. The script does not connect to the vehicles itself: `udpin:0.0.0.0:14560` means it waits for MAVLink packets on UDP port 14560 of your machine, so the router from step 2 has to send a copy of the stream there (in the MAVProxy console, `output add 127.0.0.1:14560`). Then run `python3 supervisor.py` in a separate terminal. For every `GLOBAL_POSITION_INT` it stores the sender's latitude, longitude and height, skips vehicles that have been silent for more than 2 s, and for every pair computes the horizontal distance and the height difference. If both are under the limits (15 m and 5 m), it sends the vehicle with the larger sysid the command to switch to LOITER and remembers it, so each vehicle is stopped only once per run. While there is no conflict the script prints nothing; that is normal. A line like `conflict 1-2: 14.6 m / 0.3 m → LOITER for 2` reads: vehicles 1 and 2 are 14.6 m apart horizontally and 0.3 m apart in height, and vehicle 2 got the LOITER command. To repeat the test, stop the script with Ctrl+C and start it again.
+**How to run it and how to read it.** This is a small Python program that plays a traffic supervisor: it listens to the positions of all vehicles and orders one of a pair into BRAKE when the two come too close. It works with the three simulated copters from step 1, so leave `sim_vehicle.py` running. Save the block as `supervisor.py` in any folder (in a plain-text editor such as VS Code or Notepad++, not Word). It needs Python 3 and the pymavlink library: `python3 -m pip install pymavlink`; if pip answers `externally-managed-environment`, make a virtual environment first, as in `tools-overview`. The script does not connect to the vehicles itself: `udpin:0.0.0.0:14560` means it waits for MAVLink packets on UDP port 14560 of your machine, so the router from step 2 has to send a copy of the stream there (in the MAVProxy console, `output add 127.0.0.1:14560`). Then run `python3 supervisor.py` in a separate terminal. For every `GLOBAL_POSITION_INT` it stores the sender's latitude, longitude and height, skips vehicles that have been silent for more than 2 s, and for every pair computes the horizontal distance and the height difference. If both are under the limits (15 m and 5 m), it sends the vehicle with the larger sysid the command to switch to BRAKE: stop and hold, with no pilot needed. LOITER is wrong here: without a pilot the throttle is at zero and the copter sinks through the altitude layers. The command is repeated every half second until the vehicle's own heartbeat shows BRAKE, because a packet can get lost. If the other vehicle keeps flying and the distance falls under half the limit, it is stopped too. Vehicles below 2 m count as standing on the ground: in step 1 they start 10 m apart. While there is no conflict the script prints nothing; that is normal. A line like `conflict 1-2: 14.6 m / 0.3 m → BRAKE for 2` reads: vehicles 1 and 2 are 14.6 m apart horizontally and 0.3 m apart in height, and vehicle 2 got the BRAKE command; `vehicle 2 is in BRAKE` confirms it. The script also overrides anyone who switches the vehicle out of BRAKE while the conflict lasts, one more reason to keep it in SITL. To repeat the test, stop the script with Ctrl+C, move the vehicles apart in GUIDED and start it again.
 
 Set up a conflict: two vehicles in GUIDED flying head-on at the same altitude. Check that the supervisor triggers, and write down the distance at the moment it triggers and the minimum distance after that. This lab is SITL only: the supervisor commands every vehicle whose telemetry reaches port 14560, so it is never started on a machine or router that also carries a real vehicle; before starting it, check in the GCS that the only sysids visible are the three SITL instances.
 
@@ -132,7 +144,7 @@ Stop the supervisor first (Ctrl+C): an offset of 10 m and 5 m lies on its limits
 ### Step 5. The distance calculation
 For your own speeds and telemetry delay, compute the supervisor's minimum trigger distance (as in the theory section) and compare it with the result of step 3.
 
-Self-check: the lab is done when three vehicles are visible with unique sysids and their own RTL altitudes, the routing layout is written down, the supervisor stops the conflict (the "conflict …" line is printed at a distance under 15 m horizontally and 5 m vertically, the vehicle of the pair with the larger sysid is switched to LOITER while the one with the smaller sysid keeps flying, and the trigger distance and the minimum distance after it are recorded), FOLLOW is set up, the follower's lag on straight legs and in turns is recorded from the log and the behavior on losing the leader is described, and the minimum distance is computed with the scheme from the theory section and compared with step 3.
+Self-check: the lab is done when three vehicles are visible with unique sysids and their own RTL altitudes, the routing layout is written down, the supervisor stops the conflict (the "conflict …" line is printed at a distance under 15 m horizontally and 5 m vertically, the vehicle of the pair with the larger sysid is switched to BRAKE and keeps its height, the one with the smaller sysid is stopped only under 7.5 m, and the trigger distance and the minimum distance after it are recorded), FOLLOW is set up, the follower's lag on straight legs and in turns is recorded from the log and the behavior on losing the leader is described, and the minimum distance is computed with the scheme from the theory section and compared with step 3.
 
 **Reference answer for self-check.** The calculation: closing speed × (telemetry + decision + braking) plus the position errors; check your formula against the numbers in the theory section: two vehicles at 10 m/s each, 0.5 + 0.5 + ~1.5 s give ~50 m of travel and about 60 m of minimum distance. If your computed distance is larger than the `MIN_H = 15` m threshold, a supervisor with that threshold steps in too late, and the minimum distance from step 3 should show it. Losing the leader: the leader's positions stop arriving, and the follower stops following and holds in place, the same symptom as in the troubleshooting section. Common mistake #1: the follower does not follow from the very start, because SITL was started without `--mcast` or `FOLL_SYSID` is not set. Common mistake #2: the calculation uses only the closing speed and the telemetry delay, without the braking time and the position errors, so the distance comes out too small.
 
