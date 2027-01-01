@@ -381,7 +381,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S001 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S032 · Audit: inav-intro, part 1 (theory, numbers, safety)
+#### [x] S032 · Audit: inav-intro, part 1 (theory, numbers, safety)
 
 - **Do:** Procedure AUDIT, points 1 to 3 and 6, for summary, theory, safety card and references. The 35-row migration table by script against `settings.yaml` of 8.0.1, 9.0.0 and 9.1.0; props off comes before the upgrade steps.
 - **Files:** `inav-intro`
