@@ -117,7 +117,7 @@ const SHARED = {
 "m/comp-jetson-nano.html":
 "d73f91c1fa",
 "m/comp-mavlink.html":
-"3147021dc9",
+"991be7e806",
 "m/comp-own-distro.html":
 "3263dd8e96",
 "m/comp-raspberry.html":
@@ -585,7 +585,7 @@ const SHARED = {
 "quiz/comp-jetson-nano.json":
 "821ff90ffc",
 "quiz/comp-mavlink.json":
-"c64c343ddf",
+"32ec67900d",
 "quiz/comp-own-distro.json":
 "af8167c755",
 "quiz/comp-raspberry.json":
@@ -3793,7 +3793,7 @@ const TREES = {
 "uk/m/comp-jetson-nano.html":
 "e6e4a7cc3d",
 "uk/m/comp-mavlink.html":
-"205ed9603d",
+"a01467c08a",
 "uk/m/comp-own-distro.html":
 "8659cd95dc",
 "uk/m/comp-raspberry.html":
@@ -4251,7 +4251,7 @@ const TREES = {
 "uk/quiz/comp-jetson-nano.json":
 "68d214b994",
 "uk/quiz/comp-mavlink.json":
-"1d8154e578",
+"07df190ed3",
 "uk/quiz/comp-own-distro.json":
 "f69d860357",
 "uk/quiz/comp-raspberry.json":
@@ -4999,7 +4999,7 @@ const TREES = {
 "en/m/comp-jetson-nano.html":
 "b15e4d3df0",
 "en/m/comp-mavlink.html":
-"24b27f22ff",
+"957ef42c01",
 "en/m/comp-own-distro.html":
 "9e9b3c301e",
 "en/m/comp-raspberry.html":
@@ -5457,7 +5457,7 @@ const TREES = {
 "en/quiz/comp-jetson-nano.json":
 "d81a2b9314",
 "en/quiz/comp-mavlink.json":
-"a022c6839b",
+"820f24d2b2",
 "en/quiz/comp-own-distro.json":
 "5680583bd4",
 "en/quiz/comp-raspberry.json":

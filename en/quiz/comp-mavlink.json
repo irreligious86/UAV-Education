@@ -22,7 +22,7 @@
         "Only from STATUSTEXT"
       ],
       "answer": 1,
-      "explain": "MAV_RESULT_ACCEPTED (0) means accepted; anything else is a rejection."
+      "explain": "MAV_RESULT_ACCEPTED (0) means accepted; 5 means still in progress; the rest are rejections."
     },
     {
       "q": "The message ID of GLOBAL_POSITION_INT?",
