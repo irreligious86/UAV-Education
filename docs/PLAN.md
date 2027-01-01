@@ -259,7 +259,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-ardupilot-1.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S017 · Do the aborts abort? ArduPilot: tuning, VTOL, Lua
+#### [x] S017 · Do the aborts abort? ArduPilot: tuning, VTOL, Lua
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of the other lessons of `content/ardupilot`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical traps: a script that forces its mode again, a switch that failsafe overrides.
 - **Files:** the other lessons of `content/ardupilot`
