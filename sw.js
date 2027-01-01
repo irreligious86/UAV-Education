@@ -63,7 +63,7 @@ const SHARED = {
 "m/ap-vtol-modes.html":
 "2f7238c9ac",
 "m/bf-adjustments.html":
-"7ce200ee9d",
+"352aa4406d",
 "m/bf-arming-safety.html":
 "c51a2c3a88",
 "m/bf-blackbox.html":
@@ -99,7 +99,7 @@ const SHARED = {
 "m/bf-ports.html":
 "8d26875dc5",
 "m/bf-rates-rc.html":
-"292947ead5",
+"6106bb406e",
 "m/bf-rpm-filter.html":
 "9bd622a268",
 "m/bf-servos-pwm.html":
@@ -135,7 +135,7 @@ const SHARED = {
 "m/ctl-theory.html":
 "6668b76017",
 "m/data-python.html":
-"c21525f0bb",
+"1865958211",
 "m/des-sizing.html":
 "293898bef8",
 "m/des-thrust-stand.html":
@@ -277,7 +277,7 @@ const SHARED = {
 "m/mav-component.html":
 "a68f62d8c0",
 "m/mav-multi-vehicle.html":
-"04af143061",
+"1f9c105b50",
 "m/mav-protocol.html":
 "34f04b902c",
 "m/mav-routing.html":
@@ -3739,7 +3739,7 @@ const TREES = {
 "uk/m/ap-vtol-modes.html":
 "8fcd87ee7f",
 "uk/m/bf-adjustments.html":
-"e017462325",
+"407b0d9ade",
 "uk/m/bf-arming-safety.html":
 "cd966c05e6",
 "uk/m/bf-blackbox.html":
@@ -3775,7 +3775,7 @@ const TREES = {
 "uk/m/bf-ports.html":
 "588722245a",
 "uk/m/bf-rates-rc.html":
-"3f10049fbd",
+"f01d325070",
 "uk/m/bf-rpm-filter.html":
 "816e7436dc",
 "uk/m/bf-servos-pwm.html":
@@ -3811,7 +3811,7 @@ const TREES = {
 "uk/m/ctl-theory.html":
 "c9c8f37e92",
 "uk/m/data-python.html":
-"d8737c63b2",
+"080911fb6f",
 "uk/m/des-sizing.html":
 "12d2bb5e84",
 "uk/m/des-thrust-stand.html":
@@ -3953,7 +3953,7 @@ const TREES = {
 "uk/m/mav-component.html":
 "38dd209729",
 "uk/m/mav-multi-vehicle.html":
-"937e43d3d1",
+"f5ef54e47d",
 "uk/m/mav-protocol.html":
 "4c960aedc3",
 "uk/m/mav-routing.html":
@@ -4945,7 +4945,7 @@ const TREES = {
 "en/m/ap-vtol-modes.html":
 "0d5a731a87",
 "en/m/bf-adjustments.html":
-"459a91828d",
+"8b1a9983d9",
 "en/m/bf-arming-safety.html":
 "bec2531553",
 "en/m/bf-blackbox.html":
@@ -4981,7 +4981,7 @@ const TREES = {
 "en/m/bf-ports.html":
 "dea3d6533e",
 "en/m/bf-rates-rc.html":
-"98c315059f",
+"e4e59a6b5e",
 "en/m/bf-rpm-filter.html":
 "1c55425690",
 "en/m/bf-servos-pwm.html":
@@ -5017,7 +5017,7 @@ const TREES = {
 "en/m/ctl-theory.html":
 "28298f5a2e",
 "en/m/data-python.html":
-"658812abac",
+"b6ace06278",
 "en/m/des-sizing.html":
 "70fa8e6588",
 "en/m/des-thrust-stand.html":
@@ -5159,7 +5159,7 @@ const TREES = {
 "en/m/mav-component.html":
 "3f454cd9b7",
 "en/m/mav-multi-vehicle.html":
-"cfc034d78b",
+"08a4948afd",
 "en/m/mav-protocol.html":
 "914986c57e",
 "en/m/mav-routing.html":
