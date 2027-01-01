@@ -89,16 +89,18 @@ Rule: two applets on the same `RCx_OPTION` function (both default to 300) share 
 
 ### Worked example: an ESC temperature guard
 ```lua
--- esc_temp_guard.lua: warn at 80 C, switch to LAND at 100 C (any ESC), check every 500 ms
+-- esc_temp_guard.lua: warn at 80 C, switch to LAND once per arming at 100 C (any ESC), check every 500 ms
 local WARN, CRIT = 80, 100
 local MODE_LAND = 9
-local warned = false
+local warned, acted = false, false
 function update()
+  if not arming:is_armed() then acted = false end   -- ready for the next flight
   for i = 0, 7 do
     local t = esc_telem:get_temperature(i)          -- nil if no telemetry; value in centi-degrees
     if t then
       t = t // 100
-      if t >= CRIT and arming:is_armed() and vehicle:get_mode() ~= MODE_LAND then
+      if t >= CRIT and arming:is_armed() and not acted then
+        acted = true                                -- once: after this the pilot's switch has the last word
         gcs:send_text(2, string.format("ESC %d %dC: LAND", i + 1, t))
         vehicle:set_mode(MODE_LAND)
       elseif t >= WARN and not warned then
@@ -110,7 +112,7 @@ function update()
 end
 return update()
 ```
-Test in SITL: `SIM_ESC_TELEM = 1`, replace the threshold with 30 °C, and confirm that it triggers; then test on the bench. Until the script is changed, it re-sends LAND every 0.5 s: before you take over, stop it with an `RCx_OPTION = 316` switch (HIGH), then move the mode switch to another position. Enter it in the FMEA as a mitigation with a reference to the test (see the "Fault tolerance" module).
+Test in SITL: `SIM_ESC_TELEM = 1`, replace the threshold with 30 °C, and confirm that it triggers; then test on the bench. The script acts once per arming: if LAND would put the vehicle on water or people, move the mode switch to another position and fly it yourself. The switch works on a change of position, so if it is already on LOITER, go to AltHold or away and back. In SITL check this too: after `ESC 1 32C: LAND` type `mode loiter` and see that the mode stays. Enter it in the FMEA as a mitigation with a reference to the test (see the "Fault tolerance" module).
 
 ### When to use a script and when not to
 Selection rule (a course guideline). Lua suits logic that can live with a reaction time of hundreds of milliseconds: guards on temperature, voltage, or geometry, switching parameter sets, your own log messages, fault injection in SITL. It does not suit anything that must run in every control loop: the call period is not guaranteed (≈ 113 ms instead of 100 in the run), and a failed script is removed entirely. If a guard is entered in the FMEA as a mitigation, it must have a test outside flight (step 5) and a check that it is actually running after boot: a startup message and the arming check. If the logic needs a camera, a map, or heavy computation, that is a job for a companion computer over MAVLink (`ap-companion`), not for a script.
@@ -200,7 +202,7 @@ This step was run on ArduCopter 4.7.2 SITL (the `hexa` frame, `--speedup 5`, pym
 
 ```lua
 -- fault_inject.lua (SITL only): N s after climbing above 8 m, cut thrust of the motors in FLT_MASK
-local PARAM_KEY = 72
+local PARAM_KEY = 110
 assert(param:add_table(PARAM_KEY, "FLT_", 2), "add_table failed")
 assert(param:add_param(PARAM_KEY, 1, "DELAY", 5), "add DELAY failed")   -- s after passing 8 m
 assert(param:add_param(PARAM_KEY, 2, "MASK", 1), "add MASK failed")     -- bitmask, 1 = motor 1
@@ -406,7 +408,7 @@ Self-check: the lab is done when in step 2 every flick of the switch gives exact
   - In the log: the `Lua: …` message repeats in the GCS every 10 s (DEBUG severity, up to 10 times).
 - **Symptom:** `add_table failed` when a script starts
   - Possible cause: the table key or the prefix is already taken by another script, or the prefix is longer than allowed. The key stays bound to its first prefix in storage even after that script is deleted.
-  - What to do: give the script its own `param:add_table` key and a unique prefix; check `param show <prefix>*`.
+  - What to do: give the script its own `param:add_table` key and a unique prefix; check `param show <prefix>*`. `guard.lua` uses key 72, `fault_inject.lua` 110.
 - **Symptom:** a script is "slow": `return update, 100`, but it reacts noticeably less often
   - Possible cause: the delay is a minimum, not a period; many scripts or a heavy call stretch the queue.
   - What to do: measure the real period with `millis()` (≈ 113 ms for 100 ms in the run); do not do time-critical work in Lua.

@@ -203,7 +203,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** `audit_status.py` counts all four lessons; flips, rolls and stabs start from 15 m everywhere in the course; three languages
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S010 · Make every later step cheaper: register merge, faster CI, no flaky downloads
+#### [x] S010 · Make every later step cheaper: register merge, faster CI, no flaky downloads
 
 - **Do:** `.gitattributes`: `docs/audit/REGISTER.md merge=union`. `ci.yml`: skip the browser end-to-end step on pull requests that touch no UI code, scripts, tests, database or workflow; always run it on `main`. `field-sitl.yml`: curl retries and `copter.parm` pinned to a release tag. `build_site.py`: the invalid escape warnings.
 - **Files:** `.gitattributes`, `.github/workflows/ci.yml`, `.github/workflows/field-sitl.yml`, `scripts/build_site.py`, `CONTRIBUTING.md`
