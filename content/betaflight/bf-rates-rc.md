@@ -26,7 +26,7 @@ related:
 next:
   - bf-pid
 source: i18n/en/content/betaflight/bf-rates-rc.md
-source_hash: 3fb72b7dab26
+source_hash: 2a2283503d24
 ---
 
 ## summary
@@ -287,7 +287,7 @@ Packet rate ELRS и FF. Чем выше частота, тем меньше ша
 > - **Ожидаемый результат:** вывод обоих скриптов; письменное объяснение ошибки конвертера; сохранённые выводы `rc_smoothing_info`; лог debug FEEDFORWARD; лог Blackbox и заметки слепого сравнения
 > - **Критерии зачёта:** конвертер — RMS 2.5 и 95.4 °/с; частоты среза 18/56/93/187/375 Гц; jitter 0.673 при 500 Гц; упоры 1000/2000 ± 2; `rc_smoothing_info` — частота в пределах ±3 %, срез ⌊0.375·f⌋ ± 1 Гц; `setpoint[0]` 670 ± 1 % во всех профилях, «одинаковые» — в пределах 10 °/с на половине хода; полностью — в «Самопроверке» в конце
 > - **Типичные ошибки:** RMS около 2.5 для 7/67/0 — в конвертер дан не тот профиль; jitter 0.500 вместо 0.673 — линейная формула 2025.12; после смены `rates_type` числа не пересчитаны; моторы дёргаются при неподвижном стике — шум в FF
-> - **Безопасность:** пропы сняты до пункта 4; упор после `rxrange` вне 885…2115 — failsafe через 300 мс, лимиты пульта вернуть на 100 %; полёт — поле с запасом 50 × 50 м без людей, ACRO, высота от 5 м; профиль переключать в горизонтальном полёте; прерывание (тумблер в положение 1) — не держит горизонт, LQ ниже 70 %, флип не выходит в горизонт
+> - **Безопасность:** пропы сняты до пункта 4; упор после `rxrange` вне 885…2115 — failsafe через 300 мс, лимиты пульта вернуть на 100 %; полёт — открытое место, никого ближе 30 м от точки взлёта и всей траектории, ACRO, плавные пролёты — от 5 м, бочки, флипы и стабы — не ниже 15 м, ANGLE на отдельном тумблере; профиль переключать в горизонтальном полёте; прерывание (ANGLE, затем посадка) — не держит горизонт, LQ ниже 70 %, флип не выходит в горизонт
 
 ### Шаг 1. Порт формул и конвертер рейтов
 Функции рейтов перенесены из `fc/rc.c` 4.5 строка в строку; формула не изменилась в 2025.12 (diff функций `apply*Rates()` между 4.5.3 и 2025.12.5 пуст). Конвертер держит центр (наклон в нуле) и максимум целевого профиля Actual. Оставшийся параметр формы (expo у Betaflight и Quick) он подбирает перебором 0…100, минимизируя RMS-разницу на 101 точке стика. Значения округляются до целых, как их хранит прошивка. Полный скрипт — `examples/bf-rates-rc/rates_lab.py`, ниже ядро:
@@ -589,7 +589,7 @@ save
 
 Это пример раскладки, порядок блоков переставляется произвольно. `pitch_*` в каждом профиле — те же числа, что `roll_*`. `rates_type` действует на все оси, поэтому yaw выставь одинаковым по ощущению: 20/67/54 в A и C, 101/70/1 в B. Иначе yaw в B останется 7/67/0, а в модели Betaflight это RC rate 0.07, и yaw почти мёртв. AUX3 (индекс 2) — 3-позиционный тумблер. Проверка на столе: в Betaflight App (PID Tuning → Rateprofile Settings) максимум всех трёх профилей 670 ± 7 °/с, OSD показывает A/B/C. В слепом варианте в Rateprofile Settings не заходи (цифры выдадут порядок): проверка на столе — счётчик `###ERROR` равен 0 и OSD показывает P0/P1/P2 при переключении тумблера, а максимум 670 °/с проверяется после полёта по Blackbox.
 
-**4. Полёт (пропы ставятся здесь).** Поле с запасом 50 × 50 м, внутри никого, режим ACRO, высота от 5 м, Blackbox ≥ 1 кГц. В каждом профиле: 30 с плавных пролётов, по 5 бочек и флипов, серия быстрых стабов стиком. Переключай профиль только в ровном полёте при газе висения. Прерви полёт и вернись в позицию 1 тумблера, если аппарат не держит горизонт, если LQ меньше 70 % или если флип не выходит в ровный полёт. Пилот записывает, какие профили одинаковы. Критерии: пилот считает одинаковыми профили, где лежат 20/67/54 и 101/70/1, и отличает 7/67/0. В Blackbox `setpoint[0]` на полном стике 670 ± 1 % во всех трёх профилях. На половине хода стика setpoint отличается не больше чем на 10 °/с между «одинаковыми» и примерно на 27 °/с у третьего (158 против 185 °/с). Сохранить выбранный профиль: дизарм, затем stick-save или `save`.
+**4. Полёт (пропы ставятся здесь).** Открытое место, никого ближе 30 м от точки взлёта и всей траектории, режим ACRO, Blackbox ≥ 1 кГц. ANGLE стоит на отдельном тумблере и проверен на столе: в этом тесте любое положение тумблера профилей — неизвестный набор рейтов и по-прежнему ACRO, поэтому выход из ситуации — ANGLE. В каждом профиле: 30 с плавных пролётов на высоте от 5 м, затем набери не меньше 15 м — и по 5 бочек и флипов, серия быстрых стабов стиком. Переключай профиль только в ровном полёте при газе висения и на этой высоте. Прерви полёт (прекрати манёвр, включи ANGLE, садись), если аппарат не держит горизонт, если LQ меньше 70 % или если флип не выходит в ровный полёт. Пилот записывает, какие профили одинаковы. Критерии: пилот считает одинаковыми профили, где лежат 20/67/54 и 101/70/1, и отличает 7/67/0. В Blackbox `setpoint[0]` на полном стике 670 ± 1 % во всех трёх профилях. На половине хода стика setpoint отличается не больше чем на 10 °/с между «одинаковыми» и примерно на 27 °/с у третьего (158 против 185 °/с). Сохранить выбранный профиль: дизарм, затем stick-save или `save`.
 
 **5. Debug FEEDFORWARD на столе (4.5.3, пропы сняты, можно до пункта 4).** `set debug_mode = FEEDFORWARD`, `set blackbox_mode = ALWAYS` (лог пишется без арма, моторы не крутятся), `set blackbox_sample_rate = 1/2`, `save`. Запиши 20 с: стик крена неподвижен 5 с, затем 5 медленных проходов от центра до упора (около 1 с каждый) и 5 резких взмахов. Верни `blackbox_mode = NORMAL` и `debug_mode = NONE`. В Explorer критерии: при неподвижном стике |debug[3]| ≤ 5 (≈ 50 °/с², порог автора для этой проверки) большую часть времени (jitter-фильтр гасит дрожь); на упоре debug[0] = max_rate × 10 ± 1 % (после `rxrange`); после остановки стика debug[1] падает в 0 за 1–2 пакета; на резком взмахе у упора debug[3] заметно меньше debug[2] (работает лимит).
 
@@ -661,11 +661,11 @@ save
 - Betaflight `flight/pid_init.c`, тег 4.5.3 (коэффициенты FF, Kf) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/flight/pid_init.c | primary | A
 - Betaflight `rx/rx.c`, тег 4.5.3 (rxGetFrameDelta) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/rx/rx.c | primary | A
 - Betaflight `build/debug.c`, тег 4.5.3 (имена debug_mode) | https://raw.githubusercontent.com/betaflight/betaflight/4.5.3/src/main/build/debug.c | primary | A
-- Betaflight Debug Modes (раскладка FEEDFORWARD 4.3) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Debug-Modes.md | primary | B
+- Betaflight Debug Modes (раскладка FEEDFORWARD 4.3) | https://betaflight.com/docs/wiki/guides/current/Debug-Modes | primary | B
 - Betaflight `fc/rc.c`, тег 2025.12.5 (сглаживание, FF, кривая газа) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/fc/rc.c | primary | A
 - Betaflight `flight/pid_init.c`, тег 2025.12.5 (нормировка feedforward_smooth_factor, yaw hold) | https://raw.githubusercontent.com/betaflight/betaflight/2025.12.5/src/main/flight/pid_init.c | primary | A
-- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Гц) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/tuning/4-3-Tuning-Notes.md | primary | A
-- Betaflight Rate Calculator (типы рейтов, конвертеры) | https://raw.githubusercontent.com/betaflight/betaflight.com/master/docs/wiki/guides/current/Rate-Calculator.md | primary | B
+- Betaflight 4.3 Tuning Notes (PT3 RC smoothing, jitter reduction, ELRS 250/500 Гц) | https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes | primary | A
+- Betaflight Rate Calculator (типы рейтов, конвертеры) | https://betaflight.com/docs/wiki/guides/current/Rate-Calculator | primary | B
 - EdgeTX `pulses/crossfire.cpp` (crossfireSetupMixerScheduler: период микшера по packet rate модуля) | https://raw.githubusercontent.com/EdgeTX/edgetx/main/radio/src/pulses/crossfire.cpp | primary | B
 - ExpressLRS `common.cpp` (интервалы и повторы пакетов по режимам) | https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/master/src/src/common.cpp | primary | B
 
