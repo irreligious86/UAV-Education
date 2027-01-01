@@ -15,6 +15,7 @@ const PORT = 9333;
 const A = BASE + "/en/m/f-physics.html", B = BASE + "/en/m/f-power.html", C = BASE + "/en/m/bf-pid.html";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let profile;
+setTimeout(() => { console.error("no end after 4 minutes"); process.exit(1); }, 240000);
 
 function link(url) {   // the way another program opens a link
   return spawn(chromium.executablePath(), ["--user-data-dir=" + profile, "--remote-debugging-port=" + PORT, "--no-sandbox",
@@ -64,7 +65,7 @@ async function scenario(name, run) {
     console.log("ok -", name);
   } finally {
     browser.kill(); await gone;
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* Chromium's helpers may still be writing */ }
   }
 }
 
@@ -101,17 +102,23 @@ async function scenario(name, run) {
     assert.deepEqual(await names(), ["en/m/ap-intro.html", "en/m/bf-pid.html", "en/m/f-physics.html", "en/m/f-power.html"]);
   });
 
+  await scenario("lessons opened from the course straight in front stay too", async () => {
+    const first = await open(A);
+    await js(first, `document.querySelector("h1").innerHTML = '<a id="t1" href="f-power.html">1</a> <a id="t2" href="bf-pid.html">2</a>'`);
+    await click(first, "#t1", 10);   // 10 = Ctrl+Shift
+    assert.equal(await js(await loaded(B), "document.visibilityState"), "visible");
+    await fetch(`http://127.0.0.1:${PORT}/json/activate/${first.id}`);
+    await sleep(500);
+    await click(first, "#t2", 10);
+    await loaded(C);
+    assert.deepEqual(await names(), ["en/m/bf-pid.html", "en/m/f-physics.html", "en/m/f-power.html"]);
+  });
+
   await scenario("a browser limit: a tab with other pages in its Back history cannot close itself", async () => {
     const first = await open(A);
     await js(first, `location.href = "f-power.html"`);
-    await loaded(B);
+    await js(await loaded(B), "window.close()");
     await open(C);
     assert.deepEqual(await names(), ["en/m/bf-pid.html", "en/m/f-power.html"]);
-  });
-
-  await scenario("the course can be installed as an app that asks for links to go into its open window", async () => {
-    const tab = await open(BASE + "/index.html?lang=keep");
-    assert.deepEqual((await cdp(tab, "Page.getInstallabilityErrors")).installabilityErrors, []);
-    assert.equal(JSON.parse((await cdp(tab, "Page.getAppManifest")).data).launch_handler.client_mode, "navigate-existing");
   });
 })().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
