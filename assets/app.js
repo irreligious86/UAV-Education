@@ -270,8 +270,11 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       el.value = theme; document.documentElement.setAttribute("data-theme", theme); fresh = true;
     });
     if (fresh && (!lang || lang === window.UAVI18N.lang)) return;
-    // another language, or a theme newer than this page: a reload brings it, unless it would lose a quiz or typed text
-    var busy = document.querySelector(".uav-quiz__q") || Array.prototype.some.call(document.querySelectorAll("input, textarea"), function (el) { return el.value !== el.defaultValue; });
+    // another language, or a theme newer than this page: a reload brings it, unless it would lose a quiz, typed text or a
+    // tick (the settings and the lesson checklists, data-check-id, are saved)
+    var busy = document.querySelector(".uav-quiz__q") || Array.prototype.some.call(document.querySelectorAll("input:not(.site-settings *, [data-check-id]), textarea"), function (el) {
+      return /^(checkbox|radio)$/.test(el.type) ? el.checked !== el.defaultChecked : el.value !== el.defaultValue;
+    });
     if (!busy) location.reload();
   }
 

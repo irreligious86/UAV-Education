@@ -65,27 +65,29 @@ async function waitURL(page, want, opts) {
   assert.ok(!g.url().includes(`/${LANGS[1].dir}/`), g.url());
   ok("switching back to the source language works and is remembered");
 
-  // tabs that are already open follow a theme and a language chosen in another one; a quiz in progress stays
-  const openTab = async () => { const t = await guest.newPage(); watch(t); await t.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" }); return t; };
-  const idle = await openTab(), quiz = await openTab();
+  // tabs that are already open follow a theme and a language chosen in another one; a quiz in progress and a ticked pre-flight list stay
+  const openTab = async (rel) => { const t = await guest.newPage(); watch(t); await t.goto(`${BASE}/${rel}`, { waitUntil: "networkidle" }); return t; };
+  const idle = await openTab("m/f-power.html"), quiz = await openTab("m/f-power.html"), list = await openTab("pages/checklists.html");
+  await list.locator("main input[type=checkbox]").first().check();
   await quiz.locator("uav-quiz gc-button").first().click();
   await quiz.waitForSelector(".uav-quiz__q");
   if (!(await g.isVisible('[data-setting="theme"]'))) await g.click(".site-settings > summary");
   await g.selectOption('[data-setting="theme"]', "pcb");
-  for (const t of [idle, quiz]) {
+  for (const t of [idle, quiz, list]) {
     await t.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "pcb", null, { timeout: 5000 });
     assert.strictEqual(await t.$eval('[data-setting="theme"]', (s) => s.value), "pcb");
   }
   await Promise.all([waitURL(g, new RegExp(`/${tree(target)}pages/glossary\\.html`)), g.selectOption(await langSel(g), target, { noWaitAfter: true })]);
   await waitURL(idle, new RegExp(`/${tree(target)}m/f-power\\.html$`), { timeout: 5000 });
   assert.ok(await quiz.isVisible(".uav-quiz__q"), "a quiz in progress is not thrown away");
-  assert.ok(!quiz.url().includes(`/${tree(target)}`), quiz.url());
+  assert.ok(await list.locator("main input[type=checkbox]").first().isChecked(), "ticks that are not saved are not thrown away");
+  for (const t of [quiz, list]) assert.ok(!t.url().includes(`/${tree(target)}`), t.url());
   // Back to a page the browser kept as it was: no storage event reached it (Playwright turns that cache off, so the event is made here)
   await idle.evaluate((c) => { localStorage.setItem("uav-lang", c); window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); }, LANGS[0].code);
   await waitURL(idle, (u) => u.pathname.endsWith("/m/f-power.html") && !u.pathname.includes(`/${tree(target)}`), { timeout: 5000 });
   await waitURL(g, (u) => u.pathname.endsWith("/pages/glossary.html") && !u.pathname.includes(`/${tree(target)}`), { timeout: 5000 });
-  await idle.close(); await quiz.close();
-  ok("open tabs follow the theme and the language chosen in another tab, a quiz in progress keeps its page");
+  await idle.close(); await quiz.close(); await list.close();
+  ok("open tabs follow the theme and the language chosen in another tab, a quiz in progress or an unsaved tick keeps its page");
 
   // 2. untranslated content says so and shows the original
   await g.goto(`${BASE}/${tree(target)}m/f-power.html?lang=keep`, { waitUntil: "networkidle" });

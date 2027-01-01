@@ -214,6 +214,7 @@ LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything
 # a block in site.css, the id in supabase user_settings (pattern, no migration needed) and its label in i18n.
 # The names are the operating modes of the onboard console (identity "onboard console", site.css), not the
 # names of editor colour schemes: the palettes are the site's own.
+# Removing one (also by a revert): its id goes to THEME_ALIASES, or browsers that stored it keep reloading for it.
 THEMES = (
     # "carbon" (Alex, 1 Jan 2027: the default) changes the material as well as the colours: woven plate, parts with a visible edge
     ("carbon", "Карбон — по умолчанию", "#1c1d1e"),
