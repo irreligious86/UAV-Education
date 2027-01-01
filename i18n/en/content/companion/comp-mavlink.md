@@ -44,7 +44,7 @@ No heartbeat means no connection, which is why every client starts with `wait_he
 - Missions: `MISSION_COUNT` (44), `MISSION_ITEM_INT` (73), `MISSION_REQUEST_INT` (51; when receiving a mission, ArduPilot 4.7 sends `MISSION_REQUEST` (40) and accepts `MISSION_ITEM_INT` in reply), `MISSION_ACK` (47): the exchange from the missions module.
 
 ### The acknowledgment rule
-A command without a `COMMAND_ACK` check is hope, not control. `MAV_RESULT_ACCEPTED` (0) means "accepted"; any other code is a rejection, and the reason usually arrives in a `STATUSTEXT`.
+A command without a `COMMAND_ACK` check is hope, not control. `MAV_RESULT_ACCEPTED` (0) means "accepted"; 5 (`IN_PROGRESS`) means "still working, wait"; any other code is a rejection, and the reason usually arrives in a `STATUSTEXT`.
 
 ### pymavlink vs MAVSDK
 - **pymavlink** is a thin wrapper over the protocol: you see every message, which suits learning, troubleshooting, and anything non-standard. The code is verbose.
@@ -74,7 +74,7 @@ def cmd(m, command, *params, retries=3, timeout=1.0):
                 raise RuntimeError(f"cmd {command} rejected: result {ack.result}")
     raise TimeoutError(f"cmd {command}: no ACK")
 ```
-A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does the same under the hood, but you need to understand what is inside to read a tlog during analysis.
+A `STATUSTEXT` explains the rejection alongside it ("Arm: …"). MAVSDK does the same under the hood, but you need to understand what is inside to read a tlog during analysis.
 
 {{diagram:mav-cmd-ack-flow|The worked command as a diagram: wait for the ACK of this specific command, IN_PROGRESS means keep waiting, a rejection raises an exception with the reason in STATUSTEXT, silence means retry, and after three tries a TimeoutError.}}
 
@@ -91,7 +91,7 @@ A `STATUSTEXT` explains the rejection alongside it ("PreArm: …"). MAVSDK does 
 > - **Input data:** none; the code is in the step text, connection `tcp:127.0.0.1:5762`
 > - **Steps:** 1–4 are SITL (`ATTITUDE` telemetry with an interval request, arm and takeoff with acknowledgement, the `FS_THR_ENABLE` parameter, `watch ATTITUDE` in MAVProxy)
 > - **Expected result:** the measured `ATTITUDE` rate from `time_boot_ms`; the `COMMAND_ACK` and `STATUSTEXT` lines of a refused arm; the written parameter; the rate compared with `watch ATTITUDE`
-> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; a refused arm gives result 4 and `PreArm:`, a successful arm 0; the `assert` after `PARAM_SET` passed; the full list is in the self-check at the end
+> - **Pass criteria:** rate measured and within 9.5–10.5 Hz for a 100 000 µs interval; a refused arm gives result 4 and `Arm:`, a successful arm 0; the `assert` after `PARAM_SET` passed; the full list is in the self-check at the end
 > - **Typical errors:** `ATTITUDE` never arrives because the interval command did not land and `MAV2_EXTRA1` on port 5762 is 0; about 4 Hz is the rate MAVProxy requests on port 5760; a command “succeeded” but the vehicle did nothing because `COMMAND_ACK` was not checked
 > - **Safety:** the code arms and climbs to 15 m, so run it in SITL only; on a real vehicle run it only on the bench with the props off and without the `MAV_CMD_NAV_TAKEOFF` line; companion flights on hardware follow `ap-companion`: the pilot arms and takes off by hand
 
@@ -156,7 +156,7 @@ Run `mavproxy.py --master=tcp:127.0.0.1:5762` and the `watch ATTITUDE` command: 
 
 ### What you should see and what to write down
 - **Step 1.** In SITL the first heartbeat comes from system 1, component 1 (the autopilot). Do not take the rate on faith; measure it: collect 50 `ATTITUDE` messages and divide the number of intervals (49) by the difference between the first and last `time_boot_ms` (in seconds). Expect 9.5–10.5 Hz for a 100 000 µs interval. If `ATTITUDE` never arrives, the interval command did not get through: on port 5762 Copter's default rate (`MAV2_EXTRA1`; `SR1_EXTRA1` before 4.7) is 0. Around 4 Hz is the rate MAVProxy itself requests on its port, 5760.
-- **Step 2.** Repeat the arm right after SITL starts, before the EKF has converged. You get a `COMMAND_ACK` with result 4 (`MAV_RESULT_FAILED`), and the reason in a `STATUSTEXT` with the `PreArm:` prefix. Write down both lines: this is what a rejection your code must handle looks like. Result codes: 0 accepted, 1 temporarily rejected, 2 denied, 3 unsupported, 4 failed, 5 in progress.
+- **Step 2.** Repeat the arm right after SITL starts, before the EKF has converged. You get a `COMMAND_ACK` with result 4 (`MAV_RESULT_FAILED`), and the reason in a `STATUSTEXT` with the `Arm:` prefix (`PreArm:` lines come from the background check, see `ap-quick-prearm`). Write down both lines: this is what a rejection your code must handle looks like. Result codes: 0 accepted, 1 temporarily rejected, 2 denied, 3 unsupported, 4 failed, 5 in progress.
 - **Step 3.** Writing a parameter is a `PARAM_SET` and a `PARAM_VALUE` reply with the new value. Until the reply arrives, the parameter is not written:
 
 ```python
@@ -168,7 +168,7 @@ assert p and p.param_id == "FS_THR_ENABLE" and p.param_value == 1, p
 
 - **Step 4.** `watch ATTITUDE` shows the rate and the live angles. Compare the rate with the one you measured in step 1. In the flight from the "SITL" module the angles change with every maneuver: that is how you confirm the stream is live, not frozen.
 
-Self-check: the lab is done when the `ATTITUDE` rate is measured (not assumed) and falls within 9.5–10.5 Hz, the rejected arm gave a `COMMAND_ACK` with result 4 and a `STATUSTEXT` with the `PreArm:` prefix while the successful arm gave result 0, the parameter was written with the `PARAM_VALUE` reply checked (the `assert` from step 3 passed), and the rate in MAVProxy's `watch ATTITUDE` matches the one measured in step 1.
+Self-check: the lab is done when the `ATTITUDE` rate is measured (not assumed) and falls within 9.5–10.5 Hz, the rejected arm gave a `COMMAND_ACK` with result 4 and a `STATUSTEXT` with the `Arm:` prefix while the successful arm gave result 0, the parameter was written with the `PARAM_VALUE` reply checked (the `assert` from step 3 passed), and the rate in MAVProxy's `watch ATTITUDE` matches the one measured in step 1.
 
 ## diagnostics
 - **Symptom:** `wait_heartbeat()` never returns
