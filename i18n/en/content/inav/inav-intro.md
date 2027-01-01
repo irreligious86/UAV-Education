@@ -17,11 +17,11 @@ next:
 ---
 
 ## summary
-INAV grew out of the same codebase as Betaflight but went in a different direction: navigation. It is the firmware for people who need position hold, return to home and missions on an inexpensive flight controller, and for fixed wings, which Betaflight does not support at all. This module explains where INAV sits between Betaflight and ArduPilot, what a Betaflight pilot will recognize, what is fundamentally different (platform, arming, navigation modes, safehomes) and how to prepare the first flight.
+INAV grew out of the same codebase as Betaflight but went in a different direction: navigation. It is the firmware for people who need position hold, return to home and missions on an inexpensive flight controller, and for fixed wings with navigation: Betaflight only stabilizes a wing (the WING build option), it has no wing missions, autolaunch or autoland. This module explains where INAV sits between Betaflight and ArduPilot, what a Betaflight pilot will recognize, what is fundamentally different (platform, arming, navigation modes, safehomes) and how to prepare the first flight.
 
 ## theory
 ### Where INAV fits
-- **Betaflight**: manual flight only, minimum latency.
+- **Betaflight**: manual flight with minimum latency; of the navigation functions it has only GPS Rescue and, since 2025.12, altitude and position hold on a multirotor, no missions.
 - **INAV**: manual flight plus navigation: POSHOLD, RTH, missions, fixed-wing autolaunch, autoland. It runs on the same F4/F7/H7 boards, with the same configurator approach and a similar CLI.
 - **ArduPilot**: a full autopilot with an EKF, Lua, companion computers, a thousand parameters and hardware requirements to match.
 
@@ -38,9 +38,9 @@ The Ports, Receiver, Modes and OSD tabs, the CLI with `set`/`get`/`save`/`diff a
 - PIDs and rates are on **Tuning**, filters on **Filtering**, plus **Advanced Tuning**, **Mission Control**, **Programming** and **JavaScript Programming** (`inav-ipf`)
 
 ### What is different
-- **Arming with a switch only.** Stick arming was removed back in INAV 2.2. The fixed-wing exception: `fixed_wing_auto_arm` (OFF by default) with motorstop enabled arms on throttle above `min_check`, and the only way to disarm is a power cycle.
+- **Arming with a switch only.** Stick arming was removed back in INAV 2.2. The fixed-wing exception: `fixed_wing_auto_arm` (OFF by default) with motorstop enabled arms on throttle above `min_check`; the firmware then does not read the ARM switch at all, you can disarm only with a power cycle, and after a landing a touch of the throttle on the ground starts the prop. Leave it OFF.
 - **Arming is blocked without a GPS fix** if navigation modes are configured (`nav_extra_arming_safety` can bypass this, but that is a deliberate risk).
-- **Navigation modes**: NAV ALTHOLD, NAV POSHOLD, NAV RTH, NAV WP, NAV CRUISE (for fixed wings). A multirotor needs a valid heading for POSHOLD and RTH: a calibrated compass or, without a compass (since 7.1), the GPS heading after a short straight-line flight; in 9.1 the heading can also be set on the ground: point the nose north and give the compass calibration stick command (see the section on moving to 9.1).
+- **Navigation modes**: NAV ALTHOLD, NAV POSHOLD, NAV RTH, NAV WP, NAV CRUISE and NAV COURSE HOLD (on a multirotor and on a fixed wing). A multirotor needs a valid heading for POSHOLD and RTH: a calibrated compass or, without a compass (since 7.1), the GPS heading after a short straight-line flight; in 9.1 the heading can also be set on the ground: point the nose north and give the compass calibration stick command (see the section on moving to 9.1).
 - **Home** is the arming point (the first arm by default: `inav_reset_home` = FIRST_ARM; EACH_ARM and NEVER also exist); **safehomes** are up to 8 predefined safe landing points. The nearest one within `safehome_max_distance` is selected at the moment of arming and replaces home when RTH is activated.
 - **Failsafe** with the procedures DROP, LAND (emergency landing), RTH, NONE. RTH as the failsafe procedure is the main reason to run INAV.
 - **Programming Framework**: logic conditions right in the firmware, without Lua.
@@ -49,7 +49,7 @@ The Ports, Receiver, Modes and OSD tabs, the CLI with `set`/`get`/`save`/`diff a
 Navigation means GPS (mandatory), a compass (strongly recommended for a multirotor: without one the heading comes only from GPS while moving, and a position hold without a compass lasts minutes) and a barometer (practically mandatory for a multirotor: without one, altitude is held from GPS and the accelerometer only, noticeably worse). A fixed wing can estimate heading from GPS; a compass is desirable.
 
 ### Under the hood: an estimator, not an EKF
-INAV computes position and altitude with a weighted complementary estimator (`inav_w_*`), not an EKF. That is simpler and lighter for an F4, but there is no automatic trust or distrust of sensors (the module “INAV: GPS and RTH”). Hence the requirements: a compass and a baro are practically mandatory for a multirotor (without a baro, altitude comes from GPS only; without a compass, heading exists only as the GPS course while moving); GPS quality matters more than in ArduPilot, where the EKF “survives” bad frames.
+INAV computes position and altitude with a weighted complementary estimator (`inav_w_*`), not an EKF. That is simpler and lighter for an F4, but the weights are fixed: the firmware does not recompute its trust in a sensor as an EKF does, it only drops GPS with an error above `inav_max_eph_epv` (10 m) and fades out the baro or the GPS altitude when they disagree strongly (the module “INAV: GPS and RTH”). Hence the requirements: a compass and a baro are practically mandatory for a multirotor (without a baro, altitude comes from GPS only; without a compass, heading exists only as the GPS course while moving); GPS quality matters more than in ArduPilot, where the EKF “survives” bad frames.
 
 ### Why it will not arm: reading the OSD
 The reason for the block is visible in three places: as text in the OSD (lines such as “WAITING FOR GPS FIX”, “AIRCRAFT IS NOT LEVEL”, “COMPASS NOT CALIBRATED”; the texts are from `io/osd.h` 9.1.0 and are the same in 8.0.1), on the Status tab of the configurator and in the CLI with the `status` command (the `Arming disabled flags:` line). Typical reasons: no GPS fix with navigation modes configured (`nav_extra_arming_safety`), the accelerometer or compass is not calibrated, throttle is not at minimum, tilt is greater than `small_angle`, the arm switch was on at power-up, the CLI or the OSD menu is open, the first mission waypoint is farther than `nav_wp_max_safe_distance`, a sensor failure. The principle is the same as in Betaflight (the “Safety” module): you remove the cause, you do not bypass it.
@@ -59,7 +59,7 @@ The procedure: `status` → flag names → look the flag up in the full table of
 | Flag | What sets it | Setting | What to do |
 |---|---|---|---|
 | `NAV` | navigation modes are configured or failsafe may require RTH, and the position is not usable; a navigation mode is already switched on; the first mission waypoint is farther than `nav_wp_max_safe_distance` (100 m); a JUMP error | `nav_extra_arming_safety` = ALLOW_BYPASS (default) | wait for the fix; without a fix, arm with yaw held right (ALLOW_BYPASS only); for a distant first waypoint, yaw right while arming, with any value of the setting; turn the NAV switch off; fix the JUMP (`inav-missions`) |
-| `ROLL/PITCH` | fixed wing, NAV LAUNCH enabled by a switch or by `feature FW_LAUNCH`, and the roll or pitch stick is not centered | channel centers (the threshold in the code is 10 `rcCommand` units after `deadband`, that is about 10 µs from center, `CONTROL_DEADBAND`) | release the sticks, check that the centers are 1500 ± 5 |
+| `ROLL/PITCH` | fixed wing, NAV LAUNCH enabled by a switch or by `feature FW_LAUNCH`, and the roll or pitch stick is not centered | channel centers (the threshold in the code is 10 `rcCommand` units after `deadband` and expo, `CONTROL_DEADBAND`: about 37 µs from center with the default `deadband` = 2 and `rc_expo` = 70) | release the sticks, check that the centers are 1500 ± 5 |
 | `ANGLE` | tilt is greater than `small_angle` (25°) | `small_angle`, `align_board_*` | level the aircraft; if it sits level and the flag is still there, the board alignment is wrong |
 | `NOPREARM` | the PREARM mode is assigned but not activated, or `prearm_timeout` (10 s) has elapsed | `prearm_timeout` | activate PREARM, then ARM within 10 s |
 | `LANDED` | the landing detector registered a landing in any mode and disarmed (`nav_disarm_on_landing` = ON, default), or the multirotor is lying inverted (`nav_mc_inverted_crash_detection` > 0, needs a barometer) | — | turn the arm switch off, the flag clears by itself |
@@ -94,19 +94,19 @@ The procedure: `status` → flag names → look the flag up in the full table of
 
 What is cut out on small boards (`target/common.h` 9.1.0). The rule: check the MCU flash size of your board before you buy it.
 - **512 KB of flash or less** (F411, F722): no geozones (`USE_GEOZONE`), FrSky SmartPort master, HoTT, FuriousFPV VTX, SUMD, Spektrum serial receivers (`USE_SERIALRX_SPEKTRUM`), SRXL telemetry, channels AUX15–AUX30 (channels 19–34) or the descriptions in `help`.
-- **F411** in addition: one mixer profile (`MAX_MIXER_PROFILE_COUNT 1`), so a VTOL is impossible (`inav-mixer-vtol`). The F722 is an F7 and has two profiles.
+- **F411** in addition: one mixer profile (`MAX_MIXER_PROFILE_COUNT 1`), so a VTOL is impossible (`inav-mixer-vtol`). There are no official INAV builds for the F411 since 8.0, so do not buy such a board. The F722 is an F7 and has two profiles.
 - **CAN / DroneCAN**: not in INAV 9.1.0. `USE_DRONECAN` is defined in three H7 targets, but there is no driver in the source tree, so a CAN GPS or CAN ESC cannot be connected; that is a reason to choose ArduPilot (`el-dronecan`).
 
 ### Versions and compatibility
 The course is checked against INAV 9.1.0: names and defaults are given for 9.1, and the previous form is in parentheses at first mention. H7/F7 are recommended, F4 is supported with memory limitations (some features are cut out in the targets). The configurator must match the firmware by major version: INAV 9.x needs Configurator 9.x. A `diff all` moves between major versions only through a review, because settings get renamed (in 8.0 `nav_use_midthr_for_althold` → `nav_mc_althold_throttle`; for 9.0 see the table below).
 
 The 8.0 → 9.1 upgrade procedure (release notes 9.0.0 and 9.1.0):
-1. Install INAV Configurator 9.1. On the old firmware, save a `diff all` to a file (the CLI or the Diff All → Save to File buttons), with the version and the date in the file name. Configurator 9.1 saves an auto-backup itself before flashing (Firmware Flasher → Open Backups), but your own file is safer.
+1. Remove the props and disconnect the battery: up to step 6 the board is powered from USB only, because after the upgrade the outputs may be assigned differently. Install INAV Configurator 9.1. On the old firmware, save a `diff all` to a file (the CLI or the Diff All → Save to File buttons), with the version and the date in the file name. Configurator 9.1 saves an auto-backup itself before flashing (Firmware Flasher → Open Backups), but your own file is safer.
 2. Flash 9.1 **with Full chip erase**. This is mandatory when moving between major versions.
 3. Paste the old diff into the CLI. The CLI marks the lines that do not exist in 9.1 in red: `### ERROR: Invalid name`. Write them down and correct them in a copy of the file using the table below.
 4. Type `defaults`, then after the reboot paste the corrected diff and save. If there are several profiles, paste in two parts: first up to the end of the `# master` block and `save`, then the rest from `# control_profile 1`. Configurator 9.1 can do steps 3–4 itself: after flashing with Full chip erase it offers to restore the backup and shows the 8 → 9 migration window (renames and warnings); compare the result with your own `diff all` anyway.
 5. What does not carry over by itself. A diff stores only what differed from the defaults, so everything you never touched silently gets the new 9.x defaults: the GPS constellations and update rate, the altitude estimator weights `inav_w_z_*`, `nav_fw_pos_z_ff`. The new OSD elements (throttle gauge, minimum ground speed) need an updated font.
-6. Before you connect the battery for the first time, remove the props and check the motor and servo outputs on the Outputs tab; the 9.0 release notes require this. Then go through the ground check from step 3b.
+6. The props are still off. Before you connect the battery for the first time, check the motor and servo outputs on the Outputs tab; the 9.0 release notes require this. Then connect the battery and, still without props, check the order and direction of the motors and the direction of the servos. Then go through the ground check from step 3b.
 7. If you had raised `nav_mc_pos_z_p` or `nav_mc_vel_z_p` above the defaults (50 and 100), set them back or retune: the 9.1 estimator relies more on the accelerometer, and the old raised values cause throttle oscillation in RTH, WP and CRUISE.
 
 {{diagram:inav-upgrade-8-to-9|Upgrading 8.0 → 9.1: after Full chip erase you do steps 3–4 by hand or with the Configurator migration window, but either way everything untouched gets the 9.x defaults, and raised nav_mc_pos_z_p / nav_mc_vel_z_p must be set back.}}
@@ -146,7 +146,7 @@ The Configurator migration window (`8_to_9.json`) warns that the default of `ahr
 | the Programming tab | + the JavaScript Programming tab | Configurator 9: JavaScript code is transpiled into the same logic conditions; marked as beta | 9.0 |
 | the stick command Calibrate Mag (throttle high, yaw right, pitch back) | Calibrate Compass / Zero Yaw | without a compass on a multirotor the same command on the ground sets the heading to 0° (north) and marks it valid: POSHOLD and a mission are available right after takeoff | 9.1 |
 | `osd_video_system = HDZERO`: a 50×18 grid with an automatic 30×16 sub-mode | always 50×18 | the sub-mode was removed; the values of `osd_video_system` are the same | 9.1 |
-| servo autotrim (`feature FW_AUTOTRIM`) | + an I-term check | the servo midpoint moves only while the I-term is stable; the setting `servo_autotrim_iterm_rate_limit` existed only in 9.1.0-RC1; it is not in 9.1.0 | 9.1 |
+| servo autotrim (`feature FW_AUTOTRIM`) | + an I-term check | the servo midpoint moves only while the I-term is stable; the setting `servo_autotrim_iterm_rate_limit` was in development versions only: it is in neither 9.1.0-RC1 nor 9.1.0, the threshold is a constant in the code | 9.1 |
 | — | the CLI command `bind_msp_rx` | binding an MSP receiver (mLRS) | 9.1 |
 | MSP v1: `MSP_STATUS` (101), `MSP_STATUS_EX` (150), `MSP_ANALOG` (110), `MSP_MISC`, `MSP_DEBUG` and 14 more commands | marked deprecated | they work but will be removed in INAV 10; the replacements are `MSP2_INAV_STATUS`, `MSP2_INAV_ANALOG` and others. `MSP_RC` (105) and `MSP_SET_RAW_RC` (200) are not affected | 9.1 |
 | moving the diff by hand | auto-backup and migration in the Configurator | Firmware Flasher 9.1: the buttons Backup Config, Restore Config, Open Backups; the files `js/migration/7_to_8.json` and `8_to_9.json` | 9.1 |
@@ -160,7 +160,7 @@ The Configurator migration window (`8_to_9.json`) warns that the default of `ahr
 | SmartPort, sensor 470 (modes): five digits | seven digits (the A and B digits were added) | fix the Lua scripts that parse 470 digit by digit | 9.x (present in 9.1.0) |
 | optical flow corrects the estimate at the estimator loop period | at its own interval between sensor packets (`opflow.updateDt`) | the behavior of the flow-based position estimator; no settings change (`inav-sensors-extra`) | 9.x (present in 9.1.0) |
 
-Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the other INAV modules: `nav_rth_*`, `nav_fw_launch_*`, the `nav_fw_*` throttle and angle settings, `failsafe_*`, `safehome_*`, the fixed-wing autoland settings `nav_fw_land_*` and the geozone settings `geozone_*`, `vbat_scale` and `current_meter_*`, the values of `osd_video_system`, the mode ids in `aux`.
+Apart from the table rows above, unchanged between 8.0.1 and 9.1.0 are the settings the course names in the other INAV modules: `nav_rth_*`, `nav_fw_launch_*`, the `nav_fw_*` throttle and angle settings, `failsafe_*`, `safehome_*`, the fixed-wing autoland settings `nav_fw_land_*` and the geozone settings `geozone_*`, `vbat_scale` and `current_meter_*`, the values of `osd_video_system`, the mode ids in `aux`.
 
 {{diagram:firmware-choice|Where INAV sits among the firmware: GPS navigation and fixed wing without the complexity of ArduPilot/PX4.}}
 
@@ -168,7 +168,7 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 
 - **Receives:** a configuration that is familiar after Betaflight: ports, receiver, modes, CLI (`bf-intro`, `bf-ports`); the sensors without which there is no navigation: GPS, compass, barometer (`inav-gps`).
 - **Provides:** the choice of `platform_type`, which determines the modes, the mixer and the navigation (`inav-wing`, `inav-setup-scratch`); the arming and home rules for RTH and missions (`inav-gps`, `inav-missions`); the 8.0 → 9.1 upgrade procedure.
-- **If you get it wrong here:** raised `nav_mc_pos_z_p` or `nav_mc_vel_z_p` left in place after the upgrade to 9.x → the estimator relies more on the accelerometer, and the throttle oscillates in altitude hold, in RTH and on a mission (`inav-gps`). You bypassed the arming block without a GPS fix → home (the arming point) is recorded without a fix, and RTH as the failsafe procedure has nothing to rely on (`inav-setup-scratch`).
+- **If you get it wrong here:** raised `nav_mc_pos_z_p` or `nav_mc_vel_z_p` left in place after the upgrade to 9.x → the estimator relies more on the accelerometer, and the throttle oscillates in altitude hold, in RTH and on a mission (`inav-gps`). You bypassed the arming block without a GPS fix → the home point is not recorded at all, even if a fix appears in flight (only the HOME RESET mode can record it then): the RTH switch does nothing, and RTH as the failsafe procedure turns into an emergency landing wherever the aircraft is (`inav-setup-scratch`).
 
 ## practice
 > **Lab card**
@@ -179,7 +179,7 @@ Unchanged between 8.0.1 and 9.1.0 are all the settings the course names in the o
 > - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behavior in POSHOLD and RTH
 > - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; in full in the self-check at the end
 > - **Typical errors:** with an uncalibrated compass or a wrong `align_mag`, POSHOLD “circles”; with home recorded in the wrong place, RTH goes the wrong way; a wing that is uncontrollable in MANUAL means servo reversal or the wrong mixer preset
-> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set, nobody within 15 m (30 m for 7″+); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling: mode switch down, ALTHOLD off, land in ANGLE
+> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set and the failsafe tested on the bench without props (`inav-setup-scratch`, step 7), nobody within 15 m (30 m for 7″+ and any wing); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling: throttle stick to hover (in ANGLE it sets the throttle again at once), mode switch down, ALTHOLD off, land in ANGLE
 
 ### Step 1. Platform and mixer
 1. Flash the board with INAV for the right target.
