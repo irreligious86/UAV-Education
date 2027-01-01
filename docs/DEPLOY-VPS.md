@@ -119,6 +119,46 @@ delete the `production` branch — the script then falls back to `main`.
 Not covered yet (the fuller D2, slot 97): building the site in CI instead of committing generated pages,
 and gating database migrations on their check.
 
+## Overload protection, 2027-01-01
+
+### Only Cloudflare reaches ports 80 and 443
+
+Whoever knows the server's address can go past Cloudflare and load the one vCPU directly. The script closes both
+ports to everyone but Cloudflare's published ranges (the `@cloudflare` line of `learn.caddy`), over IPv4 and IPv6.
+It reaches the server with the site (10 minutes after CI); run it over SSH:
+
+```
+S=/opt/uav-education/site/tools/vps/cloudflare-only.sh
+sudo bash $S check     # verifies, changes nothing
+sudo bash $S trial     # on for 10 minutes, then off by itself
+sudo bash $S status    # which addresses were turned away
+sudo bash $S keep      # within those 10 minutes, if both sites and the Koss trackers work
+sudo bash $S off       # removes everything at any time
+```
+
+The rules are one nftables table of their own; the SSH whitelist and the Koss files are not touched. Koss shares
+the two ports, so a tracker or gateway that talks to the server by IP address, not by name, would be cut off: that is
+what the trial and `status` are for. `trial` asks for both sites through Cloudflare before and after, and switches
+off at once if an answer changes. If Cloudflare ever adds a range, `check` says so; the sign is error 522 for some
+visitors.
+
+### Rate limit on the progress API
+
+`/auth/v1` has limits of its own, `/rest/v1` has none. Caddy has no rate limiter without a custom build, and
+behind Cloudflare the server sees only Cloudflare's addresses, so the limit belongs to Cloudflare. The Free plan allows one rule, counted
+per IP address over 10 seconds. Dashboard, zone `voron-cloud.uk`: **Security > Security rules > Create rule > Rate limiting rules**.
+
+| Field | Value |
+|---|---|
+| Rule name | `uav progress api` |
+| If incoming requests match | **URI Path** *starts with* `/rest/v1/` |
+| When rate exceeds | 300 requests per 10 seconds |
+| Then take action | Block, duration 10 seconds |
+
+Why 300: a signed-in reader's page load makes up to 9 requests (profile, progress read and write, four pulls, up to two pushes), so a class
+of 30 behind one address that opens a lesson in the same 10 seconds makes up to 270. A refused request does not
+lose progress: it stays marked as unsent in the browser and goes up with the next page or change.
+
 ## Adding a user (docs/MULTIUSER-PLAN.md §16)
 
 The admin page writes down who is expected — address, name, role, group — and the sign-up trigger applies it. The
