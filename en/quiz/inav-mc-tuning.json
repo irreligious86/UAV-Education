@@ -103,7 +103,7 @@
     "The weight `inav_w_xy_gps_p` is too small"
    ],
    "answer": 1,
-   "explain": "The correction is computed in north–east axes and rotated into the aircraft axes by the current heading. A heading error turns it past the point — the result is a spiral. In the air you go to ANGLE at once; on the ground you check the alignment, calibration and interference of the compass."
+   "explain": "The correction is computed in north–east axes and rotated into the aircraft axes by the current heading. A heading error turns it past the point — the result is a spiral. In the air you turn POSHOLD off at once and land in ANGLE (ANGLE alone does not end POSHOLD); on the ground you check the alignment, calibration and interference of the compass."
   },
   {
    "q": "Which pair of settings does switching `control_profile` NOT change?",
