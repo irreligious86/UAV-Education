@@ -152,11 +152,12 @@ per IP address over 10 seconds. Dashboard, zone `voron-cloud.uk`: **Security > S
 |---|---|
 | Rule name | `uav progress api` |
 | If incoming requests match | **URI Path** *starts with* `/rest/v1/` |
-| When rate exceeds | 600 requests per 10 seconds |
+| When rate exceeds | 200 requests per 10 seconds |
 | Then take action | Block, duration 10 seconds |
 
-Why 600: a signed-in reader's page load makes 10 to 15 requests (2027-01-01: the profile and the progress are read three times, four
-pulls, then pushes), so a class of 30 behind one address that opens a lesson in the same 10 seconds makes up to 450. A refused request does not
+Live since 2027-01-01. Why 200: a signed-in reader's page load makes 10 to 15 requests (2027-01-01: the profile and the progress are
+read three times, four pulls, then pushes), so one address can open about 13 pages in 10 seconds. A class of 30 behind one address that
+opens a lesson in the same 10 seconds makes up to 450: raise the number to 600 before such a class. A refused request does not
 lose progress: it stays marked as unsent in the browser and goes up with the next page or change.
 
 ## Adding a user (docs/MULTIUSER-PLAN.md §16)
