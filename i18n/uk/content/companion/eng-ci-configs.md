@@ -20,7 +20,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/eng-ci-configs.md
-source_hash: eebb2f2a7f62
+source_hash: 67a619ee8e82
 ---
 
 ## summary
@@ -129,7 +129,7 @@ PR = зміна + причина + доказ (лог до/після, спек�
 > - **Очікуваний результат:** вивід п'яти випадків із кількістю помилок та exit code; пара `PASS: mode RTL` / `FAIL: mode still GUIDED`; PR зі зміною, причиною і доказом; порожня різниця «апарат − тег»
 > - **Критерії зарахування:** A — `1 ERROR(S)` у `viking` і `5 ERROR(S)` у `arduhex`, exit code 1; B — `OK`, exit code 0; C — одна помилка `FS_THR_ENABLE`; D — дві у `viking`; E — дві помилки схеми; на залізі — різниця «апарат − тег» порожня для обох стеків, тег на коміті із зеленим CI, польовий failsafe дає режим, перевірений у SITL; повністю — у «Самоперевірці» наприкінці
 > - **Типові помилки:** мутант теж дає PASS — тест сам виставляє `FS_THR_ENABLE` або SITL запущено без `-w`; немає помилки `RTL_ALT_M` у `arduhex` — поріг 15 м замість 25 м з маніфесту; `yamllint` свариться на `on:` — немає `check-keys: false` у `.yamllint`
-> - **Безпека:** пропелери зняті на столі; поле: 5 м, нікого ближче за 15 м (7″ і більші — 30 м), спостерігач, спершу RTL з тумблера; режим не змінився за 2 × `RC_FS_TIMEOUT` — увімкнути пульт, сідати вручну; DROP у польоті не перевіряють; файл ≠ тег — не літати
+> - **Безпека:** пропелери зняті на столі; поле: 5 м, нікого ближче за 15 м (7″ і більші — 30 м), спостерігач, спершу RTL з тумблера; режим не змінився за 2 × `RC_FS_TIMEOUT` — увімкнути пульт, змінити режим (перевести тумблер), сідати вручну; DROP у польоті не перевіряють; файл ≠ тег — не літати
 
 Головний шлях — локальний прогін тих самих команд, що у workflow, на справжніх файлах: `viking/betaflight/diff-all.txt` — `diff all` із SITL Betaflight 4.5.3 (лабораторна модуля про автоматизацію CLI: `failsafe_delay = 10`, `failsafe_procedure = GPS-RESCUE`, `d_roll = 30`, `d_min_roll = 20`, `feature -GPS`); `arduhex/ardupilot/params.param` — 1015 параметрів ArduCopter 4.7.2 з логу SITL (лабораторна модуля «Python для аналізу польотних даних», там `FS_THR_ENABLE = 0` заради RC override; зразок у `examples/eng-ci-configs/fleet/` — той самий сценарій, проганий як гексакоптер X: `--model hexax`, `FRAME_CLASS = 2`, `FRAME_TYPE = 1`). Оточення: Python 3.13, `pip install yamllint==1.38.0 check-jsonschema==0.39.0` (PyYAML 6.0.4 приходить залежністю).
 
