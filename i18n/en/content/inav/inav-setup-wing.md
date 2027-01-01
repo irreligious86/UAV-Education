@@ -48,7 +48,7 @@ INAV SITL is the same firmware compiled for a PC; the Configurator has had the S
 What SITL cannot do: bind and the radio link, the direction and ESC of the real motor, servo mechanics (slop, hard stops, throws in mm), CG, voltage and current calibration, a real throw. Those steps are done on hardware.
 
 ### Servos in INAV: smix → servo → output
-The chain: a rule `smix <n> <servo> <input> <weight> <speed> <lc>` takes an input (0: stabilized roll, 1: pitch, 2: yaw) and multiplies it by the weight (−1000…1000 %); rules with the same servo number are summed. Then `servo <n> <min> <max> <mid> <rate>`: `mid` is the center (1500 µs by default), `min`/`max` limit the travel, `rate` is −125…125 %, and a negative one reverses the whole servo. Hence the reversing rule:
+The chain: a rule `smix <n> <servo> <input> <weight> <speed> <lc>` takes an input (0: stabilized roll, 1: pitch, 2: yaw) and multiplies it by the weight (−1000…1000 %); rules with the same servo number are summed. Then `servo <n> <min> <max> <mid> <rate>`: `mid` is the center (1500 µs by default), `min`/`max` are the ends of the travel (the full command is scaled to them, and the output never goes beyond them), `rate` is −125…125 %, and a negative one reverses the whole servo. Hence the reversing rule:
 - if the surface is wrong **on both axes** (both roll and pitch), reverse the servo: `rate` with a minus sign;
 - if it is wrong **on one axis**, change the sign of the weight of that axis in `smix` for this servo only.
 
@@ -62,10 +62,10 @@ Three rules for servo signal and power (`settings.yaml` 9.1.0):
 ### Battery calibration: the direction of the proportion
 In the source `battery.c` the voltage is proportional to `vbat_scale`, and the current is inversely proportional to `current_meter_scale` (current = microvolts / scale). So:
 - `vbat_scale_new = vbat_scale_old × V_multimeter / V_OSD`;
-- `current_meter_scale_new = current_meter_scale_old × mAh_FC / mAh_charger` (the formula from `docs/Battery.md`). The flight controller counted less than the charger put in → scale **decreases**.
+- `current_meter_scale_new = current_meter_scale_old × mAh_FC / mAh_charger` (the formula from `docs/Battery.md`). The flight controller counted less than the charger put in → scale **decreases**. This is true only for a real sensor (`current_meter_type = ADC`). The virtual sensor (`VIRTUAL`) multiplies by scale, so turn the fraction over there: × mAh_charger / mAh_FC. `docs/Battery.md` prints the first formula in its section on the virtual sensor; the code says the opposite.
 
 ### Loiter and bank angle
-Over home, a wing does not hover but loiters with the radius `nav_fw_loiter_radius` (7500 cm by default), and the direction is `fw_loiter_direction` (RIGHT). A coordinated turn needs a bank of tan φ = V²/(g·R). The bank is limited by `nav_fw_bank_angle` (35°). If the required bank is greater, the wing cannot hold the radius and flies a circle wider than the set one.
+Over home, a wing does not hover but loiters with the radius `nav_fw_loiter_radius` (7500 cm by default), and the direction is `fw_loiter_direction` (RIGHT). A coordinated turn needs a bank of tan φ = V²/(g·R). The bank is limited by `nav_fw_bank_angle` (35° in the firmware; the “Airplane without a Tail” defaults that Configurator offers after flashing set 45°: check with `get nav_fw_bank_angle` in the CLI tab). If the required bank is greater, the wing cannot hold the radius and flies a circle wider than the set one.
 
 {{diagram:chart-inav-loiter-bank|At 15 m/s a radius of 75 m requires 17° of bank, and a radius of 30 m — 37°: that is more than nav_fw_bank_angle = 35°, and the circle will come out wider than set. Reduce the radius only together with the speed.}}
 
