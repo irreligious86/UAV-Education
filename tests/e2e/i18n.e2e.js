@@ -65,6 +65,28 @@ async function waitURL(page, want, opts) {
   assert.ok(!g.url().includes(`/${LANGS[1].dir}/`), g.url());
   ok("switching back to the source language works and is remembered");
 
+  // tabs that are already open follow a theme and a language chosen in another one; a quiz in progress stays
+  const openTab = async () => { const t = await guest.newPage(); watch(t); await t.goto(`${BASE}/m/f-power.html`, { waitUntil: "networkidle" }); return t; };
+  const idle = await openTab(), quiz = await openTab();
+  await quiz.locator("uav-quiz gc-button").first().click();
+  await quiz.waitForSelector(".uav-quiz__q");
+  if (!(await g.isVisible('[data-setting="theme"]'))) await g.click(".site-settings > summary");
+  await g.selectOption('[data-setting="theme"]', "pcb");
+  for (const t of [idle, quiz]) {
+    await t.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "pcb", null, { timeout: 5000 });
+    assert.strictEqual(await t.$eval('[data-setting="theme"]', (s) => s.value), "pcb");
+  }
+  await Promise.all([waitURL(g, new RegExp(`/${tree(target)}pages/glossary\\.html`)), g.selectOption(await langSel(g), target, { noWaitAfter: true })]);
+  await waitURL(idle, new RegExp(`/${tree(target)}m/f-power\\.html$`), { timeout: 5000 });
+  assert.ok(await quiz.isVisible(".uav-quiz__q"), "a quiz in progress is not thrown away");
+  assert.ok(!quiz.url().includes(`/${tree(target)}`), quiz.url());
+  // Back to a page the browser kept as it was: no storage event reached it (Playwright turns that cache off, so the event is made here)
+  await idle.evaluate((c) => { localStorage.setItem("uav-lang", c); window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })); }, LANGS[0].code);
+  await waitURL(idle, (u) => u.pathname.endsWith("/m/f-power.html") && !u.pathname.includes(`/${tree(target)}`), { timeout: 5000 });
+  await waitURL(g, (u) => u.pathname.endsWith("/pages/glossary.html") && !u.pathname.includes(`/${tree(target)}`), { timeout: 5000 });
+  await idle.close(); await quiz.close();
+  ok("open tabs follow the theme and the language chosen in another tab, a quiz in progress keeps its page");
+
   // 2. untranslated content says so and shows the original
   await g.goto(`${BASE}/${tree(target)}m/f-power.html?lang=keep`, { waitUntil: "networkidle" });
   const untranslated = await g.$("[data-untranslated]");
