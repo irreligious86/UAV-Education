@@ -19,7 +19,7 @@ related:
 next:
   - eng-systems
 source: i18n/en/content/companion/mav-multi-vehicle.md
-source_hash: d42d94c63f33
+source_hash: c591328f21c9
 ---
 
 ## summary
