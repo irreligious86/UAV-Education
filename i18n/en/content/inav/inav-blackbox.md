@@ -311,7 +311,7 @@ A question for this step: the clean flight also has an RTH, yet the report does 
 6. Open the same log in INAV Blackbox Explorer and compare the duration and the end of the log: there should be about 5 s more after the disarm.
 
 ### Step 3. A failsafe on the bench without props
-1. No props. Arm, throttle just above zero, switch the transmitter off. After a few seconds switch the transmitter on, and disarm if the vehicle is still armed.
+1. No props. Arm, throttle just above zero, switch the transmitter off. After a few seconds switch the transmitter on. If the vehicle is still armed, first move the roll, pitch or yaw stick well off center, then disarm: until a stick moves, the failsafe stays active and the firmware ignores the arming switch.
 2. Decode the log. In the CSV find the time when `rxSignalReceived` became 0, and the first time when `failsafePhase` stopped being `IDLE`. The difference should be close to 200 ms + `failsafe_delay` × 100 ms.
 3. Write down which phase the failsafe went to and which disarm reason `grep -a "End of log"` gave. Explain both with the "Failsafe in time" section and your own `failsafe_procedure` and `failsafe_throttle_low_delay`.
 

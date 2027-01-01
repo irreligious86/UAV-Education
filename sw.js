@@ -7,25 +7,25 @@ const SHARED = {
 "manifest.webmanifest":
 "",
 "m/aero-stability.html":
-"83c39a7beb",
+"d2c7b0d301",
 "m/aero-wing.html":
-"8a01592cc7",
+"f53cfe492a",
 "m/ap-ahrs-choice.html":
 "716fc8cbf5",
 "m/ap-aux-tune.html":
 "ceaa092fc2",
 "m/ap-companion.html":
-"9f178abe78",
+"1dbf5af7ff",
 "m/ap-ekf.html":
 "d407da7494",
 "m/ap-heavy.html":
-"c4952382a7",
+"1e4afcdd38",
 "m/ap-intro.html":
-"e45844f41b",
+"564a9444db",
 "m/ap-logs.html":
 "1d4c4db972",
 "m/ap-lua.html":
-"15abf8abc7",
+"e752e14c69",
 "m/ap-missions.html":
 "3a78e0e209",
 "m/ap-notify.html":
@@ -37,9 +37,9 @@ const SHARED = {
 "m/ap-payload.html":
 "87947fb5ef",
 "m/ap-plane-tuning.html":
-"b9a708a65c",
+"9973c6f4b7",
 "m/ap-quadplane.html":
-"d9f827125b",
+"0b6730d443",
 "m/ap-quick-calib.html":
 "6896248ad2",
 "m/ap-quick-firmware.html":
@@ -47,13 +47,13 @@ const SHARED = {
 "m/ap-quick-prearm.html":
 "a7207d3fa4",
 "m/ap-safety-fs.html":
-"6c72a44909",
+"da50cc8283",
 "m/ap-sensors.html":
-"79843bb224",
+"73129fe83c",
 "m/ap-setup-plane.html":
-"bd334d5462",
+"6f374e603e",
 "m/ap-setup-scratch.html":
-"322a19ca35",
+"c949053e3e",
 "m/ap-sitl.html":
 "2cef69bfd0",
 "m/ap-tuning.html":
@@ -61,23 +61,23 @@ const SHARED = {
 "m/ap-vtol-anatomy.html":
 "54b11c4488",
 "m/ap-vtol-modes.html":
-"2f7238c9ac",
+"605be2a946",
 "m/bf-adjustments.html":
-"352aa4406d",
+"42a3a17698",
 "m/bf-arming-safety.html":
-"c51a2c3a88",
+"c3bb49896c",
 "m/bf-blackbox.html":
 "70dfea095c",
 "m/bf-cli-automation.html":
 "e22d756a87",
 "m/bf-cli.html":
-"e8ea7e4c9b",
+"a9d00f1298",
 "m/bf-custom.html":
 "d5736182df",
 "m/bf-failsafe.html":
-"ac61a5d576",
+"68f00d96f8",
 "m/bf-features-tour.html":
-"bb00d31c59",
+"4c2343524d",
 "m/bf-filters.html":
 "7cdecfa9b4",
 "m/bf-gps-setup.html":
@@ -85,9 +85,9 @@ const SHARED = {
 "m/bf-hd-osd-video.html":
 "3ffd80abcd",
 "m/bf-intro.html":
-"8d981083cf",
+"f8893ed1c4",
 "m/bf-led-buzzer.html":
-"74bb370edf",
+"8c42de557a",
 "m/bf-modes-osd.html":
 "b08adcef82",
 "m/bf-motor-balance.html":
@@ -99,15 +99,15 @@ const SHARED = {
 "m/bf-ports.html":
 "8d26875dc5",
 "m/bf-rates-rc.html":
-"6106bb406e",
+"619636c7db",
 "m/bf-rpm-filter.html":
 "9bd622a268",
 "m/bf-servos-pwm.html":
 "a764a252ef",
 "m/bf-setup-scratch.html":
-"607667b93a",
+"aaf8c35e7e",
 "m/bf-tuning-method.html":
-"0ac4673560",
+"42b08fc68e",
 "m/comp-esp32.html":
 "22b86a6570",
 "m/comp-field-updates.html":
@@ -215,15 +215,15 @@ const SHARED = {
 "m/f-remote-id-security.html":
 "a56d562c61",
 "m/f-safety.html":
-"f18f0658b2",
+"576f3a8b45",
 "m/f-starter-kit.html":
 "fd0ae0ca0e",
 "m/fw-reading.html":
 "4af555fdcc",
 "m/inav-adjustments.html":
-"d18902e094",
+"6c4fa2ace1",
 "m/inav-blackbox.html":
-"e9163bf7aa",
+"4db8f156ad",
 "m/inav-cli-backup.html":
 "3c90437d87",
 "m/inav-geozones-landing.html":
@@ -233,21 +233,21 @@ const SHARED = {
 "m/inav-intro.html":
 "67e0196124",
 "m/inav-ipf.html":
-"fe0f135104",
+"72b9f177a6",
 "m/inav-led-pinio-beeper.html":
 "752b0e2645",
 "m/inav-mc-tuning.html":
-"57a4d284f2",
+"88c3e51740",
 "m/inav-missions.html":
-"1605fa8417",
+"79cf7a4cea",
 "m/inav-mixer-vtol.html":
 "732d4c7023",
 "m/inav-osd-hd.html":
 "ad9291193a",
 "m/inav-sensors-extra.html":
-"207ae9c5b7",
+"c259bd5b7f",
 "m/inav-setup-scratch.html":
-"b83636d130",
+"65e0013ca6",
 "m/inav-setup-wing.html":
 "52c946511e",
 "m/inav-telemetry-gcs.html":
@@ -337,9 +337,9 @@ const SHARED = {
 "m/px4-architecture.html":
 "d1a751df61",
 "m/px4-camera-gimbal.html":
-"cea3c1d631",
+"2f5a49b60b",
 "m/px4-companion-jetson.html":
-"228504a171",
+"ce32aa6093",
 "m/px4-console-params.html":
 "a5421c3aca",
 "m/px4-control.html":
@@ -355,7 +355,7 @@ const SHARED = {
 "m/px4-rc-tuning.html":
 "c6157f4c24",
 "m/px4-ros2.html":
-"0decc412c1",
+"deec46ce12",
 "m/px4-safety-return.html":
 "dc01c43099",
 "m/px4-setup-scratch.html":
@@ -369,9 +369,9 @@ const SHARED = {
 "m/rf-link-quality.html":
 "36c3ef82fc",
 "m/ros2-app-arch.html":
-"0ba1196292",
+"ca5afe41e0",
 "m/ros2-ardupilot.html":
-"c03b22b2fa",
+"35c2c3d2b9",
 "m/ros2-basics.html":
 "83d2018bd5",
 "m/ros2-from-ros1.html":
@@ -705,7 +705,7 @@ const SHARED = {
 "quiz/inav-led-pinio-beeper.json":
 "f93d37505d",
 "quiz/inav-mc-tuning.json":
-"ca2d533d5c",
+"a0371bee39",
 "quiz/inav-missions.json":
 "169c6b3acd",
 "quiz/inav-mixer-vtol.json":
@@ -3683,25 +3683,25 @@ const TREES = {
 "uk/index.html":
 "8fb17b5ad0",
 "uk/m/aero-stability.html":
-"b8b8f2ae65",
+"dceaeffec1",
 "uk/m/aero-wing.html":
-"358cce0c74",
+"2429ef1d72",
 "uk/m/ap-ahrs-choice.html":
 "6ef297860e",
 "uk/m/ap-aux-tune.html":
 "3fc8d98dcd",
 "uk/m/ap-companion.html":
-"16b1d5910a",
+"1f2e9ddc0f",
 "uk/m/ap-ekf.html":
 "6c36d06da5",
 "uk/m/ap-heavy.html":
-"9d26142f8f",
+"966ff6cae9",
 "uk/m/ap-intro.html":
-"599e7cdde3",
+"d40fc21ed0",
 "uk/m/ap-logs.html":
 "f119c31124",
 "uk/m/ap-lua.html":
-"b97988fe36",
+"f82f0c4de6",
 "uk/m/ap-missions.html":
 "276d833c47",
 "uk/m/ap-notify.html":
@@ -3713,9 +3713,9 @@ const TREES = {
 "uk/m/ap-payload.html":
 "465b44933c",
 "uk/m/ap-plane-tuning.html":
-"edfb243bde",
+"fb828cd408",
 "uk/m/ap-quadplane.html":
-"e63a494eeb",
+"456bcbfa2e",
 "uk/m/ap-quick-calib.html":
 "428b22db50",
 "uk/m/ap-quick-firmware.html":
@@ -3723,13 +3723,13 @@ const TREES = {
 "uk/m/ap-quick-prearm.html":
 "d1d83e54a2",
 "uk/m/ap-safety-fs.html":
-"3d0382bbda",
+"7a803eede5",
 "uk/m/ap-sensors.html":
-"190eec925e",
+"c8cf2dcb2f",
 "uk/m/ap-setup-plane.html":
-"fb8e327a72",
+"af1a1891fb",
 "uk/m/ap-setup-scratch.html":
-"9da01c2b67",
+"44e3c8d6f9",
 "uk/m/ap-sitl.html":
 "d7ab95166a",
 "uk/m/ap-tuning.html":
@@ -3737,23 +3737,23 @@ const TREES = {
 "uk/m/ap-vtol-anatomy.html":
 "8f04c16e68",
 "uk/m/ap-vtol-modes.html":
-"8fcd87ee7f",
+"4a38e4cc37",
 "uk/m/bf-adjustments.html":
-"407b0d9ade",
+"88b99d402f",
 "uk/m/bf-arming-safety.html":
-"cd966c05e6",
+"9f1ec4a13d",
 "uk/m/bf-blackbox.html":
 "76a99a2dd2",
 "uk/m/bf-cli-automation.html":
 "0506648e3e",
 "uk/m/bf-cli.html":
-"712b189bfc",
+"298643f0a4",
 "uk/m/bf-custom.html":
 "c16fce9945",
 "uk/m/bf-failsafe.html":
-"916c5926ba",
+"9c33d673f5",
 "uk/m/bf-features-tour.html":
-"ca69c463d7",
+"1b6240ea97",
 "uk/m/bf-filters.html":
 "c88ec355e7",
 "uk/m/bf-gps-setup.html":
@@ -3761,9 +3761,9 @@ const TREES = {
 "uk/m/bf-hd-osd-video.html":
 "4c25ff5e9a",
 "uk/m/bf-intro.html":
-"c9cdfa58c7",
+"c0ef9d45ad",
 "uk/m/bf-led-buzzer.html":
-"571ebf824f",
+"60550366fa",
 "uk/m/bf-modes-osd.html":
 "535c1d8a28",
 "uk/m/bf-motor-balance.html":
@@ -3775,15 +3775,15 @@ const TREES = {
 "uk/m/bf-ports.html":
 "588722245a",
 "uk/m/bf-rates-rc.html":
-"f01d325070",
+"b5dd6b29f4",
 "uk/m/bf-rpm-filter.html":
 "816e7436dc",
 "uk/m/bf-servos-pwm.html":
 "c6842b69c9",
 "uk/m/bf-setup-scratch.html":
-"23ab301f04",
+"adf038166f",
 "uk/m/bf-tuning-method.html":
-"6e41d4b132",
+"f3be507ec4",
 "uk/m/comp-esp32.html":
 "6022800244",
 "uk/m/comp-field-updates.html":
@@ -3891,15 +3891,15 @@ const TREES = {
 "uk/m/f-remote-id-security.html":
 "1d5374d732",
 "uk/m/f-safety.html":
-"893fd13b30",
+"6d87b926f8",
 "uk/m/f-starter-kit.html":
 "90d3a7f792",
 "uk/m/fw-reading.html":
 "9e98b3043f",
 "uk/m/inav-adjustments.html":
-"5bca60c544",
+"29f72254e3",
 "uk/m/inav-blackbox.html":
-"834797bd0c",
+"05cca68dbe",
 "uk/m/inav-cli-backup.html":
 "8a816bd0be",
 "uk/m/inav-geozones-landing.html":
@@ -3909,21 +3909,21 @@ const TREES = {
 "uk/m/inav-intro.html":
 "ebba9e52e6",
 "uk/m/inav-ipf.html":
-"d46309b0f1",
+"f0ab4168a1",
 "uk/m/inav-led-pinio-beeper.html":
 "0e158ce2b6",
 "uk/m/inav-mc-tuning.html":
-"6afab45e53",
+"618a2863ec",
 "uk/m/inav-missions.html":
-"f8e53a6fc5",
+"0ba2e16850",
 "uk/m/inav-mixer-vtol.html":
 "4d9644dae5",
 "uk/m/inav-osd-hd.html":
 "ab89214d80",
 "uk/m/inav-sensors-extra.html":
-"d8a4f107ba",
+"b3563864cf",
 "uk/m/inav-setup-scratch.html":
-"4a066b8a4c",
+"c8d7565bca",
 "uk/m/inav-setup-wing.html":
 "721555a77e",
 "uk/m/inav-telemetry-gcs.html":
@@ -4013,9 +4013,9 @@ const TREES = {
 "uk/m/px4-architecture.html":
 "1472bc817e",
 "uk/m/px4-camera-gimbal.html":
-"64e05c3f05",
+"92e32cc0a7",
 "uk/m/px4-companion-jetson.html":
-"501540d1dd",
+"2ff6216523",
 "uk/m/px4-console-params.html":
 "811cf156de",
 "uk/m/px4-control.html":
@@ -4031,7 +4031,7 @@ const TREES = {
 "uk/m/px4-rc-tuning.html":
 "620e5cbd76",
 "uk/m/px4-ros2.html":
-"555f1d2bdf",
+"b842f1cb60",
 "uk/m/px4-safety-return.html":
 "0f5e12e8c0",
 "uk/m/px4-setup-scratch.html":
@@ -4045,9 +4045,9 @@ const TREES = {
 "uk/m/rf-link-quality.html":
 "4f63f9ef85",
 "uk/m/ros2-app-arch.html":
-"5a9cd4589b",
+"d9a7fa18e2",
 "uk/m/ros2-ardupilot.html":
-"2263259e3e",
+"3d0410e59b",
 "uk/m/ros2-basics.html":
 "5e77cf557a",
 "uk/m/ros2-from-ros1.html":
@@ -4371,7 +4371,7 @@ const TREES = {
 "uk/quiz/inav-led-pinio-beeper.json":
 "8c75a2f27b",
 "uk/quiz/inav-mc-tuning.json":
-"cbc6cb4678",
+"20c9903b87",
 "uk/quiz/inav-missions.json":
 "d41a61ae8e",
 "uk/quiz/inav-mixer-vtol.json":
@@ -4889,25 +4889,25 @@ const TREES = {
 "en/index.html":
 "7c075de8b6",
 "en/m/aero-stability.html":
-"98a045bbe5",
+"1fe77909f6",
 "en/m/aero-wing.html":
-"1ece04f714",
+"6a2b328201",
 "en/m/ap-ahrs-choice.html":
 "f58ad55632",
 "en/m/ap-aux-tune.html":
 "6e82e9cb28",
 "en/m/ap-companion.html":
-"c77b5b9fc3",
+"f316747f55",
 "en/m/ap-ekf.html":
 "2412c7f639",
 "en/m/ap-heavy.html":
-"1c7a3d4e74",
+"0bb1b3948c",
 "en/m/ap-intro.html":
-"cb9deda015",
+"a8aa36a052",
 "en/m/ap-logs.html":
 "422ea7e91b",
 "en/m/ap-lua.html":
-"0b16341be3",
+"775c8d24c5",
 "en/m/ap-missions.html":
 "acf6f7b398",
 "en/m/ap-notify.html":
@@ -4919,9 +4919,9 @@ const TREES = {
 "en/m/ap-payload.html":
 "66ab79dd17",
 "en/m/ap-plane-tuning.html":
-"ced540de64",
+"624842c7b2",
 "en/m/ap-quadplane.html":
-"a99ccace91",
+"48939ff349",
 "en/m/ap-quick-calib.html":
 "09f20d86a0",
 "en/m/ap-quick-firmware.html":
@@ -4929,13 +4929,13 @@ const TREES = {
 "en/m/ap-quick-prearm.html":
 "96cf3053e6",
 "en/m/ap-safety-fs.html":
-"a3f2eb434f",
+"7a9ea23733",
 "en/m/ap-sensors.html":
-"e65475adaa",
+"dc945cc6fb",
 "en/m/ap-setup-plane.html":
-"cd05e940b3",
+"3d07f40a7e",
 "en/m/ap-setup-scratch.html":
-"b207d31202",
+"b43e6ecc69",
 "en/m/ap-sitl.html":
 "fd92536dfb",
 "en/m/ap-tuning.html":
@@ -4943,23 +4943,23 @@ const TREES = {
 "en/m/ap-vtol-anatomy.html":
 "4cc38f9d6c",
 "en/m/ap-vtol-modes.html":
-"0d5a731a87",
+"baae8c8f26",
 "en/m/bf-adjustments.html":
-"8b1a9983d9",
+"3e9ea0cfe8",
 "en/m/bf-arming-safety.html":
-"bec2531553",
+"1c6ee29004",
 "en/m/bf-blackbox.html":
 "82fb34eac2",
 "en/m/bf-cli-automation.html":
 "7e52d7c906",
 "en/m/bf-cli.html":
-"ffe0de6293",
+"84e598872c",
 "en/m/bf-custom.html":
 "3848c9f9ec",
 "en/m/bf-failsafe.html":
-"32e8ba9be8",
+"1198459458",
 "en/m/bf-features-tour.html":
-"720360aeb3",
+"79609a50c8",
 "en/m/bf-filters.html":
 "02348a3725",
 "en/m/bf-gps-setup.html":
@@ -4967,9 +4967,9 @@ const TREES = {
 "en/m/bf-hd-osd-video.html":
 "5128683858",
 "en/m/bf-intro.html":
-"1ac8d73481",
+"7265987a48",
 "en/m/bf-led-buzzer.html":
-"a2e3e5aa56",
+"9c99de20bc",
 "en/m/bf-modes-osd.html":
 "c389af6346",
 "en/m/bf-motor-balance.html":
@@ -4981,15 +4981,15 @@ const TREES = {
 "en/m/bf-ports.html":
 "dea3d6533e",
 "en/m/bf-rates-rc.html":
-"e4e59a6b5e",
+"cfc3924e16",
 "en/m/bf-rpm-filter.html":
 "1c55425690",
 "en/m/bf-servos-pwm.html":
 "d7e665a1f8",
 "en/m/bf-setup-scratch.html":
-"25cfedde80",
+"57c00a83e5",
 "en/m/bf-tuning-method.html":
-"cbf094234c",
+"8a91dccb4f",
 "en/m/comp-esp32.html":
 "fe8f7fc700",
 "en/m/comp-field-updates.html":
@@ -5097,15 +5097,15 @@ const TREES = {
 "en/m/f-remote-id-security.html":
 "fc2cbe9d67",
 "en/m/f-safety.html":
-"15738d6a48",
+"f266f91e7f",
 "en/m/f-starter-kit.html":
 "e36ed0995c",
 "en/m/fw-reading.html":
 "83c14da1aa",
 "en/m/inav-adjustments.html":
-"689fa74ff7",
+"d8186a4487",
 "en/m/inav-blackbox.html":
-"3b3ce6e074",
+"aeef25f21d",
 "en/m/inav-cli-backup.html":
 "872868af3d",
 "en/m/inav-geozones-landing.html":
@@ -5115,21 +5115,21 @@ const TREES = {
 "en/m/inav-intro.html":
 "78640fe06c",
 "en/m/inav-ipf.html":
-"0f7c91a5ed",
+"d6ade77ce3",
 "en/m/inav-led-pinio-beeper.html":
 "29f0260e30",
 "en/m/inav-mc-tuning.html":
-"12d4f7b98c",
+"e4a58b8a29",
 "en/m/inav-missions.html":
-"46a6705357",
+"10922702bb",
 "en/m/inav-mixer-vtol.html":
 "ee146838a7",
 "en/m/inav-osd-hd.html":
 "2b105439ad",
 "en/m/inav-sensors-extra.html":
-"de32b8e40f",
+"56879fac57",
 "en/m/inav-setup-scratch.html":
-"046ccabd8d",
+"46d71856f2",
 "en/m/inav-setup-wing.html":
 "bffe318d7e",
 "en/m/inav-telemetry-gcs.html":
@@ -5219,9 +5219,9 @@ const TREES = {
 "en/m/px4-architecture.html":
 "cefb4864ea",
 "en/m/px4-camera-gimbal.html":
-"80710c1a61",
+"30cfed6659",
 "en/m/px4-companion-jetson.html":
-"4686f021aa",
+"25c6fd3d84",
 "en/m/px4-console-params.html":
 "7eff4b0ca2",
 "en/m/px4-control.html":
@@ -5237,7 +5237,7 @@ const TREES = {
 "en/m/px4-rc-tuning.html":
 "11f087995d",
 "en/m/px4-ros2.html":
-"87fd64a09e",
+"fb0633880e",
 "en/m/px4-safety-return.html":
 "e01c8b6a43",
 "en/m/px4-setup-scratch.html":
@@ -5251,9 +5251,9 @@ const TREES = {
 "en/m/rf-link-quality.html":
 "85a0a63e43",
 "en/m/ros2-app-arch.html":
-"88e5cb9b65",
+"d1cb240ab2",
 "en/m/ros2-ardupilot.html":
-"6784d44c73",
+"14de0e2e46",
 "en/m/ros2-basics.html":
 "c5d92af965",
 "en/m/ros2-from-ros1.html":
@@ -5577,7 +5577,7 @@ const TREES = {
 "en/quiz/inav-led-pinio-beeper.json":
 "91a310e781",
 "en/quiz/inav-mc-tuning.json":
-"fa5f3bc82f",
+"611402482c",
 "en/quiz/inav-missions.json":
 "19bfa98b29",
 "en/quiz/inav-mixer-vtol.json":
@@ -6056,21 +6056,47 @@ const TREES = {
 let sum = 0x811c9dc5;
 for (const ch of JSON.stringify([SHARED, TREES])) sum = Math.imul(sum ^ ch.charCodeAt(0), 0x01000193) >>> 0;
 const VERSION = "uav-student-" + sum.toString(16).padStart(8, "0") + "-" + LANG;
-// the source-language tree and shared assets, plus the tree of the visitor's language
-const PRECACHE = Object.keys(SHARED).concat(Object.keys(TREES[LANG] || {}));
+// shared assets plus the tree of the visitor's language; the source-language tree (it lives at the root, in SHARED)
+// only for its own readers
+const SOURCE_TREE = /^(m|ref|pages|api|quiz|cap|path|tasks|projects)\//;
+const FILES = Object.assign({}, SHARED, TREES[LANG]);
+const PRECACHE = Object.keys(FILES).filter((rel) => LANG === "ru" || !SOURCE_TREE.test(rel));
 const scopeUrl = new URL(self.registration.scope);
 const toUrl = (rel) => new URL(rel, scopeUrl).href;
+// kept inside each cache: file -> content hash of everything the install saved there
+const SAVED = toUrl("sw-saved.json");
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    // add in chunks and tolerate individual failures (a missing file must not block offline mode)
-    const chunk = 25;
-    for (let i = 0; i < PRECACHE.length; i += chunk) {
-      await Promise.all(PRECACHE.slice(i, i + chunk).map(async (rel) => {
-        try { await cache.add(new Request(toUrl(rel), { cache: "reload" })); } catch (e) { /* skip */ }
-      }));
+    // A publish changes a few files out of a thousand: copy the rest from the previous caches, download the changed ones.
+    const old = [];
+    for (const key of await caches.keys()) {
+      if (!key.startsWith("uav-student-") || key === VERSION) continue;
+      const from = await caches.open(key), list = await from.match(SAVED);
+      if (list) old.push({ from, hashes: await list.json() });
     }
+    const saved = {};
+    const save = async (rel) => {
+      const url = toUrl(rel), hash = FILES[rel];
+      const prev = hash && old.find((o) => o.hashes[rel] === hash);
+      const hit = prev && await prev.from.match(url);
+      if (hit) await cache.put(url, hit);
+      // already here: an earlier install of this version was cut short (browsers stop one after about 5 minutes)
+      else if (!await cache.match(url)) {
+        // the hash in the address gets past an older copy on Cloudflare: a copy saved here is kept until it changes
+        const res = await fetch(url + (hash ? "?v=" + hash : ""), { cache: "reload", priority: "low" });
+        if (!res.ok) return;
+        await cache.put(url, res);
+      }
+      saved[rel] = hash;
+    };
+    // a few at a time, so that the page being read comes first; a missing file must not block offline mode
+    const chunk = 6;
+    for (let i = 0; i < PRECACHE.length; i += chunk) {
+      await Promise.all(PRECACHE.slice(i, i + chunk).map((rel) => save(rel).catch(() => { /* skip */ })));
+    }
+    await cache.put(SAVED, new Response(JSON.stringify(saved))).catch(() => { /* storage full: the next publish downloads all */ });
     await self.skipWaiting();
   })());
 });
