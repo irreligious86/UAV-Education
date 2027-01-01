@@ -267,7 +267,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-ardupilot-2.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S005 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S018 · Do the aborts abort? PX4 and ROS 2
+#### [x] S018 · Do the aborts abort? PX4 and ROS 2
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/px4` and `content/ros2`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** `content/px4` and `content/ros2`
