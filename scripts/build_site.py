@@ -2626,7 +2626,12 @@ self.addEventListener("install", (event) => {{
       const hit = prev && await prev.from.match(url);
       if (hit) await cache.put(url, hit);
       // already here: an earlier install of this version was cut short (browsers stop one after about 5 minutes)
-      else if (!await cache.match(url)) await cache.add(new Request(url, {{ cache: "reload", priority: "low" }}));
+      else if (!await cache.match(url)) {{
+        // the hash in the address gets past an older copy on Cloudflare: a copy saved here is kept until it changes
+        const res = await fetch(url + (hash ? "?v=" + hash : ""), {{ cache: "reload", priority: "low" }});
+        if (!res.ok) return;
+        await cache.put(url, res);
+      }}
       saved[rel] = hash;
     }};
     // a few at a time, so that the page being read comes first; a missing file must not block offline mode
@@ -2634,7 +2639,7 @@ self.addEventListener("install", (event) => {{
     for (let i = 0; i < PRECACHE.length; i += chunk) {{
       await Promise.all(PRECACHE.slice(i, i + chunk).map((rel) => save(rel).catch(() => {{ /* skip */ }})));
     }}
-    await cache.put(SAVED, new Response(JSON.stringify(saved)));
+    await cache.put(SAVED, new Response(JSON.stringify(saved))).catch(() => {{ /* storage full: the next publish downloads all */ }});
     await self.skipWaiting();
   }})());
 }});

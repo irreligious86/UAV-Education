@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/vps/cloudflare-only.sh against real nftables in throwaway network namespaces. Needs root, nft, ip, python3:
 #   sudo bash tests/vps/cloudflare-only.test.sh
-# systemd and the internet are stubs: systemd-run and systemctl only log their calls, curl answers from files.
+# systemd and the internet are stubs: systemd-run and systemctl log their calls and do the least, curl answers from files.
 set -uo pipefail
 SCRIPT=$(cd "$(dirname "$0")/../.." && pwd)/tools/vps/cloudflare-only.sh
 if [ "${1:-}" != inside ]; then exec unshare -n -m bash "$0" inside; fi
@@ -11,7 +11,20 @@ trap 'kill "${PIDS[@]}" 2>/dev/null; umount /etc "$W/up"; rm -rf "$W"' EXIT
 mkdir -p "$W/up" "$W/work" "$W/bin"; mount -t tmpfs t "$W/up"; mkdir "$W/up/u" "$W/up/w"
 mount -t overlay o -o "lowerdir=/etc,upperdir=$W/up/u,workdir=$W/up/w" /etc || exit 1
 mkdir -p /etc/systemd/system
-for c in systemctl systemd-run; do printf '#!/bin/sh\necho "%s $*" >> %s/calls\n' $c "$W" > "$W/bin/$c"; done
+cat > "$W/bin/systemctl" <<C
+#!/bin/sh
+echo "systemctl \$*" >> $W/calls
+case "\$1" in
+  is-active) test -e $W/active ;; enable) test ! -e $W/broken ;;
+  restart) touch $W/active; sh -c "\$(sed -n 's/^ExecStart=//p' /etc/systemd/system/uav-cloudflare-only.service)" ;;
+  disable) rm -f $W/active ;;
+esac
+C
+cat > "$W/bin/systemd-run" <<C
+#!/bin/sh
+echo "systemd-run \$*" >> $W/calls
+test ! -e $W/broken
+C
 cat > "$W/bin/curl" <<C
 #!/bin/sh
 case "\$*" in
@@ -69,7 +82,9 @@ ok "a new Cloudflare range stops the trial" "$(run trial) $(nft list tables | wc
 sed -i '$d' "$W/v4"
 echo 522 > "$W/site-on"
 ok "sites broken by the rules: off at once" "$(run trial) $(nft list tables | wc -l)" "1 1"
-echo 200 > "$W/site-on"; : > "$W/calls"
+echo 200 > "$W/site-on"; touch "$W/broken"
+ok "no switch-off, no trial" "$(run trial) $(nft list tables | wc -l)" "1 1"
+rm "$W/broken"; : > "$W/calls"
 
 ok "trial" "$(run trial)" 0
 ok "the switch-off is armed before the rules" "$(grep -c 'systemd-run .*--on-active=10min .*nft delete table inet uav_cloudflare_only' "$W/calls")" 1
@@ -84,7 +99,11 @@ ok "the machine itself" "$(python3 -c "import socket; socket.create_connection((
 ok "SSH from home still works" "$(reach $X4 $S4 22)" open
 ok "SSH from elsewhere is still shut" "$(reach $CF4 $S4 22)" closed
 run status >/dev/null; ok "status names who was turned away" "$(grep -c -e $X4 -e $X6 "$W/out")" $((1 + ${V6:-0}))
+touch "$W/broken"; : > "$W/calls"
+ok "a keep that fails leaves the switch-off armed" "$(run keep) $(grep -c 'stop .*rollback' "$W/calls")" "1 0"
+rm "$W/broken"; nft delete table inet uav_cloudflare_only; run trial > /dev/null
 ok "keep" "$(run keep)" 0
+ok "a second trial over a kept rule is refused" "$(run trial)" 1
 ok "the saved rules load at boot" "$(nft delete table inet uav_cloudflare_only; nft -f /etc/uav-cloudflare-only.nft && reach $X4 $S4 443)" closed
 ok "off" "$(run off)" 0
 ok "off: everything open again" "$(reach $X4 $S4 443)" open

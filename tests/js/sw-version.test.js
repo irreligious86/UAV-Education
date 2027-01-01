@@ -37,13 +37,12 @@ test("the worker precaches the shared files and the visitor's language only", ()
 
 // --- install: what is downloaded again after a publish ---
 
-function store(name, caches) {
+function store(name, caches) {   // one Cache of a browser, as far as sw.js uses it
   const entries = (caches[name] = caches[name] || new Map());
   const key = (r) => (typeof r === "string" ? r : r.url);
   return {
     match: async (r) => entries.has(key(r)) ? new Response(entries.get(key(r))) : undefined,
     put: async (r, res) => { entries.set(key(r), await res.text()); },
-    add: async function (r) { this.net.push(key(r)); entries.set(key(r), "net"); },
   };
 }
 
@@ -56,10 +55,10 @@ async function install(src, lang, data) {
   };
   const caches = {
     keys: async () => Object.keys(data),
-    open: async (name) => Object.assign(store(name, data), { net }),
+    open: async (name) => store(name, data),
   };
-  const Request = function (url) { this.url = url; };
-  vm.runInNewContext(src, { self, URL, caches, Request, Response });
+  const fetch = async (url) => { net.push(url.replace(/\?v=[0-9a-f]{10}$/, "")); return new Response("net"); };
+  vm.runInNewContext(src, { self, URL, caches, fetch, Response });
   let done;
   on.install({ waitUntil: (p) => { done = p; } });
   await done;

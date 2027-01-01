@@ -50,7 +50,7 @@ N
 
 check() {
   local live
-  live=$({ curl -fsS -m 15 https://www.cloudflare.com/ips-v4; echo; curl -fsS -m 15 https://www.cloudflare.com/ips-v6; } | sed '/^$/d' | sort) \
+  live=$({ curl -fsS -m 15 https://www.cloudflare.com/ips-v4 && echo && curl -fsS -m 15 https://www.cloudflare.com/ips-v6; } | sed '/^$/d' | sort) \
     || { echo "could not read Cloudflare's own list of addresses, nothing changed"; exit 1; }
   if [ "$live" != "$(ranges)" ]; then
     echo "Cloudflare's addresses differ from learn.caddy, update it first. Nothing changed:"
@@ -74,11 +74,12 @@ remove() { if is_on; then nft delete table inet $T; fi; }
 case "${1:-}" in
 check) check ;;
 trial)
-  [ ! -e "$RULES" ] || { echo "already kept on; run off first"; exit 1; }
+  ! systemctl is-active -q $UNIT.service || { echo "already kept on; run off first"; exit 1; }
   check
   before=$(sites)
   disarm
-  systemd-run --quiet --unit=$ROLLBACK --on-active=10min --timer-property=AccuracySec=1s "$(command -v nft)" delete table inet $T
+  systemd-run --quiet --unit=$ROLLBACK --on-active=10min --timer-property=AccuracySec=1s "$(command -v nft)" delete table inet $T \
+    || { remove; echo "could not arm the switch-off, so nothing is on"; exit 1; }
   rules | nft -f - || { disarm; exit 1; }
   after=$(sites)
   echo "$after"
@@ -90,8 +91,6 @@ trial)
   ;;
 keep)
   is_on || { echo "not on: run trial first"; exit 1; }
-  disarm
-  is_on || { echo "the trial ran out just now: run trial again"; exit 1; }
   rules > "$RULES"
   cat > /etc/systemd/system/$UNIT.service <<U
 [Unit]
@@ -105,17 +104,21 @@ ExecStart=$(command -v nft) -f $RULES
 WantedBy=multi-user.target
 U
   systemctl daemon-reload
-  systemctl enable --now -q $UNIT.service
-  is_on && echo "kept on, also after a reboot"
+  # the switch-off stays armed until everything is saved: a failure or a lost connection before that undoes itself
+  systemctl enable -q $UNIT.service
+  disarm
+  systemctl restart $UNIT.service   # loads the rules again, in case the trial ran out just now
+  echo "kept on, also after a reboot"
   ;;
 status)
   is_on || { echo "off"; exit 0; }
-  if [ -e "$RULES" ]; then echo "on, kept"; else echo "on, trial"; fi
+  if systemctl is-active -q $UNIT.service; then echo "on, kept"; else echo "on, trial"; fi
   echo "turned away in the last day:"
   nft list set inet $T away4 | sed -n '/elements/,/}/p'
   nft list set inet $T away6 | sed -n '/elements/,/}/p'
   ;;
 off)
+  remove
   disarm
   if [ -e /etc/systemd/system/$UNIT.service ]; then
     systemctl disable -q --now $UNIT.service
@@ -123,7 +126,6 @@ off)
     systemctl daemon-reload
   fi
   rm -f "$RULES"
-  remove
   echo "off"
   ;;
 *) sed -n '3,8p' "$0"; exit 1 ;;
