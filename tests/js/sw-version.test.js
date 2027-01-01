@@ -42,7 +42,7 @@ function store(name, caches) {   // one Cache of a browser, as far as sw.js uses
   const key = (r) => (typeof r === "string" ? r : r.url);
   return {
     match: async (r) => entries.has(key(r)) ? new Response(entries.get(key(r))) : undefined,
-    put: async (r, res) => { entries.set(key(r), await res.text()); },
+    put: async (r, res) => { entries.set(key(r), Buffer.from(await res.arrayBuffer())); },
   };
 }
 
@@ -57,8 +57,11 @@ async function install(src, lang, data) {
     keys: async () => Object.keys(data),
     open: async (name) => store(name, data),
   };
-  const fetch = async (url) => { net.push(url.replace(/\?v=[0-9a-f]{10}$/, "")); return new Response("net"); };
-  vm.runInNewContext(src, { self, URL, caches, fetch, Response });
+  const fetch = async (url) => {
+    const at = url.replace(/\?v=[0-9a-f]{10}$/, ""); net.push(at);
+    return new Response(fs.readFileSync(path.join(ROOT, at.replace("https://site.test/", ""))));
+  };
+  vm.runInNewContext(src, { self, URL, caches, fetch, Response, setTimeout: (fn) => fn(), crypto: globalThis.crypto, Uint8Array });
   let done;
   on.install({ waitUntil: (p) => { done = p; } });
   await done;

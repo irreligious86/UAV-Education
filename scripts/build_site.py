@@ -2573,7 +2573,7 @@ def write_pwa() -> None:
         # lesson headers are fetched with the lesson, never precached: 176 of them would bloat the offline copy
         if f.is_file() and "assets/img/lessons/" not in f.relative_to(ROOT).as_posix():
             files.append(f.relative_to(ROOT).as_posix())
-    for f in sorted((ROOT / GC).glob("*")):
+    for f in sorted((ROOT / GC).rglob("*")):
         if f.is_file():
             files.append(f.relative_to(ROOT).as_posix())
 
@@ -2608,9 +2608,15 @@ const scopeUrl = new URL(self.registration.scope);
 const toUrl = (rel) => new URL(rel, scopeUrl).href;
 // kept inside each cache: file -> content hash of everything the install saved there
 const SAVED = toUrl("sw-saved.json");
+const savedIn = async (cache) => {{ const list = await cache.match(SAVED); return list ? list.json() : {{}}; }};
+// the site file behind an address: "https://site/uk/?path=x" -> "uk/index.html"
+const relOf = (href) => new URL(href).pathname.slice(scopeUrl.pathname.length).replace(/(^|\\/)$/, "$1index.html");
+let saved;   // this version's list, read once per start of the worker
 
 self.addEventListener("install", (event) => {{
   event.waitUntil((async () => {{
+    // the server replaces the files of a publish one by one, sw.js not last: a page taken too early would stay old here
+    await new Promise((done) => setTimeout(done, 5000));
     const cache = await caches.open(VERSION);
     // A publish changes a few files out of a thousand: copy the rest from the previous caches, download the changed ones.
     const old = [];
@@ -2620,17 +2626,24 @@ self.addEventListener("install", (event) => {{
       if (list) old.push({{ from, hashes: await list.json() }});
     }}
     const saved = {{}};
+    // Does the copy hold what the hash says? The server writes the design system last, and pictures can come from a cache
+    // on the way. Not for pages: Cloudflare may add its own script to them, and the wait above covers them.
+    const right = async (res, rel) => rel.endsWith(".html") || !FILES[rel] ||
+      Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1", await res.clone().arrayBuffer())),
+        (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 10) === FILES[rel];
     const save = async (rel) => {{
       const url = toUrl(rel), hash = FILES[rel];
       const prev = hash && old.find((o) => o.hashes[rel] === hash);
-      const hit = prev && await prev.from.match(url);
-      if (hit) await cache.put(url, hit);
       // already here: an earlier install of this version was cut short (browsers stop one after about 5 minutes)
-      else if (!await cache.match(url)) {{
+      const hit = await cache.match(url) || (prev && await prev.from.match(url));
+      if (hit && await right(hit, rel)) await cache.put(url, hit);
+      else {{
         // the hash in the address gets past an older copy on Cloudflare: a copy saved here is kept until it changes
         const res = await fetch(url + (hash ? "?v=" + hash : ""), {{ cache: "reload", priority: "low" }});
         if (!res.ok) return;
+        const ok = await right(res, rel);
         await cache.put(url, res);
+        if (!ok) return;   // kept for offline, but not listed: with a network it comes from the server
       }}
       saved[rel] = hash;
     }};
@@ -2646,14 +2659,20 @@ self.addEventListener("install", (event) => {{
 
 self.addEventListener("activate", (event) => {{
   event.waitUntil((async () => {{
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k.startsWith("uav-student-") && k !== VERSION).map((k) => caches.delete(k)));
+    const old = (await caches.keys()).filter((k) => k.startsWith("uav-student-") && k !== VERSION);
+    const before = await Promise.all(old.map(async (k) => savedIn(await caches.open(k))));
+    await Promise.all(old.map((k) => caches.delete(k)));
     const own = await caches.open(VERSION);
     const reqs = await own.keys();
     await Promise.all(reqs.filter((r) => /^\\/(rest|auth|storage|functions|realtime)\\/v1(\\/|$)/.test(new URL(r.url).pathname)).map((r) => own.delete(r)));
     await self.clients.claim();
     const clients = await self.clients.matchAll({{ type: "window" }});
-    clients.forEach((c) => c.postMessage({{ type: "offline-ready", version: VERSION, files: PRECACHE.length }}));
+    clients.forEach((c) => {{
+      // an open page that this publish changed (or its quiz or tasks) shows the old text: assets/offline.js offers the new one
+      const page = relOf(c.url), parts = [page, ...["quiz", "tasks"].map((d) => page.replace(/(^|\\/)m\\/([^/]+)\\.html$/, `$1${{d}}/$2.json`))];
+      const changed = parts.some((rel) => FILES[rel] && before.some((list) => list[rel] && list[rel] !== FILES[rel]));
+      c.postMessage({{ type: "offline-ready", version: VERSION, files: PRECACHE.length, changed }});
+    }});
   }})());
 }});
 
@@ -2670,12 +2689,22 @@ self.addEventListener("fetch", (event) => {{
   if (url.pathname.includes("/files/") && url.pathname.endsWith(".zip")) return;
   event.respondWith((async () => {{
     const cache = await caches.open(VERSION);
-    // pages, scripts, styles and data: network first (revalidated past the HTTP cache), the cache only offline,
-    // so a published change (such as assets/backend-config.js) is never hidden behind a stale copy
+    const list = await (saved = saved || savedIn(cache).catch(() => ({{}}))), rel = relOf(url);
+    // A page the install saved, and what such a page loads: from the cache, without waiting for the server. They were
+    // saved together, so a page does not start with the script of another version. A publish arrives as a new sw.js (the
+    // browser looks for one each time a page opens), which saves a whole new set and then takes over.
+    if (list[rel] && (req.mode === "navigate" || !req.referrer || list[relOf(req.referrer)])) {{
+      const hit = await cache.match(toUrl(rel));
+      // a new Response for a page: the saved one carries the address it was downloaded from (?v=)
+      if (hit) return req.mode === "navigate" ? new Response(hit.body, hit) : hit;
+    }}
+    const keep = (res) => {{ if (res && res.ok && !list[rel] && url.pathname.startsWith(scopeUrl.pathname)) cache.put(req, res.clone()); }};
+    // the rest (pages of another language, files of every lesson such as search.json): network first (revalidated past
+    // the HTTP cache), the cache only offline
     if (req.mode === "navigate" || /\\.(html|js|css|json|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/")) {{
       try {{
         const res = await fetch(req, {{ cache: "no-cache" }});
-        if (res && res.ok && url.pathname.startsWith(scopeUrl.pathname)) cache.put(req, res.clone());
+        keep(res);
         return res;
       }} catch (e) {{
         const hit = await cache.match(req, {{ ignoreSearch: true }});
@@ -2687,12 +2716,12 @@ self.addEventListener("fetch", (event) => {{
     const cached = await cache.match(req, {{ ignoreSearch: true }});
     if (cached) {{
       // fonts, images, diagrams: stale-while-revalidate, serve cache, refresh in background
-      event.waitUntil(fetch(req).then((res) => {{ if (res && res.ok) cache.put(req, res.clone()); }}).catch(() => {{}}));
+      event.waitUntil(fetch(req).then(keep).catch(() => {{}}));
       return cached;
     }}
     try {{
       const res = await fetch(req);
-      if (res && res.ok && url.pathname.startsWith(scopeUrl.pathname)) cache.put(req, res.clone());
+      keep(res);
       return res;
     }} catch (e) {{
       const fallback = await cache.match(toUrl("index.html"));
