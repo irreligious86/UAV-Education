@@ -227,7 +227,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** in every path no lesson with a hover, a motor spin or a battery load test stands before `f-safety`; tests and `publish.py` green
 - **After:** — · **Merge:** word · **Review:** normal · **Size:** S
 
-#### [ ] S013 · Do the aborts abort? Betaflight: setup and failsafe
+#### [x] S013 · Do the aborts abort? Betaflight: setup and failsafe
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. In `bf-features-tour` and `bf-led-buzzer` add: the `aux` and `adjrange` lines overwrite your own slots (ARM included), run `diff all` first.
 - **Files:** `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`

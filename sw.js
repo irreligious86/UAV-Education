@@ -63,9 +63,9 @@ const SHARED = {
 "m/ap-vtol-modes.html":
 "2f7238c9ac",
 "m/bf-adjustments.html":
-"352aa4406d",
+"42a3a17698",
 "m/bf-arming-safety.html":
-"c51a2c3a88",
+"c3bb49896c",
 "m/bf-blackbox.html":
 "70dfea095c",
 "m/bf-cli-automation.html":
@@ -75,9 +75,9 @@ const SHARED = {
 "m/bf-custom.html":
 "d5736182df",
 "m/bf-failsafe.html":
-"ac61a5d576",
+"68f00d96f8",
 "m/bf-features-tour.html":
-"bb00d31c59",
+"4c2343524d",
 "m/bf-filters.html":
 "7cdecfa9b4",
 "m/bf-gps-setup.html":
@@ -87,7 +87,7 @@ const SHARED = {
 "m/bf-intro.html":
 "8d981083cf",
 "m/bf-led-buzzer.html":
-"74bb370edf",
+"8c42de557a",
 "m/bf-modes-osd.html":
 "b08adcef82",
 "m/bf-motor-balance.html":
@@ -105,7 +105,7 @@ const SHARED = {
 "m/bf-servos-pwm.html":
 "a764a252ef",
 "m/bf-setup-scratch.html":
-"607667b93a",
+"aaf8c35e7e",
 "m/bf-tuning-method.html":
 "0ac4673560",
 "m/comp-esp32.html":
@@ -215,7 +215,7 @@ const SHARED = {
 "m/f-remote-id-security.html":
 "a56d562c61",
 "m/f-safety.html":
-"f18f0658b2",
+"576f3a8b45",
 "m/f-starter-kit.html":
 "fd0ae0ca0e",
 "m/fw-reading.html":
@@ -3739,9 +3739,9 @@ const TREES = {
 "uk/m/ap-vtol-modes.html":
 "8fcd87ee7f",
 "uk/m/bf-adjustments.html":
-"407b0d9ade",
+"88b99d402f",
 "uk/m/bf-arming-safety.html":
-"cd966c05e6",
+"9f1ec4a13d",
 "uk/m/bf-blackbox.html":
 "76a99a2dd2",
 "uk/m/bf-cli-automation.html":
@@ -3751,9 +3751,9 @@ const TREES = {
 "uk/m/bf-custom.html":
 "c16fce9945",
 "uk/m/bf-failsafe.html":
-"916c5926ba",
+"9c33d673f5",
 "uk/m/bf-features-tour.html":
-"ca69c463d7",
+"1b6240ea97",
 "uk/m/bf-filters.html":
 "c88ec355e7",
 "uk/m/bf-gps-setup.html":
@@ -3763,7 +3763,7 @@ const TREES = {
 "uk/m/bf-intro.html":
 "c9cdfa58c7",
 "uk/m/bf-led-buzzer.html":
-"571ebf824f",
+"60550366fa",
 "uk/m/bf-modes-osd.html":
 "535c1d8a28",
 "uk/m/bf-motor-balance.html":
@@ -3781,7 +3781,7 @@ const TREES = {
 "uk/m/bf-servos-pwm.html":
 "c6842b69c9",
 "uk/m/bf-setup-scratch.html":
-"23ab301f04",
+"adf038166f",
 "uk/m/bf-tuning-method.html":
 "6e41d4b132",
 "uk/m/comp-esp32.html":
@@ -3891,7 +3891,7 @@ const TREES = {
 "uk/m/f-remote-id-security.html":
 "1d5374d732",
 "uk/m/f-safety.html":
-"893fd13b30",
+"6d87b926f8",
 "uk/m/f-starter-kit.html":
 "90d3a7f792",
 "uk/m/fw-reading.html":
@@ -4945,9 +4945,9 @@ const TREES = {
 "en/m/ap-vtol-modes.html":
 "0d5a731a87",
 "en/m/bf-adjustments.html":
-"8b1a9983d9",
+"3e9ea0cfe8",
 "en/m/bf-arming-safety.html":
-"bec2531553",
+"1c6ee29004",
 "en/m/bf-blackbox.html":
 "82fb34eac2",
 "en/m/bf-cli-automation.html":
@@ -4957,9 +4957,9 @@ const TREES = {
 "en/m/bf-custom.html":
 "3848c9f9ec",
 "en/m/bf-failsafe.html":
-"32e8ba9be8",
+"1198459458",
 "en/m/bf-features-tour.html":
-"720360aeb3",
+"79609a50c8",
 "en/m/bf-filters.html":
 "02348a3725",
 "en/m/bf-gps-setup.html":
@@ -4969,7 +4969,7 @@ const TREES = {
 "en/m/bf-intro.html":
 "1ac8d73481",
 "en/m/bf-led-buzzer.html":
-"a2e3e5aa56",
+"9c99de20bc",
 "en/m/bf-modes-osd.html":
 "c389af6346",
 "en/m/bf-motor-balance.html":
@@ -4987,7 +4987,7 @@ const TREES = {
 "en/m/bf-servos-pwm.html":
 "d7e665a1f8",
 "en/m/bf-setup-scratch.html":
-"25cfedde80",
+"57c00a83e5",
 "en/m/bf-tuning-method.html":
 "cbf094234c",
 "en/m/comp-esp32.html":
@@ -5097,7 +5097,7 @@ const TREES = {
 "en/m/f-remote-id-security.html":
 "fc2cbe9d67",
 "en/m/f-safety.html":
-"15738d6a48",
+"f266f91e7f",
 "en/m/f-starter-kit.html":
 "e36ed0995c",
 "en/m/fw-reading.html":
