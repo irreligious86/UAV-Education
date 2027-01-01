@@ -155,7 +155,7 @@ Paste the output into the CLI, then compare it with what the Mission Control tab
 1. A 3D fix, home recorded, the mission loaded (`wp` shows the list).
 2. Only after RTH and failsafe have been tested (`inav-gps`, `inav-setup-scratch`), with `nav_rth_altitude` above every obstacle on the route, `failsafe_mission_delay` written down, the whole route in line of sight and nobody within 15 m of any leg (30 m for 7″ and larger, X8 and any wing): arm, ANGLE, take off by hand to a safe altitude.
 3. Activate NAV WP with the switch. Watch the waypoints being passed in the OSD.
-4. At any moment, turn NAV WP off and take control.
+4. At any moment, turn NAV WP off and take control. On a wing do not leave the mission with MANUAL alone: with NAV WP still on, RTH starts as soon as MANUAL goes off.
 
 ### Lab
 Write one mission in two ways (the configurator and the CLI through the generator) and compare the `wp` output: it must match. A check of the generator on the coordinates from step 2b: the first `wp` line after `wp reset` is `wp 0 1 504500000 305200000 3000 0 0 0 0`, the last waypoint is `wp 3 4 0 0 0 1 0 0 165`; if latitude and longitude are swapped, the point already moves in the 1st–2nd decimal place. Run it with POSHOLD_TIME and RTH. For each waypoint of the route, write down what happens on RC loss and GPS loss right there (the RTH altitude above the obstacles, the place of the emergency landing).

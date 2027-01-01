@@ -92,7 +92,7 @@ SURFACE works on top of ALTHOLD or POSHOLD; RTH and missions reset it and fly on
 - If AGL is trusted (quality MID or HIGH) and the target is above 10 cm, the set altitude above the surface is held, with “(SURFACE)” in the OSD.
 - Otherwise the aircraft descends at 50 cm/s. If AGL is not trusted, the descent depends on the stick: 50 cm/s with the throttle at the middle or above, up to 200 cm/s at idle; “(!SURFACE UNRELIABLE!)” in the OSD.
 
-**This is a mode that lowers the aircraft by itself.** Fly above `inav_max_surface_altitude`, tilt by more than half the cone, pass over water or glass, and half a second later a descent starts. Keep `nav_max_terrain_follow_alt` noticeably below `inav_max_surface_altitude`, and a finger on the switch that turns SURFACE off.
+**This is a mode that lowers the aircraft by itself.** Fly above `inav_max_surface_altitude`, tilt by more than half the cone, pass over water or glass, and half a second later a descent starts. Keep `nav_max_terrain_follow_alt` noticeably below `inav_max_surface_altitude`, and a finger on the mode switch that turns ALTHOLD (or POSHOLD) off. The SURFACE switch alone does not stop the descent: 9.1.0 reads it only when ALTHOLD or POSHOLD is entered (`navigation.c`, `NAV_STATE_ALTHOLD_INITIALIZE`), so in a running ALTHOLD it changes nothing. For the same reason turn SURFACE on first and ALTHOLD after it.
 
 Where else AGL is used in 9.1.0:
 
@@ -275,7 +275,7 @@ The lists `rangefinder_hardware`, `opflow_hardware`, `baro_hardware`, the values
 > - **Expected result:** the sample table with cos θ, altitude and reliability; speeds and multipliers; `opflow_scale`; the three aircraft errors; on hardware, a tape-measure check and an out-and-back pass
 > - **Pass criteria:** threshold 0.9724; rows 1, 2, 5, 7 accepted; reliability 0.723 (±0.005), quality MID; `pitot_scale` = 1.08; `opflow_scale` = 9.535 (±0.01); on hardware, 5 cm, 10 %, 1 m/s; in full in the self-check at the end
 > - **Typical errors:** angles compared separately instead of cos roll × cos pitch, so row 3 is “accepted”; the wind vector taken as “where it blows from”, giving 13 m/s; rows 5 and 6 in the sums, giving scale 9.82
-> - **Safety:** props off until item 5; nobody within 15 m, 30 m for 7″+, X8 and wings (indoors: nets or an empty hall), start at 0.5–1 m; SURFACE first over a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` ≤ half of `inav_max_surface_altitude`; pitot flights at 50 m and higher, nobody within 30 m, calm air, `apa_pow` only after correcting `pitot_scale`; finger on the SURFACE switch
+> - **Safety:** props off until item 5; nobody within 15 m, 30 m for 7″+, X8 and wings (indoors: nets or an empty hall), start at 0.5–1 m; SURFACE first over a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` ≤ half of `inav_max_surface_altitude`; pitot flights at 50 m and higher, nobody within 30 m, calm air, `apa_pow` only after correcting `pitot_scale`; finger on the mode switch: sinking by itself — ALTHOLD off, hold the height with the throttle (SURFACE off alone changes nothing)
 
 The lab needs no hardware and no simulator: all the answers are derived from the formulas and rules of the theory. The sets of settings and the tables of readings are a **teaching example assembled by hand** from the 9.1.0 names and constants. You need a calculator with cosine and square root.
 
@@ -347,7 +347,7 @@ The order, if you have the sensors. The propellers stay off until item 5.
 2. Flow: the calibration button, 30 seconds of rocking above a contrasting floor; `opflow_scale` has changed and differs by no more than 10 % on a repeat.
 3. Pitot: power up with the probe covered, wait for the zero to be taken: Air Speed shows 0–2 m/s. Blow into the tube: the speed rises. Swapped tubes cannot be found this way (there is an absolute value in the formula), so check the hoses by eye.
 4. Temperature: `temp_sensor` shows the detected sensors; warm one with your fingers and its OSD element rises.
-5. Nobody within 15 m of the takeoff point and the flight path (30 m for 7″ and larger, X8 and any wing; indoors: nets or an empty hall); start at 0.5–1 m; legs with the pitot at 50 m or more under the wing site rule (nobody within 30 m). The first flight in SURFACE: above a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` no more than half of `inav_max_surface_altitude`. Keep a finger on the SURFACE switch: a loss of AGL means a descent.
+5. Nobody within 15 m of the takeoff point and the flight path (30 m for 7″ and larger, X8 and any wing; indoors: nets or an empty hall); start at 0.5–1 m; legs with the pitot at 50 m or more under the wing site rule (nobody within 30 m). The first flight in SURFACE: above a level matte floor, ALTHOLD, throttle in the middle, `nav_max_terrain_follow_alt` no more than half of `inav_max_surface_altitude`. Turn SURFACE on first, then ALTHOLD. Keep a finger on the mode switch: a loss of AGL means a descent. **Abort: ALTHOLD off**, then hold the height with the throttle stick, which is direct from that moment. Turning SURFACE off while ALTHOLD stays on does not stop the descent.
 6. Pitot in the air: in calm air, fly a straight leg there and back, compare the average ground speed with the indicated airspeed, and correct `pitot_scale`. Only after that enable `apa_pow`.
 
 The criteria on hardware:
@@ -389,7 +389,7 @@ Typical wrong answers and their cause. Row 3 “accepted, both angles are less t
   - What to do: SURFACE exists only on a multirotor with both sensors.
 - **Symptom:** in SURFACE, the aircraft descends by itself, “(!SURFACE UNRELIABLE!)” in the OSD
   - Possible cause: the altitude is greater than `inav_max_surface_altitude`; the tilt is greater than half the cone (only 13.5° for the VL53L1X); the surface does not reflect; the target from the throttle stick is below 10 cm.
-  - What to do: turn SURFACE off with the switch, lower `nav_max_terrain_follow_alt`, fly more smoothly or use a sensor with a wide cone.
+  - What to do: turn ALTHOLD off (the SURFACE switch alone does not end the descent) and hold the height with the throttle; after landing, lower `nav_max_terrain_follow_alt`, fly more smoothly or use a sensor with a wide cone.
   - Consequences: a descent of up to 2 m/s with the throttle at idle.
 - **Symptom:** the rangefinder shows the distance in the OSD, but AGL does not use it
   - Possible cause: no healthy barometer; the reading after tilt compensation is greater than `inav_max_surface_altitude`; the reliability has not yet reached 0.75.
