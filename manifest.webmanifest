@@ -5,8 +5,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0f14",
-  "theme_color": "#0b0f14",
+  "background_color": "#1c1d1e",
+  "theme_color": "#1c1d1e",
   "description": "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.",
   "icons": [
     {

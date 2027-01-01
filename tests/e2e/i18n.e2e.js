@@ -110,6 +110,13 @@ async function waitURL(page, want, opts) {
   await waitURL(b, new RegExp(`/${tree(target)}m/f-power\\.html`));
   assert.strictEqual(await b.getAttribute("html", "data-theme"), "daylight", "the account's colour theme follows to the new device");
   ok("on a new device the account's language and colour theme are applied right after login and stick");
+  // carbon is what a page shows with nothing stored, so going back to it has to be saved as a choice, not dropped
+  await b.click(".site-settings > summary");
+  await b.selectOption('[data-setting="theme"]', "carbon");
+  await b.waitForFunction(() => { const d = localStorage.getItem("fake-supabase-db"); return d.includes('"theme":"carbon"') && !d.includes("daylight"); }, null, { timeout: 10000 });
+  await b.reload();
+  assert.strictEqual(await b.getAttribute("html", "data-theme"), "carbon");
+  ok("the default theme, chosen over another one, is saved in the account too");
 
   // a language picked in the header before the profile has loaded must win, not bounce back (Alex, 2026-12-04):
   // the page arrives in the new language with the choice still unsaved in the profile

@@ -782,8 +782,8 @@ h2 > .nb-tools [data-nb-mark]:not([aria-pressed="true"]) { display: none; }
 .adm-fb select { font: inherit; color: var(--gc-ink); background: var(--gc-surface-000); border: 1px solid var(--gc-line); border-radius: 6px; padding: 0.4rem; }
 
 /* ---------------------------------------------------------------- colour themes
-   Chosen in account settings (scripts/build_site.py THEMES); the default is Ground Control's own dark
-   tokens. A theme only overrides the Ground Control colour tokens (and may soften radii), so every
+   Chosen in account settings (scripts/build_site.py THEMES); the default is "carbon" (near the end
+   of this file); "dark" is Ground Control's own tokens. Most themes only override the Ground Control colour tokens (and may soften radii), so every
    component follows. */
 :root[data-theme="blue-horizon"] {          /* cool sky blue with cyan signals, softer corners */
   --gc-surface-000: #070d16;
@@ -1661,22 +1661,26 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   --gc-accent-hud: #f2c230;
   --gc-signal-cyan: #8fc1ea;
   --gc-signal-amber: #ff9142;
-  --gc-signal-red: #ff6f63;
+  --gc-signal-red: #ff8076;
+  --gc-danger: #ff8076;
+  --gc-success: #7fd49a;   /* "right" and "done": yellow is for actions in this theme */
+  --uav-sec-ardupilot: #78b6ff; --uav-sec-px4: #b9a2ff; --uav-sec-tools: #aab8d0;
   --gc-radius-sm: 2px;
   --gc-radius-md: 3px;
   --gc-radius-lg: 3px;
-  --cf-ok: #7fd49a;
   --cf-weave: url("img/carbon-twill.svg");
   --cf-face: linear-gradient(165deg, #343537, #28292b 50%, #242527);
   --cf-rim: inset 0 1px 0 rgb(255 255 255 / .17);
   --cf-edge-2: 0 1px 0 #66686b, 0 2px 0 #14161a;
   --cf-edge-3: 0 1px 0 #66686b, 0 2px 0 #14161a, 0 3px 0 #494b4e;
   --cf-edge-6: 0 1px 0 #66686b, 0 2px 0 #14161a, 0 3px 0 #494b4e, 0 4px 0 #101214, 0 5px 0 #3e4042, 0 6px 0 #0d0e10;
-  --cf-part: var(--cf-rim), var(--cf-edge-6), 0 10px 8px -2px rgb(0 0 0 / .5), 0 22px 26px -6px rgb(0 0 0 / .55);
+  --cf-part: var(--cf-rim), var(--cf-edge-6), 0 14px 16px -3px rgb(0 0 0 / .6);
   --cf-pocket: inset 0 2px 4px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(0 0 0 / .45), 0 1px 0 rgb(255 255 255 / .09);
   --depth-shadow: var(--cf-rim), var(--cf-edge-3), 0 6px 7px -1px rgb(0 0 0 / .5);
   --depth-press: var(--cf-rim), 0 0 0 #000;
 }
+/* printed pages keep the plain layout of the default theme */
+@media screen {
 :root[data-theme="carbon"] .gc-root { --uav-tick: 0px; --uav-glow: transparent; background: #0d0e10; }
 
 /* the plate under everything: woven, fixed, lit from the top left */
@@ -1685,9 +1689,9 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   -webkit-mask: none; mask: none; }
 
 /* the pocket milled into it: its lip shows the plies, the floor is matt and holds all the text */
-:root[data-theme="carbon"] .site-main { background: var(--gc-surface-100);
-  box-shadow: inset 0 1px 0 #0d0e10, inset 0 2px 0 #505254, inset 0 3px 0 #14161a, inset 0 4px 0 #3e4042, inset 0 5px 0 #0d0e10,
-    inset 0 20px 18px -12px rgb(0 0 0 / .75), inset 9px 0 12px -8px rgb(0 0 0 / .7), inset -9px 0 12px -8px rgb(0 0 0 / .5), 0 1px 0 rgb(255 255 255 / .16); }
+:root[data-theme="carbon"] .site-main { box-shadow: inset 0 1px 0 #0d0e10, inset 0 2px 0 #505254, inset 0 3px 0 #14161a, inset 0 4px 0 #3e4042, inset 0 5px 0 #0d0e10, 0 1px 0 rgb(255 255 255 / .16);
+  /* the shade under the lip is painted with gradients: a blurred inset shadow on a block as tall as a lesson doubled the cost of the first paint */
+  background: linear-gradient(rgb(0 0 0 / .6), transparent) 0 5px / 100% 18px no-repeat, linear-gradient(90deg, rgb(0 0 0 / .5), transparent 11px calc(100% - 11px), rgb(0 0 0 / .35)), var(--gc-surface-100); }
 @media (min-width: 1024px) {
   :root[data-theme="carbon"] body:not(.has-lessonbar) .site-main { margin-top: var(--gc-space-5); padding-inline: var(--gc-space-8); border-radius: 22px; corner-shape: bevel; }
   :root[data-theme="carbon"] body:not(.has-lessonbar) .site-footer { padding-inline: var(--gc-space-8); }
@@ -1702,6 +1706,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="carbon"] .home-hero .gc-display::before, :root[data-theme="carbon"] .lesson-bar__crumbs::before,
 :root[data-theme="carbon"] .site-footer p::before, :root[data-theme="carbon"] .site-header .gc-nav a::before { content: none; }
 :root[data-theme="carbon"] .sheet-code { display: none; }
+:root[data-theme="carbon"] .site-brand__mark rect { animation: none; }   /* the console's status light */
 :root[data-theme="carbon"] .home-hero > .sheet-code + * { margin-top: 0; }
 
 /* type: the plain sans, big and tight, cut into the surface */
@@ -1734,18 +1739,16 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   box-shadow: inset 7px 0 0 var(--cf-strip), var(--cf-rim), var(--cf-edge-3), 0 8px 10px -3px rgb(0 0 0 / .5); }
 :root[data-theme="carbon"] .gc-callout[data-state="caution"] { --cf-strip: var(--gc-signal-amber); }
 :root[data-theme="carbon"] .gc-callout[data-state="critical"] { --cf-strip: var(--gc-signal-red); }
-:root[data-theme="carbon"] .gc-callout[data-state="ok"] { --cf-strip: var(--cf-ok); }
+:root[data-theme="carbon"] .gc-callout[data-state="ok"] { --cf-strip: var(--gc-success); }
 :root[data-theme="carbon"] .gc-card[data-section] { --cf-rim: inset 7px 0 0 var(--sec), inset 0 1px 0 rgb(255 255 255 / .17); padding-left: 22px; }
 :root[data-theme="carbon"] .gc-card[data-section] strong { color: var(--gc-ink); }
-/* yellow is for actions here, so "right" and "done" take an anodised green of their own */
-:root[data-theme="carbon"] :is(.gc-tag:not(summary), .acc-msg, gc-status-badge)[data-state="ok"]:not(.home-hero__3d) { color: var(--cf-ok); }
+:root[data-theme="carbon"] :is(.gc-tag:not(summary), .acc-msg, gc-status-badge)[data-state="ok"]:not(.home-hero__3d) { color: var(--gc-success); }
 /* a part lifted by the pointer, sunk by the press */
 :root[data-theme="carbon"] a.gc-card { transition: transform .16s ease, box-shadow .16s ease; }
 :root[data-theme="carbon"] a.gc-card:is(:hover, :focus-visible) { transform: translateY(-3px); border-color: #0d0e10; box-shadow: var(--cf-rim), var(--cf-edge-6), 0 7px 0 #3e4042, 0 8px 0 #0d0e10, 0 18px 14px -2px rgb(0 0 0 / .5), 0 34px 36px -8px rgb(0 0 0 / .6); }
 :root[data-theme="carbon"] a.gc-card:hover strong { color: #fff; }
 :root[data-theme="carbon"] a.gc-card:active { transform: translateY(5px); box-shadow: var(--cf-rim), 0 1px 0 #66686b, 0 3px 4px rgb(0 0 0 / .6); }
 
-:root[data-theme="carbon"] .module-tags { align-items: center; }
 :root[data-theme="carbon"] .page-lesson article.module[data-module-page]::before { letter-spacing: 0; }
 /* a table is a plate with its head row raised a little more */
 @media (min-width: 641px) { :root[data-theme="carbon"] .md-table-wrap { background: var(--cf-face); border-color: #0d0e10; border-radius: 3px; box-shadow: var(--cf-part); } }
@@ -1757,7 +1760,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="carbon"] .uav-quiz__options { gap: 14px; }
 :root[data-theme="carbon"] .uav-quiz__opt:active:not(:disabled) { transform: translateY(3px); box-shadow: var(--depth-press); }
 :root[data-theme="carbon"] .uav-quiz__opt[data-state] { background: var(--gc-surface-000); box-shadow: var(--cf-pocket); }
-:root[data-theme="carbon"] .uav-quiz__opt[data-state="ok"] { border-color: var(--cf-ok); color: var(--cf-ok); }
+:root[data-theme="carbon"] .uav-quiz__opt[data-state="ok"] { border-color: var(--gc-success); color: var(--gc-success); }
 :root[data-theme="carbon"] .uav-quiz__opt[data-state="critical"] { border-color: var(--gc-signal-red); }
 :root[data-theme="carbon"] .route__legs > li { border-color: #0d0e10; }
 :root[data-theme="carbon"] .route__n::before { content: none; }
@@ -1775,16 +1778,19 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="carbon"] .diagram { background: var(--gc-surface-100); }   /* flat: its scroll shadows are painted with this colour */
 
 /* recesses: code, chips, progress, inputs */
-:root[data-theme="carbon"] :is(.gc-prose pre, .cli-block, .gc-progress, input:not([type="checkbox"], [type="radio"]), textarea) { border-color: #0b0c0e; background-color: var(--gc-surface-000); box-shadow: var(--cf-pocket); }
+:root[data-theme="carbon"] :is(.gc-prose pre, .cli-block, .gc-progress, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { border-color: #0b0c0e; background-color: var(--gc-surface-000); box-shadow: var(--cf-pocket); }
 :root[data-theme="carbon"] .gc-prose :not(pre) > code { border-color: #0b0c0e; box-shadow: 0 1px 0 rgb(255 255 255 / .1); }
 :root[data-theme="carbon"] span.gc-tag:not([data-state]) { background: rgb(0 0 0 / .28); box-shadow: var(--cf-pocket); }
 :root[data-theme="carbon"] .gc-progress { height: 10px; background-image: none; border-radius: 2px; }
 :root[data-theme="carbon"] .gc-progress::before { background: linear-gradient(#ffdc5c, #d9a516); }
 
 /* keys */
-:root[data-theme="carbon"] :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag, .site-lang select, .quick-open, .to-top) {
-  background: linear-gradient(#404144, #2c2d2f); border-color: #0d0e10; color: var(--gc-ink); box-shadow: var(--depth-shadow); border-radius: 6px; corner-shape: bevel; }
-:root[data-theme="carbon"] :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag):active { transform: translateY(3px); }
+:root[data-theme="carbon"] :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag, a.gc-tag, .site-lang select, .quick-open, .to-top) {
+  background: linear-gradient(#38393c, #2a2b2d); border-color: #0d0e10; box-shadow: var(--depth-shadow); border-radius: 6px; corner-shape: bevel; }
+:root[data-theme="carbon"] :is(button.gc-tag, [data-tab].gc-tag):not([data-state], [aria-pressed="true"]), :root[data-theme="carbon"] :is(.lang-switch > summary.gc-tag, .site-lang select, .quick-open) { color: var(--gc-ink); }
+:root[data-theme="carbon"] :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag, a.gc-tag, .quick-open):active { transform: translateY(3px); box-shadow: var(--depth-press); }
+:root[data-theme="carbon"] .legacy-page :is(.tools-toc a, .tool-card__link), :root[data-theme="carbon"] a.fails__jump { background: linear-gradient(#38393c, #2a2b2d); box-shadow: var(--depth-shadow); }
+@media (pointer: coarse) { :root[data-theme="carbon"] .module-tags .gc-tag { box-sizing: border-box; min-height: 36px; } }   /* links and plain chips of one row, one height */
 /* the main action is a power connector: moulded yellow, two corners cut so it cannot go in the wrong way round */
 :root[data-theme="carbon"] gc-button:is(:not([variant]), [variant="primary"])::part(button), :root[data-theme="carbon"] .gc-root a.home-hero__3d {
   min-height: 46px; padding-inline: 20px 26px; border: 0; color: #1c1602; background: linear-gradient(#ffdd60, #f0bd24 45%, #dfa812); border-radius: 3px 14px 14px 3px; corner-shape: bevel;
@@ -1792,7 +1798,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .65), inset 0 -2px 2px rgb(120 80 0 / .35), 0 5px 0 #8a6508, 0 6px 0 #4d3804, 0 12px 12px -2px rgb(0 0 0 / .6); transition: transform .1s ease, box-shadow .1s ease; }
 :root[data-theme="carbon"] gc-button:is(:not([variant]), [variant="primary"]):active::part(button), :root[data-theme="carbon"] .gc-root a.home-hero__3d:active { transform: translateY(5px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 1px 0 #4d3804; }
 
-:root[data-theme="carbon"] gc-button[variant="secondary"]::part(button) { min-height: 42px; border-color: #0d0e10; background: linear-gradient(#404144, #2c2d2f); font: 600 14px/20px var(--gc-font-sans); text-transform: none; letter-spacing: 0; border-radius: 6px; corner-shape: bevel; box-shadow: var(--depth-shadow); }
+:root[data-theme="carbon"] gc-button[variant="secondary"]::part(button) { min-height: 42px; border-color: #0d0e10; background: linear-gradient(#38393c, #2a2b2d); font: 600 14px/20px var(--gc-font-sans); text-transform: none; letter-spacing: 0; border-radius: 6px; corner-shape: bevel; box-shadow: var(--depth-shadow); }
 :root[data-theme="carbon"] gc-button[variant="secondary"]:active::part(button) { transform: translateY(3px); box-shadow: var(--depth-press); }
 
 /* home: the frame itself lies beside the title; on a phone it lies above it and runs off the edge of the pocket */
@@ -1803,15 +1809,14 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 }
 
 /* the four firmware paths are the four arms of an X: inner corners cut, a woven hub with one screw between them */
-:root[data-theme="carbon"] .path-card { padding: var(--gc-space-5); }
+:root[data-theme="carbon"] .path-card { padding: 26px; }
 @container (min-width: 520px) {
-  :root[data-theme="carbon"] .path-grid:has(> .path-card:nth-child(4):last-child):not(:has(> [hidden])) { position: relative; gap: 20px; --cf-cut: 44px; }
+  :root[data-theme="carbon"] .path-grid:has(> .path-card:nth-child(4):last-child):not(:has(> [hidden])) { position: relative; gap: 20px; --cf-cut: 40px; }
   :root[data-theme="carbon"] .path-grid > .path-card:nth-child(1) { border-bottom-right-radius: var(--cf-cut, 12px); }
   :root[data-theme="carbon"] .path-grid > .path-card:nth-child(2) { border-bottom-left-radius: var(--cf-cut, 12px); }
   :root[data-theme="carbon"] .path-grid > .path-card:nth-child(3) { border-top-right-radius: var(--cf-cut, 12px); }
   :root[data-theme="carbon"] .path-grid > .path-card:nth-child(4) { border-top-left-radius: var(--cf-cut, 12px); }
-  :root[data-theme="carbon"] .path-grid > .path-card:nth-child(even) { padding-left: 52px; }
-  :root[data-theme="carbon"] .path-grid:has(> .path-card:nth-child(4):last-child):not(:has(> [hidden]))::after { content: ""; position: absolute; left: 50%; top: 50%; width: 82px; height: 82px; margin: -44px -41px; pointer-events: none;
+  :root[data-theme="carbon"] .path-grid:has(> .path-card:nth-child(4):last-child):not(:has(> [hidden]))::after { content: ""; position: absolute; left: 50%; top: 50%; width: 74px; height: 74px; margin: -40px -37px; pointer-events: none;
     border-radius: 50%; corner-shape: bevel; background: radial-gradient(circle, #1a1204 4px, #8a671d 4.5px 6px, transparent 6.5px), radial-gradient(circle at calc(50% - 4px) calc(50% - 5px), rgb(255 246 214 / .85), transparent 6px), radial-gradient(circle, #d9b24a 7px, #7a5814 10.5px, #000 11px, transparent 14px), linear-gradient(150deg, rgb(255 255 255 / .2), transparent 55%), var(--cf-weave); box-shadow: var(--cf-part); }
 }
 /* phone tab bar and tablet rail: a strip of weave along the edge that meets the page */
@@ -1826,6 +1831,13 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 /* air for the edges and shadows of neighbouring parts */
 :root[data-theme="carbon"] .gc-grid { gap: 20px; }
 :root[data-theme="carbon"] .choose > * + .gc-card { margin-top: 20px; }
+/* the yellow ring would melt into the yellow key */
+:root[data-theme="carbon"] gc-button:is(:not([variant]), [variant="primary"])::part(button):focus-visible, :root[data-theme="carbon"] .home-hero__3d:focus-visible { outline: 2px solid var(--gc-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="carbon"] :is(a.gc-card, .uav-quiz__opt, .home-hero__3d, .gc-tag, .lesson-bar__btn, .quick-open):is(*, :hover, :focus-visible, :active) { transition: none; transform: none; }
+  :root[data-theme="carbon"] gc-button::part(button), :root[data-theme="carbon"] gc-button:active::part(button) { transition: none; transform: none; }
+}
+}   /* end of @media screen */
 
 /* ---------- links to other lessons in lesson text, with a hint card (assets/lesson-ref.js) */
 .gc-root a.lesson-ref { text-decoration: none; }

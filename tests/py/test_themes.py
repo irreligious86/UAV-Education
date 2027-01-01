@@ -74,3 +74,14 @@ def test_soft_themes_draw_no_corner_marks():
     for sel in (".gc-card::before", "a.gc-card::after", ".home-hero::before", ".home-hero::after"):
         assert f':root[data-theme|="soft"] {sel}' in css, sel
     assert 'content: none; }   /* the console corner marks' in css
+
+
+def test_carbon_is_the_default_and_the_first_choice():
+    """Alex, 1 Jan 2027. The picker shows its first option while nothing is stored, so the first theme, the one on
+    <html> and the fallback in app.js have to be the same one."""
+    assert build_site.THEMES[0][0] == "carbon"
+    for page in ("index.html", "en/index.html", "uk/index.html"):
+        html = (ROOT / page).read_text(encoding="utf-8")
+        assert 'data-theme="carbon"' in html.split("<head>")[0], page
+        assert '<select data-setting="theme"><option value="carbon">' in html, page
+    assert '? el.value : "carbon");' in (ROOT / "assets/app.js").read_text(encoding="utf-8")

@@ -252,7 +252,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       el.addEventListener("change", function () {
         var next = readSettings();
         next[key] = el.type === "checkbox" ? el.checked : el.value;
-        if (key === "theme") document.documentElement.setAttribute("data-theme", el.querySelector('option[value="' + el.value + '"]') ? el.value : "dark");
+        if (key === "theme") document.documentElement.setAttribute("data-theme", el.querySelector('option[value="' + el.value + '"]') ? el.value : "carbon");
         var acc = window.UAVUserData && window.UAVUserData.signedIn();
         try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(next)); if (note) note.textContent = acc ? T("Сохранено; уходит в аккаунт.") : T("Сохранено в этом браузере."); }
         catch (e) { if (note) note.textContent = T("Браузер не даёт сохранить настройки (приватный режим?)."); }
