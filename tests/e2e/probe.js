@@ -4,10 +4,10 @@ const BASE = "http://localhost:8765", dir = require("node:fs").mkdtempSync("/tmp
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const ctx = await chromium.launchPersistentContext(dir, { headless: false, ignoreDefaultArgs: ["--disable-extensions"], args: ["--enable-devtools-pwa-handler"] });
-  const show = async (w) => console.log(w, JSON.stringify(await Promise.all(ctx.pages().map(async (p) => [p.url(), await p.evaluate("matchMedia('(display-mode: standalone)').matches ? 'APP' : 'tab'").catch(String)]))));
+  const ids = new Map(); const show = async (w) => console.log(w, JSON.stringify(await Promise.all(ctx.pages().map(async (p) => [p.url().slice(0, 60), (await (await ctx.newCDPSession(p)).send("Browser.getWindowForTarget")).windowId, ids.get(p) || ids.set(p, ids.size + 1).get(p), await p.evaluate("matchMedia('(display-mode: standalone)').matches ? 'APP' : 'tab'").catch(String)]))));
   const p = ctx.pages()[0]; await p.goto(BASE + "/index.html?lang=keep"); await sleep(1500);
   for (const s of [await ctx.browser()?.newBrowserCDPSession?.().catch(() => null), await ctx.newCDPSession(p)].filter(Boolean))
-    for (const [m, a] of [["PWA.install", { manifestId: BASE + "/index.html", installUrlOrBundleUrl: BASE + "/index.html?lang=keep" }], ["PWA.launch", { manifestId: BASE + "/index.html" }]])
+    for (const [m, a] of [["PWA.install", { manifestId: BASE + "/index.html", installUrlOrBundleUrl: BASE + "/index.html?lang=keep" }], ["PWA.changeAppUserSettings", { manifestId: BASE + "/index.html", linkCapturing: true, displayMode: "standalone" }], ["PWA.launch", { manifestId: BASE + "/index.html" }]])
       console.log(m, await s.send(m, a).then(JSON.stringify, (e) => e.message.split("\n")[0]));
   await sleep(3000); await show("after install");
   for (const u of ["/en/m/f-physics.html", "/en/m/bf-pid.html", "/en/m/f-power.html"]) {
