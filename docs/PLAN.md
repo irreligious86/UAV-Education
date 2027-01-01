@@ -429,7 +429,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S036 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S038 · Audit: ap-aux-tune
+#### [x] S038 · Audit: ap-aux-tune
 
 - **Do:** Procedure AUDIT. First-frame rules of the switches at power-up; `TUNE_RANGE` on Plane has no safe value; task `debounce-time` (A-171).
 - **Files:** `ap-aux-tune`
