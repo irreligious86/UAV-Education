@@ -1,5 +1,5 @@
 {
-  "source_hash": "fff8e80242e4",
+  "source_hash": "08531f6b845e",
   "module": "comp-mavlink",
   "pass": 80,
   "questions": [
@@ -23,7 +23,7 @@
         "Только по STATUSTEXT"
       ],
       "answer": 1,
-      "explain": "MAV_RESULT_ACCEPTED (0) — принято; остальное — отказ."
+      "explain": "MAV_RESULT_ACCEPTED (0) — принято; 5 — ещё выполняется; остальное — отказ."
     },
     {
       "q": "ID сообщения GLOBAL_POSITION_INT?",

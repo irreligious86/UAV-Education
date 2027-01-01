@@ -1,5 +1,5 @@
 {
-  "source_hash": "fff8e80242e4",
+  "source_hash": "08531f6b845e",
   "module": "comp-mavlink",
   "pass": 80,
   "questions": [
@@ -23,7 +23,7 @@
         "Лише за STATUSTEXT"
       ],
       "answer": 1,
-      "explain": "MAV_RESULT_ACCEPTED (0) — прийнято; решта — відмова."
+      "explain": "MAV_RESULT_ACCEPTED (0) — прийнято; 5 — ще виконується; решта — відмова."
     },
     {
       "q": "ID повідомлення GLOBAL_POSITION_INT?",
