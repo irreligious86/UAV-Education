@@ -195,7 +195,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the supervisor uses BRAKE and repeats a command that got no ACK, shown against SITL or a stub; the lesson agrees with `per-tracking`; audit log row
 - **After:** — · **Merge:** word · **Review:** strong · **Size:** M
 
-#### [ ] S009 · Land four finished audits and the safer blind flight in bf-rates-rc
+#### [x] S009 · Land four finished audits and the safer blind flight in bf-rates-rc
 
 - **Do:** The audits of these four lessons are done and wait as a patch; the content is short: live links to betaflight.com in `bf-rates-rc` (A-434), register rows A-434 and A-435, four audit log rows. The lesson part of the patch applies, the register part does not: type the rows by hand, with your own commit in the A-434 status, and stamp the hashes after all edits. Then close A-435: 30 m clear, 15 m up for rolls, flips and stabs, ANGLE on a switch, and "position 1" is not a safe state in the blind test. The same rule in `data-python` (5 m) and `bf-adjustments` (10 m).
 - **Files:** `bf-rates-rc`, `data-python`, `bf-adjustments`, register
