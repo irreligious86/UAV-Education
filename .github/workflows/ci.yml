@@ -138,14 +138,15 @@ jobs:
       - name: Are the browser tests needed?
         id: browser
         run: |
-          # On main always. A pull request skips them when every changed file is lesson text, a lab file, docs, a picture or a
-          # generated page (the sync step above has proved that the pages come from the sources). Steps are skipped,
-          # not the workflow: a required check that never starts would block the merge.
+          # On main always. A pull request skips them when every changed file is lesson text (.md only: quiz, task and page
+          # files are opened by the tests), a lab file, docs, a picture or a generated page (the sync step above has proved
+          # that the pages come from the sources). Steps are skipped, not the workflow: a required check that never starts
+          # would block the merge. --no-renames: a file moved out of assets/ must count by its old name too.
           need=true
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
-            text='^(content/|i18n/[a-z]+/content/|docs/|archive/|examples/|[A-Z]+\.md$|assets/(img|diagrams)/|data/content-manifest\.json$)'
-            built='^((en|uk|ua)/|(m|ref|pages|api|quiz|cap|path|tasks|projects|curriculum|files)/|(index\.html|sw\.js)$)'
+            git diff --name-only --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+            text='^((i18n/[a-z]+/)?content/([^/]+/)*[^/]+\.md$|docs/|archive/|examples/|[A-Z]+\.md$|assets/(img|diagrams)/|data/content-manifest\.json$)'
+            built='^((en|uk|ua)/|(m|ref|pages|api|quiz|cap|path|tasks|projects|files)/|curriculum/[^/]+\.html$|(index\.html|sw\.js)$)'
             other=$(grep -vE "$text|$built" "$RUNNER_TEMP/changed.txt" || true)
             if [ -z "$other" ]; then need=false; else echo "$other" | head -20; fi
           fi

@@ -59,7 +59,7 @@ python scripts/publish.py            # diagrams, validation, site, i18n, links, 
 
 `publish.py` must end with no errors before a commit. CI (`.github/workflows/ci.yml`) also runs
 the heading-id tests, example and grader self-tests, the database access-rule tests on PostgreSQL,
-and the browser end-to-end tests (on a pull request only when it touches more than lesson text, lab files, docs,
+and the browser end-to-end tests (on a pull request only when it touches more than lesson text (`.md`), lab files, docs,
 pictures and generated pages; on `main` always). Run the relevant ones locally when you touch that area:
 
 ```bash
