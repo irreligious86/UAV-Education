@@ -37,9 +37,9 @@ const SHARED = {
 "m/ap-payload.html":
 "87947fb5ef",
 "m/ap-plane-tuning.html":
-"b9a708a65c",
+"9973c6f4b7",
 "m/ap-quadplane.html":
-"d9f827125b",
+"0b6730d443",
 "m/ap-quick-calib.html":
 "6896248ad2",
 "m/ap-quick-firmware.html":
@@ -49,7 +49,7 @@ const SHARED = {
 "m/ap-safety-fs.html":
 "da50cc8283",
 "m/ap-sensors.html":
-"79843bb224",
+"73129fe83c",
 "m/ap-setup-plane.html":
 "6f374e603e",
 "m/ap-setup-scratch.html":
@@ -61,7 +61,7 @@ const SHARED = {
 "m/ap-vtol-anatomy.html":
 "54b11c4488",
 "m/ap-vtol-modes.html":
-"2f7238c9ac",
+"605be2a946",
 "m/bf-adjustments.html":
 "42a3a17698",
 "m/bf-arming-safety.html":
@@ -3713,9 +3713,9 @@ const TREES = {
 "uk/m/ap-payload.html":
 "465b44933c",
 "uk/m/ap-plane-tuning.html":
-"edfb243bde",
+"fb828cd408",
 "uk/m/ap-quadplane.html":
-"e63a494eeb",
+"456bcbfa2e",
 "uk/m/ap-quick-calib.html":
 "428b22db50",
 "uk/m/ap-quick-firmware.html":
@@ -3725,7 +3725,7 @@ const TREES = {
 "uk/m/ap-safety-fs.html":
 "7a803eede5",
 "uk/m/ap-sensors.html":
-"190eec925e",
+"c8cf2dcb2f",
 "uk/m/ap-setup-plane.html":
 "af1a1891fb",
 "uk/m/ap-setup-scratch.html":
@@ -3737,7 +3737,7 @@ const TREES = {
 "uk/m/ap-vtol-anatomy.html":
 "8f04c16e68",
 "uk/m/ap-vtol-modes.html":
-"8fcd87ee7f",
+"4a38e4cc37",
 "uk/m/bf-adjustments.html":
 "88b99d402f",
 "uk/m/bf-arming-safety.html":
@@ -4919,9 +4919,9 @@ const TREES = {
 "en/m/ap-payload.html":
 "66ab79dd17",
 "en/m/ap-plane-tuning.html":
-"ced540de64",
+"624842c7b2",
 "en/m/ap-quadplane.html":
-"a99ccace91",
+"48939ff349",
 "en/m/ap-quick-calib.html":
 "09f20d86a0",
 "en/m/ap-quick-firmware.html":
@@ -4931,7 +4931,7 @@ const TREES = {
 "en/m/ap-safety-fs.html":
 "7a9ea23733",
 "en/m/ap-sensors.html":
-"e65475adaa",
+"dc945cc6fb",
 "en/m/ap-setup-plane.html":
 "3d07f40a7e",
 "en/m/ap-setup-scratch.html":
@@ -4943,7 +4943,7 @@ const TREES = {
 "en/m/ap-vtol-anatomy.html":
 "4cc38f9d6c",
 "en/m/ap-vtol-modes.html":
-"0d5a731a87",
+"baae8c8f26",
 "en/m/bf-adjustments.html":
 "3e9ea0cfe8",
 "en/m/bf-arming-safety.html":
