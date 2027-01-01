@@ -58,7 +58,7 @@ async function install(src, lang, data) {
     open: async (name) => store(name, data),
   };
   const fetch = async (url) => { net.push(url.replace(/\?v=[0-9a-f]{10}$/, "")); return new Response("net"); };
-  vm.runInNewContext(src, { self, URL, caches, fetch, Response });
+  vm.runInNewContext(src, { self, URL, caches, fetch, Response, setTimeout: (fn) => fn() });
   let done;
   on.install({ waitUntil: (p) => { done = p; } });
   await done;

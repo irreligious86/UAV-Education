@@ -1466,5 +1466,8 @@
  "уроков: {n}": "lessons: {n}",
  "{n} ур.": "{n} lessons",
  "Правый клик или Esc — вернуть. Тяни схему мышью, чтобы сдвинуть.": "Right click or Esc to go back. Drag the diagram to move it.",
- "Увеличить схему (правый клик по схеме)": "Enlarge the diagram (right click on it)"
+ "Увеличить схему (правый клик по схеме)": "Enlarge the diagram (right click on it)",
+ "Страница обновилась, а открыта прежняя версия.": "This page has been updated; you are reading the earlier version.",
+ "Показать новую версию": "Show the new version",
+ "Позже": "Later"
 }

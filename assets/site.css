@@ -487,6 +487,13 @@ body.ready-only .track-module--planned, body.ready-only .gc-card[data-state="pen
 .fail .gc-tag, .formula .gc-tag { white-space: normal; max-width: 100%; height: auto; }
 
 .offline-status { font-size: 12px; margin-top: var(--gc-space-3); }
+/* "this page has a newer version" (assets/offline.js); on phones above the tab bar and the soft lesson bar */
+.new-version { position: fixed; z-index: 41; left: 50%; bottom: var(--gc-space-4); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2 * var(--gc-space-4)); box-sizing: border-box;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--gc-space-2) var(--gc-space-3); padding: var(--gc-space-3) var(--gc-space-4);
+  background: var(--gc-surface-200); color: var(--gc-ink); border: 1px solid var(--gc-accent-hud); border-radius: var(--gc-radius-md); font-size: 14px; }
+.new-version button { min-height: 40px; cursor: pointer; }
+@media (max-width: 640px), (max-height: 479px) { .new-version { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); } }
+@media print { .new-version { display: none; } }
 
 .widget__row { display: grid; grid-template-columns: 1fr; gap: var(--gc-space-3); }
 @media (min-width: 720px) { .widget__row { grid-template-columns: 1fr 1fr; align-items: start; } }
