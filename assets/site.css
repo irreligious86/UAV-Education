@@ -1857,6 +1857,211 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 }
 }   /* end of @media screen */
 
+/* ================================================================ theme "telemetry" (Alex, 2 Jan 2027: "a style of its own, absolutely
+   unique"; volume, structure and nothing that moves while one reads)
+   A hangar and a quad whose every surface is frozen telemetry: real MAVLink message and field names with the values of an invented
+   hover. Three rules keep it calm:
+   - words stand on smooth dark fronts; the text the world is made of shows only on the edges of a block and far behind it;
+   - one light and one camera: blocks show the faces that look at the vanishing point, the header shows its lower face;
+   - one warm thing: the main action, a red gel capsule. */
+:root[data-theme="telemetry"] {
+  color-scheme: dark;
+  accent-color: #d4281f;
+  scrollbar-color: #2c463b #050908;
+  --gc-surface-000: #060a09;
+  --gc-surface-100: #0e1513;
+  --gc-surface-200: #18221e;
+  --gc-line: #30443b;
+  --gc-ink: #e6ece7;
+  --gc-ink-muted: #a5b6ad;
+  --gc-accent-hud: #79efb4;
+  --gc-signal-cyan: #86d9c4;
+  --gc-signal-amber: #ffb65c;
+  --gc-signal-red: #ff8377;
+  --gc-danger: #ff8377;
+  --gc-success: #79efb4;
+  --gc-radius-sm: 1px; --gc-radius-md: 2px; --gc-radius-lg: 2px;
+}
+@media screen and (not (forced-colors: active)) {
+:root[data-theme="telemetry"] {
+  --tl-edge: url("img/telemetry-edge.webp");
+  --tl-column: url("img/telemetry-column.webp");
+  --tl-face: radial-gradient(90% 70% at 50% 118%, rgb(38 150 96 / .30), transparent 70%), linear-gradient(168deg, #222926, #151a18 42%, #0d1110);
+  --tl-lit: inset 0 1px 0 #5d9c80, inset 1px 0 0 rgb(121 239 180 / .10), inset -1px 0 0 rgb(0 0 0 / .5), inset 0 -1px 0 rgb(0 0 0 / .6);
+  --tl-drop: 0 9px 10px -6px rgb(0 0 0 / .95);   /* short: a positioned block paints its shadow over the text that follows it */
+  --tl-top: 12px;      /* how far back a block goes */
+  --tl-key: 0 -3px 0 #3d6654, 0 4px 6px rgb(0 0 0 / .8);
+  --tl-well: inset 0 2px 0 #020403, inset 0 3px 5px rgb(0 0 0 / .8), 0 1px 0 rgb(121 239 180 / .14);
+  --depth-shadow: var(--tl-key);
+  --depth-press: 0 -1px 0 #355a4a;
+}
+:root[data-theme="telemetry"] .gc-root { --uav-tick: 0px; --uav-glow: transparent; background: #040706; }
+:root[data-theme="telemetry"] body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; -webkit-mask: none; mask: none;
+  background: linear-gradient(rgb(4 7 6 / .48), rgb(4 7 6 / .48)), url("img/telemetry-hall.webp") center / cover no-repeat; }
+:root[data-theme="telemetry"] .page-wide .site-main { position: relative; }
+/* pages of cards: the hall stays far behind, dark enough for the text that stands straight on it */
+:root[data-theme="telemetry"] body.page-wide::before { background: linear-gradient(90deg, rgb(4 7 6 / .45), #050807 15% 85%, rgb(4 7 6 / .45)), url("img/telemetry-hall.webp") center / cover no-repeat; }
+:root[data-theme="telemetry"] .site-footer { background: none; border-top-color: var(--gc-line); font-family: var(--gc-font-sans); }
+
+:root[data-theme="telemetry"] body.page-wide::after, :root[data-theme="telemetry"] .page-wide .gc-progress::after, :root[data-theme="telemetry"] .sheet-code, :root[data-theme="telemetry"] .lesson-hero__grid { display: none; }   /* the console's ornaments stay with the console */
+:root[data-theme="telemetry"] :is(.home-hero .gc-display, .lesson-bar__crumbs, .site-footer p, .site-header .gc-nav a, .route__n)::before { content: none; }
+:root[data-theme="telemetry"] :is(a.gc-card, .home-hero)::after, :root[data-theme="telemetry"] .home-hero::before { content: none; }
+:root[data-theme="telemetry"] .site-brand__mark rect { animation: none; }
+:root[data-theme="telemetry"] .home-hero > .sheet-code + * { margin-top: 0; }
+:root[data-theme="telemetry"] :is(.page-wide .gc-display, .page-wide .gc-title, .site-brand, .site-header .gc-nav a, .path-card > strong, .acc-subnav__title, .gc-label, .cmap__label) { font-family: var(--gc-font-sans); font-weight: 600; text-transform: none; letter-spacing: normal; }
+:root[data-theme="telemetry"] .gc-label { font-size: 13px; }
+:root[data-theme="telemetry"] .page-wide .gc-display { font-size: clamp(34px, 6.4vw, 60px); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+:root[data-theme="telemetry"] .page-wide .gc-title { font-size: 24px; line-height: 30px; letter-spacing: -.01em; }
+:root[data-theme="telemetry"] .module-title { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
+:root[data-theme="telemetry"] .path-card > strong { line-height: 30px; letter-spacing: -.02em; }
+
+/* header: a slab over the viewer: its lower face shows */
+:root[data-theme="telemetry"] .site-header { border-bottom: 0; background: linear-gradient(#1b2622, #111917); box-shadow: inset 0 -1px 0 #4d8068, 0 20px 24px -4px rgb(0 0 0 / .85); }
+:root[data-theme="telemetry"] .site-header::after { content: ""; display: block; position: absolute; left: 0; right: 0; top: 100%; bottom: auto; width: auto; height: 10px; z-index: 1; opacity: 1; pointer-events: none;
+  background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .7)), var(--tl-edge) 0 0 / 960px 15px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); }
+:root[data-theme="telemetry"] .site-brand { font-size: 15px; }
+@media (min-width: 1024px) {
+  :root[data-theme="telemetry"] .site-header .gc-nav { gap: 2px; }
+  :root[data-theme="telemetry"] .site-header .gc-nav a { min-height: 34px; margin-block: 0; padding: 0 12px; font-size: 14px; border: 0; border-radius: 2px; }
+  :root[data-theme="telemetry"] .site-header .gc-nav a[aria-current="page"] { color: #fff; background: #060a09; box-shadow: var(--tl-well); }
+}
+:root[data-theme="telemetry"] .site-header :is(.quick-open, .site-lang select, .lang-switch > summary.gc-tag) { box-sizing: border-box; height: 34px; translate: 0 1.5px; }
+:root[data-theme="telemetry"] .site-header { padding-block: 6px; }
+:root[data-theme="telemetry"] .lesson-bar__btn { translate: 0 1.5px; }
+:root[data-theme="telemetry"] .lesson-bar__inner, :root[data-theme="telemetry"] .has-lessonbar .nav-reveal { min-height: 51px; }
+
+:root[data-theme="telemetry"] .has-lessonbar .site-header { margin-bottom: 10px; box-shadow: inset 0 -1px 0 #4d8068; }   /* room for the header's lower face */
+:root[data-theme="telemetry"].nav-pin .lesson-bar { top: calc(var(--hdr-h, 0px) + 10px); }
+
+/* blocks: a smooth dark face for the words, and a top face that shows what the world is made of */
+:root[data-theme="telemetry"] :is(.gc-card, .uav-quiz, .uav-tasks__task, .widget, .tool-card, .glossary-entry, .checklist-card, .resources-category, .diag-item, .route__legs) {
+  position: relative; background: var(--tl-face); border: 0; border-radius: 0; box-shadow: var(--tl-lit), var(--tl-drop); margin-top: var(--tl-top); }
+:root[data-theme="telemetry"] .gc-grid > .gc-card { margin-top: 0; }
+:root[data-theme="telemetry"] :is(.gc-card, .uav-quiz)::before { content: ""; display: block; position: absolute; left: 0; right: 0; top: auto; bottom: 100%; width: auto; height: var(--tl-top); border: 0; opacity: 1; margin: 0; pointer-events: none; transform: none;
+  background: linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .05)), var(--tl-edge) var(--tl-at, 0) 100% / 960px 18px; clip-path: polygon(0 100%, 16px 0, calc(100% - 16px) 0, 100% 100%); }
+:root[data-theme="telemetry"] .gc-card[data-section] strong { color: var(--gc-ink); }
+:root[data-theme="telemetry"] .gc-grid, :root[data-theme="telemetry"] .choose > * + .gc-card { row-gap: 34px; }
+:root[data-theme="telemetry"] .gc-grid { column-gap: 28px; padding-top: var(--tl-top); }
+:root[data-theme="telemetry"] .choose > * + .gc-card { margin-top: 34px; }
+/* the four paths stand round one vanishing point: each block also shows the side that looks at it */
+:root[data-theme="telemetry"] .path-card { padding: 26px; }
+:root[data-theme="telemetry"] .path-card > strong { font-size: 27px; }
+@container (min-width: 520px) {
+  :root[data-theme="telemetry"] .path-grid { column-gap: 52px; --tl-top: 18px; row-gap: 42px; }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(2) { --tl-at: -410px; }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(3) { --tl-at: -230px; }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(4) { --tl-at: -650px; }
+  :root[data-theme="telemetry"] .path-grid > .path-card::after { content: ""; display: block; position: absolute; top: -18px; bottom: 0; width: 20px; height: auto; border: 0; opacity: 1; margin: 0; pointer-events: none; transform: none; }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(odd)::before { right: -20px; clip-path: polygon(0 100%, 20px 0, 100% 0, calc(100% - 20px) 100%); }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(odd)::after { left: 100%; right: auto; clip-path: polygon(0 18px, 100% 0, 100% calc(100% - 18px), 0 100%); background: linear-gradient(90deg, rgb(0 0 0 / .35), rgb(0 0 0 / .8)), var(--tl-column) 0 var(--tl-at, 0) / 20px 480px; }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(even)::before { left: -20px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 100%, 20px 100%); }
+  :root[data-theme="telemetry"] .path-grid > .path-card:nth-child(even)::after { right: 100%; left: auto; clip-path: polygon(0 0, 100% 18px, 100% 100%, 0 calc(100% - 18px)); background: linear-gradient(270deg, rgb(0 0 0 / .35), rgb(0 0 0 / .8)), var(--tl-column) 0 var(--tl-at, 0) / 20px 480px; }
+}
+:root[data-theme="telemetry"] a.gc-card { transition: background-color .15s ease; }
+:root[data-theme="telemetry"] a.gc-card:is(:hover, :focus-visible) { background: linear-gradient(170deg, #2a3b35, #1a2622 45%, #141d1a); }
+:root[data-theme="telemetry"] .gc-panel { background: var(--tl-face); border: 0; border-radius: 0; box-shadow: var(--tl-lit); }
+:root[data-theme="telemetry"] .gc-callout { --tl-state: var(--gc-signal-cyan); border: 0; border-radius: 0; background: var(--tl-face); box-shadow: inset 5px 0 0 var(--tl-state), 0 -4px 0 color-mix(in srgb, var(--tl-state) 38%, #0a100e), 0 12px 16px -4px rgb(0 0 0 / .8); padding-left: 22px; }
+:root[data-theme="telemetry"] .gc-callout[data-state="caution"] { --tl-state: var(--gc-signal-amber); }
+:root[data-theme="telemetry"] .gc-callout[data-state="critical"] { --tl-state: var(--gc-signal-red); }
+:root[data-theme="telemetry"] .gc-callout[data-state="ok"] { --tl-state: var(--gc-success); }
+
+/* wells: a screen, code, a chip, an input */
+:root[data-theme="telemetry"] .diagram { --gc-surface-100: #060a09; background: #060a09; border: 0; border-radius: 0; box-shadow: var(--tl-well), 0 0 0 6px #17211d, 0 -7px 0 #4d8068, 0 14px 18px rgb(0 0 0 / .8); margin-block: 30px; }
+:root[data-theme="telemetry"] :is(.gc-prose pre, .cli-block, .gc-progress, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { border-color: transparent; background-color: #060a09; box-shadow: var(--tl-well); }
+:root[data-theme="telemetry"] .gc-prose :not(pre) > code { border-color: transparent; background: #060a09; box-shadow: 0 1px 0 rgb(121 239 180 / .16); }
+:root[data-theme="telemetry"] span.gc-tag:not([data-state]) { background: #070c0a; box-shadow: var(--tl-well); }
+:root[data-theme="telemetry"] .gc-progress { height: 10px; background-image: none; }
+
+/* keys */
+:root[data-theme="telemetry"] :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, [data-tab].gc-tag, a.gc-tag, .site-lang select, .quick-open, .to-top, .uav-quiz__opt) {
+  background: linear-gradient(#26342f, #1a2521); border: 0; border-radius: 1px; box-shadow: var(--tl-key); }
+:root[data-theme="telemetry"] :is(button.gc-tag, [data-tab].gc-tag):not([data-state]:not([data-state=""]), [aria-pressed="true"]), :root[data-theme="telemetry"] :is(.lang-switch > summary.gc-tag, .site-lang select, .quick-open) { color: var(--gc-ink); }
+:root[data-theme="telemetry"] [data-tab].gc-tag[data-state="ok"] { background: #060a09; box-shadow: var(--tl-well), inset 0 -2px 0 var(--gc-success); }   /* the open tab is a sunk key */
+:root[data-theme="telemetry"] .legacy-page :is(.tools-toc a, .tool-card__link), :root[data-theme="telemetry"] a.fails__jump { background: linear-gradient(#26342f, #1a2521); box-shadow: var(--tl-key); }
+:root[data-theme="telemetry"] .uav-quiz__opt[data-state] { background: #060a09; box-shadow: var(--tl-well); }
+:root[data-theme="telemetry"] .uav-quiz__opt[data-state="ok"] { color: var(--gc-success); box-shadow: var(--tl-well), inset 0 0 0 1px var(--gc-success); }
+:root[data-theme="telemetry"] .uav-quiz__opt[data-state="critical"] { box-shadow: var(--tl-well), inset 0 0 0 1px var(--gc-signal-red); }
+:root[data-theme="telemetry"] .uav-quiz__options { gap: 16px; }
+:root[data-theme="telemetry"] .uav-quiz { margin-top: 32px; }
+:root[data-theme="telemetry"] :is(button.gc-tag, .lesson-bar__btn, .uav-quiz__opt, .quick-open):active:not(:disabled) { transform: translateY(-2px); box-shadow: var(--depth-press); }
+:root[data-theme="telemetry"] gc-button[variant="secondary"]::part(button) { min-height: 42px; border: 0; background: linear-gradient(#26342f, #1a2521); font: 600 14px/20px var(--gc-font-sans); text-transform: none; letter-spacing: 0; border-radius: 1px; box-shadow: var(--tl-key); }
+
+/* the one warm thing in this world: the main action, a red gel capsule */
+:root[data-theme="telemetry"] gc-button:is(:not([variant]), [variant="primary"])::part(button), :root[data-theme="telemetry"] .gc-root a.home-hero__3d {
+  min-height: 48px; padding-inline: 26px; border: 0; border-radius: 999px; color: #fff; font: 600 15px/20px var(--gc-font-sans); text-transform: none; letter-spacing: 0; text-shadow: 0 1px 1px rgb(70 0 0 / .7);
+  background: radial-gradient(60% 9px at 46% 7px, rgb(255 255 255 / .85), rgb(255 255 255 / .25) 60%, transparent), radial-gradient(80% 60% at 50% 112%, #ff6a55, transparent 70%), linear-gradient(#c9241c, #b3150f 55%, #c3211a);
+  box-shadow: inset 0 0 0 1px rgb(90 0 0 / .55), inset 10px 0 14px -8px rgb(70 0 0 / .8), inset -10px 0 14px -8px rgb(70 0 0 / .8), 0 10px 14px -4px rgb(0 0 0 / .9), 0 16px 34px -6px rgb(224 40 28 / .5); transition: transform .1s ease; }
+:root[data-theme="telemetry"] gc-button:is(:not([variant]), [variant="primary"]):active::part(button), :root[data-theme="telemetry"] .gc-root a.home-hero__3d:active { transform: translateY(2px); }
+
+:root[data-theme="telemetry"] .md-table-wrap { background: var(--tl-face); border: 0; border-radius: 0; box-shadow: var(--tl-lit), 0 -4px 0 #355a4a, 0 14px 18px -4px rgb(0 0 0 / .8); }
+:root[data-theme="telemetry"] .md-table th { background: #24332d; color: #fff; }
+:root[data-theme="telemetry"] .md-table :is(th, td) { border-color: #060a09; }
+:root[data-theme="telemetry"] .lesson-hero { border: 0; border-radius: 0; box-shadow: 0 0 0 6px #17211d, 0 -7px 0 #4d8068, 0 14px 18px rgb(0 0 0 / .8); }
+:root[data-theme="telemetry"] .gc-prose h2 { border-top: 2px solid #020403; box-shadow: inset 0 1px 0 rgb(121 239 180 / .28); }
+:root[data-theme="telemetry"] .page-lesson article.module[data-module-page]::before { letter-spacing: 0; }
+
+/* title cut out of the same stuff: it runs back to the open end of the hall */
+:root[data-theme="telemetry"] .page-wide .gc-display { color: #f4faf5; text-shadow: 1px 1px 0 #3f9a72, 2px 2px 0 #358563, 3px 2px 0 #2b6f52, 4px 3px 0 #215a42, 5px 4px 0 #184433, 6px 4px 0 #103025, 10px 12px 14px #000; }
+:root[data-theme="telemetry"] .module-title { text-shadow: 1px 1px 0 #358563, 2px 2px 0 #215a42, 3px 3px 0 #123528; }
+
+/* home: the hall behind everything, its vanishing point (--tl-x, --tl-y) right of the text, and the quad as a layer of its own.
+   --tl-d is the drawn width of the hall picture (1920 x 1080, vanishing point at 50% 42%, focal length .55 of the width) */
+:root[data-theme="telemetry"] .home-hero { border: 0; background: none; box-shadow: none; }
+:root[data-theme="telemetry"] .home-hero:has(.home-hero__3d) { --tl-w: 100vw; --tl-d: max(150vw, 900px); --tl-x: calc(var(--tl-w) * .5); --tl-y: 165px; --tl-h: 400px; --tl-quad: min(92vw, 460px);
+  position: relative; margin: 0; padding: 300px 0 var(--gc-space-5); }
+:root[data-theme="telemetry"] .home-hero:has(.home-hero__3d)::before { content: ""; display: block; position: absolute; z-index: -2; left: 50%; right: auto; top: calc(-1 * var(--gc-space-6)); bottom: auto; width: var(--tl-w); height: var(--tl-h); margin-left: calc(var(--tl-w) / -2); border: 0; opacity: 1; pointer-events: none;
+  background: url("img/telemetry-hall.webp") calc(var(--tl-x) - var(--tl-d) / 2) calc(var(--tl-y) - var(--tl-d) * .23625) / var(--tl-d) auto no-repeat; -webkit-mask: linear-gradient(#000 65%, transparent); mask: linear-gradient(#000 65%, transparent); }
+:root[data-theme="telemetry"] .home-hero:has(.home-hero__3d)::after { content: ""; display: block; position: absolute; z-index: -1; right: auto; bottom: auto; border: 0; opacity: 1; pointer-events: none;
+  left: calc(50% - var(--tl-w) / 2 + var(--tl-x) - var(--tl-quad) / 2); top: calc(var(--tl-y) - var(--gc-space-6) - var(--tl-quad) * .345); width: var(--tl-quad); height: auto; aspect-ratio: 760 / 465;
+  background: url("img/telemetry-quad.webp") center / 100% 100% no-repeat; }
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 480px) { :root[data-theme="telemetry"] .home-hero:has(.home-hero__3d) { --tl-w: calc(100vw - 76px); } }   /* less the rail */
+@media (min-width: 1024px) {
+  :root[data-theme="telemetry"] .home-hero:has(.home-hero__3d) { --tl-d: max(146vw, 1780px); --tl-x: 71vw; --tl-y: 370px; --tl-h: 740px; --tl-quad: min(44vw, 760px);
+    min-height: 560px; box-sizing: border-box; padding: 44px 54% var(--gc-space-5) 0; }
+  :root[data-theme="telemetry"] .home-hero:has(.home-hero__3d)::before { -webkit-mask: linear-gradient(#000 76%, transparent), linear-gradient(90deg, transparent, rgb(0 0 0 / .14) 14% 40%, #000 56%); mask: linear-gradient(#000 76%, transparent), linear-gradient(90deg, transparent, rgb(0 0 0 / .14) 14% 40%, #000 56%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+}
+/* the one thing that moves (Alex, 2 Jan: "no animations, only static; the exception is the guest home page on a PC"): packets of
+   telemetry fly down the hall behind the quad, which hovers. Only transform and opacity, so the page is not painted again */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root[data-theme="telemetry"][data-auth="guest"] .home-hero:has(.home-hero__3d)::after { animation: tl-hover 9s ease-in-out infinite alternate; }
+  :root[data-theme="telemetry"][data-auth="guest"] .home-hero:has(.home-hero__3d) > .sheet-code { display: block; position: absolute; z-index: -1; left: calc(50% - 50vw); top: calc(-1 * var(--gc-space-6)); width: 100vw; height: 740px; margin: 0; overflow: hidden; pointer-events: none; font-size: 0;
+    -webkit-mask: linear-gradient(90deg, transparent 49%, #000 61%); mask: linear-gradient(90deg, transparent 49%, #000 61%); }
+  /* the opening of a portal frame (4 x 2.72 m) at 6 m, seen from the same camera as the picture; scale = 6 / distance */
+  :root[data-theme="telemetry"][data-auth="guest"] .home-hero:has(.home-hero__3d) > .sheet-code::before, :root[data-theme="telemetry"][data-auth="guest"] .home-hero:has(.home-hero__3d) > .sheet-code::after { content: ""; position: absolute; box-sizing: border-box; animation: tl-packet 9s linear infinite; opacity: 0;
+    left: calc(71vw - var(--tl-d) * .1833); top: calc(var(--tl-y) - var(--tl-d) * .1348); width: calc(var(--tl-d) * .3667); height: calc(var(--tl-d) * .2493); transform-origin: 50% 54%; border: 2px solid #79efb4; box-shadow: 0 0 22px rgb(121 239 180 / .35), inset 0 0 22px rgb(121 239 180 / .35);
+    background: var(--tl-edge) 0 0 / 960px 24px repeat-x, var(--tl-edge) -310px 100% / 960px 24px repeat-x, var(--tl-column) 0 0 / 20px 480px repeat-y, var(--tl-column) 100% -200px / 20px 480px repeat-y; }
+  :root[data-theme="telemetry"][data-auth="guest"] .home-hero:has(.home-hero__3d) > .sheet-code::after { animation-delay: -4.5s; }
+}
+@keyframes tl-hover { from { transform: translateY(-7px) rotate(-.7deg); } to { transform: translateY(8px) rotate(.8deg); } }
+@keyframes tl-packet { 0% { transform: scale(4); opacity: 0; } 4% { transform: scale(2.4); opacity: .25; } 10% { transform: scale(1.5); opacity: .6; } 20% { transform: scale(.93); } 30% { transform: scale(.67); opacity: .75; }
+  45% { transform: scale(.47); } 65% { transform: scale(.34); opacity: .8; } 85% { transform: scale(.265); } 100% { transform: scale(.23); opacity: 0; } }
+
+/* lesson: the text is a slab that stands in the hall, the contents list a small one beside it */
+:root[data-theme="telemetry"] .lesson-bar { background: linear-gradient(#1b2622, #111917); border-bottom: 0; box-shadow: 0 14px 18px -4px rgb(0 0 0 / .8); }
+:root[data-theme="telemetry"] .has-lessonbar .site-main { position: relative; }
+:root[data-theme="telemetry"] .page-lesson article.module { background: #0e1513; padding: 28px 20px; margin-inline: -16px; }
+@media (min-width: 1200px) {
+  :root[data-theme="telemetry"] .page-lesson article.module { position: relative; margin-inline: 0; padding: 44px 52px;
+    background: linear-gradient(90deg, transparent 11px, #5d9c80 11px 12px, #131a17 12px, #0f1412 70px calc(100% - 70px), #0c100f calc(100% - 12px), #2f5243 calc(100% - 12px) calc(100% - 11px), transparent calc(100% - 11px)), linear-gradient(90deg, rgb(0 0 0 / .55), rgb(0 0 0 / .1) 12px calc(100% - 12px), rgb(0 0 0 / .65)), var(--tl-column) 0 0 / 20px 480px repeat-y, var(--tl-column) 100% 90px / 20px 480px repeat-y, #0f1412; box-shadow: 0 0 60px 10px rgb(0 0 0 / .85); }
+  :root[data-theme="telemetry"] .lesson-toc { background: var(--tl-face); box-shadow: var(--tl-lit), 0 -5px 0 #355a4a, var(--tl-drop); padding: 16px; box-sizing: border-box; }
+}
+@media (max-width: 1023px) { :root[data-theme="telemetry"] .site-header :is(.quick-open, .site-lang select, .lang-switch > summary.gc-tag) { translate: 0 -2.5px; } }
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 480px) { :root[data-theme="telemetry"] .home-hero:has(.home-hero__3d)::before { width: calc(100vw - 76px); margin-left: calc(38px - 50vw); } }
+@media (max-width: 1199px) { :root[data-theme="telemetry"] body.page-wide::before { background: linear-gradient(#070c0a, #040706); } }
+@media (max-width: 599px), (max-height: 479px) {
+  :root[data-theme="telemetry"] .site-header .gc-nav { border-top: 0; background: linear-gradient(#1b2622, #111917); box-shadow: 0 -4px 0 #355a4a, 0 -14px 18px rgb(0 0 0 / .8); }
+}
+/* drawers and dialogs hang nearest: a lit rim round a plain face */
+:root[data-theme="telemetry"] :is(.site-settings__panel, .lang-switch__menu, .quick, .nb-dialog, .lesson-pop) { background: #121917; border: 0; border-radius: 0; box-shadow: inset 0 1px 0 #5d9c80, 0 -5px 0 #3d6654, 0 0 0 1px #30443b, 0 24px 40px rgb(0 0 0 / .85); }
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 480px) { :root[data-theme="telemetry"] .site-header .gc-nav { background: linear-gradient(90deg, #1b2622, #111917); border-right: 1px solid #4d8068; } }
+/* the ring of the accent colour would be lost on neither ground: white round the red capsule */
+:root[data-theme="telemetry"] gc-button:is(:not([variant]), [variant="primary"])::part(button):focus-visible, :root[data-theme="telemetry"] .home-hero__3d:focus-visible { outline: 2px solid var(--gc-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="telemetry"] :is(a.gc-card, .uav-quiz__opt, .home-hero__3d, .gc-tag, .lesson-bar__btn, .quick-open) { transition: none !important; transform: none !important; }
+  :root[data-theme="telemetry"] gc-button::part(button) { transition: none !important; transform: none !important; }
+}
+}   /* end of @media screen */
+
 /* ---------- links to other lessons in lesson text, with a hint card (assets/lesson-ref.js) */
 .gc-root a.lesson-ref { text-decoration: none; }
 .gc-root a.lesson-ref code { color: var(--gc-signal-cyan); border-bottom: 1px dotted currentColor; }
