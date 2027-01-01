@@ -453,6 +453,9 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
 | A-101605 | ap-companion | Geofence extension: a velocity target «flies to the boundary and goes into RTL» (ru, en, uk) | fact | medium | slot S016; Copter-4.7.3 `mode_guided.cpp:852` | confirmed | stops 2 m before, stays in GUIDED, ru/en/uk | fixed b05939ad4 |
 | A-101606 | ap-heavy | Abort «throttle to zero» also in ALT_HOLD, where it is only a descent (ru, en, uk) | safety | medium | slot S016; Copter-4.7.3 `Attitude.cpp:102`, `AP_Arming_Copter.cpp:804-808` | confirmed | disarm with the switch, ru/en/uk | fixed b05939ad4 |
 | A-101607 | ap-intro | The same in the first flight; the stick disarm is refused in ALT_HOLD in the air (ru, en, uk) | safety | medium | slot S016; Copter-4.7.3 `AP_Arming_Copter.cpp:804-808` | confirmed | switch 153 or 31 before the flight, ru/en/uk | fixed b05939ad4 |
+| A-101701 | ap-sensors | CompassMot with props on has no abort; the arming and emergency-stop switches are not read during it and the throttle failsafe is off (ru, en, uk) | safety | high | slot S017; Copter-4.7.3 `compassmot.cpp:105, 135-151`, `Copter.cpp:161`, `radio.cpp:121-124` | confirmed by reading | throttle to zero, Accept, transmitter stays on, battery connector in reach, ru/en/uk | fixed 29e610ad4 |
+| A-101702 | ap-plane-tuning | AUTOTUNE abort does not say that leaving the mode can save the new gains (ru, en, uk) | safety | medium | slot S017; Plane-4.7.3 `AP_AutoTune.cpp:142-152` | confirmed | write the gains down, restore on the ground, ru/en/uk | fixed 29e610ad4 |
+| A-101703 | ap-quadplane | Transition abort to QHOVER with the stick above the middle climbs; also `ap-vtol-modes` (ru, en, uk) | safety | low | slot S017; Plane-4.7.3 `quadplane.cpp:1384` | confirmed | stick to the middle, ru/en/uk | fixed 29e610ad4 |
 
 ## Audit log
 
