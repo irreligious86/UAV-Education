@@ -3564,10 +3564,10 @@ const SHARED = {
 "a436412499",
 "assets/i18n.js":
 "b86437bea9",
-"assets/img/carbon-frame.svg":
-"641da9f5b2",
-"assets/img/carbon-twill.svg":
-"2525cd16e3",
+"assets/img/carbon-frame.webp":
+"151bfe14fa",
+"assets/img/carbon-twill.webp":
+"0d73ad688c",
 "assets/lesson-ref.js":
 "88c39acdc8",
 "assets/nav.js":
@@ -3587,7 +3587,7 @@ const SHARED = {
 "assets/search.js":
 "b23c2dae23",
 "assets/site.css":
-"71d360473b",
+"02545d15ae",
 "assets/uav-quiz.js":
 "b420caee98",
 "assets/uav-tasks.js":

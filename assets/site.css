@@ -1668,15 +1668,16 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   --gc-radius-sm: 2px;
   --gc-radius-md: 3px;
   --gc-radius-lg: 3px;
-  --cf-weave: url("img/carbon-twill.svg");
+  --cf-weave: url("img/carbon-twill.webp") 0 0 / 24px;
   --cf-face: linear-gradient(165deg, #343537, #28292b 50%, #242527);
   --cf-rim: inset 0 1px 0 rgb(255 255 255 / .17);
   --cf-edge-2: 0 1px 0 #66686b, 0 2px 0 #14161a;
   --cf-edge-3: 0 1px 0 #66686b, 0 2px 0 #14161a, 0 3px 0 #494b4e;
   --cf-edge-6: 0 1px 0 #66686b, 0 2px 0 #14161a, 0 3px 0 #494b4e, 0 4px 0 #101214, 0 5px 0 #3e4042, 0 6px 0 #0d0e10;
   --cf-part: var(--cf-rim), var(--cf-edge-6), 0 14px 16px -3px rgb(0 0 0 / .6);
-  --cf-pocket: inset 0 2px 4px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(0 0 0 / .45), 0 1px 0 rgb(255 255 255 / .09);
-  --depth-shadow: var(--cf-rim), var(--cf-edge-3), 0 6px 7px -1px rgb(0 0 0 / .5);
+  /* small parts and recesses shade in hard steps: a page has hundreds of them, and a blur on each one tripled the paint time */
+  --cf-pocket: inset 0 1px 0 #000, inset 0 2px 0 rgb(0 0 0 / .5), inset 0 3px 0 rgb(0 0 0 / .25), inset 0 0 0 1px rgb(0 0 0 / .45), 0 1px 0 rgb(255 255 255 / .09);
+  --depth-shadow: var(--cf-rim), var(--cf-edge-3), 0 4px 0 rgb(0 0 0 / .5), 0 5px 0 rgb(0 0 0 / .3), 0 6px 0 rgb(0 0 0 / .15);
   --depth-press: var(--cf-rim), 0 0 0 #000;
 }
 /* printed pages keep the plain layout of the default theme */
@@ -1689,11 +1690,17 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   -webkit-mask: none; mask: none; }
 
 /* the pocket milled into it: its lip shows the plies, the floor is matt and holds all the text */
-:root[data-theme="carbon"] .site-main { box-shadow: inset 0 1px 0 #0d0e10, inset 0 2px 0 #505254, inset 0 3px 0 #14161a, inset 0 4px 0 #3e4042, inset 0 5px 0 #0d0e10, 0 1px 0 rgb(255 255 255 / .16);
-  /* the shade under the lip is painted with gradients: a blurred inset shadow on a block as tall as a lesson doubled the cost of the first paint */
+:root[data-theme="carbon"] .site-main { position: relative;
   background: linear-gradient(rgb(0 0 0 / .6), transparent) 0 5px / 100% 18px no-repeat, linear-gradient(90deg, rgb(0 0 0 / .5), transparent 11px calc(100% - 11px), rgb(0 0 0 / .35)), var(--gc-surface-100); }
+/* the lip is a strip of its own: as an inset shadow of the whole block, as tall as a lesson, it was the dearest thing on the page */
+:root[data-theme="carbon"] .site-main::before { content: ""; position: absolute; inset: 0 0 auto; height: 44px; pointer-events: none;
+  box-shadow: inset 0 1px 0 #0d0e10, inset 0 2px 0 #505254, inset 0 3px 0 #14161a, inset 0 4px 0 #3e4042, inset 0 5px 0 #0d0e10; }
 @media (min-width: 1024px) {
-  :root[data-theme="carbon"] body:not(.has-lessonbar) .site-main { margin-top: var(--gc-space-5); padding-inline: var(--gc-space-8); border-radius: 22px; corner-shape: bevel; }
+  :root[data-theme="carbon"] body:not(.has-lessonbar) .site-main { margin-top: var(--gc-space-5); padding-inline: var(--gc-space-8); z-index: 0;
+    background: linear-gradient(90deg, rgb(0 0 0 / .5), transparent 11px calc(100% - 11px), rgb(0 0 0 / .35)) 0 44px no-repeat, linear-gradient(var(--gc-surface-100), var(--gc-surface-100)) 0 44px no-repeat; }
+  /* only the lip has bevels: cut on the whole pocket, they made every repaint of a long page slow */
+  :root[data-theme="carbon"] body:not(.has-lessonbar) .site-main::before { z-index: -1; border-radius: 22px 22px 0 0; corner-shape: bevel;
+    background: linear-gradient(rgb(0 0 0 / .6), transparent) 0 5px / 100% 18px no-repeat, linear-gradient(90deg, rgb(0 0 0 / .5), transparent 11px calc(100% - 11px), rgb(0 0 0 / .35)), var(--gc-surface-100); }
   :root[data-theme="carbon"] body:not(.has-lessonbar) .site-footer { padding-inline: var(--gc-space-8); }
 }
 :root[data-theme="carbon"] .site-footer { margin-top: 0; padding-top: var(--gc-space-4); background: var(--gc-surface-100); border-top-color: #0d0e10; font-family: var(--gc-font-sans); }
@@ -1723,20 +1730,29 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 /* header: a woven strip with a pocket for the controls, thick enough to throw a shadow */
 :root[data-theme="carbon"] .site-header { padding-block: 7px; border-bottom: 0; background: linear-gradient(rgb(255 255 255 / .06), rgb(0 0 0 / .25)), var(--cf-weave);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), var(--cf-edge-6), 0 12px 18px rgb(0 0 0 / .55); }
-:root[data-theme="carbon"] .site-header__inner { background: var(--gc-surface-100); box-shadow: var(--cf-pocket); border-radius: 10px; corner-shape: bevel; }
+:root[data-theme="carbon"] .site-header__inner { padding-block: 8px; background: var(--gc-surface-100); box-shadow: var(--cf-pocket); border-radius: 10px; corner-shape: bevel; }
+/* a key is 4px thicker than its box, below it: in the two bars it stands 2px higher, so the gaps over and under it are equal (6px) */
+:root[data-theme="carbon"] .site-header :is(.quick-open, .site-lang select, .lang-switch > summary.gc-tag) { box-sizing: border-box; height: 34px; translate: 0 -2px; }
+:root[data-theme="carbon"] .lesson-bar__btn { translate: 0 -2px; }
+:root[data-theme="carbon"] .lesson-bar__inner, :root[data-theme="carbon"] .has-lessonbar .nav-reveal { min-height: 48px; }
+:root[data-theme="carbon"] .has-lessonbar .site-header { margin-bottom: 6px; }   /* room for the header's own thickness */
+:root[data-theme="carbon"].nav-pin .lesson-bar { top: calc(var(--hdr-h, 0px) + 6px); }
 :root[data-theme="carbon"] .site-brand { font-size: 15px; }
 @media (min-width: 1024px) {
   :root[data-theme="carbon"] .site-header .gc-nav { gap: 2px; }
-  :root[data-theme="carbon"] .site-header .gc-nav a { min-height: 34px; margin-block: 7px; padding: 0 12px; font-size: 14px; border: 0; border-radius: 6px; corner-shape: bevel; }
+  :root[data-theme="carbon"] .site-header .gc-nav a { min-height: 34px; margin-block: 0; padding: 0 12px; font-size: 14px; border: 0; border-radius: 6px; corner-shape: bevel; }
   :root[data-theme="carbon"] .site-header .gc-nav a[aria-current="page"] { background: var(--gc-surface-000); box-shadow: var(--cf-pocket), inset 0 -2px 0 var(--gc-accent-hud); }
 }
 
 /* parts: cards, panels, tasks */
-:root[data-theme="carbon"] :is(.gc-card, .gc-panel, .uav-quiz, .uav-tasks__task, .diagram, .widget, .acc-subnav, .tool-card, .glossary-entry, .checklist-card, .resources-category, .diag-item, .code-block__fold, .route__legs) {
-  background: var(--cf-face); border-color: #0d0e10; box-shadow: var(--cf-part); border-radius: 12px; corner-shape: bevel; }
+:root[data-theme="carbon"] :is(.gc-card, .uav-quiz, .uav-tasks__task, .diagram, .widget, .acc-subnav, .tool-card, .glossary-entry, .checklist-card, .resources-category, .diag-item, .code-block__fold, .route__legs) {
+  background: var(--cf-face); border: 0; box-shadow: var(--cf-part); border-radius: 12px; corner-shape: bevel; }
 /* state and section colour: an anodised strip let into the left edge (an inset shadow, so it follows the bevels) */
-:root[data-theme="carbon"] .gc-callout { --cf-strip: var(--gc-signal-cyan); padding-left: 22px; border: 1px solid #0d0e10; background: var(--cf-face); border-radius: 0 12px 12px 0; corner-shape: bevel;
-  box-shadow: inset 7px 0 0 var(--cf-strip), var(--cf-rim), var(--cf-edge-3), 0 8px 10px -3px rgb(0 0 0 / .5); }
+/* a panel can be as tall as the whole progress table: bevels and a soft shadow on 20 000 px froze the page for seconds
+   without a graphics card, so a panel is a plain thick sheet */
+:root[data-theme="carbon"] .gc-panel { background: var(--cf-face); border: 0; box-shadow: var(--depth-shadow); border-radius: 3px; }
+:root[data-theme="carbon"] .gc-callout { --cf-strip: var(--gc-signal-cyan); padding-left: 22px; border: 0; background: var(--cf-face); border-radius: 0 12px 12px 0; corner-shape: bevel;
+  box-shadow: inset 7px 0 0 var(--cf-strip), var(--depth-shadow); }
 :root[data-theme="carbon"] .gc-callout[data-state="caution"] { --cf-strip: var(--gc-signal-amber); }
 :root[data-theme="carbon"] .gc-callout[data-state="critical"] { --cf-strip: var(--gc-signal-red); }
 :root[data-theme="carbon"] .gc-callout[data-state="ok"] { --cf-strip: var(--gc-success); }
@@ -1803,7 +1819,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 
 /* home: the frame itself lies beside the title; on a phone it lies above it and runs off the edge of the pocket */
 :root[data-theme="carbon"] .home-hero { border: 0; padding-inline: 0; background: none; }
-:root[data-theme="carbon"] .home-hero:has(.home-hero__3d) { margin: calc(-1 * var(--gc-space-6)) calc(-1 * var(--gc-space-4)) 0; padding: 290px var(--gc-space-4) var(--gc-space-4); background: url("img/carbon-frame.svg") calc(100% + 84px) -58px / 410px no-repeat; }
+:root[data-theme="carbon"] .home-hero:has(.home-hero__3d) { margin: calc(-1 * var(--gc-space-6)) calc(-1 * var(--gc-space-4)) 0; padding: 290px var(--gc-space-4) var(--gc-space-4); background: url("img/carbon-frame.webp") calc(100% + 84px) -58px / 410px no-repeat; }
 @media (min-width: 760px) {
   :root[data-theme="carbon"] .home-hero:has(.home-hero__3d) { min-height: 400px; box-sizing: border-box; margin: 0; padding: var(--gc-space-6) min(44%, 500px) var(--gc-space-5) 0; background-size: min(46%, 520px); background-position: right -8px center; }
 }
