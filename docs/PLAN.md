@@ -493,7 +493,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S006 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S046 · Audit: ap-vtol-anatomy
+#### [x] S046 · Audit: ap-vtol-anatomy
 
 - **Do:** Procedure AUDIT. The parameter file is generated, not downloaded: fix the text and move to tag Plane-4.7.3; a failsafe test before the first hover; which modes stop the lift motors.
 - **Files:** `ap-vtol-anatomy`
