@@ -121,7 +121,7 @@
             ack = m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=timeout)
             if ack and ack.command == command:
                 if ack.result == mavutil.mavlink.MAV_RESULT_ACCEPTED: return True
-                if ack.result == mavutil.mavlink.MAV_RESULT_IN_PROGRESS: continue
+                if ack.result == mavutil.mavlink.MAV_RESULT_IN_PROGRESS: t0 = time.time(); continue
                 raise RuntimeError(f&quot;cmd {command} rejected: result {ack.result}&quot;)
     raise TimeoutError(f&quot;cmd {command}: no ACK&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><code>STATUSTEXT</code> параллельно объясняет отказ («Arm: …»). MAVSDK делает то же под капотом — но понимать, что внутри, нужно, чтобы читать tlog при разборе.</p>
@@ -156,32 +156,57 @@ for _ in range(20):
         print(&quot;FC says:&quot;, msg.text)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-komanda-s-podtverzhdeniem" class="md-subheading">Шаг 2. Команда с подтверждением</h4>
 <p>Только SITL: этот код армит моторы и набирает 15 м. На реальном аппарате — только на столе со снятыми пропеллерами и без строки <code>MAV_CMD_NAV_TAKEOFF</code> (успешный арм крутит моторы на холостых). Полёт с companion на железе — по шагу 3 из <a class="lesson-ref" href="ap-companion.html" data-lesson-ref="ap-companion"><code>ap-companion</code></a>: пилот армит и взлетает вручную, код сам никогда не армит.</p>
-<p><strong>Как запустить.</strong> Допиши этот блок в конец <code>listen.py</code> (он пользуется тем же соединением <code>m</code>) или положи его в отдельный файл под строки <code>import</code>, <code>mavlink_connection</code> и <code>wait_heartbeat</code> из шага 1, и запусти при работающем SITL. Если всё прошло, эта часть ничего не печатает (если ты дописал её в <code>listen.py</code>, сначала идут строки шага 1): аппарат переходит в GUIDED, армится и набирает 15 м, что видно на карте SITL или в MAVProxy. Если команду отклонили, скрипт останавливается с <code>command … rejected: result N</code>; что значит N, перечислено у шага 2 в разделе «Что должно получиться и что записать».</p>
-<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 11 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>def command(m, cmd, *params):
-    m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
-    ack = m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3)
-    if ack is None or ack.command != cmd:
-        raise RuntimeError(f&quot;no ACK for {cmd}&quot;)
-    if ack.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
-        raise RuntimeError(f&quot;command {cmd} rejected: result {ack.result}&quot;)
+<p><strong>Как запустить.</strong> Допиши этот блок в конец <code>listen.py</code> (он пользуется тем же соединением <code>m</code>) или положи его в отдельный файл под строки <code>import</code>, <code>mavlink_connection</code> и <code>wait_heartbeat</code> из шага 1, и запусти при работающем SITL. Если всё прошло, увидишь <code>command 176: result 0</code>, <code>command 400: result 0</code> и <code>command 22: result 0</code> (режим, арм, взлёт), а между ними строки <code>FC says:</code>, например <code>Arming motors</code>: аппарат переходит в GUIDED, армится и набирает 15 м, что видно на карте SITL или в MAVProxy. Если команду отклонили, скрипт печатает причину после <code>FC says:</code> и останавливается с <code>command … rejected: result N</code>; что значит N, перечислено у шага 2 в разделе «Что должно получиться и что записать». Каждый ACK сверяется с командой, на которую он отвечает: смена режима тоже подтверждается, и скрипт, который берёт первый попавшийся ACK, сообщает об отказе, когда моторы уже крутятся.</p>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 27 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>import time
 
-m.set_mode(m.mode_mapping()[&quot;GUIDED&quot;])
+def command(m, cmd, *params, timeout=3):
+    &quot;&quot;&quot;Send COMMAND_LONG and wait for the ACK of this very command.&quot;&quot;&quot;
+    m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
+    end = time.time() + timeout
+    while time.time() &lt; end:
+        msg = m.recv_match(type=[&quot;COMMAND_ACK&quot;, &quot;STATUSTEXT&quot;], blocking=True, timeout=0.5)
+        if msg is None:
+            continue
+        if msg.get_type() == &quot;STATUSTEXT&quot;:
+            print(&quot;FC says:&quot;, msg.text)
+        elif msg.command == cmd and msg.result != mavutil.mavlink.MAV_RESULT_IN_PROGRESS:
+            print(f&quot;command {cmd}: result {msg.result}&quot;)
+            if msg.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
+                for _ in range(5):                      # the reason comes after the ACK
+                    text = m.recv_match(type=&quot;STATUSTEXT&quot;, blocking=True, timeout=0.5)
+                    if text:
+                        print(&quot;FC says:&quot;, text.text)
+                raise RuntimeError(f&quot;command {cmd} rejected: result {msg.result}&quot;)
+            return
+    raise RuntimeError(f&quot;no ACK for {cmd}: the vehicle may still have done it, check its state&quot;)
+
+command(m, mavutil.mavlink.MAV_CMD_DO_SET_MODE,
+        mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, m.mode_mapping()[&quot;GUIDED&quot;], 0, 0, 0, 0, 0)
 command(m, mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM, 1, 0, 0, 0, 0, 0, 0)
 command(m, mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, 15)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-3-parametry" class="md-subheading">Шаг 3. Параметры</h4>
-<div class="code-block"><pre class="cli-block"><code>m.mav.param_request_read_send(m.target_system, m.target_component, b&quot;FS_THR_ENABLE&quot;, -1)
-p = m.recv_match(type=&quot;PARAM_VALUE&quot;, blocking=True)
-print(p.param_id, p.param_value)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · строк: 12 · разверни, чтобы прочитать, или скопируй</summary><pre class="cli-block"><code>def param_value(m, name, timeout=3):
+    &quot;&quot;&quot;Wait for the PARAM_VALUE of this very parameter.&quot;&quot;&quot;
+    end = time.time() + timeout
+    while time.time() &lt; end:
+        p = m.recv_match(type=&quot;PARAM_VALUE&quot;, blocking=True, timeout=0.5)
+        if p and p.param_id == name:
+            return p
+    raise RuntimeError(f&quot;no PARAM_VALUE for {name}&quot;)
+
+m.mav.param_request_read_send(m.target_system, m.target_component, b&quot;FS_THR_ENABLE&quot;, -1)
+p = param_value(m, &quot;FS_THR_ENABLE&quot;)
+print(p.param_id, p.param_value)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><strong>Что он печатает.</strong> Имя <code>FS_THR_ENABLE</code> и его текущее значение. MAVLink передаёт любой параметр как дробное число, поэтому целая настройка печатается, например, как <code>1.0</code>. Допиши этот блок в тот же скрипт, что и остальные: ему нужно соединение <code>m</code>.</p>
 <h4 id="shag-4-proslushat-efir" class="md-subheading">Шаг 4. Прослушать эфир</h4>
 <p><strong>Что такое MAVProxy.</strong> Наземная станция, которая работает в терминале. Если <code>sim_vehicle.py</code> её ещё не поставил, поставь командой <code>python3 -m pip install MAVProxy</code>.</p>
 <p>Запусти <code>mavproxy.py --master=tcp:127.0.0.1:5762</code> и команду <code>watch ATTITUDE</code>: видно живой поток сообщений. Это лучший способ понять, что именно летает по линии, прежде чем писать код.</p>
 <h4 id="chto-dolzhno-poluchitsya-i-chto-zapisat" class="md-subheading">Что должно получиться и что записать</h4>
-<ul><li><strong>Шаг 1.</strong> В SITL первый heartbeat приходит от системы 1, компонента 1 (автопилот). Частоту не принимай на веру — измерь: собери 50 сообщений <code>ATTITUDE</code> и раздели число интервалов (49) на разницу <code>time_boot_ms</code> первого и последнего (в секундах). Ожидаемо 9.5–10.5 Гц при интервале 100 000 мкс. Если <code>ATTITUDE</code> не приходит вовсе, команда интервала не дошла: на порту 5762 у Copter частота по умолчанию (<code>MAV2_EXTRA1</code>; до 4.7 — <code>SR1_EXTRA1</code>) равна 0. Около 4 Гц — это частота, которую MAVProxy сам запрашивает на своём порту 5760.</li><li><strong>Шаг 2.</strong> Повтори арм сразу после старта SITL, пока EKF не сошёлся. Придёт <code>COMMAND_ACK</code> с результатом 4 (<code>MAV_RESULT_FAILED</code>), а причина — в <code>STATUSTEXT</code> с префиксом <code>Arm:</code> (строки <code>PreArm:</code> шлёт фоновая проверка, см. <a class="lesson-ref" href="ap-quick-prearm.html" data-lesson-ref="ap-quick-prearm"><code>ap-quick-prearm</code></a>). Запиши обе строки: так выглядит отказ, который код обязан обработать. Коды результата: 0 — принято, 1 — временно отклонено, 2 — запрещено, 3 — не поддерживается, 4 — ошибка, 5 — выполняется.</li><li><strong>Шаг 3.</strong> Запись параметра — это <code>PARAM_SET</code> и ответный <code>PARAM_VALUE</code> с новым значением. Пока ответ не пришёл, параметр не записан:</li></ul>
+<ul><li><strong>Шаг 1.</strong> В SITL первый heartbeat приходит от системы 1, компонента 1 (автопилот). Частоту не принимай на веру — измерь: собери 50 сообщений <code>ATTITUDE</code> и раздели число интервалов (49) на разницу <code>time_boot_ms</code> первого и последнего (в секундах). Ожидаемо 9.5–10.5 Гц при интервале 100 000 мкс. Если <code>ATTITUDE</code> не приходит вовсе, команда интервала не дошла: на порту 5762 у Copter частота по умолчанию (<code>MAV2_EXTRA1</code>; до 4.7 — <code>SR1_EXTRA1</code>) равна 0. Около 4 Гц — это частота, которую MAVProxy сам запрашивает на своём порту 5760.</li><li><strong>Шаг 2.</strong> Запусти скрипт сразу после старта SITL, пока EKF не сошёлся. Придёт <code>COMMAND_ACK</code> с результатом 4 (<code>MAV_RESULT_FAILED</code>), а причина — в <code>STATUSTEXT</code> с префиксом <code>Arm:</code> (строки <code>PreArm:</code> шлёт фоновая проверка, см. <a class="lesson-ref" href="ap-quick-prearm.html" data-lesson-ref="ap-quick-prearm"><code>ap-quick-prearm</code></a>). Запиши обе строки: так выглядит отказ, который код обязан обработать. Коды результата: 0 — принято, 1 — временно отклонено, 2 — запрещено, 3 — не поддерживается, 4 — ошибка, 5 — выполняется.</li><li><strong>Шаг 3.</strong> Запись параметра — это <code>PARAM_SET</code> и ответный <code>PARAM_VALUE</code> с новым значением. Пока ответ не пришёл, параметр не записан:</li></ul>
 <div class="code-block"><pre class="cli-block"><code>m.mav.param_set_send(m.target_system, m.target_component, b&quot;FS_THR_ENABLE&quot;, 1,
                      mavutil.mavlink.MAV_PARAM_TYPE_REAL32)
-p = m.recv_match(type=&quot;PARAM_VALUE&quot;, blocking=True, timeout=3)
-assert p and p.param_id == &quot;FS_THR_ENABLE&quot; and p.param_value == 1, p</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+p = param_value(m, &quot;FS_THR_ENABLE&quot;)
+assert p.param_value == 1, p</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Скопировать код" title="Скопировать код"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <ul><li><strong>Шаг 4.</strong> В <code>watch ATTITUDE</code> видна частота и живые углы. Сравни её с измеренной в шаге 1. В полёте из модуля «SITL» углы меняются на каждом манёвре — так проверяется, что поток живой, а не застывший.</li></ul>
 <p>Самопроверка: лабораторная выполнена, когда частота <code>ATTITUDE</code> измерена (а не задана) и лежит в 9.5–10.5 Гц, отказ арма дал <code>COMMAND_ACK</code> с результатом 4 и <code>STATUSTEXT</code> с префиксом <code>Arm:</code>, а успешный арм — результат 0, параметр записан с проверкой ответа <code>PARAM_VALUE</code> (<code>assert</code> из шага 3 прошёл), а частота в <code>watch ATTITUDE</code> в MAVProxy сходится с измеренной в шаге 1.</p>
 
