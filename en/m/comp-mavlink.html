@@ -122,7 +122,7 @@
             ack = m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=timeout)
             if ack and ack.command == command:
                 if ack.result == mavutil.mavlink.MAV_RESULT_ACCEPTED: return True
-                if ack.result == mavutil.mavlink.MAV_RESULT_IN_PROGRESS: continue
+                if ack.result == mavutil.mavlink.MAV_RESULT_IN_PROGRESS: t0 = time.time(); continue
                 raise RuntimeError(f&quot;cmd {command} rejected: result {ack.result}&quot;)
     raise TimeoutError(f&quot;cmd {command}: no ACK&quot;)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p>A <code>STATUSTEXT</code> explains the rejection alongside it (&quot;Arm: …&quot;). MAVSDK does the same under the hood, but you need to understand what is inside to read a tlog during analysis.</p>
@@ -157,32 +157,57 @@ for _ in range(20):
         print(&quot;FC says:&quot;, msg.text)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-2-komanda-s-podtverzhdeniem" class="md-subheading">Step 2. An acknowledged command</h4>
 <p>SITL only: this code arms the motors and climbs to 15 m. On a real vehicle run it only on the bench with the props off and without the <code>MAV_CMD_NAV_TAKEOFF</code> line (a successful arm spins the motors at idle). A companion flight on hardware follows <a class="lesson-ref" href="ap-companion.html" data-lesson-ref="ap-companion"><code>ap-companion</code></a> step 3: the pilot arms and takes off by hand, and the code never arms by itself.</p>
-<p><strong>How to run it.</strong> Add this block to the end of <code>listen.py</code> (it uses the same connection <code>m</code>), or put it in a file of its own under the <code>import</code>, <code>mavlink_connection</code> and <code>wait_heartbeat</code> lines of step 1, and run it while SITL is running. If everything goes through, this part prints nothing (if you appended it to <code>listen.py</code>, the step 1 lines come first): the vehicle switches to GUIDED, arms and climbs to 15 m, which you see on the SITL map or in MAVProxy. If a command is refused, the script stops with <code>command … rejected: result N</code>; what N means is listed under step 2 in &quot;What you should see and what to write down&quot;.</p>
-<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 11 · expand to read, or copy</summary><pre class="cli-block"><code>def command(m, cmd, *params):
-    m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
-    ack = m.recv_match(type=&quot;COMMAND_ACK&quot;, blocking=True, timeout=3)
-    if ack is None or ack.command != cmd:
-        raise RuntimeError(f&quot;no ACK for {cmd}&quot;)
-    if ack.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
-        raise RuntimeError(f&quot;command {cmd} rejected: result {ack.result}&quot;)
+<p><strong>How to run it.</strong> Add this block to the end of <code>listen.py</code> (it uses the same connection <code>m</code>), or put it in a file of its own under the <code>import</code>, <code>mavlink_connection</code> and <code>wait_heartbeat</code> lines of step 1, and run it while SITL is running. If everything goes through, you see three lines, <code>command 176: result 0</code>, <code>command 400: result 0</code> and <code>command 22: result 0</code> (mode, arm, takeoff): the vehicle switches to GUIDED, arms and climbs to 15 m, which you see on the SITL map or in MAVProxy. If a command is refused, the script prints the reason after <code>FC says:</code> and stops with <code>command … rejected: result N</code>; what N means is listed under step 2 in &quot;What you should see and what to write down&quot;. Each ACK is compared with the command it answers: the mode change is acknowledged too, and a script that takes the first ACK it sees reports a failure while the motors are already spinning.</p>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 27 · expand to read, or copy</summary><pre class="cli-block"><code>import time
 
-m.set_mode(m.mode_mapping()[&quot;GUIDED&quot;])
+def command(m, cmd, *params, timeout=3):
+    &quot;&quot;&quot;Send COMMAND_LONG and wait for the ACK of this very command.&quot;&quot;&quot;
+    m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
+    end = time.time() + timeout
+    while time.time() &lt; end:
+        msg = m.recv_match(type=[&quot;COMMAND_ACK&quot;, &quot;STATUSTEXT&quot;], blocking=True, timeout=0.5)
+        if msg is None:
+            continue
+        if msg.get_type() == &quot;STATUSTEXT&quot;:
+            print(&quot;FC says:&quot;, msg.text)
+        elif msg.command == cmd and msg.result != mavutil.mavlink.MAV_RESULT_IN_PROGRESS:
+            print(f&quot;command {cmd}: result {msg.result}&quot;)
+            if msg.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
+                for _ in range(5):                      # the reason comes after the ACK
+                    text = m.recv_match(type=&quot;STATUSTEXT&quot;, blocking=True, timeout=0.5)
+                    if text:
+                        print(&quot;FC says:&quot;, text.text)
+                raise RuntimeError(f&quot;command {cmd} rejected: result {msg.result}&quot;)
+            return
+    raise RuntimeError(f&quot;no ACK for {cmd}: the vehicle may still have done it, check its state&quot;)
+
+command(m, mavutil.mavlink.MAV_CMD_DO_SET_MODE,
+        mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, m.mode_mapping()[&quot;GUIDED&quot;], 0, 0, 0, 0, 0)
 command(m, mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM, 1, 0, 0, 0, 0, 0, 0)
 command(m, mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, 15)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <h4 id="shag-3-parametry" class="md-subheading">Step 3. Parameters</h4>
-<div class="code-block"><pre class="cli-block"><code>m.mav.param_request_read_send(m.target_system, m.target_component, b&quot;FS_THR_ENABLE&quot;, -1)
-p = m.recv_match(type=&quot;PARAM_VALUE&quot;, blocking=True)
-print(p.param_id, p.param_value)</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+<div class="code-block"><details class="code-block__fold"><summary class="code-block__head">Python · lines: 12 · expand to read, or copy</summary><pre class="cli-block"><code>def param_value(m, name, timeout=3):
+    &quot;&quot;&quot;Wait for the PARAM_VALUE of this very parameter.&quot;&quot;&quot;
+    end = time.time() + timeout
+    while time.time() &lt; end:
+        p = m.recv_match(type=&quot;PARAM_VALUE&quot;, blocking=True, timeout=0.5)
+        if p and p.param_id == name:
+            return p
+    raise RuntimeError(f&quot;no PARAM_VALUE for {name}&quot;)
+
+m.mav.param_request_read_send(m.target_system, m.target_component, b&quot;FS_THR_ENABLE&quot;, -1)
+p = param_value(m, &quot;FS_THR_ENABLE&quot;)
+print(p.param_id, p.param_value)</code></pre></details><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <p><strong>What it prints.</strong> The name <code>FS_THR_ENABLE</code> and its current value. MAVLink carries every parameter as a floating-point number, so a whole-number setting prints as, say, <code>1.0</code>. Add this block to the same script as the others; it needs the connection <code>m</code>.</p>
 <h4 id="shag-4-proslushat-efir" class="md-subheading">Step 4. Listen to the link</h4>
 <p><strong>What MAVProxy is.</strong> A ground station that runs in a terminal. If <code>sim_vehicle.py</code> did not install it already, install it with <code>python3 -m pip install MAVProxy</code>.</p>
 <p>Run <code>mavproxy.py --master=tcp:127.0.0.1:5762</code> and the <code>watch ATTITUDE</code> command: you see the live message stream. That is the best way to understand what actually travels over the link before you write code.</p>
 <h4 id="chto-dolzhno-poluchitsya-i-chto-zapisat" class="md-subheading">What you should see and what to write down</h4>
-<ul><li><strong>Step 1.</strong> In SITL the first heartbeat comes from system 1, component 1 (the autopilot). Do not take the rate on faith; measure it: collect 50 <code>ATTITUDE</code> messages and divide the number of intervals (49) by the difference between the first and last <code>time_boot_ms</code> (in seconds). Expect 9.5–10.5 Hz for a 100 000 µs interval. If <code>ATTITUDE</code> never arrives, the interval command did not get through: on port 5762 Copter&#x27;s default rate (<code>MAV2_EXTRA1</code>; <code>SR1_EXTRA1</code> before 4.7) is 0. Around 4 Hz is the rate MAVProxy itself requests on its port, 5760.</li><li><strong>Step 2.</strong> Repeat the arm right after SITL starts, before the EKF has converged. You get a <code>COMMAND_ACK</code> with result 4 (<code>MAV_RESULT_FAILED</code>), and the reason in a <code>STATUSTEXT</code> with the <code>Arm:</code> prefix (<code>PreArm:</code> lines come from the background check, see <a class="lesson-ref" href="ap-quick-prearm.html" data-lesson-ref="ap-quick-prearm"><code>ap-quick-prearm</code></a>). Write down both lines: this is what a rejection your code must handle looks like. Result codes: 0 accepted, 1 temporarily rejected, 2 denied, 3 unsupported, 4 failed, 5 in progress.</li><li><strong>Step 3.</strong> Writing a parameter is a <code>PARAM_SET</code> and a <code>PARAM_VALUE</code> reply with the new value. Until the reply arrives, the parameter is not written:</li></ul>
+<ul><li><strong>Step 1.</strong> In SITL the first heartbeat comes from system 1, component 1 (the autopilot). Do not take the rate on faith; measure it: collect 50 <code>ATTITUDE</code> messages and divide the number of intervals (49) by the difference between the first and last <code>time_boot_ms</code> (in seconds). Expect 9.5–10.5 Hz for a 100 000 µs interval. If <code>ATTITUDE</code> never arrives, the interval command did not get through: on port 5762 Copter&#x27;s default rate (<code>MAV2_EXTRA1</code>; <code>SR1_EXTRA1</code> before 4.7) is 0. Around 4 Hz is the rate MAVProxy itself requests on its port, 5760.</li><li><strong>Step 2.</strong> Run the script right after SITL starts, before the EKF has converged. You get a <code>COMMAND_ACK</code> with result 4 (<code>MAV_RESULT_FAILED</code>), and the reason in a <code>STATUSTEXT</code> with the <code>Arm:</code> prefix (<code>PreArm:</code> lines come from the background check, see <a class="lesson-ref" href="ap-quick-prearm.html" data-lesson-ref="ap-quick-prearm"><code>ap-quick-prearm</code></a>). Write down both lines: this is what a rejection your code must handle looks like. Result codes: 0 accepted, 1 temporarily rejected, 2 denied, 3 unsupported, 4 failed, 5 in progress.</li><li><strong>Step 3.</strong> Writing a parameter is a <code>PARAM_SET</code> and a <code>PARAM_VALUE</code> reply with the new value. Until the reply arrives, the parameter is not written:</li></ul>
 <div class="code-block"><pre class="cli-block"><code>m.mav.param_set_send(m.target_system, m.target_component, b&quot;FS_THR_ENABLE&quot;, 1,
                      mavutil.mavlink.MAV_PARAM_TYPE_REAL32)
-p = m.recv_match(type=&quot;PARAM_VALUE&quot;, blocking=True, timeout=3)
-assert p and p.param_id == &quot;FS_THR_ENABLE&quot; and p.param_value == 1, p</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
+p = param_value(m, &quot;FS_THR_ENABLE&quot;)
+assert p.param_value == 1, p</code></pre><button type="button" class="code-block__copy" data-code-copy aria-label="Copy the code" title="Copy the code"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></button></div>
 <ul><li><strong>Step 4.</strong> <code>watch ATTITUDE</code> shows the rate and the live angles. Compare the rate with the one you measured in step 1. In the flight from the &quot;SITL&quot; module the angles change with every maneuver: that is how you confirm the stream is live, not frozen.</li></ul>
 <p>Self-check: the lab is done when the <code>ATTITUDE</code> rate is measured (not assumed) and falls within 9.5–10.5 Hz, the rejected arm gave a <code>COMMAND_ACK</code> with result 4 and a <code>STATUSTEXT</code> with the <code>Arm:</code> prefix while the successful arm gave result 0, the parameter was written with the <code>PARAM_VALUE</code> reply checked (the <code>assert</code> from step 3 passed), and the rate in MAVProxy&#x27;s <code>watch ATTITUDE</code> matches the one measured in step 1.</p>
 
