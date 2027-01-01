@@ -91,7 +91,7 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 
 ### Step 2. Balancing
 1. Props go on a balancer: the heavy blade drops; remove material with sandpaper on the back side near the tip, or add a drop of lacquer/tape to the light one.
-2. For the motors, run them without props at low throttle and touch the standoff: a vibrating motor can be felt. More precisely, use the spectrum of a log without props.
+2. For the motors, run them without props at low throttle and touch the standoff: a vibrating motor can be felt. More precisely, use the spectrum of a log without props. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 
 ### Step 3. Measure, don't feel
 1. A hover log before any changes (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper), the gyro spectrum (Blackbox Explorer / PID Toolbox / your own Python).

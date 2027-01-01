@@ -142,18 +142,18 @@ Angular acceleration = moment / moment of inertia J (for a 5" J in roll ≈ 0.00
 > - **Expected result:** mass with the battery, maximum thrust with its source, T/W in the drone's logbook, hover throttle from the log, a motor table marked “ok”
 > - **Pass criteria:** the hover throttle from the log falls between 1/(T/W) and √(1/(T/W)) (24–49 % in the example); order and direction of all motors checked without props, each marked “ok”; in full in the self-check at the end
 > - **Typical errors:** hover throttle outside the band means the thrust table is not for your voltage or the mass was not weighed with everything that flies; the drone flips right on takeoff means the motor order, spin direction or props are mixed up
-> - **Safety:** hover only after the direction check without props; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)
+> - **Safety:** hover only after the direction check without props; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on oscillation or new vibration
 
 ### Step 1. Calculate the T/W of your build
 1. Find the thrust table for your prop and voltage in the motor's datasheet: the maximum thrust of one motor, g.
 2. Multiply by the number of motors; that is the maximum thrust.
 3. Weigh the drone with the battery, camera and everything it carries in flight.
 4. T/W = maximum thrust / takeoff weight. Write it in the drone's logbook.
-5. Check against the log (the hover only after the direction check without props below; a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger)): the average hover throttle lies between `1 / (T/W)` and `√(1 / (T/W))`, because thrust grows faster than throttle; more precisely, by the “Hover throttle” table in the theory.
+5. Check against the log (the hover only after the direction check without props below; a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on oscillation or new vibration): the average hover throttle lies between `1 / (T/W)` and `√(1 / (T/W))`, because thrust grows faster than throttle; more precisely, by the “Hover throttle” table in the theory.
 
 ### Step 2. Checking directions without props
 1. Remove the props.
-2. On the Motors tab (Betaflight) or Motor Test (ArduPilot), spin each motor in turn at low throttle.
+2. On the Motors tab (Betaflight) or Motor Test (ArduPilot), spin each motor in turn at low throttle. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 3. Check the number and spin direction against your firmware's frame diagram.
 
 ### Worked example and what to expect in the log
