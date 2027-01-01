@@ -22,7 +22,7 @@
         "Только по STATUSTEXT"
       ],
       "answer": 1,
-      "explain": "MAV_RESULT_ACCEPTED (0) — принято; остальное — отказ."
+      "explain": "MAV_RESULT_ACCEPTED (0) — принято; 5 — ещё выполняется; остальное — отказ."
     },
     {
       "q": "ID сообщения GLOBAL_POSITION_INT?",
