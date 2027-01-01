@@ -271,14 +271,23 @@ SITE_MOVE = ("<script>/* GitHub Pages copy -> " + SITE_HOME + " (docs/DEPLOY-VPS
 AUTH_BOOT = ("<script>/* guest or signed in, before first paint (assets/account.js keeps it current) */"
              "(function(){try{var u=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){u=true;break}}"
              "document.documentElement.setAttribute('data-auth',u?'user':'guest')}catch(e){}})();</script>")
+# A page that does not know the theme wanted (the chosen one, or the newest default this browser has seen) was saved by the
+# offline worker before that theme was published: it tells the worker (write_pwa, "outdated") and loads itself anew,
+# once per tab and theme.
 THEME_BOOT = ("<script>/* colour theme before first paint (account settings, assets/account-page.js) */"
               "(function(){try{var s=JSON.parse(localStorage.getItem('uav-student:settings')||'{}')||{},t=s.theme,"
               "ok=" + json.dumps({t[0]: t[2] for t in THEMES}, separators=(",", ":")) + ","
               "was=" + json.dumps(THEME_ALIASES, separators=(",", ":")) + ";"
               "if(/^soft-(light|dark)$/.test(s.skin)){t=s.theme=s.skin;delete s.skin;localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
               "if(t&&was[t]){t=s.theme=was[t];localStorage.setItem('uav-student:settings',JSON.stringify(s))}"
-              "if(t&&ok[t]){document.documentElement.setAttribute('data-theme',t);"
-              "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}}catch(e){}})();</script>")
+              "if(!t){t=localStorage.getItem('uav-theme-default');t=was[t]||t;"
+              "if(!t||ok[t])localStorage.setItem('uav-theme-default',t=document.documentElement.getAttribute('data-theme'))}"
+              "if(ok[t]){document.documentElement.setAttribute('data-theme',t);"
+              "var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',ok[t])}"
+              "else{var w=navigator.serviceWorker&&navigator.serviceWorker.controller,c=new MessageChannel();"
+              "if(w&&sessionStorage.getItem('uav-theme-reload')!==t){"
+              "c.port1.onmessage=function(){sessionStorage.setItem('uav-theme-reload',t);location.reload()};"
+              "w.postMessage('outdated',[c.port2])}}}catch(e){}})();</script>")
 
 
 def alternates_for(rel: str) -> dict[str, str]:
@@ -2678,6 +2687,17 @@ self.addEventListener("activate", (event) => {{
   }})());
 }});
 
+// A page found out that it is older than the theme it has to show (THEME_BOOT). The saved set is not served first any more:
+// until the next install everything comes from the server and renews the copy here, which is left for offline.
+self.addEventListener("message", (event) => {{
+  if (event.data !== "outdated") return;
+  event.waitUntil((async () => {{
+    await (await caches.open(VERSION)).put(SAVED, new Response("{{}}"));
+    saved = Promise.resolve({{}});
+    event.ports[0].postMessage("");
+  }})());
+}});
+
 self.addEventListener("fetch", (event) => {{
   const req = event.request;
   if (req.method !== "GET") return;
@@ -2709,8 +2729,8 @@ self.addEventListener("fetch", (event) => {{
         keep(res);
         return res;
       }} catch (e) {{
-        const hit = await cache.match(req, {{ ignoreSearch: true }});
-        if (hit) return hit;
+        const hit = await cache.match(req, {{ ignoreSearch: true }}) || await cache.match(toUrl(rel));
+        if (hit) return req.mode === "navigate" ? new Response(hit.body, hit) : hit;
         const fallback = await cache.match(toUrl("index.html"));
         return fallback || new Response("Offline", {{ status: 503 }});
       }}

@@ -258,6 +258,21 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
         catch (e) { if (note) note.textContent = T("Браузер не даёт сохранить настройки (приватный режим?)."); }
       });
     });
+    window.addEventListener("storage", function (e) { if (e.key === SETTINGS_KEY || e.key === "uav-lang") follow(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) follow(); });   // Back to a page the browser kept as it was
+  }
+
+  // the theme or the language was chosen on another page: this one, already open, follows
+  function follow() {
+    var theme = readSettings().theme, lang = window.UAVI18N.chosen(), fresh = !theme;
+    document.querySelectorAll('[data-setting="theme"]').forEach(function (el) {
+      if (!theme || !el.querySelector('option[value="' + theme + '"]')) return;
+      el.value = theme; document.documentElement.setAttribute("data-theme", theme); fresh = true;
+    });
+    if (fresh && (!lang || lang === window.UAVI18N.lang)) return;
+    // another language, or a theme newer than this page: a reload brings it, unless it would lose a quiz or typed text
+    var busy = document.querySelector(".uav-quiz__q") || Array.prototype.some.call(document.querySelectorAll("input, textarea"), function (el) { return el.value !== el.defaultValue; });
+    if (!busy) location.reload();
   }
 
   var READY_KEY = "uav-student:ready-only";

@@ -60,7 +60,8 @@ function browser() {
       const text = await (await answer).text(), file = rel.split("?")[0].replace(/(^|\/)$/, "$1index.html");
       return text === read(file) ? "v1" : text;
     };
-    return { log, installed, open: (rel) => get(rel, { mode: "navigate" }), load: (rel, page) => get(rel, { mode: "no-cors", referrer: page ? SITE + page : "" }) };
+    const outdated = () => new Promise((answer) => on.message({ data: "outdated", ports: [{ postMessage: answer }], waitUntil() {} }));
+    return { log, installed, outdated, open: (rel) => get(rel, { mode: "navigate" }), load: (rel, page) => get(rel, { mode: "no-cors", referrer: page ? SITE + page : "" }) };
   };
   return b;
 }
@@ -141,4 +142,15 @@ test("a script the server has not replaced yet does not stick", async () => {
   b.net = all("v2");
   assert.equal(await w.load("assets/app.js", PAGE), "v2");
   assert.equal(await w.open(PAGE), "v1");
+});
+
+test("a page that finds itself too old for its theme gets the new set from the server, offline the saved one still opens", async () => {
+  const b = browser(), w = await b.worker(SW);
+  b.net = all("v2");
+  assert.equal(await w.open(PAGE), "v1");
+  await w.outdated();
+  for (const again of [w, await b.worker(SW)]) assert.deepEqual([await again.open(PAGE), await again.load("assets/app.js", PAGE)], ["v2", "v2"]);
+  await w.outdated();
+  b.net = async () => { throw new TypeError("offline"); };
+  assert.deepEqual([await w.open(PAGE), await w.open(OTHER), await w.open("uk/")], ["v2", "v1", "v1"]);
 });
