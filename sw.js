@@ -6056,21 +6056,47 @@ const TREES = {
 let sum = 0x811c9dc5;
 for (const ch of JSON.stringify([SHARED, TREES])) sum = Math.imul(sum ^ ch.charCodeAt(0), 0x01000193) >>> 0;
 const VERSION = "uav-student-" + sum.toString(16).padStart(8, "0") + "-" + LANG;
-// the source-language tree and shared assets, plus the tree of the visitor's language
-const PRECACHE = Object.keys(SHARED).concat(Object.keys(TREES[LANG] || {}));
+// shared assets plus the tree of the visitor's language; the source-language tree (it lives at the root, in SHARED)
+// only for its own readers
+const SOURCE_TREE = /^(m|ref|pages|api|quiz|cap|path|tasks|projects)\//;
+const FILES = Object.assign({}, SHARED, TREES[LANG]);
+const PRECACHE = Object.keys(FILES).filter((rel) => LANG === "ru" || !SOURCE_TREE.test(rel));
 const scopeUrl = new URL(self.registration.scope);
 const toUrl = (rel) => new URL(rel, scopeUrl).href;
+// kept inside each cache: file -> content hash of everything the install saved there
+const SAVED = toUrl("sw-saved.json");
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    // add in chunks and tolerate individual failures (a missing file must not block offline mode)
-    const chunk = 25;
-    for (let i = 0; i < PRECACHE.length; i += chunk) {
-      await Promise.all(PRECACHE.slice(i, i + chunk).map(async (rel) => {
-        try { await cache.add(new Request(toUrl(rel), { cache: "reload" })); } catch (e) { /* skip */ }
-      }));
+    // A publish changes a few files out of a thousand: copy the rest from the previous caches, download the changed ones.
+    const old = [];
+    for (const key of await caches.keys()) {
+      if (!key.startsWith("uav-student-") || key === VERSION) continue;
+      const from = await caches.open(key), list = await from.match(SAVED);
+      if (list) old.push({ from, hashes: await list.json() });
     }
+    const saved = {};
+    const save = async (rel) => {
+      const url = toUrl(rel), hash = FILES[rel];
+      const prev = hash && old.find((o) => o.hashes[rel] === hash);
+      const hit = prev && await prev.from.match(url);
+      if (hit) await cache.put(url, hit);
+      // already here: an earlier install of this version was cut short (browsers stop one after about 5 minutes)
+      else if (!await cache.match(url)) {
+        // the hash in the address gets past an older copy on Cloudflare: a copy saved here is kept until it changes
+        const res = await fetch(url + (hash ? "?v=" + hash : ""), { cache: "reload", priority: "low" });
+        if (!res.ok) return;
+        await cache.put(url, res);
+      }
+      saved[rel] = hash;
+    };
+    // a few at a time, so that the page being read comes first; a missing file must not block offline mode
+    const chunk = 6;
+    for (let i = 0; i < PRECACHE.length; i += chunk) {
+      await Promise.all(PRECACHE.slice(i, i + chunk).map((rel) => save(rel).catch(() => { /* skip */ })));
+    }
+    await cache.put(SAVED, new Response(JSON.stringify(saved))).catch(() => { /* storage full: the next publish downloads all */ });
     await self.skipWaiting();
   })());
 });
