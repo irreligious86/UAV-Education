@@ -127,7 +127,7 @@ Vehicle 3:
 - `FOLL_OFS_X = -10`
 - `FOLL_OFS_Z = -5` (5 m above)
 - `FOLL_OFS_TYPE = 1`
-Stop the supervisor first (Ctrl+C): an offset of 10 m and 5 m lies on its limits, and it would stop the follower. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
+Stop the supervisor first (Ctrl+C): 10 m back is inside its 15 m limit and 5 m of height sits right on its 5 m one, so any small height error makes it stop the follower. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
 
 ### Step 5. The distance calculation
 For your own speeds and telemetry delay, compute the supervisor's minimum trigger distance (as in the theory section) and compare it with the result of step 3.
