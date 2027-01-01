@@ -16,7 +16,7 @@ related:
 next:
   - comp-esp32
 source: i18n/en/content/companion/comp-mavlink.md
-source_hash: 14857778b614
+source_hash: 534c01e4fc30
 ---
 
 ## summary
@@ -72,7 +72,7 @@ def cmd(m, command, *params, retries=3, timeout=1.0):
             ack = m.recv_match(type="COMMAND_ACK", blocking=True, timeout=timeout)
             if ack and ack.command == command:
                 if ack.result == mavutil.mavlink.MAV_RESULT_ACCEPTED: return True
-                if ack.result == mavutil.mavlink.MAV_RESULT_IN_PROGRESS: continue
+                if ack.result == mavutil.mavlink.MAV_RESULT_IN_PROGRESS: t0 = time.time(); continue
                 raise RuntimeError(f"cmd {command} rejected: result {ack.result}")
     raise TimeoutError(f"cmd {command}: no ACK")
 ```
@@ -126,26 +126,51 @@ for _ in range(20):
 ### Крок 2. Команда з підтвердженням
 Лише SITL: цей код армить мотори й набирає 15 м. На реальному апараті — лише на столі зі знятими пропелерами і без рядка `MAV_CMD_NAV_TAKEOFF` (успішний арм крутить мотори на холостому ходу). Політ із companion на залізі — за кроком 3 з `ap-companion`: пілот армить і злітає вручну, код сам ніколи не армить.
 
-**Як запустити.** Допиши цей блок у кінець `listen.py` (він користується тим самим з'єднанням `m`) або поклади його в окремий файл під рядки `import`, `mavlink_connection` і `wait_heartbeat` із кроку 1, і запусти при працюючому SITL. Якщо все пройшло, ця частина нічого не друкує (якщо ти дописав її в `listen.py`, спочатку йдуть рядки кроку 1): апарат переходить у GUIDED, армиться й набирає 15 м, що видно на мапі SITL або в MAVProxy. Якщо команду відхилили, скрипт зупиняється з `command … rejected: result N`; що означає N, перелічено біля кроку 2 у розділі «Що має вийти і що записати».
+**Як запустити.** Допиши цей блок у кінець `listen.py` (він користується тим самим з'єднанням `m`) або поклади його в окремий файл під рядки `import`, `mavlink_connection` і `wait_heartbeat` із кроку 1, і запусти при працюючому SITL. Якщо все пройшло, побачиш три рядки: `command 176: result 0`, `command 400: result 0` і `command 22: result 0` (режим, арм, зліт): апарат переходить у GUIDED, армиться й набирає 15 м, що видно на мапі SITL або в MAVProxy. Якщо команду відхилили, скрипт друкує причину після `FC says:` і зупиняється з `command … rejected: result N`; що означає N, перелічено біля кроку 2 у розділі «Що має вийти і що записати». Кожен ACK звіряється з командою, на яку він відповідає: зміна режиму теж підтверджується, і скрипт, який бере перший-ліпший ACK, повідомляє про відмову, коли мотори вже крутяться.
 
 ```python
-def command(m, cmd, *params):
-    m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
-    ack = m.recv_match(type="COMMAND_ACK", blocking=True, timeout=3)
-    if ack is None or ack.command != cmd:
-        raise RuntimeError(f"no ACK for {cmd}")
-    if ack.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
-        raise RuntimeError(f"command {cmd} rejected: result {ack.result}")
+import time
 
-m.set_mode(m.mode_mapping()["GUIDED"])
+def command(m, cmd, *params, timeout=3):
+    """Send COMMAND_LONG and wait for the ACK of this very command."""
+    m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, *params)
+    end = time.time() + timeout
+    while time.time() < end:
+        msg = m.recv_match(type=["COMMAND_ACK", "STATUSTEXT"], blocking=True, timeout=0.5)
+        if msg is None:
+            continue
+        if msg.get_type() == "STATUSTEXT":
+            print("FC says:", msg.text)
+        elif msg.command == cmd and msg.result != mavutil.mavlink.MAV_RESULT_IN_PROGRESS:
+            print(f"command {cmd}: result {msg.result}")
+            if msg.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
+                for _ in range(5):                      # the reason comes after the ACK
+                    text = m.recv_match(type="STATUSTEXT", blocking=True, timeout=0.5)
+                    if text:
+                        print("FC says:", text.text)
+                raise RuntimeError(f"command {cmd} rejected: result {msg.result}")
+            return
+    raise RuntimeError(f"no ACK for {cmd}: the vehicle may still have done it, check its state")
+
+command(m, mavutil.mavlink.MAV_CMD_DO_SET_MODE,
+        mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, m.mode_mapping()["GUIDED"], 0, 0, 0, 0, 0)
 command(m, mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM, 1, 0, 0, 0, 0, 0, 0)
 command(m, mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, 15)
 ```
 
 ### Крок 3. Параметри
 ```python
+def param_value(m, name, timeout=3):
+    """Wait for the PARAM_VALUE of this very parameter."""
+    end = time.time() + timeout
+    while time.time() < end:
+        p = m.recv_match(type="PARAM_VALUE", blocking=True, timeout=0.5)
+        if p and p.param_id == name:
+            return p
+    raise RuntimeError(f"no PARAM_VALUE for {name}")
+
 m.mav.param_request_read_send(m.target_system, m.target_component, b"FS_THR_ENABLE", -1)
-p = m.recv_match(type="PARAM_VALUE", blocking=True)
+p = param_value(m, "FS_THR_ENABLE")
 print(p.param_id, p.param_value)
 ```
 
@@ -158,14 +183,14 @@ print(p.param_id, p.param_value)
 
 ### Що має вийти і що записати
 - **Крок 1.** У SITL перший heartbeat приходить від системи 1, компонента 1 (автопілот). Частоту не бери на віру — виміряй: збери 50 повідомлень `ATTITUDE` і поділи кількість інтервалів (49) на різницю `time_boot_ms` першого й останнього (у секундах). Очікувано 9.5–10.5 Гц при інтервалі 100 000 мкс. Якщо `ATTITUDE` не приходить зовсім, команда інтервалу не дійшла: на порту 5762 у Copter типова частота (`MAV2_EXTRA1`; до 4.7 — `SR1_EXTRA1`) дорівнює 0. Близько 4 Гц — це частота, яку MAVProxy сам запитує на своєму порту 5760.
-- **Крок 2.** Повтори арм одразу після старту SITL, поки EKF не зійшовся. Прийде `COMMAND_ACK` з результатом 4 (`MAV_RESULT_FAILED`), а причина — у `STATUSTEXT` з префіксом `Arm:` (рядки `PreArm:` надсилає фонова перевірка, див. `ap-quick-prearm`). Запиши обидва рядки: так виглядає відмова, яку код зобов'язаний обробити. Коди результату: 0 — прийнято, 1 — тимчасово відхилено, 2 — заборонено, 3 — не підтримується, 4 — помилка, 5 — виконується.
+- **Крок 2.** Запусти скрипт одразу після старту SITL, поки EKF не зійшовся. Прийде `COMMAND_ACK` з результатом 4 (`MAV_RESULT_FAILED`), а причина — у `STATUSTEXT` з префіксом `Arm:` (рядки `PreArm:` надсилає фонова перевірка, див. `ap-quick-prearm`). Запиши обидва рядки: так виглядає відмова, яку код зобов'язаний обробити. Коди результату: 0 — прийнято, 1 — тимчасово відхилено, 2 — заборонено, 3 — не підтримується, 4 — помилка, 5 — виконується.
 - **Крок 3.** Запис параметра — це `PARAM_SET` і `PARAM_VALUE` у відповідь з новим значенням. Поки відповідь не прийшла, параметр не записано:
 
 ```python
 m.mav.param_set_send(m.target_system, m.target_component, b"FS_THR_ENABLE", 1,
                      mavutil.mavlink.MAV_PARAM_TYPE_REAL32)
-p = m.recv_match(type="PARAM_VALUE", blocking=True, timeout=3)
-assert p and p.param_id == "FS_THR_ENABLE" and p.param_value == 1, p
+p = param_value(m, "FS_THR_ENABLE")
+assert p.param_value == 1, p
 ```
 
 - **Крок 4.** У `watch ATTITUDE` видно частоту й живі кути. Порівняй її з виміряною в кроці 1. У польоті з модуля «SITL» кути змінюються на кожному маневрі — так перевіряється, що потік живий, а не застиглий.
