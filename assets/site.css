@@ -2000,10 +2000,11 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="atmosphere"] .lesson-bar__progress span { background: linear-gradient(90deg, #1684c4, #7fc02f); }
 :root[data-theme="atmosphere"] .site-brand { font-size: 15px; }
 @media (min-width: 1024px) {
-  :root[data-theme="atmosphere"] .site-header .gc-nav { gap: 2px; }
-  :root[data-theme="atmosphere"] .site-header .gc-nav a { min-height: 34px; margin-block: 0; padding: 0 13px; font-size: 14px; border: 0; border-radius: 8px; }
+  :root[data-theme="atmosphere"] .site-header .gc-nav { gap: 0; }
+  :root[data-theme="atmosphere"] .site-header .gc-nav a { min-height: 34px; padding: 0 8px; font-size: 14px; border: 0; border-radius: 8px; }
   :root[data-theme="atmosphere"] .site-header .gc-nav a[aria-current="page"] { background: #a9d9f0; }
 }
+@media (min-width: 1280px) { :root[data-theme="atmosphere"] .site-header .gc-nav { gap: 2px; } :root[data-theme="atmosphere"] .site-header .gc-nav a { padding: 0 13px; } }
 
 /* plates */
 :root[data-theme="atmosphere"] :is(.gc-card, .gc-panel, .uav-quiz, .uav-tasks__task, .diagram, .widget, .acc-subnav, .tool-card, .glossary-entry, .checklist-card, .resources-category, .diag-item, .code-block__fold, .route__legs) {
@@ -2047,8 +2048,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="atmosphere"] .lesson-hero__credit summary { background: rgb(232 246 253 / .85); color: var(--gc-ink); }
 
 /* drawers and dialogs float highest */
-:root[data-theme="atmosphere"] :is(.site-settings__panel, .lang-switch__menu, .quick, .nb-dialog, .lesson-pop) { border: 0; border-radius: var(--gc-radius-lg); background: linear-gradient(#eef9fe, #d3ebf7); box-shadow: var(--at-rim), 0 3px 0 #6fafd0, 0 30px 46px -10px rgb(6 50 80 / .6); }
-:root[data-theme="atmosphere"] .lang-switch__menu a:is(:hover, :focus-visible) { background: #bfe2f4; }
+:root[data-theme="atmosphere"] :is(.site-settings__panel, .quick, .nb-dialog, .lesson-pop) { border: 0; border-radius: var(--gc-radius-lg); background: linear-gradient(#eef9fe, #d3ebf7); box-shadow: var(--at-rim), 0 3px 0 #6fafd0, 0 30px 46px -10px rgb(6 50 80 / .6); }
 :root[data-theme="atmosphere"] :is(.nb-dialog, .quick)::backdrop { background: rgb(6 50 80 / .4); }
 
 /* wells: code, chips, progress */
@@ -2057,7 +2057,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="atmosphere"] span.gc-tag:not([data-state]) { background: rgb(240 250 255 / .6); color: var(--gc-ink); }
 :root[data-theme="atmosphere"] span.gc-tag[data-state] { background-color: rgb(240 250 255 / .6); }
 :root[data-theme="atmosphere"] .gc-tag { border-radius: 7px; padding-inline: 10px; }
-:root[data-theme="atmosphere"] .gc-progress { height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: #a3cfe5; }
+:root[data-theme="atmosphere"] .gc-progress { height: 8px; border: 0; border-radius: 4px; background: #a3cfe5; box-shadow: inset 0 0 0 1px #6fafd0; }
 :root[data-theme="atmosphere"] .gc-progress::before { background: linear-gradient(90deg, #1684c4, #7fc02f); }
 
 /* keys */
@@ -2067,11 +2067,15 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="atmosphere"] :is(button.gc-tag, [data-tab].gc-tag):not([data-state]:not([data-state=""]), [aria-pressed="true"]), :root[data-theme="atmosphere"] :is(.lang-switch > summary.gc-tag, .site-lang select, .quick-open) { color: var(--gc-ink); }
 :root[data-theme="atmosphere"] [data-tab].gc-tag[data-state="ok"] { background: #a9d9f0; box-shadow: var(--depth-press); }   /* the open tab is a sunk key */
 @media (pointer: coarse) { :root[data-theme="atmosphere"] .module-tags .gc-tag { box-sizing: border-box; min-height: 36px; } }   /* links and plain chips of one row, one height */
+:root[data-theme="atmosphere"] .uav-quiz__opt:hover:not(:disabled) { border-color: var(--gc-signal-cyan); }
+:root[data-theme="atmosphere"] :is(.uav-quiz__opt:not(:disabled), .quick-open, a.gc-tag):active { transform: translateY(2px); box-shadow: var(--depth-press); }
+:root[data-theme="atmosphere"] gc-button[variant="secondary"]:active::part(button) { transform: translateY(2px); box-shadow: var(--depth-press); }
 /* the main action is the wing in section: blunt at the front, thin at the back */
 :root[data-theme="atmosphere"] gc-button:is(:not([variant]), [variant="primary"])::part(button), :root[data-theme="atmosphere"] .gc-root a.home-hero__3d {
   min-height: 52px; padding-inline: 28px 62px; border: 0; color: #122d05; background: linear-gradient(#cdf08c, #9dd649 55%, #7fbd2e); border-radius: 30px 190px 12px 26px / 62% 86% 12px 38%;
   font: 600 16px/22px var(--gc-font-sans); text-transform: none; letter-spacing: 0;
   box-shadow: inset 0 2px 2px rgb(255 255 255 / .8), inset 0 -5px 7px -2px rgb(48 96 8 / .45), 0 2px 2px rgb(6 50 80 / .35), 0 18px 18px -9px rgb(6 50 80 / .6); transition: transform .1s ease; }
+@media (max-width: 599px) { :root[data-theme="atmosphere"] gc-button:is(:not([variant]), [variant="primary"])::part(button) { padding-inline: 24px 44px; } }
 :root[data-theme="atmosphere"] gc-button:is(:not([variant]), [variant="primary"]):active::part(button), :root[data-theme="atmosphere"] .gc-root a.home-hero__3d:active { transform: translateY(2px); }
 :root[data-theme="atmosphere"] gc-button[variant="secondary"]::part(button) { min-height: 42px; border-color: transparent; background: var(--at-key); color: var(--gc-ink); font: 600 14px/20px var(--gc-font-sans); text-transform: none; letter-spacing: 0; border-radius: 9px; box-shadow: var(--depth-shadow); }
 
@@ -2080,19 +2084,20 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 :root[data-theme="atmosphere"] .home-hero:has(.home-hero__3d) { margin: calc(-1 * var(--gc-space-6)) calc(-1 * var(--gc-space-4)) 0; padding: 312px var(--gc-space-4) var(--gc-space-4); background: url("img/atmosphere-flow.webp") calc(50% + 6px) -24px / 680px no-repeat; }
 @media (min-width: 760px) {
   :root[data-theme="atmosphere"] .home-hero:has(.home-hero__3d) { min-height: 430px; box-sizing: border-box; margin: 0; padding: var(--gc-space-6) min(48%, 540px) var(--gc-space-5) 0; background: none; }
-  :root[data-theme="atmosphere"] .home-hero:has(.home-hero__3d)::before { content: ""; position: absolute; z-index: -1; inset: -40px calc(-1 * clamp(0px, 50vw - 600px, 170px)) -40px 40%; width: auto; height: auto; border: 0; background: url("img/atmosphere-flow.webp") center / contain no-repeat; }
+  :root[data-theme="atmosphere"] .home-hero:has(.home-hero__3d)::before { content: ""; z-index: -1; inset: -40px calc(-1 * clamp(0px, 50vw - 600px, 170px)) -40px 40%; width: auto; height: auto; border: 0; background: url("img/atmosphere-flow.webp") center / contain no-repeat; }
 }
 :root[data-theme="atmosphere"] .choose > .gc-card, :root[data-theme="atmosphere"] .path-card { padding: 26px; }
 /* the same smoke passes behind the four paths */
 :root[data-theme="atmosphere"] .path-card { overflow: hidden; isolation: isolate; }
-:root[data-theme="atmosphere"] .path-grid > .path-card::after { content: ""; position: absolute; z-index: -1; inset: 0 0 0 42%; width: auto; height: auto; border: 0; pointer-events: none; opacity: .5;
+:root[data-theme="atmosphere"] .path-grid > .path-card::after { content: ""; z-index: -1; inset: 0 0 0 42%; width: auto; height: auto; border: 0; opacity: .5;
   background: url("img/atmosphere-flow.webp") 32% 3% / 1300px no-repeat; -webkit-mask: linear-gradient(90deg, transparent, #000 85%); mask: linear-gradient(90deg, transparent, #000 85%); }
 :root[data-theme="atmosphere"] .path-grid > .path-card:nth-child(n + 3)::after { transform: scaleY(-1); }
 
 @media (max-width: 599px), (max-height: 479px) {
   :root[data-theme="atmosphere"] .site-header .gc-nav { border-top: 0; background: linear-gradient(#e3f4fc, #cbe8f6); box-shadow: 0 -1px 0 #7db7d5, 0 -10px 16px -4px rgb(6 50 80 / .3); }
 }
-/* air for the shadows of neighbouring plates */
+/* air for the shadows of neighbouring plates, and for the line of text under them */
+:root[data-theme="atmosphere"] .related__back { margin-top: 26px; }
 :root[data-theme="atmosphere"] .gc-grid { gap: 20px; }
 :root[data-theme="atmosphere"] .choose > * + .gc-card { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) {
