@@ -211,7 +211,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** two test branches that both append a register row merge locally without a conflict; the next content-only pull request shows CI under 4 minutes (this one touches a workflow, so note it as open in the body); row A-023 names this change; `python3 -W error -m py_compile scripts/build_site.py` passes and `sw.js` does not change
 - **After:** — · **Merge:** word · **Review:** normal · **Size:** M
 
-#### [ ] S011 · Close what is already done: stale quiz hash and old register rows
+#### [x] S011 · Close what is already done: stale quiz hash and old register rows
 
 - **Do:** Stamp the quiz `bf-modes-osd` (RU, UK; texts already match). Close A-003, A-005, A-027 with the commits that fixed them, A-028 as accepted or by moving the old COURSE-PLAN stages to the archive.
 - **Files:** quiz bank, register, `docs/`
