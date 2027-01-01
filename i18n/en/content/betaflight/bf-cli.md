@@ -200,7 +200,7 @@ The priority A/B commands (`cmdTable[]` in `cli/cli.c`, 59 in total; the set is 
 | `help` | the command list; `help <string>` searches |
 | `map` | the RC channel order (`map AETR1234`) |
 | `mixer`, `mmix` | the frame type (`mixer list`, `mixer QUADX`) / a custom motor mixer |
-| `motor` | a motor value while disarmed, like a slider on the Motors tab: `motor 0 1100` (index from 0, 255 for all, 1000–2000), **without props** |
+| `motor` | a motor value while disarmed, like a slider on the Motors tab: `motor 0 1100` (index from 0, 255 for all, 1000–2000), **without props**; stop: `motor 255 1000`; if USB hangs, only disconnecting the battery stops them |
 | `msc` | reboot into USB mass storage mode (downloading logs from flash/SD) |
 | `profile`, `rateprofile` | select PID profile 0–3 / rate profile 0–3 (bf-rates-rc) |
 | `rc_smoothing_info` | the current RC smoothing operational settings: the detected RX rate, the setpoint/FF/throttle cutoffs (bf-rates-rc) |

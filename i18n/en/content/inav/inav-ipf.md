@@ -175,12 +175,12 @@ The bench check without props: simulate the voltage (a discharged battery or an 
 ### Time and state: EDGE, STICKY, DELAY, TIMER, DELTA
 Rules without memory “bounce”: under load the voltage drops below the threshold for a second, and RTH is activated by a single throttle punch. For this IPF has operations with time and memory:
 - **DELAY**: true only if condition A has held continuously for N ms. A voltage protection always goes through DELAY (for example, 3000 ms), otherwise it trips on the sag during a punch.
-- **STICKY**: a latch that turns on with A and holds until B (the reset) arrives. “Triggered once, RTH until the pilot resets it with a switch”.
+- **STICKY**: a latch that turns on with A and holds until B (the reset) arrives. “Triggered once, RTH until the pilot resets it with a switch”. A has priority over B (`logic_condition.c`): while A is still true, the reset does nothing. A switch that must work at any moment therefore also goes into A, inverted: AND(condition, NOT(switch)).
 - **EDGE**: true for N ms on the rising edge of A: a single event from a held switch.
 - **TIMER**: periodically true/false: a blinking light, a pulsing buzzer.
 - **DELTA**: a change of the value within a short interval greater than the threshold: “a sudden loss of altitude”.
 
-The rewritten protection: rule 0 → DELAY(3000) on top of “voltage < 350”, then STICKY set by AND(0, 1) and reset by a switch, and only its result activates the channel override.
+The rewritten protection: rule 0 → DELAY(3000) on top of “voltage < 350”, then STICKY set by AND(0, 1) together with NOT(reset switch) (operation 12) and reset by the same switch, and only its result activates the channel override. Without the NOT the switch cannot stop the RTH while the voltage is low and home is far, that is, exactly when you need it.
 
 ### Debugging
 - The Programming tab shows the state and the value of every rule live: it is the main debugger.
@@ -205,9 +205,9 @@ The rules are executed in a fixed order at ~10 Hz; there are no loops, functions
 > - **Input data:** the `logic` line format and the numbers from `programming/logic_condition.h`; the step 2 CLI lines; the step 4 truth table
 > - **Steps:** 1–3 are rules in the configurator and CLI, GVAR as state (bench); 4 is a truth table on the bench without props; the lab runs on the bench, in INAV SITL, then in the field at a short distance
 > - **Expected result:** in your repository: the `logic`/`gvar` dump, the filled-in truth table, an OSD video with the GVAR state
-> - **Pass criteria:** all five truth-table rows give the expected output on the bench (50 m threshold instead of 300 m), the Programming tab shows the same rule states; in full in the self-check at the end
+> - **Pass criteria:** all six truth-table rows give the expected output on the bench (50 m threshold instead of 300 m), the Programming tab shows the same rule states; in full in the self-check at the end
 > - **Typical errors:** no DELAY: RTH on a short sag under hard throttle; no STICKY: RTH drops out once voltage recovers; activator false or operand type mixed up (value 1 vs GVAR 1): rule never fires
-> - **Safety:** truth table on the bench without props; restore real operands and recheck Programming; check the reset switch clears the latch; field: nobody within 15 m (30 m for 7″ and larger), failsafe checked, reset switch is the abort
+> - **Safety:** truth table on the bench without props; restore real operands and recheck Programming; check that the reset switch clears the latch while the trigger condition is still true (it needs NOT(switch) in the set input); field: nobody within 15 m (30 m for 7″ and larger), failsafe checked, reset switch is the abort
 
 ### Step 1. The first pair of rules in the configurator
 The Programming tab: rule 0 is `Flight` > `Home distance [m]` greater than `100`; rule 1 has activator 0, the operation `Set VTx Power Level`, value 3. Save and check the tab: the state of the conditions is shown live.
@@ -236,15 +236,16 @@ For the protection from the worked example write out all the input combinations 
 | no | yes | no | nothing |
 | yes | yes | no | RTH + VTX power 3, the latch is set |
 | no | no | yes | RTH holds until reset with the switch |
+| yes | yes | yes, the reset switch on | the latch is cleared, the mode channel is the pilot's for as long as the switch is on |
 
 A row that behaves differently is an error in the rules found on the bench, not in the field.
 
 ### Lab
-Build the protection: if the voltage is below the threshold for longer than 3 s (DELAY) **and** the distance is greater than 50 m, latch (STICKY) and override the mode channel to the RTH position (`Override RC Channel`). Go through the truth table on the bench, test in INAV SITL, then in the field at a short distance. Before the field test confirm on the bench that the reset switch clears the latch and returns the mode channel to the pilot; in the field: nobody within 15 m (30 m for 7″ and larger), failsafe already tested, the reset switch is your abort. Save in your repository: the `logic`/`gvar` dump, the filled-in table, an OSD video with the GVAR state.
+Build the protection: if the voltage is below the threshold for longer than 3 s (DELAY) **and** the distance is greater than 50 m, latch (STICKY) and override the mode channel to the RTH position (`Override RC Channel`). Go through the truth table on the bench, test in INAV SITL, then in the field at a short distance. Put NOT(reset switch) into the set input of the latch: STICKY gives priority to it, and without the NOT the switch does nothing until the voltage recovers or the aircraft comes closer than 50 m. Before the field test confirm on the bench, with both conditions still true, that the reset switch clears the latch and returns the mode channel to the pilot; in the field: nobody within 15 m (30 m for 7″ and larger), failsafe already tested, the reset switch is your abort. Leave it on until landing: off again with a low battery means RTH again. Before arming it must be off, because while it is on the protection does not work. Save in your repository: the `logic`/`gvar` dump, the filled-in table, an OSD video with the GVAR state.
 
-Self-check: the lab is done when the protection is built (DELAY of 3 s on top of “voltage < threshold”, AND with a distance greater than 50 m, STICKY reset by the switch, `Override RC Channel` driven only by the latch), all five rows of the truth table gave the expected output on the bench (with a 50 m threshold instead of 300 m), the Programming tab shows the same rule states as written in the table, on the bench the reset switch clears the latch and returns the mode channel to the pilot, the protection is tested in INAV SITL, and the `logic`/`gvar` dump, the filled-in table and an OSD video with the GVAR state are saved in your repository.
+Self-check: the lab is done when the protection is built (DELAY of 3 s on top of “voltage < threshold”, AND with a distance greater than 50 m, STICKY with NOT(reset switch) in its set input and reset by the same switch, `Override RC Channel` driven only by the latch), all six rows of the truth table gave the expected output on the bench (with a 50 m threshold instead of 300 m), the Programming tab shows the same rule states as written in the table, on the bench the reset switch clears the latch and returns the mode channel to the pilot, the protection is tested in INAV SITL, and the `logic`/`gvar` dump, the filled-in table and an OSD video with the GVAR state are saved in your repository.
 
-**Reference for the self-check.** The correct build: DELAY(3000) on top of “voltage < threshold”, AND with the distance, STICKY set by the AND and reset by a switch, and only the latch result activates `Override RC Channel`. RTH is activated by a short sag on a throttle punch: the protection was built without DELAY. RTH turns off by itself as soon as the voltage recovers (the fifth row of the table fails): there is no STICKY, the override hangs directly on the AND. The rule does not trigger at all when the activator is false or the operand type is mixed up (value 1 instead of GVAR 1): look at the live state on the Programming tab.
+**Reference for the self-check.** The correct build: DELAY(3000) on top of “voltage < threshold”, AND with the distance, STICKY set by the AND together with NOT(reset switch) and reset by the same switch, and only the latch result activates `Override RC Channel`. RTH is activated by a short sag on a throttle punch: the protection was built without DELAY. RTH turns off by itself as soon as the voltage recovers (the fifth row of the table fails): there is no STICKY, the override hangs directly on the AND. The rule does not trigger at all when the activator is false or the operand type is mixed up (value 1 instead of GVAR 1): look at the live state on the Programming tab.
 
 ## diagnostics
 - **Symptom:** a rule does not trigger

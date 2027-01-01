@@ -325,7 +325,7 @@ Selector down gives ROLL_P on AUX4, middle gives ROLL_D, up gives nothing (there
 
 ### Moving to real hardware
 **The bench, props off, the battery through a current limiter or a “smoke stopper”.**
-1. Load the config from step 7 and enable the “Adjustment range” OSD element. Save `diff all` as “before”.
+1. First save `diff all` to a file as a way back: the `adjrange` and `vtx` lines overwrite your own slots 0–3 and 0–2. Load the config from step 7 and enable the “Adjustment range” OSD element. Save `diff all` as “before”.
 2. Betaflight App → Receiver: check that AUX2/AUX4/AUX6/AUX7 give ~1000/1500/2000 µs, and the momentary AUX4 gives 1500 ± 20 at rest.
 3. Close the CLI (adjustments do not work in CLI mode). Selector down, tap AUX4 up 3 times: `ROLL P:  48` in the goggles (from 45), 2 short beeps for every tap. Tap down 3 times, and it is 45 again.
 4. Open the CLI: `get p_roll` → 45. Exit, do +2, open the CLI: `get p_roll` → 47. Reboot without `save`, and it is 45 again: the change was not saved.
@@ -334,7 +334,7 @@ Selector down gives ROLL_P on AUX4, middle gives ROLL_D, up gives nothing (there
 **Hover (an open area, Blackbox enabled, wind < 5 m/s).**
 6. Takeoff, hover at 1.5–2 m in ANGLE or ACRO; nobody within 15 m (30 m for 7″+). Selector at “nothing”. Record 20 s of baseline.
 7. Selector to ROLL_D, +2 taps (`d_roll` 30 → 32; in 2025.12 this is the base D, while on 4.5 it would be 40 → 42, where it is the peak), 15 s of hover and a couple of roll flips, only after climbing to at least 15 m, with nobody within 30 m; if a flip does not come out level, switch to ANGLE and land. Add another +2 only if the response is better.
-8. **Abort** (selector to “nothing” at once, land, no saving): oscillations or ringing, hot motors after 30 s, the OSD does not show the adjustment, the value went further than intended by more than 2 steps.
+8. **Abort** (tap the value back or, if there is no time, selector to “nothing” at once; land, no saving; the selector only stops further steps, the changed value stays until a reboot): oscillations or ringing, hot motors after 30 s, the OSD does not show the adjustment, the value went further than intended by more than 2 steps.
 9. Landing, disarm, sticks “throttle down, yaw left, pitch down, roll right” → one beep. In the “after” `diff all`, the only difference is in `d_roll`. In Blackbox Explorer find the adjustment events and match the time against the steps.
 
 Self-check: the lab is complete when:
