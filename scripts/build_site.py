@@ -2623,7 +2623,7 @@ self.addEventListener("activate", (event) => {{
     await Promise.all(keys.filter((k) => k.startsWith("uav-student-") && k !== VERSION).map((k) => caches.delete(k)));
     const own = await caches.open(VERSION);
     const reqs = await own.keys();
-    await Promise.all(reqs.filter((r) => /^\/(rest|auth|storage|functions|realtime)\/v1(\/|$)/.test(new URL(r.url).pathname)).map((r) => own.delete(r)));
+    await Promise.all(reqs.filter((r) => /^\\/(rest|auth|storage|functions|realtime)\\/v1(\\/|$)/.test(new URL(r.url).pathname)).map((r) => own.delete(r)));
     await self.clients.claim();
     const clients = await self.clients.matchAll({{ type: "window" }});
     clients.forEach((c) => c.postMessage({{ type: "offline-ready", version: VERSION, files: PRECACHE.length }}));
@@ -2638,14 +2638,14 @@ self.addEventListener("fetch", (event) => {{
   // The accounts backend lives on the same origin (/rest/v1, /auth/v1, /storage/v1, /functions/v1): never cache it.
   // Cached, a profile or progress read came back stale (a changed photo did not show on the device that changed
   // it), and with ignoreSearch one user's answer could be served for another query in the same browser.
-  if (/^\/(rest|auth|storage|functions|realtime)\/v1(\/|$)/.test(url.pathname)) return;
+  if (/^\\/(rest|auth|storage|functions|realtime)\\/v1(\\/|$)/.test(url.pathname)) return;
   // Lab archives: straight to the network, so a fixed examples/ file is never served from an old cached zip.
   if (url.pathname.includes("/files/") && url.pathname.endsWith(".zip")) return;
   event.respondWith((async () => {{
     const cache = await caches.open(VERSION);
     // pages, scripts, styles and data: network first (revalidated past the HTTP cache), the cache only offline,
     // so a published change (such as assets/backend-config.js) is never hidden behind a stale copy
-    if (req.mode === "navigate" || /\.(html|js|css|json|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/")) {{
+    if (req.mode === "navigate" || /\\.(html|js|css|json|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/")) {{
       try {{
         const res = await fetch(req, {{ cache: "no-cache" }});
         if (res && res.ok && url.pathname.startsWith(scopeUrl.pathname)) cache.put(req, res.clone());
