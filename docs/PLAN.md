@@ -251,7 +251,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-inav.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S001, S004, S006 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S016 · Do the aborts abort? ArduPilot: setup, failsafe, simulator
+#### [x] S016 · Do the aborts abort? ArduPilot: setup, failsafe, simulator
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`
