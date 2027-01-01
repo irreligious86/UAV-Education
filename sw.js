@@ -3571,7 +3571,7 @@ const SHARED = {
 "assets/notes.js":
 "52baeca879",
 "assets/offline.js":
-"6b34c53a9a",
+"07921ba6a9",
 "assets/progress-page.js":
 "a7aa8739a5",
 "assets/progress-store.js":
@@ -6103,17 +6103,24 @@ self.addEventListener("install", (event) => {
       if (list) old.push({ from, hashes: await list.json() });
     }
     const saved = {};
+    // Does the copy hold what the hash says? The server writes the design system last, and pictures can come from a cache
+    // on the way. Not for pages: Cloudflare may add its own script to them, and the wait above covers them.
+    const right = async (res, rel) => rel.endsWith(".html") || !FILES[rel] ||
+      Array.from(new Uint8Array(await crypto.subtle.digest("SHA-1", await res.clone().arrayBuffer())),
+        (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 10) === FILES[rel];
     const save = async (rel) => {
       const url = toUrl(rel), hash = FILES[rel];
       const prev = hash && old.find((o) => o.hashes[rel] === hash);
-      const hit = prev && await prev.from.match(url);
-      if (hit) await cache.put(url, hit);
       // already here: an earlier install of this version was cut short (browsers stop one after about 5 minutes)
-      else if (!await cache.match(url)) {
+      const hit = await cache.match(url) || (prev && await prev.from.match(url));
+      if (hit && await right(hit, rel)) await cache.put(url, hit);
+      else {
         // the hash in the address gets past an older copy on Cloudflare: a copy saved here is kept until it changes
         const res = await fetch(url + (hash ? "?v=" + hash : ""), { cache: "reload", priority: "low" });
         if (!res.ok) return;
+        const ok = await right(res, rel);
         await cache.put(url, res);
+        if (!ok) return;   // kept for offline, but not listed: with a network it comes from the server
       }
       saved[rel] = hash;
     };
@@ -6138,8 +6145,9 @@ self.addEventListener("activate", (event) => {
     await self.clients.claim();
     const clients = await self.clients.matchAll({ type: "window" });
     clients.forEach((c) => {
-      // an open page that this publish changed shows the old text: assets/offline.js offers the new one
-      const rel = relOf(c.url), changed = !!FILES[rel] && before.some((list) => list[rel] && list[rel] !== FILES[rel]);
+      // an open page that this publish changed (or its quiz or tasks) shows the old text: assets/offline.js offers the new one
+      const page = relOf(c.url), parts = [page, ...["quiz", "tasks"].map((d) => page.replace(/(^|\/)m\/([^/]+)\.html$/, `$1${d}/$2.json`))];
+      const changed = parts.some((rel) => FILES[rel] && before.some((list) => list[rel] && list[rel] !== FILES[rel]));
       c.postMessage({ type: "offline-ready", version: VERSION, files: PRECACHE.length, changed });
     });
   })());
@@ -6160,9 +6168,9 @@ self.addEventListener("fetch", (event) => {
     const cache = await caches.open(VERSION);
     const list = await (saved = saved || savedIn(cache).catch(() => ({}))), rel = relOf(url);
     // A page the install saved, and what such a page loads: from the cache, without waiting for the server. They were
-    // saved together, so a page never runs with the script of another version. A publish arrives as a new sw.js (the
+    // saved together, so a page does not start with the script of another version. A publish arrives as a new sw.js (the
     // browser looks for one each time a page opens), which saves a whole new set and then takes over.
-    if (list[rel] && (req.mode === "navigate" || (req.referrer && list[relOf(req.referrer)]))) {
+    if (list[rel] && (req.mode === "navigate" || !req.referrer || list[relOf(req.referrer)])) {
       const hit = await cache.match(toUrl(rel));
       // a new Response for a page: the saved one carries the address it was downloaded from (?v=)
       if (hit) return req.mode === "navigate" ? new Response(hit.body, hit) : hit;

@@ -1,6 +1,7 @@
 // Lessons from the browser's own copy (sw.js): a slow server, no server, and a publish while the course is in use.
 // Has its own little server, to make it slow, switch it off and publish. Run: node tests/e2e/offline-cache.e2e.js
 const { chromium } = require("playwright");
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
@@ -23,12 +24,11 @@ const server = http.createServer(async (req, res) => {
   res.end(body || "");
 });
 const read = (rel) => String(site.files[rel] || fs.readFileSync(path.join(ROOT, rel), "utf8"));
-let n = 0;
 function publish(changes) {   // file -> text; sw.js lists the new hashes
   let sw = read("sw.js");
   for (const [rel, text] of Object.entries(changes)) {
     const row = sw.match(new RegExp(`"${rel}":\\n"([0-9a-f]{10})"`));
-    sw = sw.replace(row[0], row[0].replace(row[1], String(++n).padStart(10, "0")));
+    sw = sw.replace(row[0], row[0].replace(row[1], crypto.createHash("sha1").update(text).digest("hex").slice(0, 10)));
     site.files[rel] = text;
   }
   site.files["sw.js"] = sw;

@@ -184,8 +184,9 @@ Each step is independent and reversible. None requires changing content or the b
 pages and API/quiz/task JSON (`sw.js?lang=<code>`; the source-language tree only for its own readers). The cache is
 named by a hash of the per-file content hashes it lists, so a publish that changes anything yields a new cache and the old one
 is deleted on activate; files whose hash did not change are copied from the old cache, only changed files are
-downloaded, and an install that was cut short goes on where it stopped. Fetch strategy: a saved
-page and everything it loads → from the cache, without waiting for the server, so a page always runs with the scripts of its
+downloaded, and an install that was cut short goes on where it stopped. Except for pages, a file whose bytes do not match its
+hash (the server was still writing it) is not trusted: it comes from the server until the next publish. Fetch strategy: a saved
+page and everything it loads → from the cache, without waiting for the server, so a page starts with the scripts of its
 own version; pages that are not saved (another language), with what they load, and the files collected from every lesson
 (`search.json` and the like) → network first, the cache when offline. A publish reaches a reader like this: opening any page
 makes the browser look for a new `sw.js`, which saves the changed files and takes over; the next page opened is new, and a page

@@ -23,12 +23,12 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (document.querySelector("[data-new-version]")) return;
     var bar = document.createElement("div");
     bar.className = "new-version"; bar.setAttribute("data-new-version", ""); bar.setAttribute("role", "status");
+    document.body.appendChild(bar);   // empty first: screen readers announce a change inside a status line
     bar.innerHTML = "<span>" + T("Страница обновилась, а открыта прежняя версия.") + "</span>" +
       '<button type="button" class="gc-tag" data-state="ok">' + T("Показать новую версию") + "</button>" +
       '<button type="button" class="gc-tag">' + T("Позже") + "</button>";
     bar.children[1].onclick = function () { location.reload(); };
     bar.children[2].onclick = function () { bar.remove(); };
-    document.body.appendChild(bar);
   }
   window.addEventListener("load", function () {
     navigator.serviceWorker.register(root + "sw.js?lang=" + (document.documentElement.getAttribute("data-lang") || "ru")).then(function (reg) {
