@@ -11,13 +11,14 @@ const assert = require("node:assert");
 
 const BASE = process.argv[2] || "http://localhost:8765";
 const PORT = 9333;
-const A = BASE + "/m/f-physics.html", B = BASE + "/m/f-power.html", C = BASE + "/m/bf-pid.html";
+// English pages: this browser speaks English, and the site sends its reader there
+const A = BASE + "/en/m/f-physics.html", B = BASE + "/en/m/f-power.html", C = BASE + "/en/m/bf-pid.html";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let profile;
 
 function link(url) {   // the way another program opens a link
   return spawn(chromium.executablePath(), ["--user-data-dir=" + profile, "--remote-debugging-port=" + PORT, "--no-sandbox",
-    "--no-first-run", "--lang=ru", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", url], { stdio: "ignore" });
+    "--no-first-run", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", url], { stdio: "ignore" });
 }
 async function tabs() {
   const all = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
@@ -71,22 +72,22 @@ async function scenario(name, run) {
   await scenario("a second link closes the tab that was only looked at", async () => {
     await open(A);
     const tab = await open(B);
-    assert.deepEqual(await names(), ["m/f-power.html"]);
+    assert.deepEqual(await names(), ["en/m/f-power.html"]);
     assert.equal(await js(tab, "document.visibilityState"), "visible");
     await open(B);   // the same link again
-    assert.deepEqual(await names(), ["m/f-power.html"]);
+    assert.deepEqual(await names(), ["en/m/f-power.html"]);
   });
 
   await scenario("a link that is redirected to the visitor's language counts too", async () => {
-    await js(await open(A), 'localStorage.setItem("uav-lang", "uk")');
-    await open(BASE + "/index.html", BASE + "/uk/index.html");
-    assert.deepEqual(await names(), ["uk/index.html"]);
+    await open(A);
+    await open(BASE + "/index.html", BASE + "/en/index.html");
+    assert.deepEqual(await names(), ["en/index.html"]);
   });
 
   await scenario("a tab with a click in it stays: there may be unfinished work", async () => {
     await click(await open(A), "h1");
     await open(B);
-    assert.deepEqual(await names(), ["m/f-physics.html", "m/f-power.html"]);
+    assert.deepEqual(await names(), ["en/m/f-physics.html", "en/m/f-power.html"]);
   });
 
   await scenario("lessons opened side by side from the course stay, also after a link from outside", async () => {
@@ -96,8 +97,8 @@ async function scenario(name, run) {
     await click(first, "#t2", 2);
     await loaded(B); await loaded(C);
     assert.equal((await names()).length, 3);
-    await open(BASE + "/m/ap-intro.html");
-    assert.deepEqual(await names(), ["m/ap-intro.html", "m/bf-pid.html", "m/f-physics.html", "m/f-power.html"]);
+    await open(BASE + "/en/m/ap-intro.html");
+    assert.deepEqual(await names(), ["en/m/ap-intro.html", "en/m/bf-pid.html", "en/m/f-physics.html", "en/m/f-power.html"]);
   });
 
   await scenario("a browser limit: a tab with other pages in its Back history cannot close itself", async () => {
@@ -105,7 +106,7 @@ async function scenario(name, run) {
     await js(first, `location.href = "f-power.html"`);
     await loaded(B);
     await open(C);
-    assert.deepEqual(await names(), ["m/bf-pid.html", "m/f-power.html"]);
+    assert.deepEqual(await names(), ["en/m/bf-pid.html", "en/m/f-power.html"]);
   });
 
   await scenario("the course can be installed as an app, and a link goes to the app window that is already open", async () => {

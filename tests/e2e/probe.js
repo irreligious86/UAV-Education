@@ -11,13 +11,14 @@ const assert = require("node:assert");
 
 const BASE = process.argv[2] || "http://localhost:8765";
 const PORT = 9333;
-const A = BASE + "/m/f-physics.html", B = BASE + "/m/f-power.html", C = BASE + "/m/bf-pid.html";
+// English pages: this browser speaks English, and the site sends its reader there
+const A = BASE + "/en/m/f-physics.html", B = BASE + "/en/m/f-power.html", C = BASE + "/en/m/bf-pid.html";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let profile;
 
 function link(url) {   // the way another program opens a link
   return spawn(chromium.executablePath(), ["--user-data-dir=" + profile, "--remote-debugging-port=" + PORT, "--no-sandbox",
-    "--no-first-run", "--enable-devtools-pwa-handler", "--lang=ru", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", url], { stdio: "ignore" });
+    "--no-first-run", "--enable-devtools-pwa-handler", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost", url], { stdio: "ignore" });
 }
 async function tabs() {
   const all = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
