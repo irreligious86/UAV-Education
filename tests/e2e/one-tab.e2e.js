@@ -38,15 +38,19 @@ async function click(tab, selector, modifiers = 0) {
     const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
   for (const type of ["mousePressed", "mouseReleased"]) await cdp(tab, "Input.dispatchMouseEvent", { type, ...at, button: "left", clickCount: 1, modifiers });
 }
-async function loaded(url) {
+async function loaded(url, old = []) {   // old: ids of the tabs that were there before
   for (let i = 0; i < 100; i++) {
-    const tab = (await tabs().catch(() => [])).find((t) => t.url.startsWith(url));
+    const tab = (await tabs().catch(() => [])).find((t) => t.url.startsWith(url) && !old.includes(t.id));
     if (tab && await js(tab, "document.readyState") === "complete") { await sleep(1000); return tab; }
     await sleep(200);
   }
-  throw new Error("not opened: " + url);
+  throw new Error("not opened: " + url + ", open: " + JSON.stringify(await tabs().catch(String)));
 }
-const open = (url, lands = url) => { link(url); return loaded(lands); };
+async function open(url, lands = url) {
+  const old = (await tabs()).map((t) => t.id);
+  link(url);
+  return loaded(lands, old);
+}
 const names = async () => (await tabs()).map((t) => t.url.slice(BASE.length + 1)).sort();
 
 async function scenario(name, run) {

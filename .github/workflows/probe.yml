@@ -1,0 +1,25 @@
+name: probe-temporary
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: true, fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: |
+          npm install --global --silent playwright@1.63.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx --yes playwright@1.63.0 install --with-deps chromium > /dev/null
+          export NODE_PATH="$(npm root -g)"
+          python3 -m http.server 8765 > /tmp/http.log 2>&1 &
+          git worktree add -q ../old origin/main && git -C ../old submodule update --init -q
+          (cd ../old && python3 -m http.server 8766 > /dev/null 2>&1 &)
+          sleep 2
+          echo "== probe"; xvfb-run -a node tests/e2e/probe.js http://localhost:8765 || true
+          echo "== old code"; xvfb-run -a node tests/e2e/one-tab.e2e.js http://localhost:8766 || true
+          echo "== new code"; xvfb-run -a node tests/e2e/one-tab.e2e.js http://localhost:8765

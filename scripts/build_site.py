@@ -2677,7 +2677,7 @@ self.addEventListener("fetch", (event) => {{
     write(ROOT / "sw.js", sw)
     manifest = {
         "name": SITE_TITLE, "short_name": "UAV Education", "lang": "ru", "start_url": "./index.html",
-        "scope": "./", "display": "standalone", "background_color": "#0b0f14", "theme_color": "#0b0f14",
+        "scope": "./", "display": "standalone", "launch_handler": {"client_mode": "navigate-existing"}, "background_color": "#0b0f14", "theme_color": "#0b0f14",
         "description": "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
     }
