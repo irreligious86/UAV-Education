@@ -162,6 +162,7 @@ jobs:
           npx --yes playwright@1.63.0 install --with-deps chromium > /dev/null
           python -m http.server 8765 > /dev/null 2>&1 &
           sleep 2
+          NODE_PATH="$(npm root -g)" xvfb-run -a node tests/e2e/one-tab.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/accounts.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/exams.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/cohorts.e2e.js http://localhost:8765

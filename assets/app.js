@@ -521,3 +521,25 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) { e.stopPropagation(); close(); } }, true);
 })();
+
+/* --- One course tab ------------------------------------------------------
+ * Every link from a messenger or mail opens a new browser tab, and a page cannot change that. So a tab opened
+ * from outside tells the older ones, and an older one closes itself if it is out of sight and nobody has clicked
+ * or typed in it (no answer or note to lose). Lessons opened in new tabs from the course itself take no part.
+ * Browsers let a page close only a tab with no Back history: one where the reader went on to other pages stays. */
+(function () {
+  "use strict";
+  var nav = performance.getEntriesByType("navigation")[0], act = window.navigation && window.navigation.activation;
+  if (!window.BroadcastChannel || !navigator.userActivation || document.hidden) return;
+  if (!nav || nav.type !== "navigate") return;   // a reload or a restored session opens nothing new
+  // came from a course page: a step inside the course or a lesson in a new tab, unless that page only redirected here
+  // (to the visitor's language): then it was in this same tab and left no Back history
+  if (document.referrer.indexOf(location.origin + "/") === 0 && (history.length > 1 || !act || !act.from)) return;
+  var tabs = new BroadcastChannel("uav-course-tab");
+  tabs.onmessage = function (e) {
+    // a tab frozen in the background gets the message when it wakes up: too late to act on it
+    if (document.hidden && !navigator.userActivation.hasBeenActive && Date.now() - e.data < 10000) window.close();
+  };
+  window.addEventListener("pagehide", function () { tabs.close(); });   // an open channel can keep the page out of the browser's Back cache
+  tabs.postMessage(Date.now());
+})();

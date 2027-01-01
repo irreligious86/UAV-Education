@@ -1215,7 +1215,7 @@ const SHARED = {
 "assets/admin-page.js":
 "6502ec3c92",
 "assets/app.js":
-"87b7d9c186",
+"3d658fc637",
 "assets/backend-config.js":
 "8d800fa537",
 "assets/competencies-page.js":
