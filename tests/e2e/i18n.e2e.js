@@ -93,6 +93,7 @@ async function waitURL(page, want, opts) {
 
   // the colour theme chosen in the gear panel goes to the account too
   await a.click(".site-settings > summary");
+  assert.strictEqual(await a.inputValue('[data-setting="theme"]'), "carbon", "an account with no saved theme: the picker names the default one");
   await a.selectOption('[data-setting="theme"]', "daylight");
   await a.waitForFunction(() => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); return JSON.stringify(d).includes("daylight"); }, null, { timeout: 10000 });
 

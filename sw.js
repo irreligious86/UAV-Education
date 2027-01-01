@@ -3587,13 +3587,13 @@ const SHARED = {
 "assets/search.js":
 "b23c2dae23",
 "assets/site.css":
-"02545d15ae",
+"bbe0890eb3",
 "assets/uav-quiz.js":
 "b420caee98",
 "assets/uav-tasks.js":
 "f6ede60042",
 "assets/user-data.js":
-"9cce64f5ad",
+"f0f3193fbb",
 "assets/vendor/supabase/591.supabase.js":
 "8f11274f80",
 "assets/vendor/supabase/LICENSE":
