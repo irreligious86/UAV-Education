@@ -83,12 +83,12 @@
       "q": "nav_rth_abort_threshold triggers when:",
       "options": [
         "There is no GPS",
-        "The distance to home is increasing",
+        "The distance to home has grown by more than the threshold",
         "The battery is low and the altitude is small",
         "The compass signal is lost"
       ],
       "answer": 1,
-      "explain": "The distance to home increasing during RTH is a sign of a wrong home or compass; RTH aborts into an emergency landing."
+      "explain": "The distance to home growing by 500 m (the default) during RTH is a sign of a wrong home or compass; RTH aborts into an emergency landing."
     }
   ]
 }

@@ -229,7 +229,7 @@ const SHARED = {
 "m/inav-geozones-landing.html":
 "1e84f8314b",
 "m/inav-gps.html":
-"9bf31cf442",
+"a978d3b3a3",
 "m/inav-intro.html":
 "2ecd6f1bcb",
 "m/inav-ipf.html":
@@ -697,7 +697,7 @@ const SHARED = {
 "quiz/inav-geozones-landing.json":
 "6e5c388ebd",
 "quiz/inav-gps.json":
-"489469d813",
+"06a54561ac",
 "quiz/inav-intro.json":
 "591b28682f",
 "quiz/inav-ipf.json":
@@ -2087,7 +2087,7 @@ const SHARED = {
 "assets/diagrams/en/inav-cli-restore-flow.svg":
 "7439687f04",
 "assets/diagrams/en/inav-gps-loss-modes.svg":
-"7d808699c3",
+"e60f2f3668",
 "assets/diagrams/en/inav-ipf-model.svg":
 "75a89b7717",
 "assets/diagrams/en/inav-led-pinio-beeper-flow.svg":
@@ -2105,7 +2105,7 @@ const SHARED = {
 "assets/diagrams/en/inav-osd-signal-path.svg":
 "258dba367f",
 "assets/diagrams/en/inav-rth-steps.svg":
-"0abcf16bc6",
+"2909663f6d",
 "assets/diagrams/en/inav-sensors-extra-flow.svg":
 "5f6d0c67f2",
 "assets/diagrams/en/inav-setup-flow.svg":
@@ -2475,7 +2475,7 @@ const SHARED = {
 "assets/diagrams/inav-cli-restore-flow.svg":
 "6c41ef7b92",
 "assets/diagrams/inav-gps-loss-modes.svg":
-"a9a7da63c9",
+"74c0c97958",
 "assets/diagrams/inav-ipf-model.svg":
 "0ef4a64d19",
 "assets/diagrams/inav-led-pinio-beeper-flow.svg":
@@ -2493,7 +2493,7 @@ const SHARED = {
 "assets/diagrams/inav-osd-signal-path.svg":
 "3632d6c2ce",
 "assets/diagrams/inav-rth-steps.svg":
-"5ac7f2d0d3",
+"b45a17151d",
 "assets/diagrams/inav-sensors-extra-flow.svg":
 "9214fafe80",
 "assets/diagrams/inav-setup-flow.svg":
@@ -3213,7 +3213,7 @@ const SHARED = {
 "assets/diagrams/uk/inav-cli-restore-flow.svg":
 "a6344dc307",
 "assets/diagrams/uk/inav-gps-loss-modes.svg":
-"1a01d71267",
+"9973ec27af",
 "assets/diagrams/uk/inav-ipf-model.svg":
 "dc16f1a7b3",
 "assets/diagrams/uk/inav-led-pinio-beeper-flow.svg":
@@ -3231,7 +3231,7 @@ const SHARED = {
 "assets/diagrams/uk/inav-osd-signal-path.svg":
 "44c96373db",
 "assets/diagrams/uk/inav-rth-steps.svg":
-"fbf23f50b3",
+"c395174ea2",
 "assets/diagrams/uk/inav-sensors-extra-flow.svg":
 "a31dc4d59f",
 "assets/diagrams/uk/inav-setup-flow.svg":
@@ -3929,7 +3929,7 @@ const TREES = {
 "uk/m/inav-geozones-landing.html":
 "f60244eaf4",
 "uk/m/inav-gps.html":
-"0f8618d7ce",
+"d5c60367fb",
 "uk/m/inav-intro.html":
 "b55074490d",
 "uk/m/inav-ipf.html":
@@ -4387,7 +4387,7 @@ const TREES = {
 "uk/quiz/inav-geozones-landing.json":
 "9716068b49",
 "uk/quiz/inav-gps.json":
-"9388afd9d0",
+"5dac78728d",
 "uk/quiz/inav-intro.json":
 "ded269f992",
 "uk/quiz/inav-ipf.json":
@@ -5135,7 +5135,7 @@ const TREES = {
 "en/m/inav-geozones-landing.html":
 "62e7c3bf55",
 "en/m/inav-gps.html":
-"8aade37760",
+"4b65483bab",
 "en/m/inav-intro.html":
 "f05f1cea1a",
 "en/m/inav-ipf.html":
@@ -5593,7 +5593,7 @@ const TREES = {
 "en/quiz/inav-geozones-landing.json":
 "0322e3ab38",
 "en/quiz/inav-gps.json":
-"5ee4075954",
+"c281dee781",
 "en/quiz/inav-intro.json":
 "fd25a94ef2",
 "en/quiz/inav-ipf.json":

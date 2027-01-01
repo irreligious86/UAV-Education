@@ -316,7 +316,7 @@ def build3(D: dict, arch) -> None:
     # ------------------------------------------------------------ INAV
     D["inav-rth-steps"] = arch("RTH в INAV (мультиротор) по шагам",
         [L("d", ["Дом ближе", "min_rth_distance?"]), L("alt", ["Высота RTH", "climb_first"], True), L("go", ["Домой", "nav_auto_speed"]), L("home", ["Над домом", "allow_landing"])],
-        [L("land", ["Посадка", "на месте"], False, 0), L("abort", ["Растёт дистанция", "→ авар. посадка"], True, 2)],
+        [L("land", ["Посадка", "на месте"], False, 0), L("abort", ["Дальше на 500 м", "→ авар. посадка"], True, 2)],
         [("d", "alt", "нет"), ("alt", "go"), ("go", "home"), ("d", "land", "да", False, "v"), ("go", "abort", "", False, "v")])
 
     D["firmware-choice"] = tree("Какая прошивка под задачу", Node("r", ["Задача"], [
