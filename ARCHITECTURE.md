@@ -191,7 +191,9 @@ own version; pages that are not saved (another language), with what they load, a
 (`search.json` and the like) → network first, the cache when offline. A publish reaches a reader like this: opening any page
 makes the browser look for a new `sw.js`, which saves the changed files and takes over; the next page opened is new, and a page
 that is open and has changed gets a "show the new version" bar (`assets/offline.js`), not a reload, which would lose a half-done quiz.
-Until then, a few seconds on a normal connection, the earlier text is on the screen. The accounts
+Until then, a few seconds on a normal connection, the earlier text is on the screen. One case does not wait: a saved page that
+does not know the theme it has to show (`THEME_BOOT`) makes the worker take everything from the server until the next install
+and loads itself once more; offline the saved copy still opens. The accounts
 API and cross-origin requests are left to the network.
 Query strings (`?path=`) are ignored for cache matching. Progress remains in localStorage, so quizzes and
 labs work offline; for signed-in users `assets/account.js` syncs with the server when back online.

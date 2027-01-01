@@ -99,6 +99,63 @@ const script = (v) => read("assets/app.js").replace(/^(window\.TEST_SCRIPT = .*;
   assert.ok(repeat < SLOW / 2, `after an update a lesson waited for a slow server: ${repeat} ms`);
   console.log(`ok - a publish saved while another lesson was open: the new text, at once (${repeat} ms, slow server)`);
 
+  // A theme published after the browser had saved the course. The worker has not met that publish yet (sw.js is still the
+  // old one), a hard reload goes past the worker: the page shown has the new theme, every saved page lacks it.
+  const themed = (rel) => read(rel).replace("ok={", 'ok={"aurora":"#123456",').replace('data-theme="carbon"', 'data-theme="aurora"')
+    .replace('<select data-setting="theme">', '$&<option value="aurora">Aurora</option>');
+  const CSS = "assets/site.css", HOME = "en/index.html";
+  for (const chosen of [true, false]) {
+    for (const rel of [LESSON, OTHER, HOME, CSS]) delete site.files[rel];
+    delete site.files["sw.js"]; delete site.files["assets/app.js"];
+    site.delay = 0; site.down = false;
+    const ctx = await browser.newContext({ locale: "en-US" });
+    await ctx.addInitScript(() => { window.UAV_BACKEND = { enabled: false }; });
+    const p = await ctx.newPage();
+    let loads = 0;
+    p.on("framenavigated", (f) => { if (f === p.mainFrame()) loads++; });
+    const theme = () => p.evaluate(() => [document.documentElement.getAttribute("data-theme"), getComputedStyle(document.documentElement).getPropertyValue("--aurora").trim()]);
+    // a link click: the page may load itself once more before it settles
+    const visit = async (rel) => {
+      loads = 0;
+      await p.evaluate((u) => { location.href = u; }, BASE + rel);
+      await p.waitForTimeout(1500);
+      assert.equal(p.url(), BASE + rel);
+      return [...await theme(), loads];
+    };
+    await p.goto(BASE + LESSON);
+    await p.getByText("files saved for offline use").waitFor({ timeout: 120000 });
+    for (const rel of [LESSON, OTHER, HOME]) site.files[rel] = themed(rel);
+    site.files[CSS] = read(CSS) + '\n:root[data-theme="aurora"]{--aurora:1}\n';
+    await Promise.all([p.waitForEvent("load"), ctx.newCDPSession(p).then((c) => c.send("Page.reload", { ignoreCache: true }))]);
+    if (chosen) {
+      await p.click(".site-settings > summary");
+      await p.selectOption('[data-setting="theme"]', "pcb");
+      await p.selectOption('[data-setting="theme"]', "aurora");
+    }
+    assert.deepEqual(await theme(), ["aurora", "1"]);
+    assert.deepEqual(await visit(OTHER), ["aurora", "1", 2], "a saved page older than the theme loads itself anew, once");
+    assert.deepEqual(await visit(LESSON), ["aurora", "1", 1], "the next one is new at once");
+    site.down = true;
+    assert.deepEqual(await visit(OTHER), ["aurora", "1", 1], "no server");
+    assert.deepEqual(await visit("en/"), ["carbon", "", 1], "no server, a page not opened since: the saved copy, no reload loop");
+    assert.match(await p.textContent("h1"), /\S/);
+    site.down = false;
+    console.log(`ok - a theme newer than the saved course is on every next page (${chosen ? "chosen in the picker" : "the new default, nothing chosen"})`);
+
+    if (chosen) {
+      publish(Object.fromEntries([LESSON, OTHER, HOME, CSS].map((rel) => [rel, read(rel)])));
+      await p.goto(BASE + OTHER);
+      await p.getByText("files saved for offline use").waitFor({ timeout: 120000 });
+      site.delay = SLOW;
+      const from = Date.now();
+      await p.goto(BASE + LESSON, { waitUntil: "domcontentloaded" });
+      assert.ok(Date.now() - from < SLOW / 2, "after the next update the saved course opens at once again");
+      assert.deepEqual(await theme(), ["aurora", "1"]);
+      console.log("ok - after the next update the saved course opens at once again");
+    }
+    await ctx.close();
+  }
+
   await browser.close();
   server.close(); server.closeAllConnections();
 })().catch((e) => { console.error(e); process.exit(1); });
