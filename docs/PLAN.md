@@ -179,7 +179,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** no CG test in FBWA is left in the course (`grep -ri 'dive test'`); heights agree in both lessons; three languages; register rows
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S007 · comp-mavlink: a script that says "failed" while the vehicle arms, and its audit
+#### [x] S007 · comp-mavlink: a script that says "failed" while the vehicle arms, and its audit
 
 - **Do:** The helper must match the ACK to the command it sent, print the result, and listen a little longer after a refusal, because Copter sends the reason after the ACK. A refused arm answers `Arm:`, not `PreArm:`: correct the pass criterion. Then finish the full audit of this short lesson (procedure AUDIT).
 - **Files:** `comp-mavlink`
