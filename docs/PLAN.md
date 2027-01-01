@@ -349,7 +349,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S026 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S028 · Audit: inav-wing
+#### [x] S028 · Audit: inav-wing
 
 - **Do:** Procedure AUDIT. `small_angle = 180` needs its reason and a warning; launch detection; old landing against `fwapproach`.
 - **Files:** `inav-wing`
