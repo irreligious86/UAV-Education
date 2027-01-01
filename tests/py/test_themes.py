@@ -85,3 +85,14 @@ def test_carbon_is_the_default_and_the_first_choice():
         assert 'data-theme="carbon"' in html.split("<head>")[0], page
         assert '<select data-setting="theme"><option value="carbon">' in html, page
     assert '? el.value : "carbon");' in (ROOT / "assets/app.js").read_text(encoding="utf-8")
+
+
+def test_perigee_moves_only_for_a_guest_on_a_computer():
+    """Alex, 2 Jan 2027: "no animations, only static"; the exception is the home page a guest sees on a PC."""
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    block = css.split('theme "perigee"', 1)[1].split("/* ---------- links to other lessons", 1)[0]
+    start = block.index("@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {")
+    guest = block[start:block.index("\n}\n", start)]
+    rules = re.findall(r"^[^\n]*\{[^{}]*\banimation: pg-", block, re.M | re.S)
+    assert rules and block.count("animation: pg-") == guest.count("animation: pg-")
+    assert all('[data-auth="guest"]' in line for line in guest.splitlines() if line.lstrip().startswith(":root"))

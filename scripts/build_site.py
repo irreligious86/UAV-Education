@@ -218,6 +218,8 @@ LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything
 THEMES = (
     # "carbon" (Alex, 1 Jan 2027: the default) changes the material as well as the colours: woven plate, parts with a visible edge
     ("carbon", "Карбон — по умолчанию", "#1c1d1e"),
+    # "perigee" (Alex, 2 Jan 2027): a heavy body bends a milled sheet, one low warm sun on the right
+    ("perigee", "Перигей — гравитация и тёплый свет", "#1d1917"),
     ("dark", "Штатный — зелёный", "#0b0f0c"),
     ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
     ("pcb", "Плата — паяльная маска и медь", "#07140f"),
