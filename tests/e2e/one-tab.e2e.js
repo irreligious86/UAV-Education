@@ -109,7 +109,7 @@ async function scenario(name, run) {
     assert.deepEqual(await names(), ["en/m/bf-pid.html", "en/m/f-power.html"]);
   });
 
-  await scenario("the course can be installed as an app, and a link goes to the app window that is already open", async () => {
+  await scenario("the course can be installed as an app that asks for links to go into its open window", async () => {
     const tab = await open(BASE + "/index.html?lang=keep");
     assert.deepEqual((await cdp(tab, "Page.getInstallabilityErrors")).installabilityErrors, []);
     assert.equal(JSON.parse((await cdp(tab, "Page.getAppManifest")).data).launch_handler.client_mode, "navigate-existing");

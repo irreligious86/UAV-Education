@@ -527,7 +527,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
  * from outside tells the older ones, and an older one closes itself if it is out of sight and nobody has clicked
  * or typed in it (no answer or note to lose). Lessons opened in the background (Ctrl+click) take no part.
  * Browsers let a page close only a tab with no Back history: one where the reader went on to other pages stays.
- * In the installed app there is one window anyway (launch_handler in manifest.webmanifest). */
+ * The course installed as an app takes links into its open window instead (launch_handler, manifest.webmanifest). */
 (function () {
   "use strict";
   var nav = performance.getEntriesByType("navigation")[0];
@@ -539,5 +539,6 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     // a tab frozen in the background gets the message when it wakes up: too late to act on it
     if (document.hidden && !navigator.userActivation.hasBeenActive && Date.now() - e.data < 10000) window.close();
   };
+  window.addEventListener("pagehide", function () { tabs.close(); });   // an open channel can keep the page out of the browser's Back cache
   tabs.postMessage(Date.now());
 })();
