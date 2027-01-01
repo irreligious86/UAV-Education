@@ -117,7 +117,7 @@ const SHARED = {
 "m/comp-jetson-nano.html":
 "d73f91c1fa",
 "m/comp-mavlink.html":
-"991be7e806",
+"b2617e0ed0",
 "m/comp-own-distro.html":
 "3263dd8e96",
 "m/comp-raspberry.html":
@@ -3793,7 +3793,7 @@ const TREES = {
 "uk/m/comp-jetson-nano.html":
 "e6e4a7cc3d",
 "uk/m/comp-mavlink.html":
-"a01467c08a",
+"4ea77fb5e6",
 "uk/m/comp-own-distro.html":
 "8659cd95dc",
 "uk/m/comp-raspberry.html":
@@ -4999,7 +4999,7 @@ const TREES = {
 "en/m/comp-jetson-nano.html":
 "b15e4d3df0",
 "en/m/comp-mavlink.html":
-"957ef42c01",
+"2ca8d8e7ac",
 "en/m/comp-own-distro.html":
 "9e9b3c301e",
 "en/m/comp-raspberry.html":
