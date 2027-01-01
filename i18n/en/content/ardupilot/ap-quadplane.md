@@ -152,7 +152,7 @@ The ArduPilot documentation does not compare the layouts, so the table below is 
 ### Step 2. First flight
 1. QSTABILIZE: a 30 s hover at 1–2 m, nobody within 30 m; abort: a jerk, a spin or oscillation means throttle to zero and disarm; assess the yaw from vectored yaw.
 2. QLAND from a low altitude.
-3. Transition to a fixed-wing mode only after a confident hover, at 60 m or more, into the wind, with a clear straight corridor of at least 200 m ahead and nobody within 30 m of it, and QHOVER on a switch. Abort: if 'Transition airspeed reached' has not appeared within `Q_TRANS_FAIL`, or the bank exceeds 30°, switch to QHOVER and land in QLAND (`ap-vtol-modes`).
+3. Transition to a fixed-wing mode only after a confident hover, at 60 m or more, into the wind, with a clear straight corridor of at least 200 m ahead and nobody within 30 m of it, and QHOVER on a switch. Abort: if 'Transition airspeed reached' has not appeared within `Q_TRANS_FAIL`, or the bank exceeds 30°, switch to QHOVER with the throttle stick to the middle (above it QHOVER climbs), and land in QLAND (`ap-vtol-modes`).
 
 ### Step 3. What you should get and what to record
 - **The output map** is a table made before you assign functions: "output → what is connected → expected function → protocol (PWM/DShot) → timer group". You fill it in by driving one output at a time (Motor Test, a servo tester, or `SERVOn_*` by hand), not from memory.

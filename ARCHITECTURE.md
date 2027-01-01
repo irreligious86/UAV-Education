@@ -180,10 +180,12 @@ Each step is independent and reversible. None requires changing content or the b
 ## Offline (PWA)
 
 `scripts/build_site.py` emits `sw.js` (service worker) and `manifest.webmanifest`. The worker precaches
-the source-language pages, API/quiz/task JSON, `assets/` (lesson header images excluded), the pinned Ground
-Control dist and the visitor's language tree (`sw.js?lang=<code>`) under a cache
+`assets/` (lesson header images excluded), the pinned Ground Control dist and the tree of the visitor's language:
+pages and API/quiz/task JSON (`sw.js?lang=<code>`; the source-language tree only for its own readers). The cache is
 named by a hash of the per-file content hashes it lists, so a publish that changes anything yields a new cache and the old one
-is deleted on activate. Fetch strategy: same-origin → cache first with background refresh (stale-while-
-revalidate), falling back to `index.html` when offline; cross-origin requests are left to the network.
+is deleted on activate; files whose hash did not change are copied from the old cache, only changed files are
+downloaded, and an install that was cut short goes on where it stopped. Fetch strategy: pages, scripts, styles and
+data → network first, the cache when offline; images and fonts → cache first with background refresh; the accounts
+API and cross-origin requests are left to the network.
 Query strings (`?path=`) are ignored for cache matching. Progress remains in localStorage, so quizzes and
 labs work offline; for signed-in users `assets/account.js` syncs with the server when back online.

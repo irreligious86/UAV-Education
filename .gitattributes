@@ -1,0 +1,2 @@
+# Every branch appends rows to the register: keep the rows of both sides (audit_status.py finds a duplicate id)
+docs/audit/REGISTER.md merge=union

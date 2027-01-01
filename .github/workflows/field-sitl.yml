@@ -27,9 +27,9 @@ jobs:
         run: |
           pip install --quiet pymavlink
           mkdir -p sitl && cd sitl
-          curl -fsSL -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
           chmod +x arducopter
-          curl -fsSL -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/Tools/autotest/default_params/copter.parm
       - name: Field scripts against SITL
         timeout-minutes: 12
         run: |
@@ -57,9 +57,9 @@ jobs:
         run: |
           pip install --quiet pymavlink
           mkdir -p sitl && cd sitl
-          curl -fsSL -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o arducopter https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter
           chmod +x arducopter
-          curl -fsSL -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o copter.parm https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.3/Tools/autotest/default_params/copter.parm
           echo "FRAME_TYPE 1" > quad_x.parm
       - name: ap-setup-scratch run against SITL
         timeout-minutes: 15

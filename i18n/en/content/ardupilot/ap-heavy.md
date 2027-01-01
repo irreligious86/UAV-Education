@@ -93,7 +93,7 @@ Verification: in hover with a full payload the magnitude of the `MAG` field chan
 > - **Expected result:** maximum roll and `RCOU` before and after the failure; a "letter → motor → direction → OK" table; T/W with a loss of about 15%; vibration, hover throttle, sag, hover current against the calculation
 > - **Pass criteria:** the octo holds position in SITL; no empty rows in the table; ≈ 20.4 kg and T/W ≈ 2.3 for the example; `VIBE` median below 30 m/s², clipping 0, hover throttle below 0.5; in full in the self-check at the end
 > - **Typical errors:** T/W ≈ 2.7 — coaxial correction forgotten (24 kg instead of 20.4); hover throttle above 0.5 — small thrust margin, recheck T/W; constant yaw rotation — a tilted motor or different props in the pairs
-> - **Safety:** props off for Motor Test, ESCs and the bench failsafe, passed before flight; arming only from a switch; nobody within 30 m; hover 60 s at 2–3 m, STABILIZE then ALT_HOLD; jerk or oscillation — zero throttle; clipping or hover throttle above 0.5 — land; failure test in LOITER from 20 m, no payload, a spotter: roll over 20° or 5 m lost — Scripting1 low, land
+> - **Safety:** props off for Motor Test, ESCs and the bench failsafe, passed before flight; arming only from a switch; nobody within 30 m; hover 60 s at 2–3 m, STABILIZE then ALT_HOLD; jerk or oscillation — zero throttle and arming switch off (in ALT_HOLD only the switch stops the motors); clipping or hover throttle above 0.5 — land; failure test in LOITER from 20 m, no payload, a spotter: roll over 20° or 5 m lost — Scripting1 low, land
 
 ### Step 1. SITL first
 ```
@@ -113,7 +113,7 @@ Practice takeoff, LOITER, RTL, and a motor failure before you touch the hardware
 6. Failsafe before the first flight: in SITL (step 1, `SIM_RC_FAIL = 1`), then props off on the bench: arm in STABILIZE, throttle at zero, transmitter off, disarm within about 1 s (`f-safety`).
 
 ### Step 3. First flights
-1. Nobody within 30 m; arming only from a switch (`RCx_OPTION = 153`); failsafe passed on the bench (item 6). Hover 60 s at 2–3 m in STABILIZE, then ALT_HOLD, with logging. Abort: a jerk, a spin or oscillation means throttle to zero and disarm; clipping in `VIBE` or a hover throttle above 0.5 means land.
+1. Nobody within 30 m; arming only from a switch (`RCx_OPTION = 153`); failsafe passed on the bench (item 6). Hover 60 s at 2–3 m in STABILIZE, then ALT_HOLD, with logging. Abort: a jerk, a spin or oscillation means throttle to zero and disarm with the switch (in ALT_HOLD zero throttle is only a descent, the motors stop only from the switch); clipping in `VIBE` or a hover throttle above 0.5 means land.
 2. Analyze the log: `VIBE` (vibration and clipping), the actual hover throttle, current and battery sag.
 3. Only then AutoTune, one axis per flight, under the `ap-tuning` conditions: wind < 3 m/s, 20 m or more, a full battery, notch set, nobody within 30 m. Abort: AutoTune switch low and land.
 4. The motor failure test: octo only, at 20 m or more, in LOITER, with no payload, nobody within 30 m and a spotter, using the `motor_failure_test.lua` switch with one motor in `MOT_STOP_BITMASK` (setup as in `ap-lua` step 3: the applet in `APM/scripts`, `SCR_ENABLE = 1`, the Scripting1 switch `RCx_OPTION = 300`, a reboot; on the ground with props off check that the masked motor stops only with the switch high). Abort: if the roll exceeds 20° or the vehicle loses more than 5 m, set the Scripting1 switch low and land at once.

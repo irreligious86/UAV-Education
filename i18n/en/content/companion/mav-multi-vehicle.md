@@ -51,7 +51,7 @@ Strategies, from simple to complex:
 5. **Built-in avoidance**: ArduPilot can avoid aircraft using ADS-B (`AVD_*`, `ADSB_VEHICLE` messages); feeding it the positions of your own fleet from the companion is a workable technique that you must test in SITL before flying.
 
 ### Formation
-- **FOLLOW (ArduPilot)**: the follower holds an offset from the leader: `FOLL_ENABLE = 1`, `FOLL_SYSID` is the leader's sysid, `FOLL_OFS_X/Y/Z` the offset in meters, `FOLL_OFS_TYPE` 0 for north-east-down or 1 relative to the leader's heading, `FOLL_DIST_MAX` the distance beyond which the follower stops following and holds position. The follower needs the leader's positions: `GLOBAL_POSITION_INT` over a shared MAVLink bus (better: `FOLLOW_TARGET` from a Lua script on the leader).
+- **FOLLOW (ArduPilot)**: the follower holds an offset from the leader: `FOLL_ENABLE = 1`, `FOLL_SYSID` is the leader's sysid, `FOLL_OFS_X/Y/Z` the offset in meters, `FOLL_OFS_TYPE` 0 for north-east-down or 1 relative to the leader's heading, `FOLL_DIST_MAX` the distance beyond which the follower stops following and holds position (100 m by default); without fresh leader positions for longer than `FOLL_TIMEOUT` (3 s) it holds position too. The follower needs the leader's positions: `GLOBAL_POSITION_INT` over a shared MAVLink bus (better: `FOLLOW_TARGET` from a Lua script on the leader).
 - **Formation from code**: the companion sends each vehicle in GUIDED its own target (`SET_POSITION_TARGET_GLOBAL_INT`) at 2–4 Hz: the formation center + the vehicle's offset. More flexible than FOLLOW, but all the logic is yours, including the behavior when the link to the companion is lost.
 
 ### One failure is not everyone's failure
@@ -127,7 +127,7 @@ Vehicle 3:
 - `FOLL_OFS_X = -10`
 - `FOLL_OFS_Z = -5` (5 m above)
 - `FOLL_OFS_TYPE = 1`
-Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
+Stop the supervisor first (Ctrl+C): 10 m back is inside its 15 m limit and 5 m of height sits right on its 5 m one, so any small height error makes it stop the follower. Vehicle 2 flies a mission, vehicle 3 is in FOLLOW mode. Record the follower's lag from the log on straight legs and in turns. Then shut down vehicle 2 (or its link) and describe how the follower behaves. SITL only: on hardware the follower flies by itself next to another aircraft, and a lost leader or a wrong offset sign brings the two together; a real FOLLOW flight is not part of this module.
 
 ### Step 5. The distance calculation
 For your own speeds and telemetry delay, compute the supervisor's minimum trigger distance (as in the theory section) and compare it with the result of step 3.

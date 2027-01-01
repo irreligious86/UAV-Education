@@ -236,7 +236,7 @@ The details of the Betaflight side are in `bf-adjustments`.
 > - **Expected result:** decoded lines and your two own lines; the step 2 values; eight step 3 answers; the errors found with their times; `diff all` before and after
 > - **Pass criteria:** line 4 as 1300…1675; step 2: 1430, −0.3°, 0 after 4.5 s, 8 s; step 4: 4.3 s, 11 s, 115.5 s (±0.5 s); hardware: after a reboot without saving the value is the original one, after Save the new one, `diff all` differs by one line; in full in the self-check at the end
 > - **Typical errors:** the first step at the press forgotten gives 1440 or −0.2°; range left as 1310…1690, but the firmware stores steps of 25; cases 6 and 7 marked “1400”, but any EEPROM write saves the whole config
-> - **Safety:** props off until item 4; flight: wing ≥ 50 m in CRUISE or multirotor hovering, nobody within 15 m (30 m for wings and 7″+); oscillations: step back, ANGLE or MANUAL, land, restore `diff all`
+> - **Safety:** props off until item 4; flight: wing ≥ 50 m in CRUISE or multirotor hovering, nobody within 15 m (30 m for wings and 7″+); oscillations: step back, navigation modes off, ANGLE (a wing: or MANUAL), land, restore `diff all`
 
 The lab is a calculation exercise: no flight controller and no simulator. The configurations below are a teaching example assembled by hand, not the output of a real aircraft. The numbers of step 2 were obtained by running a model, a port of `updateAdjustmentStates` and `processRcAdjustments` from 9.1.0 to Python with a 20 ms receiver cycle.
 
@@ -319,7 +319,7 @@ The propellers stay off until item 4.
 1. Save a `diff all`. Enter the lines from step 1 for your channels, `save`.
 2. On the bench: put the selector in the position of a function and press the adjustment switch (two beeps up, one down); `get` in the CLI shows the new value.
 3. Reboot without saving and the value is back. Repeat the adjustment and give the Save stick command: the OSD shows “** SETTINGS SAVED **”, and after a reboot the value is the new one.
-4. Flight: a fixed wing at an altitude of at least 50 m in CRUISE or a multirotor in a hover; nobody within 15 m (30 m for wings and 7″+). Write down the starting value; if oscillation appears, step the value back at once, switch to ANGLE or MANUAL, land and restore from `diff all`. One function, one step at a time. The check: in the `diff all` after landing and saving one line has changed.
+4. Flight: a fixed wing at an altitude of at least 50 m in CRUISE or a multirotor in a hover; nobody within 15 m (30 m for wings and 7″+). Write down the starting value; if oscillation appears, step the value back at once, switch to ANGLE with CRUISE, ALTHOLD and POSHOLD off (ANGLE itself does not end them; on a wing MANUAL does), land and restore from `diff all`. One function, one step at a time. The check: in the `diff all` after landing and saving one line has changed.
 
 Self-check: the lab is done when:
 - step 1: the decoding of the five lines matches the answer, line 4 is written as 1300…1675, the two lines you wrote match character for character (calculation);

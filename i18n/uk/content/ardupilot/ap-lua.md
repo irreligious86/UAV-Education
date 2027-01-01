@@ -16,7 +16,7 @@ related:
 next:
   - ap-heavy
 source: i18n/en/content/ardupilot/ap-lua.md
-source_hash: db14def41fcc
+source_hash: c8f60dab76ed
 ---
 
 ## summary
@@ -91,16 +91,18 @@ ArduPilot уміє виконувати Lua-скрипти прямо на FC: �
 
 ### Розібраний приклад: захист за температурою ESC
 ```lua
--- esc_temp_guard.lua: warn at 80 C, switch to LAND at 100 C (any ESC), check every 500 ms
+-- esc_temp_guard.lua: warn at 80 C, switch to LAND once per arming at 100 C (any ESC), check every 500 ms
 local WARN, CRIT = 80, 100
 local MODE_LAND = 9
-local warned = false
+local warned, acted = false, false
 function update()
+  if not arming:is_armed() then acted = false end   -- ready for the next flight
   for i = 0, 7 do
     local t = esc_telem:get_temperature(i)          -- nil if no telemetry; value in centi-degrees
     if t then
       t = t // 100
-      if t >= CRIT and arming:is_armed() and vehicle:get_mode() ~= MODE_LAND then
+      if t >= CRIT and arming:is_armed() and not acted then
+        acted = true                                -- once: after this the pilot's switch has the last word
         gcs:send_text(2, string.format("ESC %d %dC: LAND", i + 1, t))
         vehicle:set_mode(MODE_LAND)
       elseif t >= WARN and not warned then
@@ -112,7 +114,7 @@ function update()
 end
 return update()
 ```
-Перевірка в SITL: `SIM_ESC_TELEM = 1`, підмінити поріг на 30 °C, переконатися у спрацюванні; потім — на стенді. Поки скрипт не виправлено, він повторює LAND кожні 0.5 с: перш ніж перехоплювати керування, зупини його тумблером `RCx_OPTION = 316` (HIGH), потім переведи перемикач режимів в інше положення. Запис у FMEA як захід із посиланням на тест (модуль «Відмовостійкість»).
+Перевірка в SITL: `SIM_ESC_TELEM = 1`, підмінити поріг на 30 °C, переконатися у спрацюванні; потім — на стенді. Скрипт спрацьовує один раз за арм: якщо LAND веде на воду або до людей, переведи перемикач режимів в інше положення і веди сам. Перемикач діє на зміну положення, тому, якщо він уже стоїть на LOITER, — в AltHold або туди й назад. У SITL перевір і це: після `ESC 1 32C: LAND` набери `mode loiter` і переконайся, що режим лишився. Запис у FMEA як захід із посиланням на тест (модуль «Відмовостійкість»).
 
 ### Коли скрипт, а коли ні
 Правило вибору (орієнтир курсу). Lua підходить для логіки, якій вистачає реакції за сотні мілісекунд: захисти за температурою, напругою, геометрією, перемикання наборів параметрів, свої повідомлення в лог, fault injection у SITL. Не підходить для всього, що має працювати в кожному циклі регулятора: період виклику не гарантовано (у прогоні — ≈ 113 мс замість 100), а скрипт, що впав, знімається цілком. Якщо захист записано у FMEA як захід, у нього має бути тест поза польотом (крок 5) і перевірка, що після завантаження він справді працює — повідомлення при старті й перевірка арму. Якщо логіці потрібна камера, карта або важкі обчислення — це робота компаньйон-комп'ютера через MAVLink (`ap-companion`), а не скрипта.
@@ -202,7 +204,7 @@ return update, 1000
 
 ```lua
 -- fault_inject.lua (SITL only): N s after climbing above 8 m, cut thrust of the motors in FLT_MASK
-local PARAM_KEY = 72
+local PARAM_KEY = 110
 assert(param:add_table(PARAM_KEY, "FLT_", 2), "add_table failed")
 assert(param:add_param(PARAM_KEY, 1, "DELAY", 5), "add DELAY failed")   -- s after passing 8 m
 assert(param:add_param(PARAM_KEY, 2, "MASK", 1), "add MASK failed")     -- bitmask, 1 = motor 1
@@ -408,7 +410,7 @@ PWM at the cut: [1594, 1594, 1594, 1594, 1594, 1595]
   - Що видно в лозі: повідомлення `Lua: …` повторюється в GCS раз на 10 с (важливість DEBUG, до 10 разів).
 - **Симптом:** `add_table failed` при старті скрипта
   - Можлива причина: ключ таблиці або префікс уже зайнятий іншим скриптом, або префікс довший за допустимий. Ключ лишається прив'язаним до свого першого префікса в пам'яті параметрів, навіть якщо той скрипт видалено.
-  - Що зробити: дати скрипту свій ключ `param:add_table` і унікальний префікс; перевірити `param show <префікс>*`.
+  - Що зробити: дати скрипту свій ключ `param:add_table` і унікальний префікс; перевірити `param show <префікс>*`. У `guard.lua` ключ 72, у `fault_inject.lua` — 110.
 - **Симптом:** скрипт «гальмує»: `return update, 100`, а реакція помітно рідша
   - Можлива причина: затримка — мінімум, а не період; багато скриптів або важкий виклик розтягують чергу.
   - Що зробити: міряти реальний період через `millis()` (у прогоні ≈ 113 мс на 100 мс); критичне за часом не робити в Lua.
