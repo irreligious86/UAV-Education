@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+          fetch-depth: 2   # a pull request is checked out as a merge commit: HEAD^1 is main
 
       - uses: actions/setup-python@v5
         with:
@@ -131,9 +132,29 @@ jobs:
       - name: JavaScript syntax check
         run: for f in assets/*.js assets/widgets/*.js; do node --check "$f"; done
 
-      - name: Account logic (merge rules) and account UI end-to-end (fake backend, Chromium)
+      - name: Account logic (merge rules)
+        run: node --test tests/js/*.test.js
+
+      - name: Are the browser tests needed?
+        id: browser
         run: |
-          node --test tests/js/*.test.js
+          # On main always. A pull request skips them when every changed file is lesson text (.md only: quiz, task and page
+          # files are opened by the tests), a lab file, docs, a picture or a generated page (the sync step above has proved
+          # that the pages come from the sources). Steps are skipped, not the workflow: a required check that never starts
+          # would block the merge. --no-renames: a file moved out of assets/ must count by its old name too.
+          need=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git diff --name-only --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+            text='^((i18n/[a-z]+/)?content/([^/]+/)*[^/]+\.md$|docs/|archive/|examples/|[A-Z]+\.md$|assets/(img|diagrams)/|data/content-manifest\.json$)'
+            built='^((en|uk|ua)/|(m|ref|pages|api|quiz|cap|path|tasks|projects|files)/|curriculum/[^/]+\.html$|(index\.html|sw\.js)$)'
+            other=$(grep -vE "$text|$built" "$RUNNER_TEMP/changed.txt" || true)
+            if [ -z "$other" ]; then need=false; else echo "$other" | head -20; fi
+          fi
+          echo "needed=$need" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Account UI end-to-end (fake backend, Chromium)
+        if: steps.browser.outputs.needed == 'true'
+        run: |
           npm install --global --silent playwright@1.63.0
           # The runner image's Microsoft package repo started answering 403 (11 Dec 2026); Chromium's apt
           # dependencies do not need it, so drop it before `--with-deps` runs apt-get update.
@@ -153,6 +174,9 @@ jobs:
           NODE_PATH="$(npm root -g)" node tests/e2e/qualification.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/competencies.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/responsive.e2e.js http://localhost:8765
+
+      - name: VPS firewall script in throwaway network namespaces
+        run: sudo bash tests/vps/cloudflare-only.test.sh
 
       - name: Design system is pinned to a release tag
         run: |

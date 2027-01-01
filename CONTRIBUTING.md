@@ -59,7 +59,8 @@ python scripts/publish.py            # diagrams, validation, site, i18n, links, 
 
 `publish.py` must end with no errors before a commit. CI (`.github/workflows/ci.yml`) also runs
 the heading-id tests, example and grader self-tests, the database access-rule tests on PostgreSQL,
-and the browser end-to-end tests. Run the relevant ones locally when you touch that area:
+and the browser end-to-end tests (on a pull request only when it touches more than lesson text (`.md`), lab files, docs,
+pictures and generated pages; on `main` always). Run the relevant ones locally when you touch that area:
 
 ```bash
 python -m pytest -q tests/py
@@ -80,7 +81,7 @@ node --test tests/js/*.test.js
 | File | What |
 |---|---|
 | `docs/PLAN.md` | the single current plan: status, work queue, who does what, merge rules, owner's decisions |
-| `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`) |
+| `docs/audit/REGISTER.md` | every audit finding with severity, evidence and status (`scripts/audit_status.py`); a local merge keeps the rows of both sides (`.gitattributes`) |
 | `docs/DEPLOY-VPS.md` | VPS deployment and the accounts backend |
 | `docs/I18N.md` | languages and translation workflow |
 | `docs/MULTIUSER-PLAN.md` | accounts, roles and access rules |

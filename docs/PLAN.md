@@ -203,7 +203,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** `audit_status.py` counts all four lessons; flips, rolls and stabs start from 15 m everywhere in the course; three languages
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S010 · Make every later step cheaper: register merge, faster CI, no flaky downloads
+#### [x] S010 · Make every later step cheaper: register merge, faster CI, no flaky downloads
 
 - **Do:** `.gitattributes`: `docs/audit/REGISTER.md merge=union`. `ci.yml`: skip the browser end-to-end step on pull requests that touch no UI code, scripts, tests, database or workflow; always run it on `main`. `field-sitl.yml`: curl retries and `copter.parm` pinned to a release tag. `build_site.py`: the invalid escape warnings.
 - **Files:** `.gitattributes`, `.github/workflows/ci.yml`, `.github/workflows/field-sitl.yml`, `scripts/build_site.py`, `CONTRIBUTING.md`
@@ -211,7 +211,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** two test branches that both append a register row merge locally without a conflict; the next content-only pull request shows CI under 4 minutes (this one touches a workflow, so note it as open in the body); row A-023 names this change; `python3 -W error -m py_compile scripts/build_site.py` passes and `sw.js` does not change
 - **After:** — · **Merge:** word · **Review:** normal · **Size:** M
 
-#### [ ] S011 · Close what is already done: stale quiz hash and old register rows
+#### [x] S011 · Close what is already done: stale quiz hash and old register rows
 
 - **Do:** Stamp the quiz `bf-modes-osd` (RU, UK; texts already match). Close A-003, A-005, A-027 with the commits that fixed them, A-028 as accepted or by moving the old COURSE-PLAN stages to the archive.
 - **Files:** quiz bank, register, `docs/`
@@ -227,7 +227,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** in every path no lesson with a hover, a motor spin or a battery load test stands before `f-safety`; tests and `publish.py` green
 - **After:** — · **Merge:** word · **Review:** normal · **Size:** S
 
-#### [ ] S013 · Do the aborts abort? Betaflight: setup and failsafe
+#### [x] S013 · Do the aborts abort? Betaflight: setup and failsafe
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. In `bf-features-tour` and `bf-led-buzzer` add: the `aux` and `adjrange` lines overwrite your own slots (ARM included), run `diff all` first.
 - **Files:** `bf-setup-scratch`, `bf-failsafe`, `bf-arming-safety`, `bf-gps-setup`, `bf-features-tour`, `bf-led-buzzer`, `bf-adjustments`, `bf-servos-pwm`
@@ -235,7 +235,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-betaflight-1.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S009 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S014 · Do the aborts abort? Betaflight: tuning and the rest
+#### [x] S014 · Do the aborts abort? Betaflight: tuning and the rest
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of the other lessons of `content/betaflight`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** the other lessons of `content/betaflight`
@@ -243,15 +243,15 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-betaflight-2.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S009 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S015 · Do the aborts abort? INAV and wing design
+#### [x] S015 · Do the aborts abort? INAV and wing design
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/inav` and `content/design`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** `content/inav` and `content/design`
-- **Read first:** prep `inav.md` section 0; tag INAV 9.1.0
+- **Read first:** prep `inav.md` section 0; tag INAV 9.1.0 (`content/design` flies ArduPilot: Plane-4.7.3 and Copter-4.7.3)
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-inav.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S001, S004, S006 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S016 · Do the aborts abort? ArduPilot: setup, failsafe, simulator
+#### [x] S016 · Do the aborts abort? ArduPilot: setup, failsafe, simulator
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** `ap-setup-scratch`, `ap-setup-plane`, `ap-safety-fs`, `ap-sitl`, `ap-companion`, `ap-heavy`, `ap-quick-prearm`, `ap-intro`, `ap-payload`
@@ -259,7 +259,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-ardupilot-1.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S017 · Do the aborts abort? ArduPilot: tuning, VTOL, Lua
+#### [x] S017 · Do the aborts abort? ArduPilot: tuning, VTOL, Lua
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of the other lessons of `content/ardupilot`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical traps: a script that forces its mode again, a switch that failsafe overrides.
 - **Files:** the other lessons of `content/ardupilot`
@@ -267,7 +267,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-ardupilot-2.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S005 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S018 · Do the aborts abort? PX4 and ROS 2
+#### [x] S018 · Do the aborts abort? PX4 and ROS 2
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/px4` and `content/ros2`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones.
 - **Files:** `content/px4` and `content/ros2`

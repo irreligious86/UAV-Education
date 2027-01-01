@@ -332,7 +332,7 @@ For every mode: **Add Range** → select the channel and the range of the switch
 
 **Danger:** always **remove the propellers** before testing the motors.
 
-1. **Motors**: enable **I understand the risks** (props off; the first battery connection after soldering goes through a smoke stopper, `f-safety`).
+1. **Motors**: enable **I understand the risks** (props off; the first battery connection after soldering goes through a smoke stopper, `f-safety`). Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 2. **Motor 1**: check that it corresponds to the physical motor (in Betaflight Quad X, Motor 1 is rear right, 2 front right, 3 rear left, 4 front left).
 3. Set the rotation direction according to the frame diagram; fix it with the wires or in **BLHeli / Bluejay**.
 4. A mismatch in order/direction is the typical cause of a flip on takeoff.
@@ -341,7 +341,7 @@ For every mode: **Add Range** → select the channel and the range of the switch
 
 - **ARM without props**: the motors spin at low RPM.
 - **A forward tilt**: the front motors briefly add throttle (stabilization reacts).
-- **Failsafe**: on the bench without props, arm and turn the radio off; the motors stop (DROP) or the chosen procedure runs (landing / **GPS Rescue**). Test it in flight only by following the stages in `f-safety`.
+- **Failsafe**: on the bench without props, arm and turn the radio off; the motors stop (DROP) or the chosen procedure runs (landing / **GPS Rescue**). To end it, turn the radio on, move the roll or pitch stick at least a third of the way (in GPS Rescue the arming switch is not read before that) and disarm; if that fails, disconnect the battery. Test it in flight only by following the stages in `f-safety`.
 - **OSD**: voltage, timer, mode (if you use a video link).
 
 ### Step 12. An exercise without hardware: carrying a `diff` from 4.5.3 to 2025.12

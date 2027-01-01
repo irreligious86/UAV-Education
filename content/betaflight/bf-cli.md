@@ -43,7 +43,7 @@ related:
 next:
   - bf-custom
 source: i18n/en/content/betaflight/bf-cli.md
-source_hash: 34f7360ddf4b
+source_hash: 2d60f9b0bf57
 ---
 
 ## summary
@@ -202,7 +202,7 @@ https://build.betaflight.com/api/builds/<BUILD_KEY>/json
 | `help` | список команд, `help <строка>` — поиск |
 | `map` | порядок каналов (`map AETR1234`) |
 | `mixer`, `mmix` | тип рамы (`mixer list`, `mixer QUADX`) / свой микс моторов |
-| `motor` | значение мотора на дизарме, как ползунок вкладки Motors: `motor 0 1100` (индекс с 0, 255 — все, 1000–2000), **без пропов** |
+| `motor` | значение мотора на дизарме, как ползунок вкладки Motors: `motor 0 1100` (индекс с 0, 255 — все, 1000–2000), **без пропов**; остановить — `motor 255 1000`; если завис USB, остановит только отключение АКБ |
 | `msc` | перезагрузка в режим USB-накопителя (выгрузка логов с flash/SD) |
 | `profile`, `rateprofile` | выбрать PID-профиль 0–3 / рейт-профиль 0–3 (bf-rates-rc) |
 | `rc_smoothing_info` | текущие частоты RC smoothing: найденная частота RX, срезы setpoint/FF/газа (bf-rates-rc) |
