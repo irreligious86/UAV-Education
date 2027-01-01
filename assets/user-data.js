@@ -277,6 +277,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     document.querySelectorAll("[data-setting]").forEach(function (el) {
       var k = el.getAttribute("data-setting");
       if (el.type === "checkbox") el.checked = !!s[k]; else el.value = s[k] != null ? s[k] : "";
+      if (el.selectedIndex === -1) el.selectedIndex = 0;   // no saved theme: the picker names the default one, as for a guest
     });
     if (s.theme && document.querySelector('[data-setting="theme"] option[value="' + s.theme + '"]')) document.documentElement.setAttribute("data-theme", s.theme);
     var tips = document.querySelector("[data-lesson-tips]");

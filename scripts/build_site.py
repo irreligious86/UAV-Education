@@ -215,7 +215,9 @@ LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything
 # The names are the operating modes of the onboard console (identity "onboard console", site.css), not the
 # names of editor colour schemes: the palettes are the site's own.
 THEMES = (
-    ("dark", "Штатный — зелёный, по умолчанию", "#0b0f0c"),
+    # "carbon" (Alex, 1 Jan 2027: the default) changes the material as well as the colours: woven plate, parts with a visible edge
+    ("carbon", "Карбон — по умолчанию", "#1c1d1e"),
+    ("dark", "Штатный — зелёный", "#0b0f0c"),
     ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
     ("pcb", "Плата — паяльная маска и медь", "#07140f"),
     ("amber-crt", "Янтарный терминал", "#0d0a05"),
@@ -449,7 +451,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
             + "".join(f'\n  <meta property="og:locale:alternate" content="{OG_LOCALE[c]}">' for c in LANG_ORDER if c != card_lang)
             + '\n  <meta name="twitter:card" content="summary">')
     return f"""<!doctype html>
-<html lang="{L['htmlLang']}" data-theme="dark" data-lang="{L['code']}">
+<html lang="{L['htmlLang']}" data-theme="{THEMES[0][0]}" data-lang="{L['code']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -457,7 +459,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
   <meta name="description" content="{esc(desc)}">{card}
   <link rel="icon" href="{a}assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="{a}manifest.webmanifest">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="{THEMES[0][2]}">
   {SITE_MOVE}
   {THEME_BOOT}{AUTH_BOOT}{lang_head(a)}
   <link rel="stylesheet" href="{a}{GC}/ground-control.css">
@@ -2733,7 +2735,7 @@ self.addEventListener("fetch", (event) => {{
     write(ROOT / "sw.js", sw)
     manifest = {
         "name": SITE_TITLE, "short_name": "UAV Education", "lang": "ru", "start_url": "./index.html",
-        "scope": "./", "display": "standalone", "background_color": "#0b0f14", "theme_color": "#0b0f14",
+        "scope": "./", "display": "standalone", "background_color": THEMES[0][2], "theme_color": THEMES[0][2],
         "description": "Инженерный курс по БПЛА: от физики полёта до своих прошивок и бортовых компьютеров.",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
     }
