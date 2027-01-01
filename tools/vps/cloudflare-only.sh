@@ -80,7 +80,7 @@ trial)
   disarm
   systemd-run --quiet --unit=$ROLLBACK --on-active=10min --timer-property=AccuracySec=1s "$(command -v nft)" delete table inet $T \
     || { remove; echo "could not arm the switch-off, so nothing is on"; exit 1; }
-  rules | nft -f - || { disarm; exit 1; }
+  rules | nft -f - || { remove; disarm; exit 1; }
   after=$(sites)
   echo "$after"
   if [ "$before" != "$after" ]; then
@@ -92,6 +92,7 @@ trial)
 keep)
   is_on || { echo "not on: run trial first"; exit 1; }
   rules > "$RULES"
+  nft -c -f "$RULES"
   cat > /etc/systemd/system/$UNIT.service <<U
 [Unit]
 Description=Ports 80 and 443 answer only Cloudflare (UAV-Education tools/vps/cloudflare-only.sh)
