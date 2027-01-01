@@ -71,7 +71,7 @@ const SHARED = {
 "m/bf-cli-automation.html":
 "e22d756a87",
 "m/bf-cli.html":
-"e8ea7e4c9b",
+"a9d00f1298",
 "m/bf-custom.html":
 "d5736182df",
 "m/bf-failsafe.html":
@@ -85,7 +85,7 @@ const SHARED = {
 "m/bf-hd-osd-video.html":
 "3ffd80abcd",
 "m/bf-intro.html":
-"8d981083cf",
+"f8893ed1c4",
 "m/bf-led-buzzer.html":
 "8c42de557a",
 "m/bf-modes-osd.html":
@@ -99,7 +99,7 @@ const SHARED = {
 "m/bf-ports.html":
 "8d26875dc5",
 "m/bf-rates-rc.html":
-"6106bb406e",
+"619636c7db",
 "m/bf-rpm-filter.html":
 "9bd622a268",
 "m/bf-servos-pwm.html":
@@ -107,7 +107,7 @@ const SHARED = {
 "m/bf-setup-scratch.html":
 "aaf8c35e7e",
 "m/bf-tuning-method.html":
-"0ac4673560",
+"42b08fc68e",
 "m/comp-esp32.html":
 "22b86a6570",
 "m/comp-field-updates.html":
@@ -3747,7 +3747,7 @@ const TREES = {
 "uk/m/bf-cli-automation.html":
 "0506648e3e",
 "uk/m/bf-cli.html":
-"712b189bfc",
+"298643f0a4",
 "uk/m/bf-custom.html":
 "c16fce9945",
 "uk/m/bf-failsafe.html":
@@ -3761,7 +3761,7 @@ const TREES = {
 "uk/m/bf-hd-osd-video.html":
 "4c25ff5e9a",
 "uk/m/bf-intro.html":
-"c9cdfa58c7",
+"c0ef9d45ad",
 "uk/m/bf-led-buzzer.html":
 "60550366fa",
 "uk/m/bf-modes-osd.html":
@@ -3775,7 +3775,7 @@ const TREES = {
 "uk/m/bf-ports.html":
 "588722245a",
 "uk/m/bf-rates-rc.html":
-"f01d325070",
+"b5dd6b29f4",
 "uk/m/bf-rpm-filter.html":
 "816e7436dc",
 "uk/m/bf-servos-pwm.html":
@@ -3783,7 +3783,7 @@ const TREES = {
 "uk/m/bf-setup-scratch.html":
 "adf038166f",
 "uk/m/bf-tuning-method.html":
-"6e41d4b132",
+"f3be507ec4",
 "uk/m/comp-esp32.html":
 "6022800244",
 "uk/m/comp-field-updates.html":
@@ -4953,7 +4953,7 @@ const TREES = {
 "en/m/bf-cli-automation.html":
 "7e52d7c906",
 "en/m/bf-cli.html":
-"ffe0de6293",
+"84e598872c",
 "en/m/bf-custom.html":
 "3848c9f9ec",
 "en/m/bf-failsafe.html":
@@ -4967,7 +4967,7 @@ const TREES = {
 "en/m/bf-hd-osd-video.html":
 "5128683858",
 "en/m/bf-intro.html":
-"1ac8d73481",
+"7265987a48",
 "en/m/bf-led-buzzer.html":
 "9c99de20bc",
 "en/m/bf-modes-osd.html":
@@ -4981,7 +4981,7 @@ const TREES = {
 "en/m/bf-ports.html":
 "dea3d6533e",
 "en/m/bf-rates-rc.html":
-"e4e59a6b5e",
+"cfc3924e16",
 "en/m/bf-rpm-filter.html":
 "1c55425690",
 "en/m/bf-servos-pwm.html":
@@ -4989,7 +4989,7 @@ const TREES = {
 "en/m/bf-setup-scratch.html":
 "57c00a83e5",
 "en/m/bf-tuning-method.html":
-"cbf094234c",
+"8a91dccb4f",
 "en/m/comp-esp32.html":
 "fe8f7fc700",
 "en/m/comp-field-updates.html":
