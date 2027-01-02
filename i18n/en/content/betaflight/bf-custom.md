@@ -3,7 +3,7 @@ id: bf-custom
 title: "Custom firmware builds"
 level: L4
 readingTime: 40 min
-firmware: Betaflight 4.5 (checked against 4.5.3, Configurator 10.10) and 2025.12 (2025.12.5) / ArduPilot 4.5+
+firmware: Betaflight 4.5 (checked against 4.5.3, Configurator 10.10) and 2025.12 (2025.12.5) / ArduPlane 4.7 (checked against 4.7.3)
 status: published
 added: 2026-11-07
 tags:
@@ -23,7 +23,7 @@ A flight controller's flash memory is not elastic: you cannot enable everything 
 
 ## theory
 ### Why build at all
-- On an F411/F405 the standard firmware with all options does not fit, or fits without the feature you need.
+- On an F411/F722 the standard firmware with all options does not fit, or fits without the feature you need.
 - You need an option that is not in the standard set (a rangefinder, a transponder, an exotic protocol).
 - You need to remove what is not on board and never will be (GPS, compass, OSD chip), freeing up flash and memory.
 
@@ -78,8 +78,8 @@ Dependency traps from `common_pre.h` of 4.5.3:
 |---|---|---|
 | `RANGEFINDER RANGEFINDER_TF` | `USE_RANGEFINDER`, `USE_RANGEFINDER_TF` | the Benewake TFmini/TF02 lidars, `feature RANGEFINDER` |
 | `GPS_LAP_TIMER` | `USE_GPS_LAP_TIMER` | a GPS lap timer and an OSD menu item (only together with `GPS`) |
-| `TRANSPONDER` | `USE_TRANSPONDER` | an IR race timing transponder; in Configurator 10.10 the tab and the Features item will not appear (the option is not in the 4.5 MSP_BUILD_INFO), so it is configured only through the CLI |
-| `ESC_SENSOR` | `USE_ESC_SENSOR` | wired ESC telemetry (in 4.5.3 it is enabled automatically together with DShot, `common_post.h:159–161`; without DShot it is absent) |
+| `TRANSPONDER` | `USE_TRANSPONDER` | an IR race timing transponder; in Configurator 10.10 the tab and the Features item will not appear (the option is not in the 4.5 MSP_BUILD_INFO), and the CLI sets only `feature TRANSPONDER` and the pin: the system and the code are written only over MSP (`msp.c:4073`) |
+| `ESC_SENSOR` | `USE_ESC_SENSOR` | wired ESC telemetry. Do not enter it for 4.5.3: it is enabled automatically together with DShot (`common_pre.h:315`, `common_post.h:160–162`; without DShot it is absent), and a second definition stops the build: `"USE_ESC_SENSOR" redefined` |
 
 A typo in a name usually does not break the build: the compiler simply never notices an unknown `USE_…`, and the feature will not be there. `build request error (please check build configuration, e.g. custom defines)` means that the server rejected the `POST /api/builds` request itself; the reason cannot be seen from the Configurator code. The names are split on a single space (`split(' ')`): a double space yields an empty list item. `failed (please check log)` means the request was accepted but did not build; the `Show Log.` link opens the compiler log. An option that needs a pin gets it assigned through `resource` in the CLI.
 
@@ -143,7 +143,9 @@ ArduPilot is built with `waf`: `./waf configure --board <board>` and `./waf copt
 For boards with small flash there are reduced configurations: many features in the code are wrapped in `#if AP_<FEATURE>_ENABLED` checks, and the hwdef can set `define AP_<FEATURE>_ENABLED 0`. The Custom Firmware Builder web tool (linked from the “Building the code” documentation) does the same through an interface: tick the boxes, get the firmware.
 
 ### Case: a HeeWing F405 without GPS
-The stock F405 in the HeeWing T1 project is a board with limited flash: no Lua scripting, and some capabilities are cut. The firmware variants planned for it: remove GPS support (on this build it is not used for arming or basic flight) and unneeded drivers, to free up room for what is needed. This is a sensible decision if you understand the consequences: without GPS in the firmware there will be neither RTL nor a position-based geofence, not just “for now” but at all.
+The stock F405 in the HeeWing T1 project is a board with limited flash: no Lua scripting, and some capabilities are cut. The firmware variants planned for it: remove GPS support (on this build it is not used for basic flight) and unneeded drivers, to free up room for what is needed. In Plane 4.7.3 only the GPS drivers can be removed: `AP_GPS_UBLOX_ENABLED` and `AP_GPS_NMEA_ENABLED`; the `GPS1_` parameters stay. With `AP_GPS_ENABLED 0` the firmware does not build (`'gps' is not a member of 'AP'`), because the navigation code needs the GPS library. On the HEEWING-F405 board this frees 16 KB: 88928 bytes were free, 104920 are. This is a sensible decision if you understand the consequences: without GPS there will be neither a return home nor a position-based geofence, not just “for now” but at all. Arming: with all checks on (`ARMING_SKIPCHK = 0`) Plane refuses to arm: `AHRS: waiting for home` with `GPS1_TYPE = 0`, `GPS 1: Bad fix` with a GPS type set (`AP_Arming.cpp:693–778`).
+
+**Danger: the RTL mode stays in the firmware and does not bring the aircraft home.** Plane enters it without a position, but the code that steers to home does not run (`navigation.cpp:90`). After a link loss in FBWA the defaults give CIRCLE, then, when `FS_LONG_TIMEOUT` (5 s) is over, RTL (`events.cpp:162`): the wings level and the aircraft flies straight away with the motor running. In SITL 4.7.3 without GPS the link was lost 0.8 km from home; two minutes later the aircraft was 3.5 km away and still flying. So on such a build set `FS_LONG_ACTN = 2` (Glide: FBWA with zero throttle); with 0, 1, 4 and 5 the aircraft needs a position. The aircraft comes down wherever it is, so there must be no people under the whole flight area. Check before the first flight, propellers off: switch the transmitter off in FBWA; the ground station must show `RC Long Failsafe On: switched to FBWA`. If it shows RTL, do not fly. The battery and fence actions that lead home are useless here too, do not choose them: 1, 2 and 7 in `BATT_FS_LOW_ACT` and `BATT_FS_CRT_ACT`, 1, 6, 7 and 8 in `FENCE_ACTION`. From the QuadPlane modes the defaults give QLAND: a descent that does not hold the point.
 
 ### Rules for custom builds
 1. Keep the build configuration in git next to the parameters: the list of Betaflight options or the ArduPilot `hwdef` patch.
@@ -154,19 +156,19 @@ The stock F405 in the HeeWing T1 project is a board with limited flash: no Lua s
 
 ### A local Betaflight build (when Cloud Build does not suit)
 ```bash
-git clone https://github.com/betaflight/betaflight && cd betaflight
+git clone --branch 4.5.3 https://github.com/betaflight/betaflight && cd betaflight
 make arm_sdk_install                      # toolchain
-make configs                              # unified target configs
+make configs && git -C src/config switch 4.5-config   # unified target configs for 4.5
 make STM32H743 EXTRA_FLAGS="-DUSE_GPS_LAP_TIMER"   # family target + extra define
 # or with the config of a specific board:
 make SPEEDYBEEF405V4 EXTRA_FLAGS="-DUSE_..."
 ```
-`make configs` clones the betaflight/config repository into `src/config`. `make <BOARD_NAME>` is the same as `make CONFIG=<BOARD_NAME>`: the target is taken from `FC_TARGET_MCU` in the board's `config.h` (`mk/config.mk`), and `TARGET` and `CONFIG` cannot be given at the same time. The board name in the example is a placeholder; take yours from the list of configs. The result: `obj/betaflight_4.5.3_STM32F405_<BOARD>.hex` (`Makefile:309–324`). It is flashed with the “Load Firmware [Local]” button.
+`make configs` clones the betaflight/config repository into `src/config`. Its `master` branch is now laid out for newer firmware, so 4.5.3 needs the `4.5-config` branch: without the switch `make <BOARD_NAME>` answers `No rule to make target`. `make <BOARD_NAME>` is the same as `make CONFIG=<BOARD_NAME>`: the target is taken from `FC_TARGET_MCU` in the board's `config.h` (`mk/config.mk`), and `TARGET` and `CONFIG` cannot be given at the same time. The board name in the example is a placeholder; take yours from the list of configs. The result: `obj/betaflight_4.5.3_STM32F405_<BOARD>.hex` (`Makefile:309–324`). It is flashed with the “Load Firmware [Local]” button.
 
 Two ways to pass flags:
 
-- `OPTIONS="CLOUD_BUILD USE_SERIALRX USE_SERIALRX_CRSF USE_TELEMETRY USE_DSHOT USE_OSD_SD USE_GPS"`: `Makefile:252` prepends `-D` to every word. With `CLOUD_BUILD` the classic set is off, and only what is listed goes into the firmware. The Configurator list will not do verbatim: `USE_SERIALRX` and `USE_TELEMETRY` are defined only in the classic block (`common_pre.h:178`, `191`), and without them `common_post.h:198–223` strips out CRSF and its telemetry. The cloud adds such base flags itself (their set is visible in `/api/builds/<key>/json`); check your list against it. This is how an F411 gets GPS, which is absent from the classic 512 KB build;
-- `EXTRA_FLAGS="-DUSE_…"`: the flags are appended to the end of the compiler command line. This is a way to **add**, not to remove: `-U` on the command line will not undo a `#define` in `common_pre.h`, which takes effect later. A trap: a flag that `common_pre.h` already sets for this target without `#ifndef` (for example, `USE_RANGEFINDER` on an H743 with ≥ 1024 KB of flash) gives `error: "USE_RANGEFINDER" redefined` when passed through `EXTRA_FLAGS`, because the build runs with `-Werror`. Options are removed only through the `CLOUD_BUILD` (or `CORE_BUILD`) gate with an explicit list; it does not matter whether through `OPTIONS` or `EXTRA_FLAGS="-DCLOUD_BUILD …"`.
+- `OPTIONS="CLOUD_BUILD USE_SERIALRX USE_SERIALRX_CRSF USE_TELEMETRY USE_TELEMETRY_CRSF USE_DSHOT USE_OSD_SD USE_GPS"`: `Makefile:252` prepends `-D` to every word. With `CLOUD_BUILD` the classic set is off, and only what is listed goes into the firmware. The Configurator list will not do verbatim: `USE_SERIALRX`, `USE_TELEMETRY` and `USE_TELEMETRY_CRSF` are defined only in the classic block (`common_pre.h:178`, `191`, `195`), and without them `common_post.h:198–223` strips out CRSF and its telemetry. The cloud adds such base flags itself (their set is visible in `/api/builds/<key>/json`); check your list against it. This is how an F411 gets GPS, which is absent from the classic 512 KB build;
+- `EXTRA_FLAGS="-DUSE_…"`: the flags are appended to the end of the compiler command line. This is a way to **add**, not to remove: `-U` on the command line will not undo a `#define` in `common_pre.h`, which takes effect later. A trap: a flag that `common_pre.h` already sets for this target without `#ifndef` (for example, `USE_RANGEFINDER` on an H743 with ≥ 1024 KB of flash) gives `error: "USE_RANGEFINDER" redefined` when passed through `EXTRA_FLAGS`, because the build runs with `-Werror`. Options are removed only through the `CLOUD_BUILD` gate with an explicit list (`CORE_BUILD` alone leaves the classic set on); it does not matter whether through `OPTIONS` or `EXTRA_FLAGS="-DCLOUD_BUILD …"`.
 
 A local build has no `BUILD_KEY`: there is no line in `status`, and Setup shows `Local Build - no Cloud information`. The Configurator hides tabs and Features items the same way as for a cloud build: the board reports the option list itself (MSP_BUILD_INFO). So record the `OPTIONS` list and the commit hash yourself. For checking without hardware there are `make SITL` and `make test` (gtest unit tests, the module “How to read the source”).
 
@@ -212,15 +214,15 @@ The checklist goes into the aircraft log together with the commit hash and the `
 
 ### ArduPilot: building from source
 ```
-git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
+git clone --branch Plane-4.7.3 --recurse-submodules https://github.com/ArduPilot/ardupilot.git
 cd ardupilot
 Tools/environment_install/install-prereqs-ubuntu.sh -y
 ./waf configure --board MatekF405-Wing   # example board name; use yours
 ./waf plane
-ls build/MatekF405-Wing/bin/             # arduplane.apj / .bin / .hex
+ls build/MatekF405-Wing/bin/             # arduplane.apj / arduplane.bin / arduplane_with_bl.hex
 ```
 
-Disabling a feature: add a line of the form `define AP_<FEATURE>_ENABLED 0` to the board's `hwdef.dat` (or to a separate extra hwdef file), rebuild, and check the size in the build output. For a first attempt the Custom Firmware Builder on the website is easier.
+Disabling a feature: add a line of the form `define AP_<FEATURE>_ENABLED 0` to the board's `hwdef.dat` (or to a separate file, passed as `./waf configure --board <board> --extra-hwdef=<file>`). If the board already defines this name (many small boards do it through `include`), put `undef AP_<FEATURE>_ENABLED` on the line before, or the build stops with `redefined`. Then rebuild, and check the size in the build output. For a first attempt the Custom Firmware Builder on the website is easier.
 
 ### Step 1. An exercise without hardware: moving a `diff all` into another build
 The situation. An F405 had a 4.5.3 cloud build with GPS, an LED strip, DShot and analog OSD. The GPS was removed, the strip and the servos too, and new firmware was built without `GPS`, `LED_STRIP` and `SERVOS`. The old `diff all` is pasted into the new build; among other things it has these lines:
@@ -269,7 +271,7 @@ How to read it. On the left is your line, on the right the CLI's answer; in squa
 Section 2 of the same output is the room for the main code (the `FLASH1` region); the script reads its size from the linker scripts `src/link/stm32_flash_f411.ld` and `stm32_flash_f405.ld`: 480 KB on the F411, 992 KB on the F405. A 450 KB firmware on an F411 takes 93.8 % of `FLASH1` with 30 KB free: it passes the course guideline (a margin ≥ 5 %, 24 KB). 470 KB is 97.9 % with 10 KB free: it builds, but the guideline is not met. 490 KB does not fit: the linker will report a `FLASH1` overflow of 10 KB. Start removing with what is not on board: the second OSD type, extra receiver and telemetry protocols.
 
 ### Step 3. A lab on hardware
-Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps; only the CLI and the tabs are checked. If the build without `GPS` stays on the board, do item 6 of “a build for a specific aircraft” before flying.
+Build two ArduPlane firmwares for your board: the standard one and one without a single subsystem. Compare the size of the binaries, flash the second one onto a SITL-like bench setup (the board on the bench) and make sure the disabled subsystem really disappeared from the parameters. For Betaflight it is the same: two cloud builds that differ by one option (for example, `GPS`). Propellers are off in all steps; only the CLI and the tabs are checked. If the build without `GPS` stays on the board, do item 6 of “a build for a specific aircraft” before flying. For ArduPlane without GPS, do the failsafe check from the HeeWing case.
 
 ### What you should get and what to record
 - **Betaflight.** After flashing the reduced build, `version` and `status` are saved to a file next to the config (the BUILD KEY lets you rebuild exactly the same firmware). The config is restored from a `diff all` of the same version, all `###ERROR` lines are explained, and the key settings are re-read with `get`. The settings of the disabled options are absent from the CLI: after a build without GPS, `get gps_provider` answers `INVALID NAME`, `help gps` answers `NO MATCHES FOR 'gps'`, and the Configurator has no GPS tab.
