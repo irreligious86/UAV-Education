@@ -143,6 +143,28 @@ async function waitURL(page, want, opts) {
   assert.strictEqual(await b.getAttribute("html", "data-theme"), "carbon");
   ok("the default theme, chosen over another one, is saved in the account too");
 
+  // migration 0018 puts carbon once into every account that had a theme. This device still holds the old theme, even
+  // as a choice that never reached the server: the newer row of the account wins, and a choice made later stays
+  await b.click(".site-settings > summary");
+  await b.selectOption('[data-setting="theme"]', "cryo");
+  await b.waitForFunction(() => localStorage.getItem("fake-supabase-db").includes('"theme":"cryo"'), null, { timeout: 10000 });
+  await b.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem("fake-supabase-db")), row = d.tables.user_settings[0], m = JSON.parse(localStorage.getItem("uav-student:userdata-sync"));
+    Object.assign(m.settings, { dirty: true, at: Date.now() - 60000 });
+    localStorage.setItem("uav-student:userdata-sync", JSON.stringify(m));
+    row.data.theme = "carbon"; row.updated_at = new Date(Date.now() + 1000).toISOString();
+    localStorage.setItem("fake-supabase-db", JSON.stringify(d));
+  });
+  await b.reload();
+  await b.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "carbon", null, { timeout: 10000 });
+  assert.ok(await b.evaluate(() => localStorage.getItem("fake-supabase-db").includes('"theme":"carbon"')), "the old theme is not pushed over the switch");
+  await b.click(".site-settings > summary");
+  await b.selectOption('[data-setting="theme"]', "pcb");
+  await b.waitForFunction(() => localStorage.getItem("fake-supabase-db").includes('"theme":"pcb"'), null, { timeout: 10000 });
+  await b.reload({ waitUntil: "networkidle" });
+  assert.strictEqual(await b.getAttribute("html", "data-theme"), "pcb");
+  ok("the one-time switch of an account to carbon reaches a device with an old choice, and the next choice stays");
+
   // a language picked in the header before the profile has loaded must win, not bounce back (Alex, 2026-12-04):
   // the page arrives in the new language with the choice still unsaved in the profile
   const other = LANGS.find((l) => l.code !== target).code;

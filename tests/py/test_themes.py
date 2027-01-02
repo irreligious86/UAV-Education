@@ -74,7 +74,7 @@ def test_scrollbars_follow_the_theme_and_stay_visible():
     css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
     assert "scrollbar-color: color-mix(in srgb, var(--gc-ink-muted) 75%, var(--gc-surface-100)) var(--gc-surface-100); }" in css
     for name, t in cc.themes().items():
-        if name == "carbon":   # has its own pair
+        if name in ("carbon", "atmosphere", "telemetry", "perigee"):   # have their own pair
             continue
         ink, track = cc.rgb(t["--gc-ink-muted"]), cc.rgb(t["--gc-surface-100"])
         hi, lo = sorted((cc.luminance(tuple(i * .75 + s * .25 for i, s in zip(ink, track))), cc.luminance(track)), reverse=True)
@@ -99,3 +99,35 @@ def test_carbon_is_the_default_and_the_first_choice():
         assert 'data-theme="carbon"' in html.split("<head>")[0], page
         assert '<select data-setting="theme"><option value="carbon">' in html, page
     assert '? el.value : "carbon");' in (ROOT / "assets/app.js").read_text(encoding="utf-8")
+
+
+def test_telemetry_moves_only_on_the_guest_home_page_of_a_pc():
+    """Alex, 2 Jan 2027: no animations, only static; the exception is the guest home page seen on a PC. Only transform and
+    opacity may move: they cost no repaint."""
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / "assets/site.css").read_text(encoding="utf-8"), flags=re.S)
+    gate = "@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {"
+    start = css.index(gate)
+    end = css.index("\n}", start)
+    used = [m.start() for m in re.finditer(r"animation(?:-name)?: tl-", css)]
+    assert used and all(start < i < end for i in used)
+    for rule in re.findall(r"([^{}]+)\{[^{}]*animation: tl-[^{}]*\}", css):
+        for sel in rule.split(", :root"):
+            assert '[data-theme="telemetry"][data-auth="guest"] .home-hero' in sel, sel
+    # the console's own blinking marks are still in this theme
+    for mark in (".site-brand__mark rect", ".track-module__title:is(:hover, :focus-visible)::after"):
+        assert re.search(r':root\[data-theme="telemetry"\] ' + re.escape(mark) + r"[^{}]*\{ animation: none; \}", css), mark
+    frames = re.findall(r"@keyframes tl-[a-z]+ \{(.*?\})\s*\}", css, flags=re.S)
+    assert len(frames) == 2
+    for prop in re.findall(r"([a-z-]+):", " ".join(frames)):
+        assert prop in ("transform", "opacity"), prop
+
+
+def test_perigee_moves_only_for_a_guest_on_a_computer():
+    """Alex, 2 Jan 2027: "no animations, only static"; the exception is the home page a guest sees on a PC."""
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    block = css.split('theme "perigee"', 1)[1].split("/* ---------- links to other lessons", 1)[0]
+    start = block.index("@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {")
+    guest = block[start:block.index("\n}\n", start)]
+    rules = re.findall(r"^[^\n]*\{[^{}]*\banimation: pg-", block, re.M | re.S)
+    assert rules and len(re.findall(r"animation[a-z-]*:", block)) == len(re.findall(r"animation[a-z-]*:", guest))
+    assert all('[data-auth="guest"]' in line for line in guest.splitlines() if line.lstrip().startswith(":root"))
