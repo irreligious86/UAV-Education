@@ -3,7 +3,7 @@
   "pass": 80,
   "questions": [
     {
-      "q": "What happens in ArduPlane 4.7.2 with Q_ENABLE = 1 and a reboot?",
+      "q": "What happens in ArduPlane 4.7.3 with Q_ENABLE = 1 and a reboot?",
       "options": [
         "A separate VTOL firmware is loaded instead of ArduPlane",
         "The copter objects are created: the Q_M_ mixer, the Q_A_ and Q_P_ controllers, Q_WP_ navigation",
@@ -44,7 +44,7 @@
         "Q_M_THST_EXPO"
       ],
       "answer": 0,
-      "explain": "Q_A_ is AC_AttitudeControl, the same class as the copter's ATC_; in 4.7.2 each has 61 parameters: Q_A_ in the ArduPlane definitions and ATC_ in the ArduCopter SITL dump."
+      "explain": "Q_A_ is AC_AttitudeControl, the same class as the copter's ATC_; in 4.7.3 each has 61 parameters: Q_A_ in the ArduPlane definitions and ATC_ in the ArduCopter SITL dump."
     },
     {
       "q": "Why do the ailerons move in a Q mode in hover?",
