@@ -307,6 +307,8 @@ a.home-hero__3d { display: inline-flex; align-items: center; min-height: 44px; p
 .glossary-entry { overflow: hidden; }
 /* a short page has no scrollbar and a long one has: the page kept its width but slid sideways between tabs (Alex 23 Dec) */
 html { scrollbar-gutter: stable; }
+/* every scrollbar in the colours of the theme (inherited); a theme may set its own pair (Alex 2 Jan) */
+html { scrollbar-color: color-mix(in srgb, var(--gc-ink-muted) 75%, var(--gc-surface-100)) var(--gc-surface-100); }
 /* ---------- the course at a glance (scripts/build_site.py course_map): base → by firmware or by skill → practice */
 .cmap { margin: var(--gc-space-4) 0; display: grid; gap: 0; }
 .cmap__row { position: relative; display: grid; gap: var(--gc-space-3); padding: 0 0 var(--gc-space-6) var(--gc-space-8); }

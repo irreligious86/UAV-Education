@@ -56,6 +56,20 @@ const FAKE = fs.readFileSync(path.join(__dirname, "fake-supabase.js"), "utf8");
   assert.strictEqual(await p.$$eval(".adm-table thead th", (t) => t.length), await p.$eval("[data-adm-rows] tr", (tr) => tr.cells.length));
   ok("the grades table shows a student's first lesson: started, studied, mean score, share of the course");
 
+  // 0b. the page and the students table never show the browser's own scrollbar, whatever the theme
+  const white = await p.evaluate(() => {
+    const root = document.documentElement, was = root.getAttribute("data-theme");
+    const bar = (el) => getComputedStyle(el).scrollbarColor, wrap = document.querySelector(".md-table-wrap:has(.adm-table)");
+    const bad = [...document.querySelectorAll('[data-setting="theme"] option')].map((o) => o.value).filter((t) => {
+      root.setAttribute("data-theme", t);
+      return bar(root) === "auto" || bar(wrap) !== bar(root);
+    });
+    root.setAttribute("data-theme", was);
+    return bad;
+  });
+  assert.deepStrictEqual(white, [], "themes with the browser's own scrollbar: " + white.join(", "));
+  ok("scrollbars of the page and of the students table take the colours of every theme");
+
   // 1. admin creates two groups; a duplicate name is refused in plain Russian
   await createGroup("Весна-2027");
   await createGroup("Осень-2027");

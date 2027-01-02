@@ -67,6 +67,26 @@ def test_filled_info_chips_keep_readable_text_in_every_theme():
             assert ratio(text, chip) >= 4.5, (name, surf, round(ratio(text, chip), 2))
 
 
+def test_every_theme_colours_its_scrollbars_and_the_thumb_shows():
+    """Alex, 2 Jan 2027: the admin table had the browser's white scrollbar on the red theme. The property is inherited,
+    so one rule on <html> reaches every scroll area; a theme may set its own pair instead, and the quietest of those is 1.95:1."""
+    import check_contrast as cc
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    shared = re.search(r"^html \{ scrollbar-color: color-mix\(in srgb, var\((--gc-[\w-]+)\) (\d+)%, var\((--gc-[\w-]+)\)\) var\(\3\); \}", css, re.M)
+    own = dict(re.findall(r':root\[data-theme="([a-z0-9-]+)"\] \{[^}]*?scrollbar-color: (#\w{6} #\w{6});', css))
+    for name, t in cc.themes().items():
+        if name in own:
+            thumb, track = map(cc.rgb, own[name].split())
+            least = 1.9
+        else:
+            assert shared, f"{name}: the browser's own scrollbar"
+            ink, track, part = cc.rgb(t[shared[1]]), cc.rgb(t[shared[3]]), int(shared[2]) / 100
+            thumb = tuple(i * part + s * (1 - part) for i, s in zip(ink, track))
+            least = 3
+        hi, lo = sorted((cc.luminance(thumb), cc.luminance(track)), reverse=True)
+        assert (hi + .05) / (lo + .05) >= least, (name, round((hi + .05) / (lo + .05), 2))
+
+
 def test_soft_themes_draw_no_corner_marks():
     """The console corner marks (site.css "shapes") shrink to zero in the soft themes, but their 2px border still
     showed as a dot on the rounded corners (Alex, 22 Dec): the soft themes remove them."""

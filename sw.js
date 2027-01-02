@@ -3607,7 +3607,7 @@ const SHARED = {
 "assets/search.js":
 "b23c2dae23",
 "assets/site.css":
-"f2bd7ef3df",
+"7f3e715e1f",
 "assets/uav-quiz.js":
 "b420caee98",
 "assets/uav-tasks.js":
