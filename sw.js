@@ -39,7 +39,7 @@ const SHARED = {
 "m/ap-plane-tuning.html":
 "b7dab97091",
 "m/ap-quadplane.html":
-"9cd2b7b494",
+"d628f5f2ff",
 "m/ap-quick-calib.html":
 "68a64bc460",
 "m/ap-quick-firmware.html":
@@ -3759,7 +3759,7 @@ const TREES = {
 "uk/m/ap-plane-tuning.html":
 "fe8612fa9f",
 "uk/m/ap-quadplane.html":
-"b5eb4fbd10",
+"99449cfcd0",
 "uk/m/ap-quick-calib.html":
 "addec287ad",
 "uk/m/ap-quick-firmware.html":
@@ -4965,7 +4965,7 @@ const TREES = {
 "en/m/ap-plane-tuning.html":
 "8a868af7f1",
 "en/m/ap-quadplane.html":
-"1af229b39c",
+"90be30e01d",
 "en/m/ap-quick-calib.html":
 "c03b64b012",
 "en/m/ap-quick-firmware.html":
