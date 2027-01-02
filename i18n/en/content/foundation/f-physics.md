@@ -153,7 +153,7 @@ Angular acceleration = moment / moment of inertia J (for a 5" J in roll ≈ 0.00
 
 ### Step 2. Checking directions without props
 1. Remove the props.
-2. On the Motors tab (Betaflight) or Motor Test (ArduPilot), spin each motor in turn at low throttle. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
+2. On the Motors tab (Betaflight) or Motor Test (ArduPilot), spin each motor in turn at low throttle. Keep the battery connector within reach: on the Motors tab, if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 3. Check the number and spin direction against your firmware's frame diagram.
 
 ### Worked example and what to expect in the log
