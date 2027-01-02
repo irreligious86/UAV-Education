@@ -501,7 +501,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** — · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S047 · Audit: bf-custom
+#### [x] S047 · Audit: bf-custom
 
 - **Do:** Procedure AUDIT. `git clone` without a tag; fence and GPS checks of a Plane without GPS; ArduPilot version in the header.
 - **Files:** `bf-custom`
