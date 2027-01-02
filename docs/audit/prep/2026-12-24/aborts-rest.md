@@ -1,16 +1,16 @@
 # Aborts in the foundation, electronics, radio and tools lessons (step S021)
 
-Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and after the edits; RU and UK are EN + 2). Folders `content/foundation`, `electronics`, `link`, `tools`. Sources: Copter-4.7.3 (`C:`), PX4 v1.18.0 (`X:` = `src/modules/`), Betaflight 2025.12.5 (`N:` = `src/main/`) and 4.5.3 (`O:`), INAV 9.1.0 (`I:` = `src/main/`). Read, not run: nothing here was flown, put on a bench or run in a simulator. The FALSE and GAP rows marked "fixed" were fixed in commit f6ce4c9a7. Verdicts: TRUE, BENCH (power off is enough, no firmware involved), **FALSE**, **GAP** (something dangerous runs and nothing that stops it is named).
+Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and after the edits; RU and UK are EN + 2). Folders `content/foundation`, `electronics`, `link`, `tools`. Sources: Copter-4.7.3 (`C:`), PX4 v1.18.0 (`X:` = `src/modules/`), Betaflight 2025.12.5 (`N:` = `src/main/`) and 4.5.3 (`O:`), INAV 9.1.0 (`I:` = `src/main/`). Read, not run: nothing here was flown, put on a bench or run in a simulator. The FALSE and GAP rows marked "fixed" were fixed in commit f6ce4c9a7; the wording after review, and `f-safety`, in e42538466. Verdicts: TRUE, BENCH (power off is enough, no firmware involved), **FALSE**, **GAP** (something dangerous runs and nothing that stops it is named).
 
 ## Key lines
 
 - **[CM]** CompassMot: `C:ArduCopter/compassmot.cpp:135-240`, a loop of its own that calls only `read_radio()` (`:146`), passes the throttle stick straight to the motors (`:151`) and ends only on an ACK from the ground station, an unhealthy compass or `motors->armed()` false (`:135`). The arming and emergency-stop switches are read by the scheduler task `read_aux_all` (`C:ArduCopter/Copter.cpp:161`), which does not run meanwhile. The throttle failsafe is off (`:105`), so on signal loss `read_radio()` just returns and the last throttle stays (`C:ArduCopter/radio.cpp:121-124`).
 - **[DA]** PX4 refuses a disarm while not landed, except a stick, switch or button disarm in a manual-thrust mode of a multicopter: `X:commander/Commander.cpp:757-774`. Altitude and Position control the climb rate, Stabilized and Acro do not. "Landed" needs the thrust near minimum: `X:land_detector/MulticopterLandDetector.cpp:267-314`.
-- **[KL]** PX4 kill: no condition on mode or landing, `X:commander/Commander.cpp:1881-1898`; outputs go to the disarmed values, `src/lib/mixer_module/mixer_module.cpp:491-496`; released within 5 s the motors run again (`:1871-1878`), then disarm (`:849, 2491-2496`). Read only while the transmitter is the active source: `X:manual_control/ManualControl.cpp:203-204, 262-269`.
+- **[KL]** PX4 kill: no condition on mode or landing, `X:commander/Commander.cpp:1881-1898`; outputs go to the disarmed values, `src/lib/mixer_module/mixer_module.cpp:491-496`; released within 5 s the motors run again (`X:commander/Commander.cpp:1871-1878`), then disarm (`:849, 2491-2496`). Not assigned by default: `RC_MAP_KILL_SW` 0, `X:rc_update/params.yaml:1310-1325`. Read only while the transmitter is the active source: `X:manual_control/ManualControl.cpp:203-204, 262-269`.
 - **[AD]** Copter: the arm switch is never refused (`C:libraries/RC_Channel/RC_Channel.cpp:1049-1063`), only a ground station, and the stick in modes without manual throttle: `C:ArduCopter/AP_Arming_Copter.cpp:798-808`.
 - **[BD]** Betaflight: arm switch off disarms in every mode while the link is there: `N:fc/rc_controls.c:183-199`, `O:` 172-188. INAV: `I:fc/rc_controls.c:233-238`, not during an active failsafe.
 - **[MT]** Motors tab: the slider value goes to `motor_disarmed[]` and stays there, no timeout: `N:msp/msp.c:2927-2931`, `N:flight/mixer.c:485-489`; `O:msp/msp.c:2902-2906`, `O:flight/mixer.c:420-425`; INAV `I:fc/fc_msp.c:2296-2304`, `I:flight/mixer.c:503-506`. While disarmed the arm switch changes nothing. ArduPilot Motor Test ends by its own timeout: `C:ArduCopter/motor_test.cpp:28-48, 185`; PX4 after at most 3 s: `X:commander/Commander.cpp:1826-1829`.
-- **[SW]** Only a change of the switch position sets a mode: Copter `C:libraries/RC_Channel/RC_Channel.cpp:634-652`, radio back leaves the failsafe mode as it is `C:ArduCopter/events.cpp:82-88`; PX4 `X:manual_control/ManualControl.cpp:207-209`, a change is a takeover `X:commander/failsafe/framework.cpp:510-517`.
+- **[SW]** Copter and PX4: only a change of the switch position sets a mode. Copter `C:libraries/RC_Channel/RC_Channel.cpp:634-652`, the new position must hold for 200 ms (`:64`), radio back leaves the failsafe mode as it is `C:ArduCopter/events.cpp:82-88`; PX4 `X:manual_control/ManualControl.cpp:207-209`, a change is a takeover `X:commander/failsafe/framework.cpp:510-517`. Betaflight and INAV read the position on every update, no movement needed: `updateActivatedModes()` `N:fc/rc_modes.c:139`, called from `N:fc/core.c:1011`; `O:fc/core.c:957`; `I:fc/fc_core.c:670`.
 - **[FS]** After a real signal loss the return ends only with the link back and a stick moved: Betaflight GPS Rescue `N:flight/failsafe.c:368-375`, 30 % `:80`, roll, pitch or yaw `N:fc/core.c:743-751` (`O:flight/failsafe.c:367-374`); INAV `I:flight/failsafe.c:513-518, 550-554`.
 
 ## Leads from the task
@@ -38,7 +38,7 @@ Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and
 | ops-maintenance 106 | none | Motors tab, props off | slider value stays | [MT] | **GAP**, fixed |
 | diag-logs 137 | disarm by switch | bench, armed, throttle moved | PX4 in Altitude and Position: **no**, until it decides it has landed | [DA] | **FALSE**, fixed: Stabilized, throttle to zero, battery |
 | diag-logs 134 | land on oscillation or drift | manual flight | pilot action | – | TRUE |
-| diag-troubleshooting 118, 219 | one switch to a mode without GPS | Loiter, Position: changes the mode. RTL, Return or Rescue from a failsafe with the switch already there: **no** | | [SW], [FS] | **FALSE**, fixed in 118 |
+| diag-troubleshooting 118, 219 | one switch to a mode without GPS | Loiter, Position: changes the mode. RTL, Return or Rescue from a failsafe with the switch already there: **no** (ArduPilot, PX4: the switch must move; Betaflight, INAV: a stick first) | | [SW], [FS] | **FALSE**, fixed in 118 |
 | diag-troubleshooting 121 | disarm as the last resort | any flying mode | PX4 in Altitude, Position and automatic modes: **no** | [DA], [KL] | **FALSE**, fixed |
 | diag-troubleshooting 155, 187 | switch to position hold, land | hover in the mode under test | Yes, a change of position | [SW] | TRUE |
 | diag-troubleshooting 158 | none | Motors tab, props off | slider value stays | [MT] | **GAP**, fixed |
@@ -72,10 +72,10 @@ Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and
 | data-python 241, 505; ctl-theory 92, 101 | ANGLE on a switch; land on oscillation | manual flight | Yes, a change of position; pilot action | [BD] | TRUE |
 | ctl-sysid 43, 138 | take over by switching modes | excitation running, SITL first | Yes, by a change of position | [SW] | TRUE |
 | f-components-choice, f-regulations, f-remote-id-security, f-starter-kit, f-power, f-fc-sensors, ops-case-studies, ctl-guidance, ctl-signals, tools-gazebo, tools-overview | none | paper or SITL | – | – | no abort |
-| f-safety 157 | "switch the transmitter on and change mode, or disarm" | Rescue after a real loss | see aborts-betaflight-1.md | [FS] | not in this step: open pull request #258 edits the file |
+| f-safety 157 | switch the transmitter on and change mode, or disarm | RTL, LAND, Return, Land after a real loss | Disarm in PX4 Return and Land: **no**. "Change mode": only if the switch really moves (ArduPilot, PX4). The Betaflight stick sentence is already there and right | [DA], [KL], [SW], [FS] | **FALSE**, fixed |
 
 ## Not checked
 
 - Nothing was run. That a USB cable keeps the board powered, and the battery and supply rows, are electronics, not firmware: no source line.
-- `f-safety` was read, not edited (pull request #258).
-- Whether the kill switch is assigned on the reader's aircraft: the lessons now say to check it beforehand without props.
+- In `f-safety` only line 157 was edited; pull request #258 changes another paragraph of it.
+- Whether the kill switch is assigned on the reader's aircraft: the lessons now say to assign and check it beforehand without props.
