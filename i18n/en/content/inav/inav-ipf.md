@@ -50,7 +50,7 @@ Operations:
 - Override RC Channel
 - Set VTx Power Level
 - others
-In 9.0 operations 55 (Set Gimbal Sensitivity) and 56 (Override Minimum Ground Speed) and flight operands 46–49 (minimum ground speed, wind speed and direction, relative wind offset) were appended to the lists; the old numbers did not shift. Configurator 9 also has the JavaScript Programming tab (marked as beta): JavaScript code is transpiled into the same logic conditions, so the limitations stay the same.
+In 9.0 operations 55 (Set Gimbal Sensitivity) and 56 (Override Minimum Ground Speed) and flight operands 46–49 (minimum ground speed, wind speed and direction, relative wind offset) were appended to the lists; the old numbers did not shift. Configurator 9 also has the JavaScript Programming tab (marked as beta, with the tab's own warning “Do not use for safety-critical applications!”, so do not build the protection of this lesson there): JavaScript code is transpiled into the same logic conditions, so the limitations stay the same.
 
 ### The 9.1.0 numbers: how to build a `logic` line without the configurator
 The numbers are taken from `programming/logic_condition.h` 9.1.0. They have not changed since 8.0.1: operations 0–54 and flight operands 0–45 are in the same places, and 9.x only appended new ones at the end. The workflow is this:
@@ -122,16 +122,16 @@ Table 5 lists the operations:
 | 14–17, 40, 43, 44 | `+`, `−`, `×`, `÷`, modulo, MIN, MAX | the result is a number; division by 0 returns A |
 | 18–20 | Set / Increase / Decrease GVAR | A: the GVAR **number** as a value (type 0), B: a number |
 | 21 | Set IO Port | an I2C IO expander pin 0–7, value 0/1 |
-| 22 | Override Arming Safety | bypasses **all** arming checks, including throttle |
+| 22 | Override Arming Safety | bypasses **all** arming checks, including throttle: do not use it |
 | 23, 29 | Override Throttle Scale (%), Override Throttle (µs) | B is not needed |
 | 24, 26–28 | Swap Roll & Yaw, Invert Roll/Pitch/Yaw | no operands, in effect while the rule is true |
 | 25, 30, 31 | VTX: power (level), band 1–5, channel 1–8 | A: the number |
 | 32 | Set OSD Layout | A = 0–3 (`inav-osd-hd`) |
 | 33–37 | sin, cos, tan (A in degrees, × B, with B = 0 × 500), Map Input, Map Output | scaling 0…B ↔ 0…1000 |
-| 38 | Override RC Channel | A: the channel number as a value, B: µs |
+| 38 | Override RC Channel | A: the channel number as a value, B: µs; any channel, the sticks and ARM included: read the warning in the worked example first |
 | 39, 41, 42 | Heading target (degrees, 0–359), Loiter radius (cm), Control profile 1–3 | A: the quantity |
 | 45, 46 | Flight Axis Angle / Rate Override | A: the axis 0/1/2, B: deg or deg/s |
-| 47–50 | EDGE, DELAY, TIMER, DELTA | time in ms, DELTA: the change within 100 ms |
+| 47–50 | EDGE, DELAY, TIMER, DELTA | time in ms, DELTA: the change within 100 ms, up or down |
 | 51 | ≈ (B within 1 % of A) | |
 | 52 | LED Pin PWM 0–100 % | `inav-led-pinio-beeper` |
 | 53, 54 | disable the GPS sensor fix (a test), mag calibration | |
@@ -152,7 +152,7 @@ The setpoint and the measurement are the same operands as in `logic` (table 1). 
 A GVAR value or the result of a rule is shown on the screen through `osd_custom_elements`: up to eight elements, each made of three parts (text, a value and others), visible always, by a GVAR or by a rule. The format and a worked example are in `inav-osd-hd` and are not repeated here. The same VTX example on the JavaScript Programming tab (Configurator 9.x) is written in one line: `if (inav.flight.homeDistance > 100) { inav.override.vtx.power = 3; }`. The transpiler turns it into the same two `logic` rules: after saving, compare them in the CLI with step 2 of the practice.
 
 ### The example from the documentation: VTX power by distance
-Condition 0: “the distance to home > 100 m”. Condition 1 (activator 0): “set the VTX power = 3”. Two rules, and the transmitter raises its power by itself when the aircraft is far away.
+Condition 0: “the distance to home > 100 m”. Condition 1 (activator 0): “set the VTX power = 3”. Two rules, and the transmitter raises its power by itself when the aircraft is far away. It does not lower it again: when rule 0 becomes false, the last power set stays, so coming back near needs a rule of its own.
 
 ### Where IPF fits
 - onboard automation without a second computer: the VTX, the LED pin (operation 52), PINIO (not directly but by overriding the channel of a USER mode: operation 38, `inav-led-pinio-beeper`), servos;
@@ -168,9 +168,13 @@ The task: at a voltage < 3.5 V/cell and a distance > 300 m activate RTH and rais
 - 0: `cell voltage < 350` (the flight operand “average cell voltage, hundredths of a volt” against the value 350), with a true/false result;
 - 1: `distance to home > 300` (meters);
 - 2: AND with the operands “logic condition 0” and “logic condition 1” (operand type 4), no activator → true when both are;
-- 3 (activator 2): Override RC channel → the channel of the RTH mode to the “on” position (RTH through a channel override);
+- 3 (activator 2): Override RC channel → a free AUX channel that carries only a range of NAV RTH, to the “on” value (RTH through a channel override);
 - 4 (activator 2): Set VTX power = 3.
 The bench check without props: simulate the voltage (a discharged battery or an adjustable power supply) and the distance (a GVAR instead of the real operand at the test stage), and watch the rule status on the Programming tab of the configurator. A protection rule lives in the firmware, so its logic must be documented in the aircraft's records: a month later “RTH turned on by itself” will be a mystery.
+
+**Safety: operation 38 overrides any channel.** The firmware does not check which channel you gave it (`logic_condition.c`). Channels 1–4 are the sticks, and 4 is the throttle: with the value 2000 it is full throttle for as long as the rule is true. On the ARM channel the rule arms the aircraft without the pilot or disarms it in the air. For the protection take an AUX channel that has nothing on it on the radio and give it one range on the Modes tab: a second range of NAV RTH (`mode_range_logic_operator` stays at its default, OR). Do not take the channel of ARM or of your mode switch. Write operand A as a number of type 0. Check without props on the Receiver tab: while the rule is true, exactly this one channel changes, and the sticks and ARM still follow the radio. More in `inav-led-pinio-beeper`.
+
+**The reset switch is the only way to get control back.** While a rule holds NAV RTH on, neither ANGLE nor MANUAL nor POSHOLD on the mode switch ends it: the firmware checks RTH before them (`navigation.c`, `selectNavEventFromBoxModeInput`). Disarming stops the motors, so in the air it is not a way out. The five rules above have no reset switch, so they are for the bench only; in the air use only the version with STICKY and NOT(switch) from the next section. Before you flip the switch, set the mode switch to ANGLE and the throttle near hover (cruise throttle on a wing): after RTH the motors follow the stick at once. By default RTH ends with a landing at home (`nav_rth_allow_landing = ALWAYS`), so that spot must be clear too.
 
 ### Time and state: EDGE, STICKY, DELAY, TIMER, DELTA
 Rules without memory “bounce”: under load the voltage drops below the threshold for a second, and RTH is activated by a single throttle punch. For this IPF has operations with time and memory:
@@ -178,9 +182,9 @@ Rules without memory “bounce”: under load the voltage drops below the thresh
 - **STICKY**: a latch that turns on with A and holds until B (the reset) arrives. “Triggered once, RTH until the pilot resets it with a switch”. A has priority over B (`logic_condition.c`): while A is still true, the reset does nothing. A switch that must work at any moment therefore also goes into A, inverted: AND(condition, NOT(switch)).
 - **EDGE**: true for N ms on the rising edge of A: a single event from a held switch.
 - **TIMER**: periodically true/false: a blinking light, a pulsing buzzer.
-- **DELTA**: a change of the value within a short interval greater than the threshold: “a sudden loss of altitude”.
+- **DELTA**: a change of the value within a short interval of the threshold or more, in either direction: “a sudden change of altitude”.
 
-The rewritten protection: rule 0 → DELAY(3000) on top of “voltage < 350”, then STICKY set by AND(0, 1) together with NOT(reset switch) (operation 12) and reset by the same switch, and only its result activates the channel override. Without the NOT the switch cannot stop the RTH while the voltage is low and home is far, that is, exactly when you need it.
+The rewritten protection: rule 0 → DELAY(3000) on top of “voltage < 350”, then STICKY set by AND(the DELAY rule, rule 1) together with NOT(reset switch) (operation 12) and reset by the same switch, and only its result activates the channel override. Without the NOT the switch cannot stop the RTH while the voltage is low and home is far, that is, exactly when you need it.
 
 ### Debugging
 - The Programming tab shows the state and the value of every rule live: it is the main debugger.
@@ -207,10 +211,10 @@ The rules are executed in a fixed order at ~10 Hz; there are no loops, functions
 > - **Expected result:** in your repository: the `logic`/`gvar` dump, the filled-in truth table, an OSD video with the GVAR state
 > - **Pass criteria:** all six truth-table rows give the expected output on the bench (50 m threshold instead of 300 m), the Programming tab shows the same rule states; in full in the self-check at the end
 > - **Typical errors:** no DELAY: RTH on a short sag under hard throttle; no STICKY: RTH drops out once voltage recovers; activator false or operand type mixed up (value 1 vs GVAR 1): rule never fires
-> - **Safety:** truth table on the bench without props; restore real operands and recheck Programming; check that the reset switch clears the latch while the trigger condition is still true (it needs NOT(switch) in the set input); field: nobody within 15 m (30 m for 7″ and larger), failsafe checked, reset switch is the abort
+> - **Safety:** truth table on the bench without props; restore real operands and recheck Programming; the override goes to a free AUX channel, never to 1–4 or ARM; check that the reset switch clears the latch while the trigger condition is still true (it needs NOT(switch) in the set input); field: nobody within 15 m (30 m for 7″ and larger, X8 and any wing), RTH by switch and failsafe checked, the reset switch is the only abort (ANGLE and MANUAL do not end this RTH)
 
 ### Step 1. The first pair of rules in the configurator
-The Programming tab: rule 0 is `Flight` > `Home distance [m]` greater than `100`; rule 1 has activator 0, the operation `Set VTx Power Level`, value 3. Save and check the tab: the state of the conditions is shown live.
+The Programming tab: rule 0 is `Flight` > `Home distance [m]` greater than `100`; rule 1 has activator 0, the operation `Set VTx Power Level`, value 3. Save and check the tab: the state of the conditions is shown live. On the bench without a home point the distance is 0, so rule 0 stays false. Rule 1 shows 0 even after it has set the power: operation 25 returns a non-zero value only in the pass in which it changes the power, so check the power on the VTX itself.
 
 ### Step 2. The same in the CLI
 ```
@@ -224,7 +228,7 @@ save
 The format: `logic <rule> <enabled> <activator> <operation> <A type> <A value> <B type> <B value> <flags>`. Here operation 2 is GREATER_THAN, 25 is SET_VTX_POWER_LEVEL, flight operand 1 is the home distance (m). The numbers are checked against `programming/logic_condition.h` 9.1.0; in 8.0.1 they are the same (in 9.0 new operations and operands were only appended at the end). On another version, check the Programming Framework documentation of that version before pasting.
 
 ### Step 3. A GVAR as state
-A rule: on a switch event increase GVAR 1 by 1; another rule: if GVAR 1 is even, turn the light on, otherwise off. That is a state machine in two lines.
+A rule: on a switch event (EDGE on top of HIGH) increase GVAR 1 by 1; another rule: if GVAR 1 is even, turn the light on, otherwise off. That is a small state machine. Without EDGE the counter grows 10 times a second for as long as the switch is on.
 
 ### Step 4. A truth table before the flight
 For the protection from the worked example write out all the input combinations and the expected output, then check every row on the bench (without props), replacing the real operands with GVARs that are changed with a switch (afterwards put the real operands back and re-check the Programming tab before any flight):
@@ -236,14 +240,14 @@ For the protection from the worked example write out all the input combinations 
 | no | yes | no | nothing |
 | yes | yes | no | RTH + VTX power 3, the latch is set |
 | no | no | yes | RTH holds until reset with the switch |
-| yes | yes | yes, the reset switch on | the latch is cleared, the mode channel is the pilot's for as long as the switch is on |
+| yes | yes | yes, the reset switch on | the latch is cleared, the override is off and the mode is the pilot's for as long as the switch is on |
 
 A row that behaves differently is an error in the rules found on the bench, not in the field.
 
 ### Lab
-Build the protection: if the voltage is below the threshold for longer than 3 s (DELAY) **and** the distance is greater than 50 m, latch (STICKY) and override the mode channel to the RTH position (`Override RC Channel`). Go through the truth table on the bench, test in INAV SITL, then in the field at a short distance. Put NOT(reset switch) into the set input of the latch: STICKY gives priority to it, and without the NOT the switch does nothing until the voltage recovers or the aircraft comes closer than 50 m. Before the field test confirm on the bench, with both conditions still true, that the reset switch clears the latch and returns the mode channel to the pilot; in the field: nobody within 15 m (30 m for 7″ and larger), failsafe already tested, the reset switch is your abort. Leave it on until landing: off again with a low battery means RTH again. Before arming it must be off, because while it is on the protection does not work. Save in your repository: the `logic`/`gvar` dump, the filled-in table, an OSD video with the GVAR state.
+Build the protection: if the voltage is below the threshold for longer than 3 s (DELAY) **and** the distance is greater than 50 m, latch (STICKY) and override a free AUX channel that carries only a range of NAV RTH (`Override RC Channel`; why not the mode switch, the sticks or ARM is in the safety warning of the worked example). Go through the truth table on the bench, test in INAV SITL, then in the field at a short distance. Put NOT(reset switch) into the set input of the latch: STICKY gives priority to it, and without the NOT the switch does nothing until the voltage recovers or the aircraft comes closer than 50 m. Before the field test confirm on the bench, with both conditions still true, that the reset switch clears the latch and the override channel returns to its own value; in the field: nobody within 15 m (30 m for 7″ and larger, X8 and any wing), RTH by the switch (`inav-gps`) and failsafe already tested, the reset switch is your only abort: first the mode switch to ANGLE and the throttle near hover, then the reset switch. Leave it on until landing: off again with a low battery means RTH again. Before arming it must be off, because while it is on the protection does not work. Save in your repository: the `logic`/`gvar` dump, the filled-in table, an OSD video with the GVAR state.
 
-Self-check: the lab is done when the protection is built (DELAY of 3 s on top of “voltage < threshold”, AND with a distance greater than 50 m, STICKY with NOT(reset switch) in its set input and reset by the same switch, `Override RC Channel` driven only by the latch), all six rows of the truth table gave the expected output on the bench (with a 50 m threshold instead of 300 m), the Programming tab shows the same rule states as written in the table, on the bench the reset switch clears the latch and returns the mode channel to the pilot, the protection is tested in INAV SITL, and the `logic`/`gvar` dump, the filled-in table and an OSD video with the GVAR state are saved in your repository.
+Self-check: the lab is done when the protection is built (DELAY of 3 s on top of “voltage < threshold”, AND with a distance greater than 50 m, STICKY with NOT(reset switch) in its set input and reset by the same switch, `Override RC Channel` driven only by the latch), all six rows of the truth table gave the expected output on the bench (with a 50 m threshold instead of 300 m), the Programming tab shows the same rule states as written in the table, on the bench the reset switch clears the latch and the override channel returns to its own value, the protection is tested in INAV SITL, and the `logic`/`gvar` dump, the filled-in table and an OSD video with the GVAR state are saved in your repository.
 
 **Reference for the self-check.** The correct build: DELAY(3000) on top of “voltage < threshold”, AND with the distance, STICKY set by the AND together with NOT(reset switch) and reset by the same switch, and only the latch result activates `Override RC Channel`. RTH is activated by a short sag on a throttle punch: the protection was built without DELAY. RTH turns off by itself as soon as the voltage recovers (the fifth row of the table fails): there is no STICKY, the override hangs directly on the AND. The rule does not trigger at all when the activator is false or the operand type is mixed up (value 1 instead of GVAR 1): look at the live state on the Programming tab.
 
@@ -262,8 +266,8 @@ Self-check: the lab is done when the protection is built (DELAY of 3 s on top of
   - What to do: simplify or move to Lua/ArduPilot.
 
 ## references
-- INAV Programming Framework | https://github.com/iNavFlight/inav/blob/master/docs/Programming%20Framework.md | primary | A
-- INAV Navigation — waypoint user actions | https://github.com/iNavFlight/inav/blob/master/docs/Navigation.md | primary | A
+- INAV Programming Framework | https://github.com/iNavFlight/inav/blob/9.1.0/docs/Programming%20Framework.md | primary | A
+- INAV Navigation — waypoint user actions | https://github.com/iNavFlight/inav/blob/9.1.0/docs/Navigation.md | primary | A
 
 ## checklist
 - I understand: a condition = an operation + operands + an activator

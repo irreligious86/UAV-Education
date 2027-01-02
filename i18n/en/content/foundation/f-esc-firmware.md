@@ -262,7 +262,7 @@ Props off: passthrough needs the battery connected, and ESC Configurator can spi
 Write the table into the aircraft's spec sheet.
 
 ### Step 2. Bidir DShot and RPM
-If the firmware supports it, enable bidirectional DShot and the number of poles in the flight controller. Betaflight: the Motors tab, with the motors spun up (without props), shows RPM and the error percentage. Write down the eRPM and the mechanical RPM at 10 % throttle, check the conversion formula with your number of poles.
+If the firmware supports it, enable bidirectional DShot and the number of poles in the flight controller. Betaflight: the Motors tab, with the motors spun up (without props), shows RPM and the error percentage. Write down the eRPM and the mechanical RPM at 10 % throttle, check the conversion formula with your number of poles. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 
 ### Step 3. Flashing (if there is a benefit)
 Only if you need bidir DShot or EDT and they are not there: BLHeli_S → Bluejay (only on BB21/BB51 MCUs) or BLHeli_32 → AM32 if there is a target. First save the settings; the target comes from the layout you read. After flashing, props off, restore the direction and check the motor order and direction.

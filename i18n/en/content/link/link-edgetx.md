@@ -300,7 +300,7 @@ Props stay off for every check below; record the log on the bench, or on a norma
 - endpoints 988–989 and 2012
 - AETR order
 - CH5 jumping between the extreme values
-Check arm and disarm with the switch, turn the radio off and make sure the flight controller went into failsafe (`bf-failsafe`). Record a log (`SD Logs`), open the CSV in Companion or a spreadsheet and find the `RQly`, `RxBt`, `CH5(us)` columns.
+Check arm and disarm with the switch, turn the radio off and make sure the flight controller went into failsafe (`bf-failsafe`). If the motors still spin 3 s after that, disconnect the battery: a failsafe that flies home or lands keeps them running. Record a log (`SD Logs`), open the CSV in Companion or a spreadsheet and find the `RQly`, `RxBt`, `CH5(us)` columns.
 Criteria:
 - the stick values (CH1–CH4) match the calculation within ±2 µs
 - in the Hybrid and Wide switch modes (`link-elrs`) the receiver outputs switch channels as 1000 / 1500 / 2000 µs (arm 1000 / 2000), which is ELRS packing, not a model error

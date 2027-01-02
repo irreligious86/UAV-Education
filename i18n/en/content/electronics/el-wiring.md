@@ -127,7 +127,7 @@ Propellers go on only after row 9 and before the first hover. Record every check
 On a scrap board/old ESC: 10 joints with 20 AWG, 10 joints with 28 AWG. Solder with fume extraction or a fan drawing the flux fumes away from your face, in a ventilated room, with safety glasses (also when cutting the joint across); wash your hands after handling solder. Cut one power joint across: the solder must fill the whole cross-section without voids.
 
 ### Step 2. Power soldering on the build
-XT60 → PDB/ESC in 14 AWG. Before the first battery connection: no short between + and − on the multimeter, the polarity checked against the XT60 markings, props off, and the first power-up through a smoke stopper. Check: pull test, continuity, heating under load (after a flight or under a 20–30 A bench load).
+XT60 → PDB/ESC in 14 AWG. Before the first battery connection: no short between + and − on the multimeter, the polarity checked against the XT60 markings, props off, and the first power-up through a smoke stopper. Check: pull test, continuity, heating under load (after a flight or under a 20–30 A bench load). On smoke, a burning smell or a connection too hot to touch, disconnect the battery at once.
 
 ### Step 3. Signal harness
 Receiver → FC (5 V, GND, TX, RX):

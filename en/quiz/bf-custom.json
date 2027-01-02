@@ -55,7 +55,7 @@
         "The compass"
       ],
       "answer": 1,
-      "explain": "For good, not just for now. The decision is sensible if you understand the consequences."
+      "explain": "For good, not just for now. The RTL mode itself stays in the firmware, but without a position it does not turn home: the aircraft flies straight away."
     },
     {
       "q": "Can you paste a diff all from another major version into your own build?",
