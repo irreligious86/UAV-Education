@@ -73,7 +73,7 @@ const SHARED = {
 "m/bf-cli.html":
 "7443019276",
 "m/bf-custom.html":
-"c770395140",
+"f632cdd083",
 "m/bf-failsafe.html":
 "05874fabe1",
 "m/bf-features-tour.html":
@@ -439,7 +439,7 @@ const SHARED = {
 "pages/fails.html":
 "",
 "pages/firmware.html":
-"fe3a48a924",
+"5b87aaefa2",
 "pages/formulas.html":
 "371f8e996e",
 "pages/glossary.html":
@@ -541,7 +541,7 @@ const SHARED = {
 "quiz/bf-cli.json":
 "e9fab1453a",
 "quiz/bf-custom.json":
-"2b5a301383",
+"78e9440bb8",
 "quiz/bf-failsafe.json":
 "1137c098ad",
 "quiz/bf-features-tour.json":
@@ -3773,7 +3773,7 @@ const TREES = {
 "uk/m/bf-cli.html":
 "d15fe35130",
 "uk/m/bf-custom.html":
-"ea87fcc905",
+"1cc8aa0d9b",
 "uk/m/bf-failsafe.html":
 "b2c28cc500",
 "uk/m/bf-features-tour.html":
@@ -4111,7 +4111,7 @@ const TREES = {
 "uk/pages/fails.html":
 "",
 "uk/pages/firmware.html":
-"a0b55ed1af",
+"a3a98a3bcc",
 "uk/pages/formulas.html":
 "7379b9ae5c",
 "uk/pages/glossary.html":
@@ -4231,7 +4231,7 @@ const TREES = {
 "uk/quiz/bf-cli.json":
 "15b1b840f2",
 "uk/quiz/bf-custom.json":
-"6b53323a6e",
+"ad26447e80",
 "uk/quiz/bf-failsafe.json":
 "39c2486a3f",
 "uk/quiz/bf-features-tour.json":
@@ -4979,7 +4979,7 @@ const TREES = {
 "en/m/bf-cli.html":
 "63b290cde2",
 "en/m/bf-custom.html":
-"e69812ac0d",
+"917206485b",
 "en/m/bf-failsafe.html":
 "6924792a06",
 "en/m/bf-features-tour.html":
@@ -5317,7 +5317,7 @@ const TREES = {
 "en/pages/fails.html":
 "",
 "en/pages/firmware.html":
-"8cfd335efe",
+"1b89b62f4a",
 "en/pages/formulas.html":
 "e1944327d8",
 "en/pages/glossary.html":
@@ -5437,7 +5437,7 @@ const TREES = {
 "en/quiz/bf-cli.json":
 "a0fd9123fd",
 "en/quiz/bf-custom.json":
-"ffd8a04c28",
+"f7d3f9830b",
 "en/quiz/bf-failsafe.json":
 "4d39ba8b64",
 "en/quiz/bf-features-tour.json":
