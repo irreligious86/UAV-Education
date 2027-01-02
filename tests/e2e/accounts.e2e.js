@@ -220,6 +220,112 @@ const LOCAL = "uav-student:progress:v1";
   await p.waitForSelector('[data-acc="guest"]:not([hidden])');
   ok("shared browser: another account's leftovers are wiped, not merged");
 
+  // 6c. the session ends by itself (expired / revoked): progress that never reached the server stays with its owner
+  // mark and goes up at the same account's next login; another account wipes it before anything can be pushed
+  {
+    const c = await browser.newContext({ locale: "ru-RU" });
+    await c.addInitScript(FAKE);
+    const q = await c.newPage(); watch(q);
+    const user = (name) => ({ id: "u-" + name, email: `${name}@example.org`, username: name, password: `${name}password1`, role: "student", created_at: "2026-12-01T00:00:00Z" });
+    await q.goto(`${BASE}/pages/account.html`, { waitUntil: "networkidle" });
+    await q.evaluate((u) => window.__fakeSeed(u, {}), ["ann", "ben"].map(user));
+    const login = async (name) => {
+      await q.click('[data-tab="login"]');
+      await q.fill('[data-form="login"] [name=email]', `${name}@example.org`);
+      await q.fill('[data-form="login"] [name=password]', `${name}password1`);
+      await q.click('[data-form="login"] gc-button[type=submit]');
+      await q.waitForSelector('[data-acc="user"]:not([hidden])');
+    };
+    const synced = () => q.waitForFunction(() => document.querySelector("[data-acc-sync]").textContent === "сохранено");
+    const quiz = (id) => q.evaluate((m) => window.UAVProgress.setQuiz(m, { correct: 5, total: 8, ts: 1 }), id);
+    const ended = async () => {                                            // not our logout: the session just ended
+      await q.evaluate(() => window.UAV_BACKEND.client.auth.signOut());
+      await q.waitForFunction(() => !window.UAVAccount.state().user);
+    };
+    const local = () => q.evaluate((k) => Object.keys(JSON.parse(localStorage.getItem(k) || "{}").quiz || {}).sort(), LOCAL);
+    const server = (id) => q.evaluate((u) => Object.keys(((JSON.parse(localStorage.getItem("fake-supabase-db")).progress[u] || {}).data || {}).quiz || {}).sort(), id);
+    const net = (broken) => q.evaluate((re) => { window.__fakeDown = re; }, broken);
+
+    await login("ann"); await synced();
+    await quiz("f-physics"); await synced(); await q.waitForFunction(() => localStorage.getItem("uav-student:sync-pending") === null);
+    assert.deepStrictEqual(await server("u-ann"), ["f-physics"]);
+    await ended();
+    assert.deepStrictEqual(await local(), [], "synced progress does not stay for the next person");
+    assert.strictEqual(await q.evaluate(() => localStorage.getItem("uav-student:owner")), null);
+
+    await login("ann"); await synced();
+    await net("progress"); await quiz("f-power");
+    await ended();
+    assert.deepStrictEqual(await local(), ["f-physics", "f-power"], "unsynced progress stays when the session ends by itself");
+    await net(""); await login("ann"); await synced();
+    assert.deepStrictEqual(await server("u-ann"), ["f-physics", "f-power"], "and goes up at the same account's next login");
+
+    // written while an earlier save is still on its way: that save's success does not mark the newer work as saved
+    await q.evaluate(async () => {
+      const c = window.UAV_BACKEND.client, from = c.from, quiz = (m) => window.UAVProgress.setQuiz(m, { correct: 5, total: 8, ts: 1 });
+      const sync = async (v) => { while (window.UAVAccount.state().sync !== v) await new Promise((r) => setTimeout(r, 10)); };
+      c.from = (t) => { const r = from(t), then = r.then; if (t === "progress") r.then = (a, b) => new Promise((f) => setTimeout(f, 400)).then(() => then.call(r, a, b)); return r; };
+      await quiz("f-sensors"); await sync("saving"); await quiz("f-radio"); await sync("saved");
+      c.from = from; await c.auth.signOut();
+    });
+    await q.waitForFunction(() => !window.UAVAccount.state().user);
+    assert.ok((await local()).includes("f-radio"), "work newer than the last save stays");
+    await login("ann"); await synced();
+    assert.ok((await server("u-ann")).includes("f-radio"));
+
+    // offline with an expired token supabase-js reports no session at all and ends it later: work done in between counts
+    await q.evaluate(() => { const s = localStorage.getItem("fake-supabase-session"); localStorage.removeItem("fake-supabase-session"); sessionStorage.setItem("s", s); });
+    await q.reload({ waitUntil: "networkidle" });
+    assert.strictEqual(await q.evaluate(() => window.UAVAccount.state().user), null);
+    await quiz("f-mechanics");
+    await ended();
+    assert.ok((await local()).includes("f-mechanics"), "progress written before the dead session was noticed stays");
+
+    // another account: wiped at once, even when its profile cannot be read and "online" fires before the first sync
+    await net("profiles"); await login("ben");
+    await q.evaluate(() => window.dispatchEvent(new Event("online")));
+    await quiz("f-safety"); await q.waitForTimeout(1600);
+    assert.deepStrictEqual(await server("u-ben"), ["f-safety"], "ben's account got none of ann's progress");
+    assert.deepStrictEqual(await local(), ["f-safety"]);
+    await net("");
+
+    // a logout by the user still leaves nothing: refused while unsynced, forced on the second press
+    await net("progress"); await quiz("f-power");
+    const refused = await q.evaluate(() => window.UAVAccount.signOut().then(() => "", (e) => e.unsynced));
+    assert.strictEqual(refused, true);
+    await q.evaluate(() => window.UAVAccount.signOut(true));
+    assert.deepStrictEqual(await q.evaluate(() => ["progress:v1", "sync-pending", "owner"].map((k) => localStorage.getItem("uav-student:" + k))), [null, null, null]);
+
+    // a guest's progress taken over by a login whose first sync failed is unsynced too
+    await quiz("f-math"); await login("ben");
+    await q.waitForFunction(() => window.UAVAccount.state().sync === "offline");
+    await ended();
+    assert.deepStrictEqual(await local(), ["f-math"]);
+    await net(""); await login("ben"); await synced();
+    assert.deepStrictEqual(await server("u-ben"), ["f-math", "f-safety"]);
+
+    // kept progress after a login whose first sync failed is merged with the server copy, it does not overwrite it
+    const elsewhere = (u, id) => q.evaluate(([u, id]) => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); d.progress[u].data.quiz[id] = { correct: 1, total: 8, ts: 2 }; localStorage.setItem("fake-supabase-db", JSON.stringify(d)); }, [u, id]);
+    await net("progress"); await quiz("f-power"); await ended();
+    await elsewhere("u-ben", "other-device");
+    await login("ben"); await q.waitForFunction(() => window.UAVAccount.state().sync === "offline");
+    await net(""); await q.evaluate(() => window.dispatchEvent(new Event("online"))); await synced();
+    assert.deepStrictEqual(await server("u-ben"), ["f-math", "f-power", "f-safety", "other-device"]);
+
+    // the server's answer that lands after a logout is dropped, not left for the next person
+    await q.evaluate(async () => {
+      const A = window.UAVAccount, c = window.UAV_BACKEND.client, from = c.from;
+      await A.signOut();
+      c.from = (t) => { const r = from(t), then = r.then; if (t === "progress") r.then = (a, b) => then.call(r, (v) => new Promise((f) => setTimeout(() => f(v), 400))).then(a, b); return r; };
+      A.signIn("ben@example.org", "benpassword1");
+      while (A.state().sync !== "loading") await new Promise((r) => setTimeout(r, 5));
+      await A.signOut(true); c.from = from;
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    assert.deepStrictEqual(await local(), [], "a late answer leaves nothing in the browser");
+    await c.close(); ok("an expired session keeps unsynced progress for the same account only; a logout leaves nothing");
+  }
+
   // 7. admin sees grades, cannot change roles
   await p.fill('[data-form="login"] [name=email]', "adam@example.org");
   await p.fill('[data-form="login"] [name=password]', "adminpassword1");
