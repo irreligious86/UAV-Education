@@ -13,7 +13,7 @@ const SHARED = {
 "m/ap-ahrs-choice.html":
 "6d0b2a7245",
 "m/ap-aux-tune.html":
-"6aeefa92a0",
+"8d2d1aebcb",
 "m/ap-companion.html":
 "85788abc76",
 "m/ap-ekf.html":
@@ -59,7 +59,7 @@ const SHARED = {
 "m/ap-tuning.html":
 "b3e272a261",
 "m/ap-vtol-anatomy.html":
-"e38f7a6c42",
+"1a6fd60911",
 "m/ap-vtol-modes.html":
 "fd23f70a9f",
 "m/bf-adjustments.html":
@@ -229,11 +229,11 @@ const SHARED = {
 "m/inav-geozones-landing.html":
 "c87a1da9d6",
 "m/inav-gps.html":
-"32abb32028",
+"6e617ad4b6",
 "m/inav-intro.html":
-"6c27c76cd7",
+"31b2819690",
 "m/inav-ipf.html":
-"1c621f8e6f",
+"7ca48a0bda",
 "m/inav-led-pinio-beeper.html":
 "f5914b22c2",
 "m/inav-mc-tuning.html":
@@ -253,7 +253,7 @@ const SHARED = {
 "m/inav-telemetry-gcs.html":
 "715134fbca",
 "m/inav-wing.html":
-"b2c70c011c",
+"368ae0a04b",
 "m/link-digital-video.html":
 "e6888679d5",
 "m/link-edgetx.html":
@@ -481,7 +481,7 @@ const SHARED = {
 "quiz/ap-ahrs-choice.json":
 "b281f66505",
 "quiz/ap-aux-tune.json":
-"6482d0d70f",
+"f053e0b803",
 "quiz/ap-companion.json":
 "94069a646c",
 "quiz/ap-ekf.json":
@@ -527,7 +527,7 @@ const SHARED = {
 "quiz/ap-tuning.json":
 "71cf4a498c",
 "quiz/ap-vtol-anatomy.json":
-"37bb33f77b",
+"9c75a76b32",
 "quiz/ap-vtol-modes.json":
 "ca1e40d658",
 "quiz/bf-adjustments.json":
@@ -697,7 +697,7 @@ const SHARED = {
 "quiz/inav-geozones-landing.json":
 "6e5c388ebd",
 "quiz/inav-gps.json":
-"489469d813",
+"fa4e8e4644",
 "quiz/inav-intro.json":
 "591b28682f",
 "quiz/inav-ipf.json":
@@ -895,7 +895,7 @@ const SHARED = {
 "tasks/ap-ahrs-choice.json":
 "8fd3b5ab50",
 "tasks/ap-aux-tune.json":
-"70456e13b0",
+"705b9cfea4",
 "tasks/ap-companion.json":
 "5425093081",
 "tasks/ap-heavy.json":
@@ -1059,7 +1059,7 @@ const SHARED = {
 "tasks/inav-geozones-landing.json":
 "1ee9ff989c",
 "tasks/inav-gps.json":
-"3d8ea47358",
+"99188b3296",
 "tasks/inav-led-pinio-beeper.json":
 "d3131ba86b",
 "tasks/inav-mc-tuning.json":
@@ -2087,7 +2087,7 @@ const SHARED = {
 "assets/diagrams/en/inav-cli-restore-flow.svg":
 "7439687f04",
 "assets/diagrams/en/inav-gps-loss-modes.svg":
-"7d808699c3",
+"e60f2f3668",
 "assets/diagrams/en/inav-ipf-model.svg":
 "75a89b7717",
 "assets/diagrams/en/inav-led-pinio-beeper-flow.svg":
@@ -2105,7 +2105,7 @@ const SHARED = {
 "assets/diagrams/en/inav-osd-signal-path.svg":
 "258dba367f",
 "assets/diagrams/en/inav-rth-steps.svg":
-"0abcf16bc6",
+"2909663f6d",
 "assets/diagrams/en/inav-sensors-extra-flow.svg":
 "5f6d0c67f2",
 "assets/diagrams/en/inav-setup-flow.svg":
@@ -2115,7 +2115,7 @@ const SHARED = {
 "assets/diagrams/en/inav-telemetry-port-map.svg":
 "ac42299218",
 "assets/diagrams/en/inav-upgrade-8-to-9.svg":
-"41faf54e3d",
+"b1beb30da6",
 "assets/diagrams/en/inav-vtol-transition-timeline.svg":
 "330daf2794",
 "assets/diagrams/en/inav-wing-setup-flow.svg":
@@ -2475,7 +2475,7 @@ const SHARED = {
 "assets/diagrams/inav-cli-restore-flow.svg":
 "6c41ef7b92",
 "assets/diagrams/inav-gps-loss-modes.svg":
-"a9a7da63c9",
+"74c0c97958",
 "assets/diagrams/inav-ipf-model.svg":
 "0ef4a64d19",
 "assets/diagrams/inav-led-pinio-beeper-flow.svg":
@@ -2493,7 +2493,7 @@ const SHARED = {
 "assets/diagrams/inav-osd-signal-path.svg":
 "3632d6c2ce",
 "assets/diagrams/inav-rth-steps.svg":
-"5ac7f2d0d3",
+"b45a17151d",
 "assets/diagrams/inav-sensors-extra-flow.svg":
 "9214fafe80",
 "assets/diagrams/inav-setup-flow.svg":
@@ -2503,7 +2503,7 @@ const SHARED = {
 "assets/diagrams/inav-telemetry-port-map.svg":
 "438419a93b",
 "assets/diagrams/inav-upgrade-8-to-9.svg":
-"bf5be74712",
+"67cdee9b2d",
 "assets/diagrams/inav-vtol-transition-timeline.svg":
 "8dc1c5a055",
 "assets/diagrams/inav-wing-setup-flow.svg":
@@ -3213,7 +3213,7 @@ const SHARED = {
 "assets/diagrams/uk/inav-cli-restore-flow.svg":
 "a6344dc307",
 "assets/diagrams/uk/inav-gps-loss-modes.svg":
-"1a01d71267",
+"9973ec27af",
 "assets/diagrams/uk/inav-ipf-model.svg":
 "dc16f1a7b3",
 "assets/diagrams/uk/inav-led-pinio-beeper-flow.svg":
@@ -3231,7 +3231,7 @@ const SHARED = {
 "assets/diagrams/uk/inav-osd-signal-path.svg":
 "44c96373db",
 "assets/diagrams/uk/inav-rth-steps.svg":
-"fbf23f50b3",
+"c395174ea2",
 "assets/diagrams/uk/inav-sensors-extra-flow.svg":
 "a31dc4d59f",
 "assets/diagrams/uk/inav-setup-flow.svg":
@@ -3241,7 +3241,7 @@ const SHARED = {
 "assets/diagrams/uk/inav-telemetry-port-map.svg":
 "971e4e8602",
 "assets/diagrams/uk/inav-upgrade-8-to-9.svg":
-"b4a92760ce",
+"537299f1f0",
 "assets/diagrams/uk/inav-vtol-transition-timeline.svg":
 "d593698450",
 "assets/diagrams/uk/inav-wing-setup-flow.svg":
@@ -3733,7 +3733,7 @@ const TREES = {
 "uk/m/ap-ahrs-choice.html":
 "d33500cf21",
 "uk/m/ap-aux-tune.html":
-"79755d12a6",
+"14a9d1d818",
 "uk/m/ap-companion.html":
 "90cdf6f823",
 "uk/m/ap-ekf.html":
@@ -3779,7 +3779,7 @@ const TREES = {
 "uk/m/ap-tuning.html":
 "ceba64b59c",
 "uk/m/ap-vtol-anatomy.html":
-"842426ff2b",
+"6bb06e6db8",
 "uk/m/ap-vtol-modes.html":
 "dda289811d",
 "uk/m/bf-adjustments.html":
@@ -3949,11 +3949,11 @@ const TREES = {
 "uk/m/inav-geozones-landing.html":
 "9645902d9f",
 "uk/m/inav-gps.html":
-"f0da0b079f",
+"5c48a1b39c",
 "uk/m/inav-intro.html":
-"41d2757e7b",
+"e17e455c33",
 "uk/m/inav-ipf.html":
-"308825af02",
+"eeb3a23737",
 "uk/m/inav-led-pinio-beeper.html":
 "53482da9ea",
 "uk/m/inav-mc-tuning.html":
@@ -3973,7 +3973,7 @@ const TREES = {
 "uk/m/inav-telemetry-gcs.html":
 "71cf4672dc",
 "uk/m/inav-wing.html":
-"069deabb64",
+"bcb842c47d",
 "uk/m/link-digital-video.html":
 "dbe43e63af",
 "uk/m/link-edgetx.html":
@@ -4191,7 +4191,7 @@ const TREES = {
 "uk/quiz/ap-ahrs-choice.json":
 "d25ff2de39",
 "uk/quiz/ap-aux-tune.json":
-"009bb52ab1",
+"520923c7c1",
 "uk/quiz/ap-companion.json":
 "6fb95da4b0",
 "uk/quiz/ap-ekf.json":
@@ -4237,7 +4237,7 @@ const TREES = {
 "uk/quiz/ap-tuning.json":
 "ab2646044f",
 "uk/quiz/ap-vtol-anatomy.json":
-"98d31b4508",
+"66a0725a35",
 "uk/quiz/ap-vtol-modes.json":
 "632fc1c5cc",
 "uk/quiz/bf-adjustments.json":
@@ -4407,7 +4407,7 @@ const TREES = {
 "uk/quiz/inav-geozones-landing.json":
 "9716068b49",
 "uk/quiz/inav-gps.json":
-"9388afd9d0",
+"9cd5ae0eaa",
 "uk/quiz/inav-intro.json":
 "ded269f992",
 "uk/quiz/inav-ipf.json":
@@ -4601,7 +4601,7 @@ const TREES = {
 "uk/tasks/ap-ahrs-choice.json":
 "2f1f368329",
 "uk/tasks/ap-aux-tune.json":
-"ed467af272",
+"517abaf025",
 "uk/tasks/ap-companion.json":
 "dcb2678566",
 "uk/tasks/ap-heavy.json":
@@ -4765,7 +4765,7 @@ const TREES = {
 "uk/tasks/inav-geozones-landing.json":
 "114b96bcf7",
 "uk/tasks/inav-gps.json":
-"9ed83ea861",
+"4f19bdd14b",
 "uk/tasks/inav-led-pinio-beeper.json":
 "f8e7f67a37",
 "uk/tasks/inav-mc-tuning.json":
@@ -4939,7 +4939,7 @@ const TREES = {
 "en/m/ap-ahrs-choice.html":
 "bc18744fe6",
 "en/m/ap-aux-tune.html":
-"6e232bffa0",
+"f29e201606",
 "en/m/ap-companion.html":
 "e1c5b2a8f8",
 "en/m/ap-ekf.html":
@@ -4985,7 +4985,7 @@ const TREES = {
 "en/m/ap-tuning.html":
 "03362d561f",
 "en/m/ap-vtol-anatomy.html":
-"8d66c043de",
+"ec8d6f0eb4",
 "en/m/ap-vtol-modes.html":
 "763d91690b",
 "en/m/bf-adjustments.html":
@@ -5155,11 +5155,11 @@ const TREES = {
 "en/m/inav-geozones-landing.html":
 "eb6375bf7d",
 "en/m/inav-gps.html":
-"e0b0b7386b",
+"e5e905be8b",
 "en/m/inav-intro.html":
-"45eee34dd0",
+"7400b94b24",
 "en/m/inav-ipf.html":
-"f87cd986db",
+"a57962d82b",
 "en/m/inav-led-pinio-beeper.html":
 "dd3688b734",
 "en/m/inav-mc-tuning.html":
@@ -5179,7 +5179,7 @@ const TREES = {
 "en/m/inav-telemetry-gcs.html":
 "8e3a9bb7b4",
 "en/m/inav-wing.html":
-"419341ae2f",
+"735f3b74b6",
 "en/m/link-digital-video.html":
 "ac59da639c",
 "en/m/link-edgetx.html":
@@ -5397,7 +5397,7 @@ const TREES = {
 "en/quiz/ap-ahrs-choice.json":
 "7e99fc4ec7",
 "en/quiz/ap-aux-tune.json":
-"d019021ec8",
+"b20bc38834",
 "en/quiz/ap-companion.json":
 "4e90ba6e06",
 "en/quiz/ap-ekf.json":
@@ -5443,7 +5443,7 @@ const TREES = {
 "en/quiz/ap-tuning.json":
 "e8e1ebc7ca",
 "en/quiz/ap-vtol-anatomy.json":
-"a365f4f53e",
+"bc01663164",
 "en/quiz/ap-vtol-modes.json":
 "ad55e95f2d",
 "en/quiz/bf-adjustments.json":
@@ -5613,7 +5613,7 @@ const TREES = {
 "en/quiz/inav-geozones-landing.json":
 "0322e3ab38",
 "en/quiz/inav-gps.json":
-"5ee4075954",
+"10516f30e7",
 "en/quiz/inav-intro.json":
 "fd25a94ef2",
 "en/quiz/inav-ipf.json":
@@ -5807,7 +5807,7 @@ const TREES = {
 "en/tasks/ap-ahrs-choice.json":
 "e2d2979c86",
 "en/tasks/ap-aux-tune.json":
-"ffaae09107",
+"9bd8c678f9",
 "en/tasks/ap-companion.json":
 "6e7d15737e",
 "en/tasks/ap-heavy.json":
@@ -5971,7 +5971,7 @@ const TREES = {
 "en/tasks/inav-geozones-landing.json":
 "cb264dfb0f",
 "en/tasks/inav-gps.json":
-"cba761f065",
+"615e742821",
 "en/tasks/inav-led-pinio-beeper.json":
 "01bcc4a248",
 "en/tasks/inav-mc-tuning.json":

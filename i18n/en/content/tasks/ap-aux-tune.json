@@ -79,7 +79,7 @@
   {
    "id": "debounce-time",
    "title": "When a switch triggers",
-   "statement": "Aux channels are read at the 0, 100, 200 ms marks and so on (an ideal 10 Hz tick). A switch changed position at **{t} ms** and did not move again. At which mark (ms) does ArduPilot call the function?",
+   "statement": "Aux channels are read at the 0, 100, 200 ms marks and so on (an ideal 10 Hz tick). A switch changed position at **{t} ms** and did not move again. ArduPilot calls the function once the new position has held for 200 ms, counted from the first mark at which it was seen. At which mark (ms) does ArduPilot call the function?",
    "params": {
     "t": [
      1030,

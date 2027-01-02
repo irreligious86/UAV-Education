@@ -349,7 +349,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S026 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S028 · Audit: inav-wing
+#### [x] S028 · Audit: inav-wing
 
 - **Do:** Procedure AUDIT. `small_angle = 180` needs its reason and a warning; launch detection; old landing against `fwapproach`.
 - **Files:** `inav-wing`
@@ -357,7 +357,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S001 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S029 · Audit: inav-gps
+#### [x] S029 · Audit: inav-gps
 
 - **Do:** Procedure AUDIT. Emergency descent rate near the ground, the RTH switch inside the minimum distance on a wing, the 500 m abort growth, start altitude of the RTH test.
 - **Files:** `inav-gps`
@@ -373,7 +373,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S004, S022 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S031 · Audit: inav-ipf
+#### [x] S031 · Audit: inav-ipf
 
 - **Do:** Procedure AUDIT. Give the full `logic` block for the forced-RTH protection and explain every field; repeat the warning about operation 38 on a wrong channel; the reset switch is the only exit.
 - **Files:** `inav-ipf`
@@ -381,7 +381,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S001 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S032 · Audit: inav-intro, part 1 (theory, numbers, safety)
+#### [x] S032 · Audit: inav-intro, part 1 (theory, numbers, safety)
 
 - **Do:** Procedure AUDIT, points 1 to 3 and 6, for summary, theory, safety card and references. The 35-row migration table by script against `settings.yaml` of 8.0.1, 9.0.0 and 9.1.0; props off comes before the upgrade steps.
 - **Files:** `inav-intro`
@@ -429,7 +429,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S036 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S038 · Audit: ap-aux-tune
+#### [x] S038 · Audit: ap-aux-tune
 
 - **Do:** Procedure AUDIT. First-frame rules of the switches at power-up; `TUNE_RANGE` on Plane has no safe value; task `debounce-time` (A-171).
 - **Files:** `ap-aux-tune`
@@ -493,7 +493,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S006 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S046 · Audit: ap-vtol-anatomy
+#### [x] S046 · Audit: ap-vtol-anatomy
 
 - **Do:** Procedure AUDIT. The parameter file is generated, not downloaded: fix the text and move to tag Plane-4.7.3; a failsafe test before the first hover; which modes stop the lift motors.
 - **Files:** `ap-vtol-anatomy`
