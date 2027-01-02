@@ -307,7 +307,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** `docs/audit/prep/2026-12-24/sitl-toolkit.md` is on `main`; `uav-sitl/README.md` lists the tag, commit and run line of each binary; `uav-sitl/smoke.sh` starts each one in a fresh container and gets a heartbeat or an MSP reply
 - **After:** — · **Merge:** auto · **Review:** normal · **Size:** M
 
-#### [ ] S023 · Losing a motor, part 1: measure it in SITL
+#### [x] S023 · Losing a motor, part 1: measure it in SITL
 
 - **Do:** Hexa and X8, cut one motor in hover at two thrust-to-weight ratios, with and without the settings of A-304 (`MOT_YAW_HEADROOM` and the I limits from the comment in `AP_MotorsMatrix.cpp`). No lesson changes.
 - **Files:** prep note only
