@@ -6,7 +6,7 @@ inav-upgrade-8-to-9        inav-intro — the module's 7-step upgrade 8.0 -> 9.1
                            compare with your diff all); what is not carried over (new 9.x defaults), Outputs check with
                            props off, revert nav_mc_pos_z_p / nav_mc_vel_z_p raised above the defaults 50 / 100.
 inav-gps-loss-modes        inav-gps — the navigation.c 9.1.0 rule from «Потеря GPS в полёте»: position estimate gone
-                           (no dead reckoning left) -> RTH / WP wait nav_position_timeout (default 5 s, 1–10) and go to
+                           (eph > inav_max_eph_epv) -> RTH / WP wait nav_position_timeout (default 5 s, 1–10) and go to
                            emergency landing; 0 -> wait forever, but a failsafe RTH started without position lands at once;
                            CRUISE / COURSE HOLD switch off; emergency landing descends at nav_emerg_landing_speed
                            (default 500 cm/s) while the altitude estimate lives, otherwise fixed failsafe_throttle.
@@ -160,14 +160,14 @@ def upgrade_flow() -> str:
 # ---------------------------------------------------------------- inav-gps
 def gps_loss_modes() -> str:
     y0, y1, y2, y3, y4 = 32, 108, 190, 282, 364
-    root = _T(360, y0, 400, 42, ["Оценки позиции нет совсем (счисления", "inav_allow_dead_reckoning не осталось): какой режим?"],
+    root = _T(360, y0, 400, 42, ["Оценки позиции нет (неопределённость", "больше inav_max_eph_epv): какой режим?"],
               cls="boxa")
     q1 = _T(240, y1, 300, 42, ["RTH или миссия WP:", "nav_position_timeout?"])
     cr = _T(560, y1, 200, 42, ["режим выключается,", "управление — пилоту"], leaf=True)
     la = _T(120, y2, 210, 54, ["нет позиции дольше", "N с → аварийная посадка", "(emergency landing)"])
     lb = _T(370, y2, 260, 54, ["ждать без конца; RTH по", "failsafe, начатый без позиции,", "— посадка сразу на месте"])
     q2 = _T(240, y3, 300, 42, ["Аварийная посадка:", "оценка высоты есть?"], cls="boxa")
-    l1 = _T(150, y4, 270, 54, ["снижение со скоростью", "nav_emerg_landing_speed (умолч.", "500 см/с) до детектора посадки"],
+    l1 = _T(150, y4, 270, 54, ["снижение не быстрее", "nav_emerg_landing_speed (умолч.", "500 см/с) до детектора посадки"],
             leaf=True)
     l2 = _T(470, y4, 240, 54, ["снижения по скорости нет:", "фиксированный газ", "failsafe_throttle"], leaf=True)
     out = [text(16, 18, "INAV 9.1.0 (navigation.c): что делает аппарат, когда оценка позиции пропала", "m t", "start")]
