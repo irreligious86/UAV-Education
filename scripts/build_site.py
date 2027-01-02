@@ -226,8 +226,10 @@ THEMES = (
     ("telemetry", "Телеметрия — ангар из данных", "#111917"),
     # "perigee" (Alex, 2 Jan 2027): a heavy body bends a milled sheet, one low warm sun on the right
     ("perigee", "Перигей — гравитация и тёплый свет", "#1d1917"),
-    # "neutral-grey" (Alex, 2 Jan 2027: "as neutral as possible"): middle grey with light text, colour only for a state
-    ("neutral-grey", "Нейтраль — средний серый", "#4c4c4c"),
+    # "light-grey" and "grey" (Alex, 2 Jan 2027: "as neutral as possible"): pure greys, colour only for a state. Both are
+    # on trial, one of them may go; their CSS blocks share nothing
+    ("light-grey", "Светло-серая", "#bebebe"),
+    ("grey", "Серая", "#4c4c4c"),
     ("dark", "Штатный — зелёный", "#0b0f0c"),
     ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
     ("pcb", "Плата — паяльная маска и медь", "#07140f"),
