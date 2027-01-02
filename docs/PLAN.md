@@ -373,7 +373,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S004, S022 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S031 · Audit: inav-ipf
+#### [x] S031 · Audit: inav-ipf
 
 - **Do:** Procedure AUDIT. Give the full `logic` block for the forced-RTH protection and explain every field; repeat the warning about operation 38 on a wrong channel; the reset switch is the only exit.
 - **Files:** `inav-ipf`
