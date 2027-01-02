@@ -231,7 +231,7 @@ const SHARED = {
 "m/inav-gps.html":
 "9bf31cf442",
 "m/inav-intro.html":
-"77d3f3c046",
+"fc7b6b0c28",
 "m/inav-ipf.html":
 "09e1605f87",
 "m/inav-led-pinio-beeper.html":
@@ -3931,7 +3931,7 @@ const TREES = {
 "uk/m/inav-gps.html":
 "0f8618d7ce",
 "uk/m/inav-intro.html":
-"43842cfcc4",
+"b8d12626cb",
 "uk/m/inav-ipf.html":
 "f13c80be38",
 "uk/m/inav-led-pinio-beeper.html":
@@ -5137,7 +5137,7 @@ const TREES = {
 "en/m/inav-gps.html":
 "8aade37760",
 "en/m/inav-intro.html":
-"aa852f24cc",
+"fac53ae626",
 "en/m/inav-ipf.html":
 "fe01c6a078",
 "en/m/inav-led-pinio-beeper.html":
