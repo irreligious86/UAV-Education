@@ -323,7 +323,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** `ap-logs`, `ap-lua`, `des-sizing`, `ops-applications`, `el-redundancy`, `ctl-allocation`, `ap-heavy` say the same; A-304 is `fixed`
 - **After:** S023 · **Merge:** word · **Review:** strong · **Size:** M · **Owner:** decision 2
 
-#### [ ] S025 · The 30 m rule names the X8 everywhere (A-508)
+#### [x] S025 · The 30 m rule names the X8 everywhere (A-508)
 
 - **Do:** A script edits the one sentence in 55 lessons, their lab cards (in the lesson files) included: "30 m for 7 inch and larger" also names the X8, as `f-safety` does. No other word changes.
 - **Files:** 55 lessons × 3 languages
