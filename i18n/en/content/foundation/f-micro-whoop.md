@@ -270,7 +270,7 @@ The remaining lines are correct: DSHOT300 and `pid_process_denom = 2` are the ma
 Props stay off until the last item.
 1. Save the `diff all` of your board to a file before any changes.
 2. Measure the internal resistance of three of your cells with the charger (on a non-flammable surface, under supervision; a swollen or damaged cell is not connected) and substitute it into the formula from step 2.
-3. The Motors tab: with `dshot_bidir = ON` the RPM is displayed, and DShot errors are no higher than 1 % (the course reference value, `bf-rpm-filter`). Count the magnets on the bell and compare with `motor_poles`.
+3. The Motors tab: with `dshot_bidir = ON` the RPM is displayed, and DShot errors are no higher than 1 % (the course reference value, `bf-rpm-filter`). Count the magnets on the bell and compare with `motor_poles`. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 4. Connect a fresh LiHV: the OSD shows 1S and a voltage of 4.3–4.35 V, with no alarm.
 5. Check the link: `status` does not show `RXLOSS`. Props are still off: arm, switch off the radio and make sure that failsafe triggers: the motors stop within ~1.5 s and the OSD shows `FAILSAFE`/`RXLOSS` (`f-safety`, “Moving to real hardware”); if they spin longer than 3 s, disconnect the battery and do not fly.
 6. Props on, and the first flight in a room with no people or pets, in Angle mode, 30 seconds of hover at 0.5–1 m. Abort: disarm with the ARM switch on any oscillation, drift toward a wall or a person, or hair caught on a shaft.

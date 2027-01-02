@@ -169,7 +169,7 @@ A weight from 25 kg takes you out of Open in the EU and the United Kingdom; in t
 > - **Expected result:** altitude, GSD, line spacing and time; D_max and camera type; number of aircraft, observers and wind at 120 m; required endurance and radius; for hardware, test flow over 60 s
 > - **Pass criteria:** H = 109.6 m, GSD 4.56 cm/px, 56 min; D_max = 36.1 m, radiometric camera; 231 aircraft, RTK required; 28.3 min and 8.55 km; pump within ±5 % of the calculated flow; in full in the self-check at the end
 > - **Typical errors:** 17 min from a line spacing equal to the frame width, side overlap forgotten; 108 m from forgetting the factor of 3; 200 aircraft from losing the edge rows; 17.1 km from not dividing the radius by 2
-> - **Safety:** the calculation needs no hardware; for the pump check, propellers off the whole time, with water before the first flight with chemicals; the test is off after arming
+> - **Safety:** the calculation needs no hardware; for the pump check, propellers off the whole time, with water before the first flight with chemicals; stop the pump by moving its switch out of HIGH, and if it runs on, disconnect the battery; the test is off after arming
 
 ### Step 1. Mapping: from GSD to class
 The mission: an NDVI map of a 120 ha field with a GSD no worse than 5 cm; the camera as in the walkthrough (field of view 61.2° × 48.1°, 2592 px across), overlaps of 80 % forward and 70 % side, speed 10 m/s, a multirotor ceiling of 40 min. Calculate: the maximum height for 5 cm (H = 5/GSD₁₀₀·100), the GSD at 100 m, the line spacing, the frame interval, the productivity and the time on the lines alone. Compare the time with 40 min and choose the class by step 3 of the rule.

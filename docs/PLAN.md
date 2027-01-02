@@ -291,7 +291,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-companion.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S008 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S021 · Do the aborts abort? foundation, electronics, radio, tools
+#### [x] S021 · Do the aborts abort? foundation, electronics, radio, tools
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/foundation`, `content/electronics`, `content/link`, `content/tools`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Mostly bench work: check that the named action really removes power or stops the motor.
 - **Files:** `content/foundation`, `content/electronics`, `content/link`, `content/tools`
