@@ -303,6 +303,26 @@ const LOCAL = "uav-student:progress:v1";
     assert.deepStrictEqual(await local(), ["f-math"]);
     await net(""); await login("ben"); await synced();
     assert.deepStrictEqual(await server("u-ben"), ["f-math", "f-safety"]);
+
+    // kept progress after a login whose first sync failed is merged with the server copy, it does not overwrite it
+    const elsewhere = (u, id) => q.evaluate(([u, id]) => { const d = JSON.parse(localStorage.getItem("fake-supabase-db")); d.progress[u].data.quiz[id] = { correct: 1, total: 8, ts: 2 }; localStorage.setItem("fake-supabase-db", JSON.stringify(d)); }, [u, id]);
+    await net("progress"); await quiz("f-power"); await ended();
+    await elsewhere("u-ben", "other-device");
+    await login("ben"); await q.waitForFunction(() => window.UAVAccount.state().sync === "offline");
+    await net(""); await q.evaluate(() => window.dispatchEvent(new Event("online"))); await synced();
+    assert.deepStrictEqual(await server("u-ben"), ["f-math", "f-power", "f-safety", "other-device"]);
+
+    // the server's answer that lands after a logout is dropped, not left for the next person
+    await q.evaluate(async () => {
+      const A = window.UAVAccount, c = window.UAV_BACKEND.client, from = c.from;
+      await A.signOut();
+      c.from = (t) => { const r = from(t), then = r.then; if (t === "progress") r.then = (a, b) => then.call(r, (v) => new Promise((f) => setTimeout(() => f(v), 400))).then(a, b); return r; };
+      A.signIn("ben@example.org", "benpassword1");
+      while (A.state().sync !== "loading") await new Promise((r) => setTimeout(r, 5));
+      await A.signOut(true); c.from = from;
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    assert.deepStrictEqual(await local(), [], "a late answer leaves nothing in the browser");
     await c.close(); ok("an expired session keeps unsynced progress for the same account only; a logout leaves nothing");
   }
 

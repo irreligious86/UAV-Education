@@ -195,8 +195,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // server stay, with the owner mark, so the same account pushes them at its next login and any other account wipes them
   function clearLocal(keepUnsynced) {
     var kept = keepUnsynced && window.UAVUserData && window.UAVUserData.keepUnsynced ? window.UAVUserData.keepUnsynced() : 0;
-    var keptProgress = keepUnsynced && isPending();
     try {
+      var keptProgress = keepUnsynced && isPending() && localStorage.getItem(OWNER);
       if (!keptProgress) { localStorage.removeItem(KEY); localStorage.removeItem(PENDING); }
       if (!kept && !keptProgress) localStorage.removeItem(OWNER);
       // exam picks of this account must not stay for the next person on a shared browser (review 2026-11-09, L5)
@@ -340,8 +340,10 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   var pushTimer = null;
+  var mergedFor = null;   // the account whose server copy has been merged into this browser since its login
   function push(data) {
     if (!uid()) return Promise.resolve();
+    if (mergedFor !== uid()) return syncDown();   // the first sync failed: merge first, a push would overwrite the server copy
     st.sync = "saving"; notify();
     return st.client.from("progress").upsert({ user_id: uid(), data: norm(data) }).then(check)
       .then(function () { if (same(readLocal(), data)) setPending(false); st.sync = "saved"; st.error = ""; notify(); })
@@ -357,14 +359,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   var loginHooks = [];
   function syncDown() {
+    var id = uid();
     loginHooks.forEach(function (cb) { try { cb(uid()); } catch (e) { console.error(e); } });   // assets/user-data.js
     st.sync = "loading"; notify();
     return st.client.from("progress").select("data,updated_at").eq("user_id", uid()).maybeSingle().then(check)
       .then(function (row) {
+        if (uid() !== id) return;   // logged out meanwhile: this answer is not for whoever uses the browser now
         var server = row ? row.data : {};
         var local = readLocal();
         var merged = merge(local, server);
         writeLocal(merged);
+        mergedFor = id;
         if (!same(merged, server) || isPending()) return push(merged);
         st.sync = "saved"; notify();
       })
@@ -438,6 +443,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       st.profile = null; notify(); return Promise.resolve();
     }
     if (before === uid() && st.profile) { notify(); return Promise.resolve(); }
+    mergedFor = null;
     claimLocal(uid());   // before any request: whatever fails next, another account's progress is never pushed into this one
     return loadProfile().then(syncDown).catch(function (e) { st.error = humanError(e); notify(); });
   }
@@ -447,7 +453,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!store || store.__accountPatched) return;
     var write = store._write, reset = store.reset;
     store._write = function (d) { write.call(store, d); schedulePush(); };
-    store.reset = function () { return reset.call(store).then(function () { if (uid()) return push({}); }); };
+    store.reset = function () { return reset.call(store).then(function () { if (uid()) { mergedFor = uid(); return push({}); } }); };
     store.__accountPatched = true;
   }
 
