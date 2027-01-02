@@ -1897,9 +1897,8 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 }
 :root[data-theme="perigee"] .gc-root { --uav-tick: 0px; --uav-glow: transparent; background: #0c0b0c; }
 /* the ground: the sheet seen from straight above, fixed; it shows in the margins and is dimmed where the text runs */
-:root[data-theme="perigee"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - 650px), rgb(13 15 20 / .55) calc(50% - 575px) 50%, rgb(13 15 20 / .88) calc(50% + 330px) calc(50% + 575px), transparent calc(50% + 650px)), #0c0b0c url("img/perigee-sheet.webp") center / cover; -webkit-mask: none; mask: none; }
+:root[data-theme="perigee"] body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - 650px), rgb(13 15 20 / .55) calc(50% - 575px) 50%, rgb(13 15 20 / .88) calc(50% + 330px) calc(50% + 575px), transparent calc(50% + 650px)), #0c0b0c url("img/perigee-sheet.webp") center / cover; -webkit-mask: none; mask: none; }
 
-:root[data-theme="perigee"] .gc-label { font-size: 13px; }
 :root[data-theme="perigee"] .page-wide .gc-display { font-size: clamp(36px, 6.2vw, 62px); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
 :root[data-theme="perigee"] .page-wide .gc-title { font-size: 25px; line-height: 31px; letter-spacing: -.012em; }
 :root[data-theme="perigee"] .module-title { font-size: clamp(28px, 5vw, 42px); line-height: 1.1; letter-spacing: -.025em; }
@@ -1972,7 +1971,7 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
 /* home: the scene fills the width behind the title. --pg-s is the width of its picture, --pg-x its left edge; the craft is
    a picture of its own on top, so that it can fly on the page a guest sees */
 :root[data-theme="perigee"] .home-hero { border: 0; padding-inline: 0; background: none; }
-:root[data-theme="perigee"] body:has(.home-hero__3d)::after { content: ""; display: block; position: absolute; z-index: -1; left: 0; right: 0; top: 0; width: auto; opacity: 1; height: 560px; pointer-events: none;
+:root[data-theme="perigee"] body:has(.home-hero__3d)::after { content: ""; display: block; position: absolute; z-index: -2; left: 0; right: 0; top: 0; width: auto; opacity: 1; height: 560px; pointer-events: none;
   background: linear-gradient(transparent 310px, #0d0f15 455px), url("img/perigee-phone.webp") 50% 54px / auto 430px no-repeat; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
 :root[data-theme="perigee"] .home-hero:has(.home-hero__3d) { padding-top: 318px; }
 :root[data-theme="perigee"] .home-hero__note { max-width: 30em; }
@@ -1980,16 +1979,16 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   :root[data-theme="perigee"] { --pg-s: max(100%, 1500px); --pg-k: .36; --pg-x: calc(var(--pg-k) * (100% - var(--pg-s))); }
   :root[data-theme="perigee"] body:has(.home-hero__3d)::after { height: max(700px, 47vw);
     background: linear-gradient(transparent 62%, #0d0f15 90%), linear-gradient(90deg, rgb(12 12 15 / .78), rgb(12 12 15 / .68) 42%, transparent 62%), url("img/perigee-hero.webp") calc(100% * var(--pg-k)) 34px / var(--pg-s) auto no-repeat; }
-  :root[data-theme="perigee"] .home-hero:has(.home-hero__3d) { z-index: 1; min-height: 560px; box-sizing: border-box; padding: 76px min(50%, 620px) 0 0; }
-  :root[data-theme="perigee"] .site-main:has(.home-hero__3d)::before { content: ""; position: absolute; pointer-events: none; top: 34px; left: var(--pg-x); width: calc(.375 * var(--pg-s)); aspect-ratio: 5 / 3; translate: 77.78% 44.44%; background: url("img/perigee-craft.webp") 0 0 / 100% 100%; }
+  :root[data-theme="perigee"] .home-hero:has(.home-hero__3d) { min-height: 560px; box-sizing: border-box; padding: 76px min(50%, 620px) 0 0; }
+  :root[data-theme="perigee"] .site-main:has(.home-hero__3d)::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: 34px; left: var(--pg-x); width: calc(.375 * var(--pg-s)); aspect-ratio: 5 / 3; translate: 77.78% 44.44%; background: url("img/perigee-craft.webp") 0 0 / 100% 100%; }
 }
 @media (min-width: 1200px) { :root[data-theme="perigee"] { --pg-k: .62; } }
-/* a guest on a computer sees it fly the route: 48 drawn positions, moved by the compositor */
+/* a guest on a computer sees it fly the route: 48 drawn positions; it and its shadow stay under the text and the cards */
 @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   :root[data-theme="perigee"][data-auth="guest"]:has(.home-hero__3d) { overflow-x: clip; }   /* it leaves past the right edge */
   :root[data-theme="perigee"][data-auth="guest"] .site-main:has(.home-hero__3d)::before { width: calc(.2 * var(--pg-s)); aspect-ratio: 1; background: url("img/perigee-flight.webp") 0 0 / 800% 600%;
     animation: pg-fly 24s linear infinite, pg-col 4s steps(8, jump-none) infinite, pg-row 24s steps(6, jump-none) infinite; }
-  :root[data-theme="perigee"][data-auth="guest"] .site-main:has(.home-hero__3d)::after { content: ""; position: absolute; pointer-events: none; top: 34px; left: var(--pg-x); width: calc(.2 * var(--pg-s)); aspect-ratio: 480 / 110;
+  :root[data-theme="perigee"][data-auth="guest"] .site-main:has(.home-hero__3d)::after { content: ""; position: absolute; z-index: -1; pointer-events: none; top: 34px; left: var(--pg-x); width: calc(.2 * var(--pg-s)); aspect-ratio: 480 / 110;
     background: radial-gradient(closest-side, rgb(5 5 7 / .75), rgb(5 5 7 / .45) 45%, transparent); animation: pg-shade 24s linear infinite; }
 }
 @keyframes pg-col { from { background-position-x: 0%; } to { background-position-x: 100%; } }

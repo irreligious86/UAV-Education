@@ -94,5 +94,5 @@ def test_perigee_moves_only_for_a_guest_on_a_computer():
     start = block.index("@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {")
     guest = block[start:block.index("\n}\n", start)]
     rules = re.findall(r"^[^\n]*\{[^{}]*\banimation: pg-", block, re.M | re.S)
-    assert rules and block.count("animation: pg-") == guest.count("animation: pg-")
+    assert rules and len(re.findall(r"animation[a-z-]*:", block)) == len(re.findall(r"animation[a-z-]*:", guest))
     assert all('[data-auth="guest"]' in line for line in guest.splitlines() if line.lstrip().startswith(":root"))
