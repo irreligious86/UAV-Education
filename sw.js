@@ -13,7 +13,7 @@ const SHARED = {
 "m/ap-ahrs-choice.html":
 "6d0b2a7245",
 "m/ap-aux-tune.html":
-"243f207c9d",
+"8d2d1aebcb",
 "m/ap-companion.html":
 "85788abc76",
 "m/ap-ekf.html":
@@ -481,7 +481,7 @@ const SHARED = {
 "quiz/ap-ahrs-choice.json":
 "b281f66505",
 "quiz/ap-aux-tune.json":
-"b4c1b0b33b",
+"f053e0b803",
 "quiz/ap-companion.json":
 "94069a646c",
 "quiz/ap-ekf.json":
@@ -3733,7 +3733,7 @@ const TREES = {
 "uk/m/ap-ahrs-choice.html":
 "d33500cf21",
 "uk/m/ap-aux-tune.html":
-"675a7b6db0",
+"14a9d1d818",
 "uk/m/ap-companion.html":
 "90cdf6f823",
 "uk/m/ap-ekf.html":
@@ -4191,7 +4191,7 @@ const TREES = {
 "uk/quiz/ap-ahrs-choice.json":
 "d25ff2de39",
 "uk/quiz/ap-aux-tune.json":
-"cafb08b7e5",
+"520923c7c1",
 "uk/quiz/ap-companion.json":
 "6fb95da4b0",
 "uk/quiz/ap-ekf.json":
@@ -4939,7 +4939,7 @@ const TREES = {
 "en/m/ap-ahrs-choice.html":
 "bc18744fe6",
 "en/m/ap-aux-tune.html":
-"58a4830479",
+"f29e201606",
 "en/m/ap-companion.html":
 "e1c5b2a8f8",
 "en/m/ap-ekf.html":
@@ -5397,7 +5397,7 @@ const TREES = {
 "en/quiz/ap-ahrs-choice.json":
 "7e99fc4ec7",
 "en/quiz/ap-aux-tune.json":
-"884817895e",
+"b20bc38834",
 "en/quiz/ap-companion.json":
 "4e90ba6e06",
 "en/quiz/ap-ekf.json":
