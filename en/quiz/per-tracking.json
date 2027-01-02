@@ -66,7 +66,7 @@
         "Land"
       ],
       "answer": 1,
-      "explain": "A mode switch on the transmitter has absolute priority."
+      "explain": "A mode change from the transmitter has absolute priority; the switch acts only when it is moved to another position."
     },
     {
       "q": "How do you account for target motion so as not to lag behind?",
