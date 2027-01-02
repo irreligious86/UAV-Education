@@ -177,6 +177,16 @@ Each step is independent and reversible. None requires changing content or the b
   lives in the browser and, for signed-in users, in the VPS database.
 - No analytics. If ever added, it goes through the same API boundary, not into pages.
 
+## Scripts the browser may run (Content-Security-Policy)
+
+Every page carries its own policy in a `<meta>` tag (`csp_meta` in `scripts/build_site.py`): script files from this site and the
+inline scripts the build puts in the head, listed by hash. Anything else (another host's script, an inline script or an `onclick`
+in lesson text, a `javascript:` link, `eval`) does not run. So a page script goes to a file in `assets/`, and a handler is added
+there with `addEventListener`. The policy limits scripts only; styles, pictures and connections are open. It stands in the page
+and not in `tools/vps/learn.caddy` because the hashes change with the scripts (a new theme changes one), and a merge publishes
+the pages but not the Caddy file. To switch it off, revert the commit that added it. `examples/` (lab starters for a student's own
+computer) have no policy. Checks: `tests/py/test_csp.py` (every page), `tests/e2e/csp.e2e.js` (Chromium).
+
 ## Offline (PWA)
 
 `scripts/build_site.py` emits `sw.js` (service worker) and `manifest.webmanifest`. The worker precaches

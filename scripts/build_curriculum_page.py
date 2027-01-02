@@ -17,6 +17,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from build_site import csp_meta
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "curriculum" / "curriculum.html"
 SITE = "https://learn.voron-cloud.uk/"
@@ -311,6 +313,7 @@ lib/ground-control-ui   design system (pinned release)"""
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  {csp_meta(script)}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UAV Education — Учебная программа</title>
   <link rel="stylesheet" href="curriculum.css">

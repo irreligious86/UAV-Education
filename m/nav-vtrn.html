@@ -2,6 +2,7 @@
 <html lang="ru" data-theme="carbon" data-lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-Hw94H4baU7almfgb8nGtXefzLl2c7rRrgrhU7KssEgQ=' 'sha256-rG2COf+lpgLLrayTbkxf1jZkAxgjL3ph6CAKHoPZu/0=' 'sha256-yjr1eusmuXPCmu+C14jjAOZS1yQ3KZMa9l6cXZbIHcQ=' 'sha256-85gIl7HosbSzb2WYES+MZLyc+vg2w8iQ5WbwPTvfIMM='; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ориентирование по местности камерой: кадр против карты, визуальная одометрия и возврат без GNSS — UAV Education</title>
   <meta name="description" content="объяснить, почему VO/VIO дрейфует (масштаб, курс), а привязка к карте даёт абсолютную позицию, и посчитать бюджет дрейфа между привязками собрать конвейер привязки: rectify по AGL и курсу, ORB/AKAZE, гомография с RANSAC, проверки, lat/lon и σ, VPR с геометрической проверкой, слияние с VO через ворота подать оценку в автопилот (GPS_INPUT ≥ 5 Гц с horiz_accuracy, наборы EK3_SRC; PX4 EKF2_EV_CTRL / EKF2_AGP0_CTRL, до 1.18 — EKF2_AGP_CTRL) и проверить по логу, что EKF её принимает и отбрасывает ложную">

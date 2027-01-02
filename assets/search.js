@@ -10,6 +10,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   var status = document.getElementById("search-status");
   var out = document.getElementById("search-results");
   if (!input) return;
+  input.form.addEventListener("submit", function (e) { e.preventDefault(); });   // results come as you type; Enter must not reload
   var help = document.getElementById("search-help");   // examples and sections shown while the box is empty
   if (help) help.addEventListener("click", function (e) {
     var b = e.target.closest("[data-search-example]");

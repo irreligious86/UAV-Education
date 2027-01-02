@@ -13,6 +13,8 @@ Usage:
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import json
 import re
@@ -297,6 +299,15 @@ THEME_BOOT = ("<script>/* colour theme before first paint (account settings, ass
               "w.postMessage('outdated',[c.port2])}}}catch(e){}})();</script>")
 
 
+def csp_meta(*head: str) -> str:
+    """The page's Content-Security-Policy: the browser runs the site's own script files and the inline scripts of
+    `head`, nothing else (tests/py/test_csp.py, tests/e2e/csp.e2e.js). It stands in the page, not in Caddy's header
+    (tools/vps/learn.caddy), because the hashes must change together with the scripts, and a merge does not update Caddy."""
+    hashes = [base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() for s in re.findall(r"<script>(.*?)</script>", "".join(head), re.S)]
+    return ('<meta http-equiv="Content-Security-Policy" content="script-src ' + " ".join(["'self'"] + [f"'sha256-{h}'" for h in hashes])
+            + "; object-src 'none'; base-uri 'none'\">")
+
+
 def alternates_for(rel: str) -> dict[str, str]:
     """Relative URL of the same page in every language, as seen from the current language's page `rel`."""
     depth = rel.count("/")
@@ -470,6 +481,7 @@ def layout(*, title: str, base: str, body: str, active: str, description: str = 
 <html lang="{L['htmlLang']}" data-theme="{THEMES[0][0]}" data-lang="{L['code']}">
 <head>
   <meta charset="utf-8">
+  {csp_meta(SITE_MOVE, THEME_BOOT, AUTH_BOOT, LANG_REDIRECT, extra_head)}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(full_title)}</title>
   <meta name="description" content="{esc(desc)}">{card}
@@ -2321,7 +2333,7 @@ def render_search(model: dict) -> str:
     stacks = "".join(f'<a class="gc-tag" href="../ref/{esc(st["key"])}.html"{fw_attr(st["key"])}>{esc(st["title"])}</a>' for st in model["stacks"])
     refs = "".join(f'<a class="gc-tag" href="{k}.html">{esc(_(v))}</a>' for k, v in PAGES.items())
     body = f"""    <h1 class="gc-display">{_("Поиск")}</h1>
-    <form class="search-form" role="search" onsubmit="return false">
+    <form class="search-form" role="search">
       <label class="gc-label gc-muted" for="q">{_("Модули, термины, симптомы")}</label>
       <input id="q" class="search-input" type="search" autocomplete="off" placeholder="{_("например: rpm_filter_min_hz, failsafe, инверсия")}">
     </form>
@@ -2576,7 +2588,6 @@ def write_pwa() -> None:
     The worker lists a content hash per file and derives its cache name from the list, so every publish that
     changes anything produces a new cache and old caches are dropped on activate. A hash stands on its own
     line under the file name: branches that change different pages then merge sw.js without a conflict."""
-    import hashlib
     # shared files plus one language tree: the worker is registered as sw.js?lang=<code> (assets/offline.js)
     # and precaches only the visitor's language
     files: list[str] = ["index.html", "manifest.webmanifest"]
@@ -2879,12 +2890,13 @@ def write_redirects(code: str) -> None:
         for f in sorted(new.rglob("*.html")):
             rel = f.relative_to(new).as_posix()
             target = "../" * (rel.count("/") + 1) + l["dir"] + "/" + rel
+            script = f'<script>location.replace("{target}" + location.search + location.hash)</script>'
             write(ROOT / old / rel, f"""<!doctype html>
-<html lang="{l['htmlLang']}"><head><meta charset="utf-8">
+<html lang="{l['htmlLang']}"><head><meta charset="utf-8">{csp_meta(script)}
 <title>{esc(l['name'])}</title>
 <link rel="canonical" href="{target}">
 <meta http-equiv="refresh" content="0; url={target}">
-<script>location.replace("{target}" + location.search + location.hash)</script>
+{script}
 </head><body><p><a href="{target}">{esc(l['name'])}</a></p></body></html>
 """)
 
