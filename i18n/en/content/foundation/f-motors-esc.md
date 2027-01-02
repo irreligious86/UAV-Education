@@ -107,7 +107,7 @@ A 5" freestyle 6S, 700 g: you need T/W ≥ 6 (the freestyle band in `f-physics`)
 ### Step 1. Checking motors and ESCs on the bench
 1. Remove the props.
 2. Connect the battery through a current limiter (smoke stopper) at the first power-up of a new build.
-3. On the Motors tab, spin each motor at low throttle: check the direction and smoothness.
+3. On the Motors tab, spin each motor at low throttle: check the direction and smoothness. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 4. With bidirectional DShot, make sure each motor reports RPM and telemetry errors are no higher than 1 % (course guideline, `bf-rpm-filter`).
 5. Check by hand: the bell spins without play or crunching, the magnets are intact, the screws do not touch the winding.
 

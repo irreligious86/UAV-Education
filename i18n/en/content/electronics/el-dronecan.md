@@ -107,7 +107,7 @@ AP_Periph is ArduPilot firmware that turns an STM32 board (your own or an off-th
 > - **Expected result:** bus resistance; a node table with node ID, mode and health; node messages and `BAT` in the log; message rates and bus load; a recovery procedure after a conflict
 > - **Pass criteria:** 55–65 Ω between CAN_H and CAN_L unpowered; every node visible in the GCS with its node ID; bus load compared with the theory estimate; after clearing the DNA table both nodes are back in the list; in full in the self-check at the end
 > - **Typical errors:** node comes and goes — one terminator on the bus (120 Ω) or three; no nodes at all — no reboot after changing `CAN_*`; node visible but no data — device type not selected (`GPS1_TYPE`, `BATT_MONITOR`)
-> - **Safety:** props off for the whole lab: the current sensor is powered from the flight battery and the flight controller can be armed; update node firmware only on the bench, with a backup of the node parameters; if anything heats up, smokes or a motor twitches, disconnect the battery first and look for the cause after
+> - **Safety:** props off for the whole lab: the current sensor is powered from the flight battery and the flight controller can be armed; update node firmware only on the bench, with a backup of the node parameters; if anything heats up, smokes or a motor twitches, disconnect the battery and the USB cable first and look for the cause after
 
 ### Step 1. Check the bus with the power off
 Build the bus: flight controller → splitter → GPS/compass → current sensor (or any two nodes). Multimeter between CAN_H and CAN_L with the power off: record the resistance. Expect 55–65 Ω. Deliberately remove one terminator: 120 Ω; this is the most common cause of "the node comes and goes".

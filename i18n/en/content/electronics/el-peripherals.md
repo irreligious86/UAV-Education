@@ -120,7 +120,7 @@ This is the fastest check before touching any parameters.
 > - **Expected result:** notes "in window / out of window" for your build; devices visible in the firmware; multimeter values before power-up; an analyzer screenshot labeled byte by byte
 > - **Pass criteria:** Rp_min = 967 Ω, 400 kHz window at 100 pF up to 3.54 kΩ, 104.2 % for 9600 baud at 10 Hz, 60 Ω for two terminators; the frame starts with `B5 62` or an address with ACK; in full in the self-check at the end
 > - **Typical errors:** Rp_max a thousand times too large — capacitance in nanofarads; UART load 83 % instead of 104 % — 8 bits per byte instead of 10; GPS at 9600 baud loses updates; address conflict 0x0D or 0x76/0x77
-> - **Safety:** all connections without props and through a smoke stopper; cut power at once if current is 2 times above expected, voltage is off by more than 10 %, a connector or regulator heats up, or CAN_H to CAN_L is not 60 Ω
+> - **Safety:** all connections without props and through a smoke stopper; cut power at once (battery and USB cable) if current is 2 times above expected, voltage is off by more than 10 %, a connector or regulator heats up, or CAN_H to CAN_L is not 60 Ω
 
 ### Step 0. Bus calculation before soldering
 The script checks four decisions from the theory:
@@ -222,7 +222,7 @@ Decisions that follow from the output. For your build, write down in your notes:
 Connect the GPS to UARTx (TX↔RX), the compass to SDA/SCL, 5 V power. Betaflight: Ports → GPS on UARTx, Configuration → GPS UBLOX, `gps_auto_config` on (the default), enable `gps_auto_baud`; enable the magnetometer, and for an external compass set `i2cN_clockspeed_khz = 400`. ArduPilot: `SERIALx_PROTOCOL = 5`, `GPS1_TYPE = 2` (u-blox; before 4.6: `GPS_TYPE`), compass auto-detected. PX4: `GPS_1_CONFIG` set to the GPS 1 port (the default), compass auto-probed on the external bus. Check: NSats ≥ 6 outdoors, the heading turns.
 
 ### Step 2. ESC telemetry
-The shared telemetry wire from all ESCs → RX of a free UART. Betaflight: Ports → ESC on UARTx, `feature ESC_SENSOR` (Configuration → ESC Sensor) on; check RPM/temperature on the Motors tab without props. ArduPilot: `SERIALx_PROTOCOL = 16`.
+The shared telemetry wire from all ESCs → RX of a free UART. Betaflight: Ports → ESC on UARTx, `feature ESC_SENSOR` (Configuration → ESC Sensor) on; check RPM/temperature on the Motors tab without props. ArduPilot: `SERIALx_PROTOCOL = 16`. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 
 ### Step 3. A rangefinder or another UART/I2C device
 Following the protocol from the theory and the row of the reference table; check in the firmware (ArduPilot `RNGFND1_TYPE`, PX4 `SENS_TFMINI_CFG` and `listener distance_sensor`, Betaflight/INAV the sensors tab).
@@ -239,7 +239,7 @@ With the bus unpowered: 60 Ω between CAN_H and CAN_L. ArduPilot:
 PX4: `UAVCAN_ENABLE = 2`, reboot. Check: in ArduPilot the node is visible in the Mission Planner DroneCAN inspector, in PX4 with `uavcan status` in the console.
 
 ### Moving to real hardware: safety, abort, acceptance
-All connections are made without propellers and through a smoke stopper. Abort (cut power immediately): power-up current more than 2 times what the device datasheet suggests (a course guideline), voltage at the device more than 10 % off nominal (a course guideline), a hot connector or regulator, anything other than 60 Ω between CAN_H and CAN_L. Acceptance: the device is visible in the firmware with plausible data for 10 minutes in a row (a course guideline) without dropouts (compass: no heading jumps with the aircraft stationary; GPS: no loss of fix under open sky).
+All connections are made without propellers and through a smoke stopper. Abort (cut power immediately: the battery and the USB cable, which feeds the board on its own): power-up current more than 2 times what the device datasheet suggests (a course guideline), voltage at the device more than 10 % off nominal (a course guideline), a hot connector or regulator, anything other than 60 Ω between CAN_H and CAN_L. Acceptance: the device is visible in the firmware with plausible data for 10 minutes in a row (a course guideline) without dropouts (compass: no heading jumps with the aircraft stationary; GPS: no loss of fix under open sky).
 
 ### What you should get and what to record
 - **Before power-up:** with the multimeter: 5 V at the device connector, a common ground, TX and RX not swapped (the TX of one goes to the RX of the other). 3.3 V and 5 V levels not mixed: a 5 V TX into a 3.3 V RX without level shifting is the road to a burned port.
