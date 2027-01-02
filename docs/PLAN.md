@@ -219,7 +219,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** `check_i18n` shows 338/338 banks for ru and uk; `audit_status.py` has no `planned` row for these ids
 - **After:** — · **Merge:** auto · **Review:** normal · **Size:** S
 
-#### [ ] S012 · Safety lesson before the first hover in every path
+#### [x] S012 · Safety lesson before the first hover in every path
 
 - **Do:** In `data/curriculum.json` move `f-safety` and `f-regulations` to the front of the four firmware paths: today labs of steps 1 to 8 ask for hovers and motor spins, and the safety lesson is step 9 or 10. Nothing else moves here.
 - **Files:** `data/curriculum.json`
@@ -275,7 +275,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-px4.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S019 · Do the aborts abort? estimation and navigation
+#### [x] S019 · Do the aborts abort? estimation and navigation
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/estimation`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical trap: AltHold when the height source is the one that failed.
 - **Files:** `content/estimation`
@@ -283,7 +283,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-estimation.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** S003 · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S020 · Do the aborts abort? companion computers
+#### [x] S020 · Do the aborts abort? companion computers
 
 - **Do:** The wing error came from a safety review that never checked the abort in the firmware. List every abort, "switch to" and "finger on" in the practice sections and lab cards (in the lesson files) of `content/companion`; for each: which mode or switch, from which state, does the firmware leave that state. Fix the false ones. Typical trap: LOITER from a script with no pilot.
 - **Files:** `content/companion`
