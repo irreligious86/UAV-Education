@@ -226,6 +226,8 @@ THEMES = (
     ("telemetry", "Телеметрия — ангар из данных", "#111917"),
     # "perigee" (Alex, 2 Jan 2027): a heavy body bends a milled sheet, one low warm sun on the right
     ("perigee", "Перигей — гравитация и тёплый свет", "#1d1917"),
+    # "neutral-grey" (Alex, 2 Jan 2027: "as neutral as possible"): a light grey sheet on a mid-grey page, colour only for a state
+    ("neutral-grey", "Нейтраль — светло-серый лист", "#bebebe"),
     ("dark", "Штатный — зелёный", "#0b0f0c"),
     ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
     ("pcb", "Плата — паяльная маска и медь", "#07140f"),

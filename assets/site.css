@@ -2488,3 +2488,174 @@ a.route__leg:hover .route__n, a.route__leg:focus-visible .route__n { text-shadow
   :root[data-theme="atmosphere"] gc-button::part(button) { transition: none !important; transform: none !important; }
 }
 }   /* end of @media screen */
+
+/* ================================================================ theme "neutral-grey" (Alex, 1 Jan 2027: "as neutral as
+   possible"). A light grey sheet on a mid-grey page. Every surface, edge and shadow is a pure grey (R = G = B); colour is
+   left only to danger, warning, right and wrong. Four steps carry the structure: page, sheet, raised part (lighter,
+   with a shadow), recess (darker, with an inner shadow). */
+:root[data-theme="neutral-grey"] {
+  color-scheme: light;
+  accent-color: #333333;
+  scrollbar-color: #5c5c5c #a6a6a6;
+  --gc-surface-000: #c4c4c4;
+  --gc-surface-100: #d4d4d4;
+  --gc-surface-200: #e6e6e6;
+  --gc-surface-2: #e6e6e6;
+  --gc-line: #a8a8a8;
+  --gc-border: #a8a8a8;
+  --gc-ink: #181818;
+  --gc-ink-muted: #404040;
+  --gc-accent-hud: #2e2e2e;
+  --gc-signal-cyan: #2e2e2e;
+  --gc-signal-amber: #6a4300;
+  --gc-signal-red: #8e1f1c;
+  --gc-danger: #8e1f1c;
+  --gc-success: #1d5730;
+  --uav-sec-foundation: #3a3a3a; --uav-sec-betaflight: #3a3a3a; --uav-sec-inav: #3a3a3a; --uav-sec-ardupilot: #3a3a3a;
+  --uav-sec-px4: #3a3a3a; --uav-sec-companion: #3a3a3a; --uav-sec-link: #3a3a3a; --uav-sec-tools: #3a3a3a;
+  --uav-sec-electronics: #3a3a3a; --uav-sec-estimation: #3a3a3a; --uav-sec-math: #3a3a3a; --uav-sec-ros2: #3a3a3a;
+  --uav-sec-design: #3a3a3a;
+  --gc-radius-sm: 4px;
+  --gc-radius-md: 6px;
+  --gc-radius-lg: 8px;
+  --ng-page: #8c8c8c;
+  --ng-bar: #bebebe;
+  --ng-part: inset 0 1px 0 rgb(255 255 255 / .75), 0 1px 2px rgb(0 0 0 / .28), 0 5px 12px -2px rgb(0 0 0 / .24);
+  --ng-float: inset 0 1px 0 rgb(255 255 255 / .75), 0 2px 4px rgb(0 0 0 / .3), 0 16px 36px rgb(0 0 0 / .38);
+  --depth-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 1px 3px rgb(0 0 0 / .32);
+  --depth-press: inset 0 1px 3px rgb(0 0 0 / .32);
+}
+/* printed pages and forced colours keep the plain layout of the default theme */
+@media screen and (not (forced-colors: active)) {
+:root[data-theme="neutral-grey"] .gc-root { --uav-tick: 0px; --uav-glow: transparent; background: var(--ng-page); }
+:root[data-theme="neutral-grey"] ::selection { background: #2e2e2e; color: #f2f2f2; }
+
+/* the sheet: main and footer are one piece; the strip of page beside it stays visible on a phone too */
+:root[data-theme="neutral-grey"] .site-main { margin-top: var(--gc-space-4); background: var(--gc-surface-100); border-radius: var(--gc-radius-lg) var(--gc-radius-lg) 0 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 3px 14px rgb(0 0 0 / .38); }
+:root[data-theme="neutral-grey"] .site-footer { margin-top: 0; margin-bottom: var(--gc-space-4); background: var(--gc-surface-100); border-radius: 0 0 var(--gc-radius-lg) var(--gc-radius-lg); font-family: var(--gc-font-sans); box-shadow: 0 3px 14px rgb(0 0 0 / .38); clip-path: inset(0 -20px -20px); }
+@media (max-width: 959px) { :root[data-theme="neutral-grey"] :is(.site-main, .site-footer) { margin-inline: 6px; padding-inline: 12px; } :root[data-theme="neutral-grey"] .site-main { margin-top: 6px; } }
+@media (min-width: 1024px) { :root[data-theme="neutral-grey"] body:not(.has-lessonbar) :is(.site-main, .site-footer) { padding-inline: var(--gc-space-8); } }
+
+/* the console's ornaments stay with the console */
+:root[data-theme="neutral-grey"] body.page-wide::before, :root[data-theme="neutral-grey"] body.page-wide::after, :root[data-theme="neutral-grey"] .site-header::after,
+:root[data-theme="neutral-grey"] .page-wide .gc-progress::after, :root[data-theme="neutral-grey"] :is(.sheet-code, .track__code, .lesson-hero__grid) { display: none; }
+:root[data-theme="neutral-grey"] .gc-card::before, :root[data-theme="neutral-grey"] a.gc-card::after,
+:root[data-theme="neutral-grey"] .home-hero::before, :root[data-theme="neutral-grey"] .home-hero::after,
+:root[data-theme="neutral-grey"] .home-hero .gc-display::before, :root[data-theme="neutral-grey"] .lesson-bar__crumbs::before,
+:root[data-theme="neutral-grey"] .home-hero__stats .gc-tag::before, :root[data-theme="neutral-grey"] .track-module__title::after,
+:root[data-theme="neutral-grey"] .site-footer p::before, :root[data-theme="neutral-grey"] .quick::before, :root[data-theme="neutral-grey"] .route__n::before { content: none; }
+:root[data-theme="neutral-grey"] .quick__input { padding-left: var(--gc-space-4); font-family: inherit; }
+:root[data-theme="neutral-grey"] .site-brand__mark rect { animation: none; }
+:root[data-theme="neutral-grey"] .home-hero { border: 0; padding: var(--gc-space-3) 0 0; background: none; }
+:root[data-theme="neutral-grey"] .home-hero > .sheet-code + * { margin-top: 0; }
+
+/* type: the plain sans in sentence case */
+:root[data-theme="neutral-grey"] :is(.page-wide .gc-display, .page-wide .gc-title, .site-brand, .site-header .gc-nav a, .path-card > strong, .acc-subnav__title, .gc-label, .gc-breadcrumb) {
+  font-family: var(--gc-font-sans); text-transform: none; letter-spacing: normal; }
+:root[data-theme="neutral-grey"] :is(.page-wide .gc-display, .page-wide .gc-title, .site-brand, .path-card > strong, .gc-label) { font-weight: 600; }
+:root[data-theme="neutral-grey"] :is(.gc-label, .gc-breadcrumb) { font-size: 13px; }
+:root[data-theme="neutral-grey"] .page-wide .gc-display { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.1; letter-spacing: -.015em; }
+:root[data-theme="neutral-grey"] .page-wide .gc-title { font-size: 22px; line-height: 28px; }
+:root[data-theme="neutral-grey"] .module-title { font-size: clamp(26px, 4.6vw, 36px); line-height: 1.15; }
+
+/* the two bars: every control 34px high, 8px apart, centred */
+:root[data-theme="neutral-grey"] .site-header { background: var(--ng-bar); border-bottom: 1px solid #7a7a7a; box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 2px 8px rgb(0 0 0 / .28); }
+:root[data-theme="neutral-grey"] .lesson-bar { background: var(--ng-bar); border-bottom-color: #7a7a7a; box-shadow: 0 2px 8px rgb(0 0 0 / .28); }
+:root[data-theme="neutral-grey"] .site-header__inner { gap: var(--gc-space-2); padding-block: 8px; }
+:root[data-theme="neutral-grey"] .lesson-bar__inner { min-height: 50px; }
+:root[data-theme="neutral-grey"] .site-header :is(.quick-open, .site-lang select, .lang-switch > summary.gc-tag), :root[data-theme="neutral-grey"] .lesson-bar__btn { box-sizing: border-box; height: 34px; min-height: 34px; }
+:root[data-theme="neutral-grey"] .site-header .lang-switch > summary.gc-tag { width: 36px; }
+:root[data-theme="neutral-grey"] .lesson-bar__progress { background: #a0a0a0; }
+:root[data-theme="neutral-grey"] .gc-breadcrumb a:not(:hover) { text-decoration: none; }
+@media (min-width: 1024px) {
+  :root[data-theme="neutral-grey"] .site-header .gc-nav { gap: var(--gc-space-2); margin-left: var(--gc-space-2); }
+  :root[data-theme="neutral-grey"] .site-header .gc-nav a { height: 34px; min-height: 0; padding: 0 10px; font-size: 14px; font-weight: 600; border: 0; border-radius: var(--gc-radius-md); }
+  :root[data-theme="neutral-grey"] .site-header .gc-nav a::before { content: none; }
+  :root[data-theme="neutral-grey"] .site-header .gc-nav a[aria-current="page"] { background: #a9a9a9; color: var(--gc-ink); box-shadow: var(--depth-press); }
+}
+/* the contents start level with the text of the sheet */
+@media (min-width: 1240px) { :root[data-theme="neutral-grey"] .lesson-toc { top: calc(100% + var(--gc-space-4) + var(--gc-space-6)); } }
+@media (max-width: 1023px), (max-height: 479px) { :root[data-theme="neutral-grey"] .site-header .gc-nav { background: var(--ng-bar); border-color: #7a7a7a; } }
+
+/* raised parts */
+:root[data-theme="neutral-grey"] :is(.gc-card, .gc-panel, .gc-callout, .uav-quiz, .uav-tasks__task, .diagram, .widget, .acc-subnav, .tool-card, .glossary-entry, .checklist-card, .resources-category, .diag-item, .code-block__fold, .fails__module, .route__legs),
+:root[data-theme="neutral-grey"] .gc-card[data-section] { background: var(--gc-surface-200); border: 1px solid #b4b4b4; border-radius: var(--gc-radius-lg); box-shadow: var(--ng-part); }
+:root[data-theme="neutral-grey"] .diagram { --gc-surface-100: #e6e6e6; }   /* its scroll shadows are painted with this colour */
+:root[data-theme="neutral-grey"] .diagram__zoom { opacity: 1; }
+:root[data-theme="neutral-grey"] .fail__symptom { color: var(--gc-ink); }
+:root[data-theme="neutral-grey"] .route__legs { overflow: hidden; }
+:root[data-theme="neutral-grey"] .route__legs > li { border-color: #bcbcbc; }
+/* a part inside a part is flat */
+:root[data-theme="neutral-grey"] :is(.gc-panel, .gc-card, .gc-callout, .fails__module) :is(.gc-panel, .gc-card):not([data-state]):not([data-section]) { background: #d9d9d9; border-color: transparent; box-shadow: none; }
+:root[data-theme="neutral-grey"] a.gc-card:is(:hover, :focus-visible) { background: #efefef; border-color: #7a7a7a; box-shadow: var(--ng-part); }
+:root[data-theme="neutral-grey"] a.route__leg:is(:hover, :focus-visible) { background: #f2f2f2; box-shadow: none; }
+:root[data-theme="neutral-grey"] .legacy-page .tool-card:is(:hover, :focus-within) { transform: none; }
+
+/* meaning: a coloured edge on a faint wash of the same colour */
+:root[data-theme="neutral-grey"] .gc-callout { --ng-sig: #6a6a6a; border-left: 5px solid var(--ng-sig); }
+:root[data-theme="neutral-grey"] .gc-callout[data-state="caution"] { --ng-sig: #a06c14; }
+:root[data-theme="neutral-grey"] .gc-callout[data-state="critical"] { --ng-sig: #a8332e; }
+/* outside a quiz "ok" only marks a summary: no colour */
+:root[data-theme="neutral-grey"] .uav-quiz .gc-callout[data-state="ok"] { --ng-sig: #2f7a48; }
+:root[data-theme="neutral-grey"] .gc-callout:is([data-state="caution"], [data-state="critical"]), :root[data-theme="neutral-grey"] .uav-quiz .gc-callout[data-state="ok"] { background: color-mix(in srgb, var(--ng-sig) 9%, var(--gc-surface-200)); }
+:root[data-theme="neutral-grey"] :is(span.gc-tag, p.gc-tag, .acc-msg, .uav-tasks__feedback, [data-ct-score])[data-state="ok"] { color: var(--gc-success); }
+:root[data-theme="neutral-grey"] :is(.uav-quiz, .uav-tasks__task, .gc-panel, .gc-card) .gc-callout { box-shadow: none; }
+:root[data-theme="neutral-grey"] .uav-tasks__task[data-solved="1"] { border-left: 5px solid #2f7a48; }
+:root[data-theme="neutral-grey"] .uav-quiz__opt { background: #f0f0f0; border-color: #7a7a7a; border-radius: var(--gc-radius-md); box-shadow: var(--depth-shadow); }
+:root[data-theme="neutral-grey"] .uav-quiz__opt:is(:hover, :focus-visible):not(:disabled) { background: #ffffff; border-color: #2e2e2e; }
+:root[data-theme="neutral-grey"] .uav-quiz__opt:disabled:not([data-state]) { border-color: #b4b4b4; background: #dadada; box-shadow: none; opacity: 1; color: var(--gc-ink-muted); }
+:root[data-theme="neutral-grey"] .uav-quiz__opt[data-state] { position: relative; padding-right: 44px; color: var(--gc-ink); border-color: var(--ng-sig); box-shadow: inset 5px 0 0 var(--ng-sig); background: color-mix(in srgb, var(--ng-sig) 20%, #e6e6e6); }
+:root[data-theme="neutral-grey"] .uav-quiz__opt[data-state="ok"] { --ng-sig: #2f7a48; }
+:root[data-theme="neutral-grey"] .uav-quiz__opt[data-state="critical"] { --ng-sig: #a8332e; }
+:root[data-theme="neutral-grey"] .uav-quiz__opt[data-state]::after { content: "✓"; content: "✓" / ""; position: absolute; right: 16px; top: 50%; translate: 0 -50%; font: 600 18px/1 var(--gc-font-sans); color: var(--gc-success); }
+:root[data-theme="neutral-grey"] .uav-quiz__opt[data-state="critical"]::after { content: "✕"; content: "✕" / ""; color: var(--gc-signal-red); }
+
+/* keys */
+:root[data-theme="neutral-grey"] :is(button.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, a.gc-tag, .site-lang select, .quick-open, .tool-card__link, .tools-toc a, a.fails__jump) {
+  background: #ececec; border: 1px solid #969696; border-radius: var(--gc-radius-md); box-shadow: var(--depth-shadow); }
+:root[data-theme="neutral-grey"] :is(.lang-switch > summary.gc-tag, .quick-open, a.gc-tag[data-state="ok"]) { color: var(--gc-ink); }
+:root[data-theme="neutral-grey"] :is(button.gc-tag, a.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, .quick-open, .site-lang select, .tool-card__link, .tools-toc a, a.fails__jump):is(:hover, :focus-visible) { background: #f7f7f7; border-color: #5c5c5c; }
+:root[data-theme="neutral-grey"] :is(button.gc-tag, a.gc-tag, .lesson-bar__btn[href], button.lesson-bar__btn, .lang-switch > summary.gc-tag, .quick-open):active,
+:root[data-theme="neutral-grey"] .lang-switch[open] > summary.gc-tag { transform: none; background: var(--gc-surface-000); box-shadow: var(--depth-press); }
+:root[data-theme="neutral-grey"] [data-tab].gc-tag[data-state="ok"] { background: var(--gc-surface-000); color: var(--gc-ink); box-shadow: var(--depth-press); }
+:root[data-theme="neutral-grey"] .sec-chip[data-section] { border-color: #969696 !important; }   /* the base rule is !important too */
+@media (min-width: 768px) and (min-height: 600px) { :root[data-theme="neutral-grey"] .to-top { background: #ececec; border-color: #969696; box-shadow: var(--depth-shadow); opacity: 1; } }
+/* the main action: the one dark part of a page */
+:root[data-theme="neutral-grey"] .gc-root a.home-hero__3d, :root[data-theme="neutral-grey"] gc-button:is(:not([variant]), [variant="primary"])::part(button) {
+  background: #2e2e2e; color: #f2f2f2; border: 1px solid #141414; border-radius: var(--gc-radius-md); box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 2px 5px rgb(0 0 0 / .36); }
+:root[data-theme="neutral-grey"] .gc-root a.home-hero__3d:hover { background: #444444; }
+:root[data-theme="neutral-grey"] :is(.gc-root a.home-hero__3d, gc-button::part(button)) { font: 600 15px/20px var(--gc-font-sans); }
+:root[data-theme="neutral-grey"] gc-button::part(button) { font: 600 14px/20px var(--gc-font-sans); text-transform: none; letter-spacing: 0; }
+:root[data-theme="neutral-grey"] gc-button[variant="secondary"]::part(button) { background: #ececec; border-color: #969696; box-shadow: var(--depth-shadow); }
+
+/* recesses */
+:root[data-theme="neutral-grey"] :is(.gc-prose pre, .cli-block, .gc-progress, input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { background-color: var(--gc-surface-000); border-color: #9c9c9c; box-shadow: var(--depth-press); }
+:root[data-theme="neutral-grey"] :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { border-color: #6e6e6e; }
+:root[data-theme="neutral-grey"] input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); }   /* the browser's own one is blue */
+:root[data-theme="neutral-grey"] .gc-prose :not(pre) > code { background: rgb(0 0 0 / .08); border-color: transparent; }
+:root[data-theme="neutral-grey"] a.lesson-ref code { border-bottom: 1px solid #5c5c5c; }   /* a link, not a parameter name */
+:root[data-theme="neutral-grey"] ::placeholder { color: var(--gc-ink-muted); opacity: 1; }
+@media (pointer: coarse) { :root[data-theme="neutral-grey"] .module-tags .gc-tag { box-sizing: border-box; min-height: 36px; } }
+:root[data-theme="neutral-grey"] span.gc-tag { border-radius: var(--gc-radius-sm); }
+:root[data-theme="neutral-grey"] .gc-progress { height: 8px; background-image: none; border-radius: 4px; }
+:root[data-theme="neutral-grey"] .gc-progress::before { background: #4a4a4a; }
+
+/* tables: a raised plate with a darker head row */
+@media (min-width: 641px) { :root[data-theme="neutral-grey"] .md-table-wrap { background: var(--gc-surface-200); border-color: #b4b4b4; border-radius: var(--gc-radius-lg); box-shadow: var(--ng-part); } }
+@media (max-width: 640px) { :root[data-theme="neutral-grey"] .md-table tr { border-color: #b4b4b4; border-radius: var(--gc-radius-lg); box-shadow: var(--ng-part); } }
+:root[data-theme="neutral-grey"] .md-table th { background: #c9c9c9; }
+
+/* the lesson picture: a window in the sheet down to the page, the drawing in light greys */
+:root[data-theme="neutral-grey"] .lesson-hero { background: var(--ng-page); border-color: #787878; border-radius: var(--gc-radius-lg); box-shadow: 0 1px 0 rgb(255 255 255 / .6); }
+:root[data-theme="neutral-grey"] .lesson-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 2px 8px rgb(0 0 0 / .32); }
+:root[data-theme="neutral-grey"] .lesson-hero__art { filter: grayscale(1); }
+:root[data-theme="neutral-grey"] .lesson-hero__art--duo { --sec: #a8a8a8; --gc-accent-hud: #a8a8a8; }
+:root[data-theme="neutral-grey"] .lesson-hero__fade { display: none; }
+
+/* what floats over the page */
+:root[data-theme="neutral-grey"] :is(.site-settings__panel, .quick, .nb-dialog, .nb-panel, .lesson-pop, body > .lang-switch__menu) { background: #dedede; border-color: #8c8c8c; box-shadow: var(--ng-float); }
+:root[data-theme="neutral-grey"] .lang-switch__menu a:is(:hover, :focus-visible) { background: rgb(0 0 0 / .07); }
+
+/* static: no fades either */
+:root[data-theme="neutral-grey"] .gc-root *, :root[data-theme="neutral-grey"] .gc-root *::before, :root[data-theme="neutral-grey"] .gc-root *::after, :root[data-theme="neutral-grey"] gc-button::part(button) { transition: none !important; }
+}   /* end of @media screen */
