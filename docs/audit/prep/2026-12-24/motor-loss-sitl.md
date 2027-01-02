@@ -8,7 +8,7 @@ Each case is a fresh SITL start (`-w`, speedup 5) in an empty folder: GUIDED, ar
 
 - **Frames.** Hexa: SITL model `hexa`, `FRAME_CLASS` 2, `FRAME_TYPE` 0 (plus, the layout of the SITL `hexa` motors). X8: SITL model `octa-quad`, `FRAME_CLASS` 4 with the tuning of `Tools/autotest/default_params/copter-octaquad.parm`, and `FRAME_TYPE` 1 (X), because the SITL `octa-quad` motors stand at ±45° and ±135° (`libraries/SITL/SIM_Frame.cpp:224-234`), as in `setup_octaquad_matrix()` for X; the autotest file leaves `FRAME_TYPE` 0 (plus) from `copter.parm`. Mass 3 kg (SITL default).
 - **Thrust to weight.** Set by `hoverThrOut` of the SITL frame model (a small `frame.json` beside the run): 0.5 and 0.33. The velocity at full throttle is the hover velocity divided by √`hoverThrOut` (`SIM_Frame.cpp:616`), so the full thrust of all motors is about 1/`hoverThrOut` times the weight: **T/W about 2 and about 3**. With one motor gone that leaves about 1.7 and 2.5 (hexa) or 1.75 and 2.6 (X8).
-- **Settings.** "default" = the 4.7.3 defaults `MOT_YAW_HEADROOM` 200, `ATC_RAT_RLL_IMAX`, `ATC_RAT_PIT_IMAX`, `ATC_RAT_YAW_IMAX` 0.5. "A-304" = the comment in `libraries/AP_Motors/AP_MotorsMatrix.cpp:263-271`: hexa the "usable minimums" line (0, 1.0, 1.0, 0.5; the comment has no "optimal" line for a hexa), X8 x the "optimal" line (300, 0.375, 0.375, 0.375). The values were read back from the running SITL for three cases.
+- **Settings.** "default" = the 4.7.3 defaults (for the X8 they replace the 300 / 1 / 0.75 / 0.5 of `copter-octaquad.parm`, so a plain `-f octa-quad` start is neither row) `MOT_YAW_HEADROOM` 200, `ATC_RAT_RLL_IMAX`, `ATC_RAT_PIT_IMAX`, `ATC_RAT_YAW_IMAX` 0.5. "A-304" = the comment in `libraries/AP_Motors/AP_MotorsMatrix.cpp:263-271`: hexa the "usable minimums" line (0, 1.0, 1.0, 0.5; the comment has no "optimal" line for a hexa), X8 x the "optimal" line (300, 0.375, 0.375, 0.375). The values were read back from the running SITL for three cases.
 - **Measured.** Height loss = height at the cut minus the lowest height; max tilt from roll and pitch; max yaw rate; max horizontal distance from the point of the cut; "ground after" = first height below 0.5 m.
 
 ## 2. Result
@@ -29,9 +29,9 @@ The whole table was run three times (between the runs the script changed only in
 What it says, for this SITL model only:
 
 1. **Hexa at T/W about 2 does not hold height.** With the defaults it turns, tilts to 47°, drifts 41 m and reaches the ground 10.5 s after the cut. With the A-304 settings it stays in the air for the 20 s but loses 16 m and drifts 13 m.
-2. **Hexa at T/W about 3 holds height (1.6 m) with both settings.** With the defaults it still drifts 45 m from the point of the cut; with the A-304 settings 3 m. So on a hexa the A-304 settings decide whether it stays in place, not whether it stays up.
-3. **X8 holds attitude (6–7° tilt) and position (0.3 m) at both ratios.** Height loss is 7.6 m at T/W about 2 and 0.1 m at about 3. The A-304 settings change nothing here: both rows agree to the last digit, which points to integrators that stay below even the smaller limit of 0.375 (not logged, so not proven).
-4. **Against the lessons** (for S024, not changed here): `el-redundancy` says a hexa needs T/W ≥ 2 and gives "hexa and X8 hold altitude (loss < 5 m)" as the pass criterion; in this SITL model that holds only at T/W about 3, and at about 2 the X8 loses 7.6 m and the hexa falls (defaults) or loses 16 m (A-304).
+2. **Hexa at T/W about 3 holds height (1.6 m) with both settings.** With the defaults it still drifts 45 m from the point of the cut; with the A-304 settings 3 m. So at T/W about 3 the A-304 settings decide whether a hexa stays in place, not whether it stays up; at about 2 they decide whether it reaches the ground within 20 s.
+3. **X8 holds attitude (6–7° tilt) and position (0.3 m) at both ratios.** Height loss is 7.6 m at T/W about 2 and 0.1 m at about 3. The A-304 settings change nothing here: the two rows differ by 0.01 m in the raw values, which points to integrators that stay below even the smaller limit of 0.375 (not logged, so not proven).
+4. **Against the lessons** (for S024, not changed here): `el-redundancy` asks for T/W ≥ 2 on the remaining motors of a hexa. The table agrees: with about 1.7 left the hexa falls or loses 16 m, with about 2.5 left it holds. What does not hold is its pass criterion "hexa and X8 hold altitude (loss < 5 m)" (EN L80, L118) for every aircraft that meets that rule: it holds at T/W about 3 (2.5 and 2.6 left), and at T/W about 2 the X8, with 1.75 left, loses 7.6 m.
 
 ## 3. Script
 
@@ -203,4 +203,4 @@ if __name__ == "__main__":
 
 ## 4. Not run
 
-A real aircraft; a pilot in STABILIZE or ALT_HOLD instead of GUIDED; motors other than motor 1; a second failed motor; wind (`SIM_WIND_SPD` 0); the plus layout of an X8; the X8 "usable minimums" line (0.25 each); other masses or inertias than the SITL default. The T/W values are the ones the SITL model is built from, not measured thrust.
+A real aircraft; LOITER, the mode the lab of `el-redundancy` uses, and a pilot in STABILIZE or ALT_HOLD, instead of GUIDED; motors other than motor 1; a second failed motor; wind (`SIM_WIND_SPD` 0); the plus layout of an X8; the X8 "usable minimums" line (0.25 each); other masses or inertias than the SITL default. The T/W values are the ones the SITL model is built from, not measured thrust. The hover throttles of the two frames are not comparable: `copter-octaquad.parm` sets `MOT_THST_EXPO` 0, the hexa keeps the default.
