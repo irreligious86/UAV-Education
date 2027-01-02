@@ -195,7 +195,7 @@ MPS says the same in fewer words: "Exceeding these ratings may damage the device
 > - **Expected result:** a power tree with currents; the script output and four hand-computed numbers; chosen gauge, BEC and ESR for your build; 5 V ripple, sag from the log, gyro noise spectrum before and after the capacitor
 > - **Pass criteria:** hand calculation matches (0.27 A, 0.199 V, 1565 Hz and Q 3.6, 10.4 ms and 2.5 A); gauge by the ≤ 1 % at peak rule; 5 V ripple < 100 mV p-p, sag from the log agrees with the calculation, gyro noise above 300 Hz dropped; in full in the self-check at the end
 > - **Typical errors:** gyro noise did not drop — capacitor leads longer than 10–15 mm; sag above calculation — oxidised XT60; buck input current computed at full charge (0.19 A); drop on one 0.15 m conductor instead of the 0.3 m loop
-> - **Safety:** props off, smoke stopper until the first good power-up, short check first; bench load on a non-flammable surface, pulses ≤ 30 s, props only on a clamped stand; hovers 30–60 s at 1–2 m, nobody within 15 m (30 m for 7″+), land on oscillation, new motor sound or drift; abort (disconnect the battery) if the smoke stopper stays lit, BEC or capacitor heats unloaded, ripple > 200 mV p-p
+> - **Safety:** props off, smoke stopper until the first good power-up, short check first; bench load on a non-flammable surface, pulses ≤ 30 s, props only on a clamped stand; hovers 30–60 s at 1–2 m, nobody within 15 m (30 m for 7″+ and for an X8), land on oscillation, new motor sound or drift; abort (disconnect the battery) if the smoke stopper stays lit, BEC or capacitor heats unloaded, ripple > 200 mV p-p
 
 ### Step 1. Power tree
 Draw the tree for your build with the currents on each branch (from the table and datasheets). The 5 V total and the 9–12 V total separately.
@@ -352,7 +352,7 @@ Then decide for your build: which power lead gauge passes the ≤ 1 % criterion 
 ### Moving to real hardware
 Props are off for every step; until the first successful power-up the battery is connected only through a smoke stopper.
 
-**1. Capacitor.** Choose the capacitance and voltage and solder it to the ESC/PDB pads with leads no longer than 10–15 mm. Record a hover log before and after: the gyro noise in the band above 300 Hz (spectrum) should drop. These hovers are the only props-on steps: props go on at the field, a 30–60 s hover at 1–2 m with nobody within 15 m (30 m for 7″ and larger). Abort: land on oscillation, a new motor sound or a drift with centered sticks. After landing, check the capacitor, ESC and motor temperature by hand before the next flight.
+**1. Capacitor.** Choose the capacitance and voltage and solder it to the ESC/PDB pads with leads no longer than 10–15 mm. Record a hover log before and after: the gyro noise in the band above 300 Hz (spectrum) should drop. These hovers are the only props-on steps: props go on at the field, a 30–60 s hover at 1–2 m with nobody within 15 m (30 m for 7″ and larger and for an X8). Abort: land on oscillation, a new motor sound or a drift with centered sticks. After landing, check the capacitor, ESC and motor temperature by hand before the next flight.
 
 **2. Protection.** A smoke stopper at every first power-up after soldering. Check with a multimeter that there is no short between + and − before connecting the battery (the resistance should not be below hundreds of ohms (a course guideline); on a capacitor it rises at first).
 

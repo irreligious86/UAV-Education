@@ -2,7 +2,7 @@
 
 Built and run on 2 January 2027 in a cloud session: Ubuntu 24.04, gcc 13.3.0, cmake 3.28.3, ninja 1.11.1, make 4.3, ruby 3.3.6, Python 3.13.18. All of these were already in the container; nothing was installed with apt. All six binaries built and answered (section 4). Nothing was flown or armed.
 
-**The shared folder `uav-sitl/` does not exist yet.** The binaries, `README.md` and `smoke.sh` were made only in the container of that session. Until the owner gives the folder a place, a session builds what it needs with the commands below; one firmware takes from half a minute to about seven minutes.
+**The shared folder `uav-sitl/` exists since 2 January 2027** (project files, about 14 MB): `bin/` with the six binaries under the names of the smoke test, `default_params/` with `copter.parm` and `plane.parm`, `README.md` (tag, commit, size and run line of each binary) and `smoke.sh`. The binaries were built again with the commands below in a second session; every size equals section 1. The shared folder does not keep the execute bit: copy it to a local disk and `chmod +x` before a run (the README says how). A session without the folder builds what it needs with the commands below; one firmware takes from half a minute to about seven minutes.
 
 ## 1. What comes out
 
@@ -90,4 +90,6 @@ PASS betaflight_2025.12.5_SITL 0.6s MSP BTFL 25.12.5
 
 `AUTOPILOT_VERSION` of both ArduPilot binaries: `flight_sw_version` 0x040703ff (4.7.3, official release), git `d9c5097c`. Betaflight reports 2025.12.5 as 25.12.5.
 
-Not run: a start in a fresh container, arming or flight, a link to an external simulator.
+`smoke.sh` in the folder takes an absolute or a relative path from any folder (the first version stopped with exit 127 on a relative path). On 2 January 2027 it passed with the same six lines from a copy of the shared folder in a fresh empty folder, called both ways, with an empty environment and the build trees moved away.
+
+Not run: a start in a container that did not build the binaries, arming or flight, a link to an external simulator.

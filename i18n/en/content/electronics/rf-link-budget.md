@@ -154,7 +154,7 @@ Multipath (ground reflections adding out of phase), obstacles in the Fresnel zon
 > - **Expected result:** RC and video tables (distance, FSPL, received power, margin) with the 12 dB margin distance; the script output; thresholds in the vehicle passport; a "calculated vs measured" table with the correction
 > - **Pass criteria:** the example gives FSPL ≈ 100.2 dB, ≈ −78 dBm and ≈ 34 dB margin at 1 km; the script matches to 0.1 dB; field correction usually 5–10 dB; RSSI warning = sensitivity + 10 dB; in full in the self-check at the end
 > - **Typical errors:** margin at 10 km ≈ 13 dB instead of 9.8 — 3 dB polarisation loss forgotten; FSPL ≈ 40 dB — frequency in GHz instead of MHz; range ≈ 60 km instead of 7.8 — margin difference divided by 10, not 20
-> - **Safety:** nobody closer than 15 m (30 m for 7″ and larger) to the path; failsafe tested on the ground before flight; turn back at the first RSSI or LQ warning; RSSI at 500 m worse than calculated by 15 dB — land
+> - **Safety:** nobody closer than 15 m (30 m for 7″ and larger and for an X8) to the path; failsafe tested on the ground before flight; turn back at the first RSSI or LQ warning; RSSI at 500 m worse than calculated by 15 dB — land
 
 ### Step 1. RC budget table
 For your link:
@@ -297,7 +297,7 @@ How to read the output. Item 2 is free space: the 12 dB margin runs out at 7.8 k
 Set the RSSI dBm warning = S + 10 and the LQ warning on the transmitter; record them in the aircraft's logbook. The failsafe in the firmware has been tested.
 
 ### Step 5. Field test
-A straight-line flight recording RSSI/LQ in the transmitter or FC log at 500 m, 1, 2 km (within the permitted limits and area). Nobody within 15 m (30 m for 7″ and larger) of the flight path; before the first leg the return action has passed stage 4 of the `f-safety` failsafe test on this aircraft (a switch first, then the transmitter off); beyond visual line of sight only where the rules for your area allow it, and with an observer. Compare the measured RSSI with the calculated P_rx for the same distances: the difference is your "reality correction", usually 5–10 dB.
+A straight-line flight recording RSSI/LQ in the transmitter or FC log at 500 m, 1, 2 km (within the permitted limits and area). Nobody within 15 m (30 m for 7″ and larger and for an X8) of the flight path; before the first leg the return action has passed stage 4 of the `f-safety` failsafe test on this aircraft (a switch first, then the transmitter off); beyond visual line of sight only where the rules for your area allow it, and with an observer. Compare the measured RSSI with the calculated P_rx for the same distances: the difference is your "reality correction", usually 5–10 dB.
 
 Procedure and abort. Before the flight: the failsafe has been tested on the ground (transmitter off → return or land mode in the log), the S + 10 and LQ < 70 % warnings sound on the transmitter, the power is at the maximum configured, the flight altitude is constant and recorded (item 6 of the script depends on it). Abort: at the first RSSI or LQ voice warning, turn back, with no "just a little more". If the RSSI at 500 m is already 15 dB or more worse than calculated, land and find the cause (antenna, connector, polarization), instead of flying the next leg.
 

@@ -92,7 +92,7 @@ Putting it all together: for any maneuver you can estimate the thrust needed (�
 > - **Expected result:** a mode table (hover, 3 m/s² climb, 30° and 45° bank) with thrust, current and margin; I_roll, I_pitch, I_yaw; hover current and angular acceleration from the log in the build's spec sheet
 > - **Pass criteria:** the 1.4 kg example matches (1400 gf, 1830 gf, I ≈ 0.0032 kg·m²); thrust margin in the heaviest mode ≥ 20 %; hover current within 20 % of the log; angular acceleration same order of magnitude; in full in the self-check at the end
 > - **Typical errors:** I orders of magnitude above the reference means masses in grams and arms in centimeters; I_yaw smaller than I_roll cannot happen; hover current far above calculated means a wrong mass, a table for another voltage, damaged props or wind
-> - **Safety:** in the hover and roll flights nobody within 15 m (30 m for 7″ and larger); abort: level the aircraft and land on any oscillation
+> - **Safety:** in the hover and roll flights nobody within 15 m (30 m for 7″ and larger and for an X8); abort: level the aircraft and land on any oscillation
 
 ### Step 1. Data
 Mass m with the battery (scales), lever arm L (center → motor axis), the masses of the large parts and their distances to the center, the motor's thrust table (thrust → current).
@@ -104,7 +104,7 @@ For hover, a 3 m/s² upward acceleration, a 30° and a 45° bank: T = m·g·k (k
 I in roll/pitch: motors+props at L, battery and FC near the center, the frame roughly as a ring of mass m_frame at a radius of 0.6·L. Write down I_roll, I_pitch, I_yaw (for yaw all the masses are in the horizontal plane: motors at L, battery at the center).
 
 ### Step 4. Cross-check with the log
-From the hover log: hover throttle and current (the hover and roll flights for this step: nobody within 15 m (30 m for 7″ and larger); abort: level the aircraft and land on any oscillation). Compare the current with the calculated one from step 2 (a discrepancy > 20% means an error in mass, the table, or strong wind). From a roll log: the maximum angular acceleration from the gyro (derivative of gyro) against the estimate α = ΔT_max·L / I; the order of magnitude should match.
+From the hover log: hover throttle and current (the hover and roll flights for this step: nobody within 15 m (30 m for 7″ and larger and for an X8); abort: level the aircraft and land on any oscillation). Compare the current with the calculated one from step 2 (a discrepancy > 20% means an error in mass, the table, or strong wind). From a roll log: the maximum angular acceleration from the gyro (derivative of gyro) against the estimate α = ΔT_max·L / I; the order of magnitude should match.
 
 ### Lab
 A table of modes and moments of inertia for your own build, cross-checked with the log on two numbers (hover current, angular acceleration). Keep it in the build's spec sheet.

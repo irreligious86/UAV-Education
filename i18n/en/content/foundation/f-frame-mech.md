@@ -82,7 +82,7 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 > - **Expected result:** two hover spectra before and after balancing; the main peak's frequency, its nature (motors or resonance) and the amplitude change in dB
 > - **Pass criteria:** both spectra in the same mode (hover) at the same throttle; motor peak follows throttle at RPM/60, resonance stays put; difference recorded in dB in the peak's band; in full in the self-check at the end
 > - **Typical errors:** if the peak did not change, it is a frame resonance that balancing does not cure; if “before” and “after” were at different throttle, the motor peak moved in frequency; if a 20–40 Hz peak grew, the flight-controller mount is too soft
-> - **Safety:** motor check without props at low throttle; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper
+> - **Safety:** motor check without props at low throttle; hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper
 
 ### Step 1. Inspection
 1. Props: cracks, chips, the same model and pitch on all motors.
@@ -94,7 +94,7 @@ Spectrogram: a horizontal line at 180 Hz regardless of throttle, 25 dB above the
 2. For the motors, run them without props at low throttle and touch the standoff: a vibrating motor can be felt. More precisely, use the spectrum of a log without props. Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
 
 ### Step 3. Measure, don't feel
-1. A hover log before any changes (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper), the gyro spectrum (Blackbox Explorer / PID Toolbox / your own Python).
+1. A hover log before any changes (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8); abort: land and disarm on any new vibration or oscillation; the same rules for the flight after balancing or the damper), the gyro spectrum (Blackbox Explorer / PID Toolbox / your own Python).
 2. Find the peaks: they follow throttle → motors; they stay put → resonance.
 3. After balancing/the damper: the same flight, the same spectrum, the difference in dB in the peak's band.
 

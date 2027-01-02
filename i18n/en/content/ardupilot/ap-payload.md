@@ -314,7 +314,7 @@ The `CAM1_*`, `MNT1_*`, `GRIP_*` and `WINCH_*` names, their defaults and the `mo
 > - **Expected result:** pulses and the angle; picture spacing, picture count, intervals and georeferencing errors; output plan, mask, mission; three mistakes
 > - **Pass criteria:** 1100, 1754, 1427, 1572, 1900, 1500, 1900 µs (±1), −35°; 24 m, 25 and 26 pictures, 77.5 %, 2.88 m; mask 16368, 128 for the gimbal; exactly three mistakes; on hardware — gimbal pulse within 5 µs of the calculation, `CAM` count equal to the files on the card, gripper behavior at boot and on the first receiver frame as in the safety section; in full in the self-check at the end
 > - **Typical errors:** 1500 for 0° — calculated from `SERVO8_TRIM`; 1755 and 1573 — the fraction rounded, the firmware truncates; 96 m — overlap taken instead of its complement; `DO_GRIPPER` before the release point — executes at the start of the flight toward it
-> - **Safety:** calculation — no physical risk; on the bench (items 1–6) props off, servos on a separate BEC, no payload until items 1–4; transmitter on and switch 19 checked before the gripper is powered (at LOW the gripper opens); release from 2–3 m over soft ground in an altitude-hold mode after a 10 s steady hover, nobody within 15 m (30 m for 7″+) or below; failure — land, no retry
+> - **Safety:** calculation — no physical risk; on the bench (items 1–6) props off, servos on a separate BEC, no payload until items 1–4; transmitter on and switch 19 checked before the gripper is powered (at LOW the gripper opens); release from 2–3 m over soft ground in an altitude-hold mode after a 10 s steady hover, nobody within 15 m (30 m for 7″+ and for an X8) or below; failure — land, no retry
 
 The lab is a calculation exercise: you need no flight controller, simulator or hardware. The parameter files below are a training example assembled by hand; they are not an export from a real vehicle. Every answer follows from the formulas and tables of the theory.
 
@@ -481,7 +481,7 @@ The propellers are off for the whole check. The servos and loads are powered fro
 4. Power-cycle the flight controller with the transmitter in both switch positions: write down what the gripper does at boot and on the first receiver frame.
 5. The gimbal: measure the pulse on the output at two angles and compare it with the formula of step 1; tilt the vehicle and make sure the compensation goes the right way.
 6. The camera: ten triggers from switch 9, and record a short log. Without a feedback pin it has 10 `CAM` records; with the pin, 10 `TRIG` and 10 `CAM`. Compare with the number of files on the card.
-7. The first release in flight is from a height of 2–3 m over soft ground, in a mode with altitude hold, with nobody within 15 m (30 m for 7″ and larger) and nobody under the drop point, released only after a 10 s steady hover. Abort: if the load does not come off or swings, do not try again in the air; land and check the gripper.
+7. The first release in flight is from a height of 2–3 m over soft ground, in a mode with altitude hold, with nobody within 15 m (30 m for 7″ and larger and for an X8) and nobody under the drop point, released only after a 10 s steady hover. Abort: if the load does not come off or swings, do not try again in the air; land and check the gripper.
 
 On hardware the work is done when the gimbal pulse matches the calculation within 5 µs, the number of `CAM` records equals the number of files on the card, and the gripper behavior at boot and on the first receiver frame matches the safety section.
 
