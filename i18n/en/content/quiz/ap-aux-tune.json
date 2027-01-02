@@ -27,8 +27,8 @@
   {
    "q": "The transmitter is switched on with the `RC7_OPTION = 153` (ArmDisarm) switch in HIGH and the `RC9_OPTION = 4` (RTL) switch in HIGH. What happens 200 ms after the first receiver frame?",
    "options": [
-    "An arm and an attempt to engage RTL",
-    "Only an attempt to engage RTL; no arm, since the position of the 153 switch is only remembered",
+    "An arm, and RTL is engaged",
+    "Only RTL is engaged; no arm, since the position of the 153 switch is only remembered",
     "Nothing: on the first receiver frame every function without exception only remembers its position",
     "Only an arm: modes are not switched at boot"
    ],

@@ -34,7 +34,7 @@ The transmitter channels above the fourth are, in ArduPilot, switches and knobs 
 - **The mode channel** is set by `FLTMODE_CH` (5 by default on Copter). It is a 6-position switch: boundaries at 1231, 1361, 1491, 1621, and 1750 µs divide the channel into positions 1–6, and the position selects `FLTMODE1`…`FLTMODE6`.
 - **An aux channel** is any channel 1–16 with an `RCx_OPTION` other than 0. It is read as a three-position switch: LOW, MIDDLE, HIGH. The exceptions: `94` (VTX power) is read as a six-position switch, and `212–217` (gimbal axes) and `219`, `220` (tuning knobs) take the whole channel value.
 
-One channel cannot be both: the arming attempt is refused with `Arm: Mode channel and RC5_OPTION conflict`. One function on two channels gives `Arm: Duplicate Aux Switch Options` (`AP_Arming.cpp`, lines 826–831). Both checks run only on an arming attempt, after every `PreArm` check has passed: until then Messages says nothing about the clash.
+One channel cannot be both: the arming attempt is refused with `Arm: Mode channel and RC5_OPTION conflict`. One function on two channels gives `Arm: Duplicate Aux Switch Options` (`AP_Arming.cpp`, lines 826–831). Both checks run only on an arming attempt, after every `PreArm` check and the mode, lean, throttle and safety switch checks have passed: until then Messages says nothing about the clash.
 
 On the transmitter side a switch is a channel mix on a switch source: EdgeTX outputs 988, 1500, and 2012 µs for the three positions, and a knob outputs the whole range (`link-edgetx`).
 
@@ -183,7 +183,7 @@ Plane has a different mechanism, the `AP_Tuning` library. It is relative: the kn
 
 The sets:
 - 101 is roll D and PI, then pitch D and PI
-- 102 and 103 are the same for one axis
+- 102 and 103 are the same for one axis; PI writes one number, P, into both P and I, so if your P and I differ, tune them singly (2 and 3 for roll, 6 and 7 for pitch)
 - 104 is yaw P, I, D
 - 105 is the roll and pitch angle P
 - 106 is velocity P and I
@@ -199,7 +199,9 @@ The logic (polled at 10 Hz):
 4. A hold longer than 5 s, if the value has changed: the set's parameters are saved (`Tuning: Saved`).
 5. A flight mode change with `TUNE_MODE_REVERT = 1` reverts what was not saved (`Tuning: reverted`).
 
-**The safe range on Plane.** With the default `TUNE_RANGE = 2` the ends of the knob halve and double a gain in flight. For the first flight set `TUNE_RANGE = 1.1` (−9% and +10% at the ends); only if the whole travel was clean, 1.2 (−17% and +20%), never more. Leave `TUNE_MODE_REVERT = 1` and write down the saved values. Wing gains: at least 50 m above obstacles, nobody within 30 m of the flight path (`ap-plane-tuning`); VTOL gains: hover at 5–10 m, nobody within 30 m. Abort: at the first oscillation or sluggish response move the mode switch to another mode you have already flown, leave the knob alone, and land: the mode change brings back everything unsaved. The knob in the middle is not enough: it returns only the current parameter, and only to its last center.
+**The safe range on Plane.** With the default `TUNE_RANGE = 2` the ends of the knob halve and double a gain in flight. For the first flight set `TUNE_RANGE = 1.1` (−9% and +10% at the ends); only if the whole travel was clean, 1.2 (−17% and +20%), never more. Leave `TUNE_MODE_REVERT = 1` and write down the saved values. Do not recenter in flight, go round a set only once, and after saving leave the knob alone: each of these starts the range again from the new value (two rounds at 1.2 are already +44%). Wing gains: at least 50 m above obstacles, nobody within 30 m of the flight path (`ap-plane-tuning`); VTOL gains: hover at 5–10 m, nobody within 30 m.
+
+**Abort on Plane: a mode change.** Before the flight, put the tuning mode and the abort mode on two positions of the mode switch, and enter the tuning mode with the switch: the revert runs only when the mode changes, and the switch acts only when its position changes. VTOL gains: tune in QLOITER or QSTABILIZE, abort into QHOVER with the throttle stick at the middle (it needs no GPS); never into FBWA, which starts a forward transition, and that needs 60 m (`ap-vtol-modes`). Wing gains: tune in STABILIZE, abort into FBWA; if you tune in FBWA, abort into MANUAL, and only if you have already flown it. At the first oscillation or sluggish response move the switch, leave the knob alone, and land: the mode change brings back everything unsaved, but a knob moved through the middle starts tuning again in any mode. On the ground compare the gains with the ones you wrote down. Switching off the transmitter is not an abort: the failsafe changes the mode, but the gains may come back only when the link does. The knob in the middle is not enough: it returns only the current parameter, and only to its last center.
 
 The log is the `PRTN` message:
 - `Set`
@@ -342,7 +344,7 @@ The rest is correct: `220` is the second knob of 4.7, `TUNE2 = 48` changes only 
 The propellers are off until item 4.
 
 1. On the ground station's radio page, write down the value of every switch in every position: LOW must be below 1200 and HIGH above 1800 µs. For the knob, write its end values to `RCx_MIN` and `RCx_MAX` (the radio calibration).
-2. Assign the functions and reboot. Clear every `PreArm` failure, then make one arming attempt with the props off and disarm: Messages must not contain `Arm: Mode channel and RCn_OPTION conflict` or `Arm: Duplicate Aux Switch Options`. Without the attempt these two checks do not run.
+2. Assign the functions and reboot. Clear every `PreArm` failure, check that `ARMING_SKIPCHK = 0`, and arm with the props off (the motors will spin), then disarm. Only an attempt that ends in arming shows that there is no `Arm: Mode channel and RCn_OPTION conflict` or `Arm: Duplicate Aux Switch Options`: if another `Arm:` message refuses it (`RTL mode not armable`, `Throttle too high`), clear that and try again, since these two checks run after it.
 3. Set `LOG_DISARMED = 1` for the bench: with the default 0 there is no log while the vehicle is disarmed (set it back to 0 before flying). Flick every switch and check the line in Messages or the `AUXF` record in the log; `153` and `4`, for example, send no line, so look for them in the log. Power up with the arming switch in HIGH: it must not arm.
 4. Tuning: follow the procedure from the theory, a ±10% range for the first flight, the knob in the middle before applying power. Fly only with the radio and battery failsafe tested (`f-safety`). Props go on only now; nobody within 15 m (30 m for 7″ and larger). Hover at 5–10 m in a mode that uses the gain and turn the knob slowly, not near the ground (abort: at the first oscillation or sluggish response, turn the knob back to the middle, the original value, and land; `TUNE = 0` or the `revert_param.lua` switch do not replace this, the first freezes the bad value, the second is overwritten by the knob); after landing, `PTUN.TunVal` in the log changes only within `TunMin…TunMax`.
 
@@ -409,6 +411,7 @@ Self-check: the lab is done when:
 - Powering up with the arming switch in HIGH has been tested: it does not arm
 - Before tuning: the original value is written down, the range is ±10% (±20% only after a clean first flight), the knob is in the middle before applying power
 - One axis, one `TUNE` number; the combined ones (4, 5, 21) only when roll and pitch are equal
+- After the bench: `LOG_DISARMED` is back to 0
 - After tuning: `TUNE = 0`, a reboot, the value is written from the ground station, a reboot, a check
 - `AUXF` and `PTUN` are reviewed in the log after the flight
 
