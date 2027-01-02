@@ -67,6 +67,20 @@ def test_filled_info_chips_keep_readable_text_in_every_theme():
             assert ratio(text, chip) >= 4.5, (name, surf, round(ratio(text, chip), 2))
 
 
+def test_scrollbars_follow_the_theme_and_stay_visible():
+    """Alex, 2 Jan: the admin table had the browser's white scrollbar on the red theme. One rule on <html> (the
+    property is inherited) colours every scrollbar; the thumb keeps 3:1 against its track in every theme."""
+    import check_contrast as cc
+    css = (ROOT / "assets/site.css").read_text(encoding="utf-8")
+    assert "scrollbar-color: color-mix(in srgb, var(--gc-ink-muted) 75%, var(--gc-surface-100)) var(--gc-surface-100); }" in css
+    for name, t in cc.themes().items():
+        if name == "carbon":   # has its own pair
+            continue
+        ink, track = cc.rgb(t["--gc-ink-muted"]), cc.rgb(t["--gc-surface-100"])
+        hi, lo = sorted((cc.luminance(tuple(i * .75 + s * .25 for i, s in zip(ink, track))), cc.luminance(track)), reverse=True)
+        assert (hi + .05) / (lo + .05) >= 3, name
+
+
 def test_soft_themes_draw_no_corner_marks():
     """The console corner marks (site.css "shapes") shrink to zero in the soft themes, but their 2px border still
     showed as a dot on the rounded corners (Alex, 22 Dec): the soft themes remove them."""
