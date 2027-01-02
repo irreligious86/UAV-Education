@@ -35,7 +35,7 @@ const SIZES = [
   { name: "tablet", width: 768, height: 1024 },
   { name: "desktop", width: 1280, height: 800 },
 ];
-const THEMES = ["dark", "daylight", "carbon"];   // carbon changes the shape of every block, not only the colours
+const THEMES = ["dark", "daylight", "carbon", "atmosphere"];   // the last two change the shape of every block, not only the colours
 // the curriculum overview is a stand-alone page for staff with its own stylesheet, no site themes
 const NO_THEMES = new Set(["curriculum/curriculum.html"]);
 
