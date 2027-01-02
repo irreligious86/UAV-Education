@@ -175,6 +175,7 @@ jobs:
           NODE_PATH="$(npm root -g)" node tests/e2e/config-check.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/qualification.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/competencies.e2e.js http://localhost:8765
+          NODE_PATH="$(npm root -g)" node tests/e2e/csp.e2e.js http://localhost:8765
           NODE_PATH="$(npm root -g)" node tests/e2e/responsive.e2e.js http://localhost:8765
 
       - name: VPS firewall script in throwaway network namespaces

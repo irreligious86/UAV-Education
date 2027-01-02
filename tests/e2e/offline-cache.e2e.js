@@ -101,8 +101,14 @@ const script = (v) => read("assets/app.js").replace(/^(window\.TEST_SCRIPT = .*;
 
   // A theme published after the browser had saved the course. The worker has not met that publish yet (sw.js is still the
   // old one), a hard reload goes past the worker: the page shown has the new theme, every saved page lacks it.
-  const themed = (rel) => read(rel).replace("ok={", 'ok={"aurora":"#123456",').replace('data-theme="carbon"', 'data-theme="aurora"')
-    .replace('<select data-setting="theme">', '$&<option value="aurora">Aurora</option>');
+  // The page names its inline scripts by hash (csp_meta in scripts/build_site.py): the changed one gets its new hash, as in a build.
+  const boot = (html) => html.match(/<script>(\/\* colour theme[^]*?)<\/script>/)[1];
+  const sha = (script) => crypto.createHash("sha256").update(script).digest("base64");
+  const themed = (rel) => {
+    const was = read(rel), now = was.replace("ok={", 'ok={"aurora":"#123456",').replace('data-theme="carbon"', 'data-theme="aurora"')
+      .replace('<select data-setting="theme">', '$&<option value="aurora">Aurora</option>');
+    return now.replace(sha(boot(was)), sha(boot(now)));
+  };
   const CSS = "assets/site.css", HOME = "en/index.html";
   for (const chosen of [true, false]) {
     for (const rel of [LESSON, OTHER, HOME, CSS]) delete site.files[rel];
