@@ -94,11 +94,14 @@ def test_telemetry_moves_only_on_the_guest_home_page_of_a_pc():
     gate = "@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {"
     start = css.index(gate)
     end = css.index("\n}", start)
-    used = [m.start() for m in re.finditer(r"animation: tl-", css)]
+    used = [m.start() for m in re.finditer(r"animation(?:-name)?: tl-", css)]
     assert used and all(start < i < end for i in used)
     for rule in re.findall(r"([^{}]+)\{[^{}]*animation: tl-[^{}]*\}", css):
         for sel in rule.split(", :root"):
             assert '[data-theme="telemetry"][data-auth="guest"] .home-hero' in sel, sel
+    # the console's own blinking marks are still in this theme
+    for mark in (".site-brand__mark rect", ".track-module__title:is(:hover, :focus-visible)::after"):
+        assert re.search(r':root\[data-theme="telemetry"\] ' + re.escape(mark) + r"[^{}]*\{ animation: none; \}", css), mark
     frames = re.findall(r"@keyframes tl-[a-z]+ \{(.*?\})\s*\}", css, flags=re.S)
     assert len(frames) == 2
     for prop in re.findall(r"([a-z-]+):", " ".join(frames)):

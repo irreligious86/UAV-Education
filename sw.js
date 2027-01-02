@@ -3573,7 +3573,7 @@ const SHARED = {
 "assets/img/telemetry-edge.webp":
 "512adc7372",
 "assets/img/telemetry-hall.webp":
-"9940c38d15",
+"4b8eff7c5f",
 "assets/img/telemetry-quad.webp":
 "4376f9d1e5",
 "assets/lesson-ref.js":
@@ -3595,7 +3595,7 @@ const SHARED = {
 "assets/search.js":
 "b23c2dae23",
 "assets/site.css":
-"3f6b0b849b",
+"294028ca62",
 "assets/uav-quiz.js":
 "b420caee98",
 "assets/uav-tasks.js":
