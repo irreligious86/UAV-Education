@@ -233,7 +233,7 @@ const SHARED = {
 "m/inav-intro.html":
 "2ecd6f1bcb",
 "m/inav-ipf.html":
-"09e1605f87",
+"b7c253673a",
 "m/inav-led-pinio-beeper.html":
 "86efd4965d",
 "m/inav-mc-tuning.html":
@@ -3933,7 +3933,7 @@ const TREES = {
 "uk/m/inav-intro.html":
 "b55074490d",
 "uk/m/inav-ipf.html":
-"f13c80be38",
+"28527ccf06",
 "uk/m/inav-led-pinio-beeper.html":
 "4243d47957",
 "uk/m/inav-mc-tuning.html":
@@ -5139,7 +5139,7 @@ const TREES = {
 "en/m/inav-intro.html":
 "f05f1cea1a",
 "en/m/inav-ipf.html":
-"fe01c6a078",
+"372ae32d33",
 "en/m/inav-led-pinio-beeper.html":
 "d0ac696f33",
 "en/m/inav-mc-tuning.html":
