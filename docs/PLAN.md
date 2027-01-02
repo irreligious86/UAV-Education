@@ -357,7 +357,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** AUDIT done criteria
 - **After:** S001 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S029 · Audit: inav-gps
+#### [x] S029 · Audit: inav-gps
 
 - **Do:** Procedure AUDIT. Emergency descent rate near the ground, the RTH switch inside the minimum distance on a wing, the 500 m abort growth, start altitude of the RTH test.
 - **Files:** `inav-gps`

@@ -4,7 +4,7 @@
     {
       "id": "rth-alt-at-least",
       "title": "Return altitude in AT_LEAST mode",
-      "statement": "`nav_rth_alt_mode = AT_LEAST`, `nav_rth_altitude = {a}`. RTH is activated at **{h} m** above the takeoff point. At what altitude (m) does the aircraft head home?",
+      "statement": "`nav_rth_alt_mode = AT_LEAST`, `nav_rth_altitude = {a}`. RTH is activated at **{h} m** above the takeoff point. What return altitude (m) does RTH aim for?",
       "params": {
         "a": [
           3000,
@@ -27,7 +27,7 @@
     {
       "id": "rth-alt-extra",
       "title": "Return altitude in EXTRA mode",
-      "statement": "`nav_rth_alt_mode = EXTRA`, `nav_rth_altitude = {a}`. RTH is activated at an altitude of **{h} m**. At what altitude (m) does the aircraft head home?",
+      "statement": "`nav_rth_alt_mode = EXTRA`, `nav_rth_altitude = {a}`. RTH is activated at an altitude of **{h} m**. What return altitude (m) does RTH aim for?",
       "params": {
         "a": [
           1000,
