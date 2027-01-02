@@ -145,7 +145,7 @@ The altitude is in centimeters: 5000 = 50 m. Landing is set by `nav_rth_allow_la
 
 **An exercise without hardware: what RTH will do.** All the answers follow from the theory of this module; work them out on paper.
 
-1. `nav_rth_altitude = 5000`, the highest altitude of the flight is 95 m. Fill in a 2 × 5 table: at what altitude the aircraft heads home if RTH is activated at 30 m and at 70 m, for each of the five values of `nav_rth_alt_mode` (CURRENT, EXTRA, FIXED, MAX, AT_LEAST).
+1. `nav_rth_altitude = 5000`, the highest altitude of the flight is 95 m. Fill in a 2 × 5 table: what return altitude RTH aims for if it is activated at 30 m and at 70 m, for each of the five values of `nav_rth_alt_mode` (CURRENT, EXTRA, FIXED, MAX, AT_LEAST).
 2. Convert to meters and answer. The defaults: `nav_min_rth_distance` = 500, `nav_auto_speed` = 500, `nav_rth_abort_threshold` = 50000, `inav_max_eph_epv` = 1000. What does a multirotor do if RTH is activated 3 m from home and 8 m from home? How many seconds does the flight home from 600 m take? At what position uncertainty does INAV treat the position as lost?
 3. A safehome is defined and enabled, `safehome_max_distance` is at the default, `safehome_usage_mode = RTH_FS`. Where does the aircraft go in four cases: armed 150 m from the safehome and RTH from the switch; the same arm and a failsafe RTH; armed 250 m from the safehome and a failsafe RTH; armed at 150 m but `safehome_usage_mode = OFF`, a failsafe RTH?
 4. Does the aircraft have a heading: a fixed wing without a compass, 3D fix, 5 satellites, 12 m/s; a fixed wing, 8 satellites, 2 m/s; a fixed wing, 8 satellites, 4 m/s; a multirotor with a compass connected but not calibrated (what about arming)?

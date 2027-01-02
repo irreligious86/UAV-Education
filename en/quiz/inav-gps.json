@@ -22,7 +22,7 @@
         "Return at the current altitude without climbing"
       ],
       "answer": 1,
-      "explain": "The return is never below the set altitude."
+      "explain": "Climb only, no descent. A multirotor heads home 15 % short of that altitude and finishes the climb on the way."
     },
     {
       "q": "What units is nav_rth_altitude in?",
