@@ -127,7 +127,7 @@ Gravity carries no heading information: without a compass or GPS course, yaw dri
 > - **Expected result:** the `att_lab.py` output; four hand-computed numbers; an RMS table of the experiments; on the recording, your filter's roll/pitch against `ATT.Roll/Pitch`, the RMS difference and the gyro Z drift per minute
 > - **Pass criteria:** output matches to the hundredths, hand checks give 2.33°, 1.17°, 22.2° and 1.155 g, 11.7°; with `BIAS = [0.0, 0.0, 0.0]` the hover error is below 0.5°; on hardware, the RMS difference from `ATT.Roll`/`ATT.Pitch` is a few degrees with no systematic drift, and yaw drift matches bias × 60 s within 30 %; in full in the self-check at the end
 > - **Typical errors:** roll or pitch mirrored or off by tens of degrees means the gyro is in °/s instead of rad/s or the accelerometer is missing the minus sign; "gyro only" not drifting means the bias was not added; a filter with Ki running off by tens of degrees means integrator windup
-> - **Safety:** props off on every step except the flight recording; flight in Angle/Stabilize, hover at 2–5 m, nobody closer than 15 m (30 m for 7″ and larger), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground, calibrate the accelerometer first
+> - **Safety:** props off on every step except the flight recording; flight in Angle/Stabilize, hover at 2–5 m, nobody closer than 15 m (30 m for 7″ and larger and for an X8), land on drift or oscillation; if the Angle horizon is off by more than 5° on the ground, calibrate the accelerometer first
 
 The main path is a calculation without hardware: a Python IMU model with a known true attitude, in which every mechanism from the theory is visible. Then the same filter runs on your own recording.
 
@@ -346,7 +346,7 @@ Change one argument at a time in `cases` and record the RMS in a table:
 - `BIAS = [0.0, 0.0, 0.0]`: the constant Mahony error in hover should drop almost to zero; that is how gyro calibration at power-on works.
 
 ### Moving to real hardware
-Props off for every step except the flight recording; fly in an open area, nobody within 15 m (30 m for 7″ and larger), in Angle/Stabilize, for 2–3 minutes with tilts and hover at 2–5 m; abort: land if the vehicle drifts or oscillates.
+Props off for every step except the flight recording; fly in an open area, nobody within 15 m (30 m for 7″ and larger and for an X8), in Angle/Stabilize, for 2–3 minutes with tilts and hover at 2–5 m; abort: land if the vehicle drifts or oscillates.
 
 **1. Recording the IMU.** ArduPilot: a log with `IMU` (gyro, accel) and `ATT`; `LOG_BITMASK` with IMU_RAW is not needed, 50–400 Hz IMU is enough (a course guideline). Betaflight 2025.12: the `imuQuaternion` field in the normal log (or `debug_mode = ATTITUDE` for angles) plus gyro and acc. Keep the vehicle still for 5 s after power-on, otherwise the gyro calibration will record the rotation as bias.
 **2. Your own filter on the recording.** For arrays from a log, the same logic in numpy is convenient:

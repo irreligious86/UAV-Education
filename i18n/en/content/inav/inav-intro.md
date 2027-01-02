@@ -179,7 +179,7 @@ Apart from the table rows above, unchanged between 8.0.1 and 9.1.0 are the setti
 > - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behavior in POSHOLD and RTH
 > - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; in full in the self-check at the end
 > - **Typical errors:** with an uncalibrated compass or a wrong `align_mag`, POSHOLD “circles”; with home recorded in the wrong place, RTH goes the wrong way; a wing that is uncontrollable in MANUAL means servo reversal or the wrong mixer preset
-> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set and the failsafe tested on the bench without props (`inav-setup-scratch`, “Failsafe on the bench”; a wing: `inav-setup-wing`, B6), nobody within 15 m (30 m for 7″+ and any wing); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home (30 m for 7″+ and any wing); any drift or circling: throttle stick to hover (a wing: to cruise; in ANGLE it sets the throttle again at once), mode switch down, ALTHOLD off, land in ANGLE
+> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set and the failsafe tested on the bench without props (`inav-setup-scratch`, “Failsafe on the bench”; a wing: `inav-setup-wing`, B6), nobody within 15 m (30 m for 7″+, X8 and any wing); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home (30 m for 7″+, X8 and any wing); any drift or circling: throttle stick to hover (a wing: to cruise; in ANGLE it sets the throttle again at once), mode switch down, ALTHOLD off, land in ANGLE
 
 ### Step 1. Platform and mixer
 1. Flash the board with INAV for the right target.
@@ -210,7 +210,7 @@ INAV flies where it thinks it is flying; you can check that without props:
 ### Step 4. First flight
 1. In an open area, wait for a 3D fix (the satellite count in the OSD).
 2. Arm, ANGLE, a short hover / a circuit.
-3. Only after step 3b has passed and `failsafe_procedure` and `nav_rth_altitude` are set; nobody within 15 m (30 m for 7″+). Switch to ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch (down = ANGLE); switch ALTHOLD off before POSHOLD. Watch how it holds.
+3. Only after step 3b has passed and `failsafe_procedure` and `nav_rth_altitude` are set; nobody within 15 m (30 m for 7″+ and for an X8). Switch to ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch (down = ANGLE); switch ALTHOLD off before POSHOLD. Watch how it holds.
 4. RTH from 30–50 m (it climbs to `nav_rth_altitude`), standing 15 m from home, ready to take over: any drift or circling: mode switch down, land in ANGLE.
 
 Self-check: the lab is done when, with the props off, the motors and servos respond to the right sticks; on the ground the OSD heading is within ±10° on all four sides, the distance to home when carried is within ±2 m over 20 m, the altitude when raised by 2 m reads 2 ± 0.5 m, and before the flight there is a 3D fix, ≥ 10 satellites and HDOP ≤ 1.5–2; in flight, ALTHOLD and POSHOLD at 5–10 m hold without drift or circling, RTH from 30–50 m has been flown, and notes on the behavior in POSHOLD and RTH are written down.

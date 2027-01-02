@@ -136,7 +136,7 @@ A teaching example (an illustration, not a real log). BLHeli_S ESCs → flash Bl
 > - **Expected result:** `dshot_telemetry_info` for all motors; the minimum motor frequency in hover and on a throttle chop; the weights of three harmonics for your RPM; a log with `debug_mode = DSHOT_RPM_ERRORS`
 > - **Pass criteria:** the script output matches; for the theory case, 30 Hz with fade 50 or 50 Hz with fade 30; `Invalid` ≤ 1 %, error channels ≤ 100; motor peaks down by ≥ 20 dB; the full criteria are in the self-check at the end
 > - **Typical errors:** “min_hz 80 is enough”, forgetting the fade (the weight at 84 Hz is only 0.08); a frequency from the raw eRPM without multiplying by 100; `motor_poles` = 9 taken from the stator teeth; bidir silently back to OFF after a reboot
-> - **Safety:** remove the props before connecting the battery; fly the log flight in an open area with nobody within 15 m (30 m for 7″+), and land on oscillation or hot motors; the calculation involves no hardware and no physical risk
+> - **Safety:** remove the props before connecting the battery; fly the log flight in an open area with nobody within 15 m (30 m for 7″+ and for an X8), and land on oscillation or hot motors; the calculation involves no hardware and no physical risk
 
 ### Step 1. Enable and check telemetry
 Remove the props, then connect the battery (without it the Motors tab will show `E: 100%`) and run in the CLI:
@@ -162,7 +162,7 @@ status
 The `dshot_telemetry_info` command should show telemetry for all the motors with almost zero errors (`status` does not print it).
 
 ### Step 2. Find the real range of motor frequencies
-1. Enable Blackbox with a logging rate of at least 1 kHz and make an ordinary flight with a hover (open area, nobody within 15 m, 30 m for 7″+; land on oscillation or hot motors).
+1. Enable Blackbox with a logging rate of at least 1 kHz and make an ordinary flight with a hover (open area, nobody within 15 m, 30 m for 7″+ and for an X8; land on oscillation or hot motors).
 2. In Blackbox Explorer or PID Toolbox look at the `eRPM` field (or the gyro spectrum) and find the minimum frequency in hover and on a throttle chop.
 3. The raw field `eRPM[n]` (blackbox_decode/orangebox) is stored in units of 100 eRPM: `Hz = eRPM × 100 / (motor_poles / 2) / 60`; Blackbox Explorer shows rpm and Hz by itself.
 

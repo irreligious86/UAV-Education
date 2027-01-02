@@ -87,7 +87,7 @@ Capacity in Ah (or mAh) is how much current for how many hours. Energy Wh = Ah �
 > - **Expected result:** spec sheet: open-circuit voltage, cell voltages, 5 V and 9 V BEC outputs, phase resistances; pack internal resistance; calculated and average hover current with the reason for the discrepancy; LiPo checklist at the charging spot
 > - **Pass criteria:** cells differ ≤ 0.02 V after balancing; 5 V under load 4.75–5.25 V; example resistance 0.04 Ω; log discrepancy 10–20 %, and above 30 %, the cause has been found; each motor's three phases match; in full in the self-check at the end
 > - **Typical errors:** a probe in the A jack while measuring voltage means a blown multimeter fuse; a discrepancy with the log over 30 % means the current sensor is not calibrated or the mass is wrong; phase resistances that differ mean shorted turns or a damaged wire
-> - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby, the load on only for the few seconds of the reading; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort on any oscillation by landing and disarming
+> - **Safety:** props off while a battery is connected; measure resistance with a load, never a short, battery on a non-flammable surface, supervised, fireproof bag nearby, the load on only for the few seconds of the reading; hover 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8); abort on any oscillation by landing and disarming
 
 {{widget:wire-drop}}
 
@@ -98,7 +98,7 @@ Props off while the battery is connected (`f-safety`, bench rules). A table: bat
 From the motor's table: thrust per motor in hover → current → ×4 + 1 A for the on-board equipment. Write it down. Battery R_int comes from the datasheet, or measure it: U_open − U under a known current load, divided by the current. The load is an electronic load or a power resistor rated for the current (never a short), the pack lies on a non-flammable surface under supervision with a fireproof bag at hand, and the load stays on only for the few seconds of the reading.
 
 ### Step 3. Cross-check
-After hovering (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger); abort: land and disarm on any oscillation), take the average current from the log (the current sensor must be calibrated against a wattmeter). The discrepancy and its cause go into the spec sheet.
+After hovering (a hover at 2–3 m, nobody within 15 m (30 m for 7″ and larger and for an X8); abort: land and disarm on any oscillation), take the average current from the log (the current sensor must be calibrated against a wattmeter). The discrepancy and its cause go into the spec sheet.
 
 ### Step 4. LiPo checklist
 Your own one-page checklist: charging, storage, inspection, what to do after a crash, where the sand is. Pin it at the charging spot.

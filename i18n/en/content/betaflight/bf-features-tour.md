@@ -230,7 +230,7 @@ Features:
 > - **Expected result:** the output of the three script parts; calculations for your rates, `dyn_idle_min_rpm` and `crashflip_expo`; `aux` lines for your layout; a dynamic idle log with `debug_mode = DYN_IDLE`
 > - **Pass criteria:** Angle at 25/50/75 % stick is 4.9° / 16.6° / 34.9°, Horizon at 45° and 30 % is 0.300; turtle flips in ≤ 3 bursts; launch control holds the angle for 5 s; 3D checked at four points; debug[3] no lower than 450, debug[0] + debug[1] + debug[2] < 1500; in full in the self-check at the end
 > - **Typical errors:** 30° at half stick (a linear Angle was calculated, not your rates); no eRPM (the dynamic idle target is silently zeroed); turtle switched on after ARM (the motors spin forward)
-> - **Safety:** props off until item 3, smoke stopper; 3D props only after the four-point check; turtle: nobody within 15 m (30 m for 7″+), stop after three bursts or a hot motor; launch control: nobody within 30 m or along 100 m ahead; dynamic idle: after items 1–4, from 40 m, cut ≤ 2 s, catch at 50 %, wind under 5 m/s; on a tumble or stutter, throttle up
+> - **Safety:** props off until item 3, smoke stopper; 3D props only after the four-point check; turtle: nobody within 15 m (30 m for 7″+ and for an X8), stop after three bursts or a hot motor; launch control: nobody within 30 m or along 100 m ahead; dynamic idle: after items 1–4, from 40 m, cut ≤ 2 s, catch at 50 %, wind under 5 m/s; on a tumble or stutter, throttle up
 
 The main path is Python that repeats the firmware math line by line: the same formulas, constants and 4.5 defaults (Betaflight SITL is not built here). How much of this holds for 2025.12:
 - step 1 (Angle, Horizon): the formulas did not change in 2025.12
@@ -560,7 +560,7 @@ Props are off until item 3. The battery on the bench goes through a smoke stoppe
 
 **2. 3D, only without props and with a separate configuration.** The ESC is in Bidirectional, `feature 3D`, `save`. Throttle to center, ARM. Up runs the motors forward, down runs them in reverse, and center gives idle in the direction the stick came from. Check every motor in both directions, by number. ARM off: the motors stop instantly at any throttle. Symmetrical 3D props go on only after this.
 
-**3. Turtle on grass, props on.** The aircraft is on its back in the grass, with nobody within 15 m (30 m for 7″+). Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped, disarm, turtle off, ARM. Abort:
+**3. Turtle on grass, props on.** The aircraft is on its back in the grass, with nobody within 15 m (30 m for 7″+ and for an X8). Turtle, ARM, roll toward the flip in bursts of 0.5–1 s; once it has flipped, disarm, turtle off, ARM. Abort:
 - it has not flipped in three bursts (walk)
 - a burning smell or a motor hot to the touch
 - after the flip the motors spin in reverse (the switch was forgotten; disarm)

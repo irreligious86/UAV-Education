@@ -164,7 +164,7 @@ The Pi 5 has a 5 V 5 A supply, a current OS, a CPU detector at up to ~15 fps, an
 > - **Expected result:** parser values for the three lines with `ram_pct` and `cpu_pct` recomputed by hand; `NVAL` with `SCom = 191` in DataFlash and the `NVAL` count explained; a power budget; on hardware, a table of `nvpmodel` modes
 > - **Pass criteria:** parser matches the sample (1698 / 3965 = 42.8 %, mean 85.8 %); 34 = 6 cycles × 6 fields − 2; on hardware, ≥ 4.75 V at peak, max temperature at least 10 °C below throttling, fps at minute twenty ≥ 90 %, UART loop 100/100, `NVAL` with `SCom = 191` at 1 Hz, no gaps over 3 s; the full list is in the self-check at the end
 > - **Typical errors:** the Nano reboots when inference starts because power via micro-USB or a thin wire drops below 4.75 V; fps drops after 5–10 minutes because of software throttling; no `NVAL` in the log because `LOG_DISARMED = 0` or the sysid is foreign
-> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props, only a 5-minute tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net; land on oscillation, drift, `CC hot` or the battery landing reserve
+> - **Safety:** props off until the last item; do not connect 5 V from TELEM; with props, only a 5-minute tethered or netted hover at 1–2 m, nobody within 15 m (30 m for 7″ and larger and for an X8) or everyone outside the net; land on oscillation, drift, `CC hot` or the battery landing reserve
 
 The main path needs no Jetson: real `tegrastats` lines, ArduCopter 4.6.3 SITL (`-I 5`), pymavlink 2.4.50. Everything below was run, and the output is real.
 
@@ -450,7 +450,7 @@ Props off until the last item; the flight controller on the desk, the Jetson pow
 3. **UART loopback.** Flight controller disconnected, a jumper between pins 8 and 10, `nvgetty` disabled: a line sent to `/dev/ttyTHS1` at 921600 baud must come back (the loopback script is in the "PX4 + Jetson Orin" module, step 2).
 4. **MAVLink to the flight controller.** TX→RX, RX→TX, GND; do not connect the 5 V from TELEM. `SERIAL2_PROTOCOL = 2`, `SERIAL2_BAUD = 921`, reboot the flight controller. `~/uav/bin/python3 cc_health.py --link /dev/ttyTHS1 --baud 921600 --count 60` (the environment from step 4), this time with the real `tegrastats`; then mavlink-router and the unit from step 4.
 5. **Failures.** Freeze the service (`sudo kill -STOP <PID>`), and it restarts after 10 s. Pull the Jetson's power: the flight controller keeps working, and the ground station sees the heartbeat of component 191 disappear. Ten cold starts in a row: the service comes up by itself every time.
-6. **With props**: only a tethered or netted hover at 1–2 m, 5 minutes, with the detector under load, nobody within 15 m (30 m for 7″ and larger) or everyone outside the net. Abort: land if the vehicle oscillates or drifts, a `CC hot` STATUSTEXT appears, or the battery reaches its landing reserve. Afterwards, check `NVAL` in the log.
+6. **With props**: only a tethered or netted hover at 1–2 m, 5 minutes, with the detector under load, nobody within 15 m (30 m for 7″ and larger and for an X8) or everyone outside the net. Abort: land if the vehicle oscillates or drifts, a `CC hot` STATUSTEXT appears, or the battery reaches its landing reserve. Afterwards, check `NVAL` in the log.
 
 Hardware criteria:
 - the board voltage ≥ 4.75 V at peak (Nano)
