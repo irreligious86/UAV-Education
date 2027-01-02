@@ -1,6 +1,6 @@
 # Aborts in the foundation, electronics, radio and tools lessons (step S021)
 
-Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and after the edits; RU and UK are EN + 2). Folders `content/foundation`, `electronics`, `link`, `tools`. Sources: Copter-4.7.3 (`C:`), PX4 v1.18.0 (`X:` = `src/modules/`), Betaflight 2025.12.5 (`N:` = `src/main/`) and 4.5.3 (`O:`), INAV 9.1.0 (`I:` = `src/main/`). Read, not run: nothing here was flown, put on a bench or run in a simulator. The FALSE and GAP rows marked "fixed" were fixed in commit f6ce4c9a7; the wording after review, and `f-safety`, in e42538466. Verdicts: TRUE, BENCH (power off is enough, no firmware involved), **FALSE**, **GAP** (something dangerous runs and nothing that stops it is named).
+Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and after the edits; RU and UK are EN + 2). Folders `content/foundation`, `electronics`, `link`, `tools`. Sources: Copter-4.7.3 (`C:`), PX4 v1.18.0 (`X:` = `src/modules/`), Betaflight 2025.12.5 (`N:` = `src/main/`) and 4.5.3 (`O:`), INAV 9.1.0 (`I:` = `src/main/`). Read, not run: nothing here was flown, put on a bench or run in a simulator. The FALSE and GAP rows marked "fixed" were fixed in commit f6ce4c9a7; the wording after review, and `f-safety`, in e42538466 and f8097cb27. Verdicts: TRUE, BENCH (power off is enough, no firmware involved), **FALSE**, **GAP** (something dangerous runs and nothing that stops it is named).
 
 ## Key lines
 
@@ -72,10 +72,10 @@ Checked 1 Jan 2027 on tree `199a40a9` (English line numbers, the same before and
 | data-python 241, 505; ctl-theory 92, 101 | ANGLE on a switch; land on oscillation | manual flight | Yes, a change of position; pilot action | [BD] | TRUE |
 | ctl-sysid 43, 138 | take over by switching modes | excitation running, SITL first | Yes, by a change of position | [SW] | TRUE |
 | f-components-choice, f-regulations, f-remote-id-security, f-starter-kit, f-power, f-fc-sensors, ops-case-studies, ctl-guidance, ctl-signals, tools-gazebo, tools-overview | none | paper or SITL | – | – | no abort |
-| f-safety 157 | switch the transmitter on and change mode, or disarm | RTL, LAND, Return, Land after a real loss | Disarm in PX4 Return and Land: **no**. "Change mode": only if the switch really moves (ArduPilot, PX4). The Betaflight stick sentence is already there and right | [DA], [KL], [SW], [FS] | **FALSE**, fixed |
+| f-safety 157 | switch the transmitter on and change mode, or disarm | RTL, LAND, Return, Land after a real loss | Disarm in PX4 Return and Land: **no**. "Change mode": only if the switch really moves (ArduPilot, PX4). The Betaflight stick sentence is already there and right | [DA], [KL], [SW], [FS]; throttle stick at the bottom in Stabilize = ground idle: `C:ArduCopter/mode_stabilize.cpp:20-21` | **FALSE**, fixed: throttle at about hover, then move the switch; disarm or kill only as the last resort, the vehicle falls |
 
 ## Not checked
 
 - Nothing was run. That a USB cable keeps the board powered, and the battery and supply rows, are electronics, not firmware: no source line.
-- In `f-safety` only line 157 was edited; pull request #258 changes another paragraph of it.
+- In `f-safety` only line 157 was edited in this step.
 - Whether the kill switch is assigned on the reader's aircraft: the lessons now say to assign and check it beforehand without props.
