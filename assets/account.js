@@ -191,13 +191,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   // ------------------------------------------------------------------ local storage helpers
   function readLocal() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
   function writeLocal(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* storage off */ } }
-  // keepUnsynced: the session ended by itself (expired, revoked) — notes and bookmarks that never reached the server
-  // stay, with the owner mark, so the same account pushes them at its next login and any other account wipes them
+  // keepUnsynced: the session ended by itself (expired, revoked) — progress, notes and bookmarks that never reached the
+  // server stay, with the owner mark, so the same account pushes them at its next login and any other account wipes them
   function clearLocal(keepUnsynced) {
     var kept = keepUnsynced && window.UAVUserData && window.UAVUserData.keepUnsynced ? window.UAVUserData.keepUnsynced() : 0;
     try {
-      localStorage.removeItem(KEY); localStorage.removeItem(PENDING);
-      if (!kept) localStorage.removeItem(OWNER);
+      var keptProgress = keepUnsynced && isPending() && localStorage.getItem(OWNER);
+      if (!keptProgress) { localStorage.removeItem(KEY); localStorage.removeItem(PENDING); }
+      if (!kept && !keptProgress) localStorage.removeItem(OWNER);
       // exam picks of this account must not stay for the next person on a shared browser (review 2026-11-09, L5)
       Object.keys(localStorage).forEach(function (k) { if (k.indexOf("uav-student:exam-draft:") === 0) localStorage.removeItem(k); });
       // notes, bookmarks and reading history are personal too (they are on the server); settings stay
@@ -205,9 +206,14 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     } catch (e) { /* ignore */ }
   }
   // Progress of another account left in this browser is wiped, never merged into the next account;
-  // anonymous (ownerless) progress is merged on first login, as intended.
+  // anonymous (ownerless) progress is merged on first login, as intended; until then it is unsynced.
   function claimLocal(id) {
-    try { var o = localStorage.getItem(OWNER); if (o && o !== id) clearLocal(); localStorage.setItem(OWNER, id); } catch (e) { /* ignore */ }
+    try {
+      var o = localStorage.getItem(OWNER);
+      if (o && o !== id) clearLocal();
+      if (!o && localStorage.getItem(KEY)) setPending(true);
+      localStorage.setItem(OWNER, id);
+    } catch (e) { /* ignore */ }
   }
   function setPending(v) { try { if (v) localStorage.setItem(PENDING, "1"); else localStorage.removeItem(PENDING); } catch (e) { /* ignore */ } }
   function isPending() { try { return localStorage.getItem(PENDING) === "1"; } catch (e) { return false; } }
@@ -334,15 +340,18 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
   }
 
   var pushTimer = null;
+  var mergedFor = null;   // the account whose server copy has been merged into this browser since its login
   function push(data) {
     if (!uid()) return Promise.resolve();
+    if (mergedFor !== uid()) return syncDown();   // the first sync failed: merge first, a push would overwrite the server copy
     st.sync = "saving"; notify();
     return st.client.from("progress").upsert({ user_id: uid(), data: norm(data) }).then(check)
-      .then(function () { setPending(false); st.sync = "saved"; st.error = ""; notify(); })
+      .then(function () { if (same(readLocal(), data)) setPending(false); st.sync = "saved"; st.error = ""; notify(); })
       .catch(function (e) { setPending(true); st.sync = "offline"; st.error = humanError(e); notify(); });
   }
   function schedulePush() {
-    if (!uid()) return;
+    // no session, but the browser still belongs to an account (offline with an expired token): not on the server yet
+    if (!uid()) { try { if (localStorage.getItem(OWNER)) setPending(true); } catch (e) { /* storage off */ } return; }
     setPending(true);
     clearTimeout(pushTimer);
     pushTimer = setTimeout(function () { push(readLocal()); }, 1200);
@@ -350,15 +359,17 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
 
   var loginHooks = [];
   function syncDown() {
-    claimLocal(uid());
+    var id = uid();
     loginHooks.forEach(function (cb) { try { cb(uid()); } catch (e) { console.error(e); } });   // assets/user-data.js
     st.sync = "loading"; notify();
     return st.client.from("progress").select("data,updated_at").eq("user_id", uid()).maybeSingle().then(check)
       .then(function (row) {
+        if (uid() !== id) return;   // logged out meanwhile: this answer is not for whoever uses the browser now
         var server = row ? row.data : {};
         var local = readLocal();
         var merged = merge(local, server);
         writeLocal(merged);
+        mergedFor = id;
         if (!same(merged, server) || isPending()) return push(merged);
         st.sync = "saved"; notify();
       })
@@ -432,6 +443,8 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
       st.profile = null; notify(); return Promise.resolve();
     }
     if (before === uid() && st.profile) { notify(); return Promise.resolve(); }
+    mergedFor = null;
+    claimLocal(uid());   // before any request: whatever fails next, another account's progress is never pushed into this one
     return loadProfile().then(syncDown).catch(function (e) { st.error = humanError(e); notify(); });
   }
 
@@ -440,7 +453,7 @@ var T = (typeof window !== "undefined" && window.T) || function (s) { return s; 
     if (!store || store.__accountPatched) return;
     var write = store._write, reset = store.reset;
     store._write = function (d) { write.call(store, d); schedulePush(); };
-    store.reset = function () { return reset.call(store).then(function () { if (uid()) return push({}); }); };
+    store.reset = function () { return reset.call(store).then(function () { if (uid()) { mergedFor = uid(); return push({}); } }); };
     store.__accountPatched = true;
   }
 
