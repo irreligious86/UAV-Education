@@ -299,7 +299,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** the table is committed as `docs/audit/prep/2026-12-24/aborts-rest.md` with a source line per row ("bench, power off" is enough where no firmware is involved); no row is false and unfixed
 - **After:** — · **Merge:** strict · **Review:** strong · **Size:** M
 
-#### [ ] S022 · Simulator toolkit once for all later sessions
+#### [x] S022 · Simulator toolkit once for all later sessions
 
 - **Do:** Build from the GitHub tags (firmware.ardupilot.org is not reachable from cloud sessions): ArduCopter and ArduPlane 4.7.3, INAV 9.1.0, Betaflight 4.5.3, 4.5.5 and 2025.12.5 SITL. Keep the binaries, the exact build commands and a smoke test in the shared project folder `uav-sitl/`. The pull request holds only a note with the build commands and the folder, so that a session without the folder can rebuild.
 - **Files:** prep note `sitl-toolkit.md`; shared folder `uav-sitl/`
