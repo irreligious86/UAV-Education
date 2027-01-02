@@ -3,8 +3,9 @@
 --   - Only the theme changes. A row without a theme already shows the default one and is not touched.
 --   - Once: the column theme_before_carbon is the mark. While it exists, the file does nothing, so running it again
 --     never overwrites a theme picked after the switch.
---   - Devices need nothing: the switch gives the row a new updated_at, so a browser takes carbon at its next sync
---     even if it still holds the old theme (assets/user-data.js pullAll); a choice made later than the switch wins.
+--   - Devices need nothing: the switch gives the row a new updated_at, so a page opened after it takes carbon even if
+--     the browser still holds the old theme (assets/user-data.js pullAll). A page open since before the switch sends
+--     its whole settings when any of them changes, so it can bring the old theme back; that is accepted.
 --   - skin is an older spelling of two themes (0017), and the browser lets it win over theme, so it goes with it.
 -- Undo, for everyone who still has carbon (then drop the column):
 --   update public.user_settings set data = (data - 'theme') || theme_before_carbon

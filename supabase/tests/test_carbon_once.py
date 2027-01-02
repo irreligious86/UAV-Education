@@ -27,12 +27,13 @@ def before_the_switch(db):
 
 def test_an_old_theme_becomes_carbon_and_nothing_else_changes(db, users):
     before_the_switch(db)
-    save(db, users["alice"], {"theme": "daylight", "notesPanel": True, "firmwarePath": "inav", "lessonTips": False})
+    save(db, users["alice"], {"theme": "daylight", "readyOnly": True, "notesPanel": True, "firmwarePath": "inav", "lessonTips": False})
     save(db, users["bob"], {"theme": "dark", "skin": "soft-light", "resumeOnOpen": True})
     old = row(db, users["alice"])[1]
     db.execute(BODY)
     data, version = row(db, users["alice"])
-    assert data == {"theme": "carbon", "notesPanel": True, "firmwarePath": "inav", "lessonTips": False}
+    assert data == {"theme": "carbon", "readyOnly": True, "notesPanel": True, "firmwarePath": "inav", "lessonTips": False}
+    assert db.execute("select theme_before_carbon from public.user_settings where user_id = %s", (users["alice"],)).fetchone()[0] == {"theme": "daylight"}
     assert version > old   # a second device that still holds the old theme sees a newer row and takes carbon
     assert row(db, users["bob"])[0] == {"theme": "carbon", "resumeOnOpen": True}
 
