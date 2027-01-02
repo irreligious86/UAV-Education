@@ -9,6 +9,8 @@
         {
           "title": "Foundations",
           "modules": [
+            "f-safety",
+            "f-regulations",
             "f-physics",
             "f-mechanics",
             "f-aero-props",
@@ -17,8 +19,6 @@
             "f-motors-esc",
             "f-fc-sensors",
             "f-frame-mech",
-            "f-safety",
-            "f-regulations",
             "f-components-choice",
             "f-starter-kit",
             "f-micro-whoop",
@@ -115,14 +115,14 @@
         {
           "title": "Foundations",
           "modules": [
+            "f-safety",
+            "f-regulations",
             "f-physics",
             "f-mechanics",
             "f-aero-props",
             "f-electricity-101",
             "f-power",
             "f-fc-sensors",
-            "f-safety",
-            "f-regulations",
             "tools-overview",
             "eng-method-101",
             "link-protocols",
@@ -176,6 +176,8 @@
         {
           "title": "Foundations",
           "modules": [
+            "f-safety",
+            "f-regulations",
             "f-physics",
             "f-mechanics",
             "f-aero-props",
@@ -184,8 +186,6 @@
             "f-motors-esc",
             "f-fc-sensors",
             "f-frame-mech",
-            "f-safety",
-            "f-regulations",
             "f-components-choice",
             "f-starter-kit",
             "tools-overview",
@@ -330,10 +330,11 @@
         {
           "title": "Foundations",
           "modules": [
+            "f-safety",
+            "f-regulations",
             "f-physics",
             "f-mechanics",
             "f-fc-sensors",
-            "f-safety",
             "tools-overview",
             "eng-method-101",
             "est-sensors",
@@ -342,7 +343,6 @@
             "comp-mavlink",
             "f-power",
             "f-motors-esc",
-            "f-regulations",
             "link-protocols",
             "link-edgetx",
             "link-elrs-start",
