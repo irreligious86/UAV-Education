@@ -467,6 +467,8 @@ R4 repository review B (all in `docs/reviews/2026-12-03/`), or `slot N` for a fi
 | A-101905 | est-gnss | Comparison flight in Loiter next to a wall with no abort named (ru, en, uk) | safety | medium | slot S019; Copter-4.7.3 `mode.cpp:391-396`, `mode.h:508-509` | confirmed by reading | finger on AltHold, Stabilize if the height moves, ru/en/uk | fixed a1d89d620 |
 | A-101906 | est-sensors | CompassMot with props on and no stop named (ru, en, uk) | safety | medium | slot S019; Copter-4.7.3 `compassmot.cpp:135-151` | confirmed by reading | throttle stick to zero, switches are not read, ru/en/uk | fixed a1d89d620 |
 | A-101907 | nav-indoor | «Stabilize» without the place of the throttle stick: after a Guided takeoff it is at the bottom and the vehicle drops (ru, en, uk) | safety | medium | slot S019; Copter-4.7.3 `mode.cpp:975-1000`, `mode_stabilize.cpp:60` | confirmed by reading | stick in the middle first, ru/en/uk | fixed a1d89d620 |
+| A-101908 | nav-terrain | The new abort text said «climb first if the ground is close», but in BRAKE (set by the terrain applet), RTL and Land the throttle stick does not climb (ru, en, uk) | safety | high | slot S019, review round 1; Copter-4.7.3 `mode_brake.cpp:61`, `mode_land.cpp:157`, `mode.cpp:792` | confirmed by reading | switch to Stabilize at once and climb in it, ru/en/uk | fixed c7828f0d7 |
+| A-101909 | est-alt-sources | Step 4 sets the EKF origin, which makes RTL possible, but named only the radio and battery failsafes; `FS_DR_ENABLE` is RTL by default (ru, en, uk) | safety | medium | slot S019, review round 1; Copter-4.7.3 `Parameters.cpp:893-895`, `Copter.h:599-608` | confirmed by reading | the whole Land list before the origin, ru/en/uk | fixed c7828f0d7 |
 
 ## Audit log
 
