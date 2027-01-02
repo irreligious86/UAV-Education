@@ -4,7 +4,7 @@
   "pass": 80,
   "questions": [
     {
-      "q": "Что происходит в ArduPlane 4.7.2 при Q_ENABLE = 1 и перезагрузке?",
+      "q": "Что происходит в ArduPlane 4.7.3 при Q_ENABLE = 1 и перезагрузке?",
       "options": [
         "Загружается отдельная прошивка VTOL вместо ArduPlane",
         "Создаются объекты коптера: миксер Q_M_, регуляторы Q_A_ и Q_P_, навигация Q_WP_",
@@ -45,7 +45,7 @@
         "Q_M_THST_EXPO"
       ],
       "answer": 0,
-      "explain": "Q_A_ — это AC_AttitudeControl, тот же класс, что ATC_ у коптера; в 4.7.2 по 61 параметру: Q_A_ в определениях ArduPlane и ATC_ в SITL-дампе ArduCopter."
+      "explain": "Q_A_ — это AC_AttitudeControl, тот же класс, что ATC_ у коптера; в 4.7.3 по 61 параметру: Q_A_ в определениях ArduPlane и ATC_ в SITL-дампе ArduCopter."
     },
     {
       "q": "Почему в Q-режиме на висении шевелятся элероны?",
