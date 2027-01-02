@@ -54,7 +54,7 @@ Hence the rule: **the companion clips v_max and a_max before sending**; the auto
 2. **Detection watchdog**: no valid detection for 0.3–0.5 s → a zero-velocity command (hover), not "the last command".
 3. **Target-loss timeout**: 2–5 s without the target → hover and leave tracking mode, notify the operator (PX4: Hold; ArduCopter: BRAKE or zero velocity in GUIDED, LOITER only with a pilot holding mid throttle: without one LOITER descends, see per-vision-pipeline); reacquisition only on command.
 4. **Sanitizing**: NaN/infinities and error jumps above a threshold (false detection) are discarded; a tracker with a minimum number of confirmation frames.
-5. **Takeover**: a mode switch on the transmitter breaks the loop instantly; the companion must not "fight" it: after a takeover it stops publishing.
+5. **Takeover**: a mode switch on the transmitter breaks the loop instantly, but only when the switch is moved to another position: if the companion set GUIDED/Offboard, a switch that already stands on Loiter/Position does nothing until it is moved away and back; the companion must not "fight" it: after a takeover it stops publishing.
 6. **Logs**: the companion logs the error, the command and the tracker status with timestamps, synchronized with the FC log; otherwise analysis is impossible.
 
 ### Test plan
