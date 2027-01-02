@@ -71,6 +71,7 @@
     function run() {
       var db = load(), u = me(db);
       window.__fakeCalls.push({ table: table, mode: mode, payload: payload });
+      if (window.__fakeDown === table) return fail("Failed to fetch");   // a test cuts this table off
       if (mode === "upsert" && OWN[table]) {
         var list = Array.isArray(payload) ? payload : [payload], keys = OWN[table], store = ownRows(db, table), back = [];
         for (var pi = 0; pi < list.length; pi++) {

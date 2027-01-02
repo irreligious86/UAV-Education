@@ -289,9 +289,9 @@ anchor (text quote + offsets) and will get their own table; nothing here blocks 
   server. A note deleted on one device and edited on another survives (the delete is conditional on the version).
 - Each row is its own request: a row the server refuses (shape) stays local with the reason shown on the progress
   page and in the logout message, and does not hold the other rows back.
-- A session that ends by itself (expired or revoked token) keeps the notes and bookmarks that never reached the
-  server, together with the owner mark; the same account pushes them at its next login, any other account wipes
-  them first (as for progress, review 2026-11-09 M3). Only a logout by the user wipes everything.
+- A session that ends by itself (expired or revoked token) keeps the progress, notes and bookmarks that never reached
+  the server, together with the owner mark; the same account pushes them at its next login, any other account wipes
+  them first (review 2026-11-09 M3). Only a logout by the user wipes everything.
 - Settings: last write wins (row level). They carry the id of the account that last synced them
   (`uav-student:settings-owner`); another account signing in on the same browser gets its own settings (or the
   defaults), never the previous person's. A guest's change makes them a guest's settings again, which the next
