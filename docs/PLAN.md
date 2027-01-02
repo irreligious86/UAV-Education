@@ -341,7 +341,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** every number, parameter and safety line of these sections is checked or listed as not checked in the PR; findings are in the register; no audit log row yet
 - **After:** S001 · **Merge:** audit · **Review:** strong · **Size:** M
 
-#### [ ] S027 · Audit: inav-setup-wing, part 2 (labs, student, quiz, tasks)
+#### [x] S027 · Audit: inav-setup-wing, part 2 (labs, student, quiz, tasks)
 
 - **Do:** Procedure AUDIT, points 2, 4, 5 and 6, for practice, diagnostics, quiz and tasks; take the points of the prep note that part 1 left.
 - **Files:** `inav-setup-wing`
