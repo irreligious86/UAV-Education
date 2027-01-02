@@ -1,11 +1,11 @@
 {
-  "source_hash": "52870dc6bd83",
+  "source_hash": "04755c03e813",
   "module": "inav-gps",
   "tasks": [
     {
       "id": "rth-alt-at-least",
       "title": "Висота повернення в режимі AT_LEAST",
-      "statement": "`nav_rth_alt_mode = AT_LEAST`, `nav_rth_altitude = {a}`. RTH увімкнено на висоті **{h} м** над точкою зльоту. На якій висоті (м) апарат піде додому?",
+      "statement": "`nav_rth_alt_mode = AT_LEAST`, `nav_rth_altitude = {a}`. RTH увімкнено на висоті **{h} м** над точкою зльоту. Яку висоту повернення (м) задасть собі RTH?",
       "params": {
         "a": [
           3000,
@@ -28,7 +28,7 @@
     {
       "id": "rth-alt-extra",
       "title": "Висота повернення в режимі EXTRA",
-      "statement": "`nav_rth_alt_mode = EXTRA`, `nav_rth_altitude = {a}`. RTH увімкнено на висоті **{h} м**. На якій висоті (м) апарат піде додому?",
+      "statement": "`nav_rth_alt_mode = EXTRA`, `nav_rth_altitude = {a}`. RTH увімкнено на висоті **{h} м**. Яку висоту повернення (м) задасть собі RTH?",
       "params": {
         "a": [
           1000,

@@ -3,7 +3,7 @@ id: ap-aux-tune
 title: "Switches and knobs: RCx_OPTION, TUNE, and in-flight tuning"
 level: L2
 readingTime: 55 min
-firmware: ArduCopter 4.7 (checked against 4.7.3; the SITL numbers in the practice were captured on 4.6.3)
+firmware: ArduCopter 4.7 (checked against 4.7.3; the SITL numbers in the practice were captured on 4.6.3 and 4.7.3)
 status: published
 added: 2026-11-18
 tags:
@@ -34,7 +34,7 @@ The transmitter channels above the fourth are, in ArduPilot, switches and knobs 
 - **The mode channel** is set by `FLTMODE_CH` (5 by default on Copter). It is a 6-position switch: boundaries at 1231, 1361, 1491, 1621, and 1750 µs divide the channel into positions 1–6, and the position selects `FLTMODE1`…`FLTMODE6`.
 - **An aux channel** is any channel 1–16 with an `RCx_OPTION` other than 0. It is read as a three-position switch: LOW, MIDDLE, HIGH. The exceptions: `94` (VTX power) is read as a six-position switch, and `212–217` (gimbal axes) and `219`, `220` (tuning knobs) take the whole channel value.
 
-One channel cannot be both: arming is refused with `PreArm: Mode channel and RC5_OPTION conflict`. One function on two channels gives `PreArm: Duplicate Aux Switch Options` (`AP_Arming.cpp`, lines 826–831).
+One channel cannot be both: the arming attempt is refused with `Arm: Mode channel and RC5_OPTION conflict`. One function on two channels gives `Arm: Duplicate Aux Switch Options` (`AP_Arming.cpp`, lines 826–831). Both checks run only on an arming attempt, after every `PreArm` check and the mode, lean, throttle and safety switch checks have passed: until then Messages says nothing about the clash.
 
 On the transmitter side a switch is a channel mix on a switch source: EdgeTX outputs 988, 1500, and 2012 µs for the three positions, and a knob outputs the whole range (`link-edgetx`).
 
@@ -70,14 +70,14 @@ For some functions a line such as `RC7: MotorEStop HIGH` arrives in Messages. Th
 There are two stages.
 
 1. **Initialization** (`init_aux_all`, before flight). The position is read once; if the receiver has not delivered a frame yet, it counts as LOW. For "state" functions their action is called with the INIT source: `3`, `13`, `14`, `31`, `32`, `39`, `84`, `11`, `21`, `23`, `46`, `65`, `165`, `166–169`, `219`, `220`, and others. For "event" functions (modes, `153`, `81`, relays, `9`, scripting, `94`) nothing is done at this stage.
-2. **The first receiver frame.** The remembered position of a channel is initially "none" (−1), so any current position counts as a change and is executed after 200 ms, LOW included. A relay switch in HIGH turns the relay on 200 ms after the link appears, and a `4` switch in HIGH tries to engage RTL.
+2. **The first receiver frame.** The remembered position of a channel is initially "none" (−1), so any current position counts as a change and is executed after 200 ms, LOW included. A relay switch in HIGH turns the relay on 200 ms after the link appears, and a `4` switch in HIGH engages RTL: on a disarmed Copter a mode change skips the position checks, and arming is then refused with `Arm: RTL mode not armable` until you lower the switch.
 
 The exception is the four functions for which `init_position_on_first_radio_read` returns `true`:
 - `153` ArmDisarm
 - `154` ArmDisarm with AirMode
 - `165` Arm/E-Stop
 - `22` parachute release
-For them the first position read is only remembered. If you switch on the transmitter with the arming switch in HIGH, nothing happens; to arm, you have to lower the switch and raise it again.
+For them the first position read is only remembered. If you switch on the transmitter with the arming switch in HIGH, nothing happens; to arm, you have to lower the switch and raise it again. With `165` the motor stop is on from boot, because initialization reads the position as LOW: a first frame with the switch in MIDDLE does not clear it, and arming any other way is refused (`Motors Emergency Stopped`) until you move the switch to LOW and back.
 
 ### Functions by purpose
 The numbers are checked against `enum class AUX_FUNC` in `RC_Channel.h` of the Copter-4.7.2 tag. "C" means available on Copter, "P" on Plane.
@@ -108,7 +108,7 @@ For VTX power the six positions are converted to a level: `round(N · (position 
 | `153`, `154` ArmDisarm | HIGH arms with all the checks; LOW disarms; MIDDLE does nothing | Disarming with the switch does not check whether the vehicle is flying: the "in the air" block exists only for MAVLink and for the rudder stick (`AP_Arming_Copter.cpp:790–808`) |
 | `81` Disarm | HIGH disarms with no in-flight check; while the switch is in HIGH, arming is refused: `Disarm Switch on` | The same as above |
 | `165` Arm/E-Stop | HIGH clears the stop and arms; MIDDLE clears the stop; LOW stops the motors | Three states on one switch: LOW in flight kills the motors |
-| `32` Motor Interlock | HIGH and MIDDLE allow the motors to spin, LOW stops them while armed | Made for helicopters; on a multicopter it acts as a second E-Stop |
+| `32` Motor Interlock | HIGH and MIDDLE allow the motors to spin, LOW stops them while armed | Made for helicopters; on a multicopter it acts as an E-Stop with LOW as the stop. Arming is possible only in LOW (otherwise `Motor Interlock Enabled`) and is refused if `31` or `165` is also assigned: `Interlock/E-Stop Conflict` |
 | `22`, `23` parachute | HIGH: if `CHUTE_ENABLED = 1`, the vehicle is not on the ground, and it is above `CHUTE_ALT_MIN`, the motors are disarmed and the parachute is released; otherwise `Parachute: Landed` or `Parachute: Too low` | An accidental release = a landing under the canopy wherever the vehicle was. `23` has no first-frame protection: it relies on the vehicle being disarmed at power-up |
 | `65`, `105`; `100`, `101`, `110` | 65 disables GPS, 105 disables GPS yaw; 100, 101, and 110 "kill" IMU 1, 2, and 3, all for failure testing | For the bench and SITL only |
 
@@ -154,7 +154,7 @@ value = TUNE_MIN + (TUNE_MAX − TUNE_MIN) · (n + 1) / 2
 | 58 | the System ID signal magnitude | — |
 | 13, 52–54 | helicopter only: external gyro, FF per axis | — |
 
-**What is saved.** Nothing. The value is written to the in-memory copy of the parameter (`set_kP`): the ground station shows it if you re-read the parameters, but after a reboot the saved value comes back. To keep what you found: without touching the knob, re-read the parameters, write the value from the ground station, then set `TUNE = 0`. If you simply set `TUNE = 0` in flight, the gain stays at the knob's last value until a reboot. That is not an abort: first the knob to the middle.
+**What is saved.** Nothing. The value is written to the in-memory copy of the parameter (`set_kP`): the ground station shows it if you re-read the parameters, but after a reboot the saved value comes back. To keep what you found: after landing, without touching the knob, re-read the parameters and write the number down; set `TUNE = 0` and reboot, so the old value comes back; then re-read the parameters and write your number from the ground station. In another order Mission Planner may send nothing: after a re-read its list already holds the found number, and it skips a value that has not changed. If you simply set `TUNE = 0` in flight, the gain stays at the knob's last value until a reboot. That is not an abort: first the knob to the middle.
 
 **Log.** `PTUN`:
 - `Param` (the number from `TUNE`)
@@ -177,13 +177,13 @@ Plane has a different mechanism, the `AP_Tuning` library. It is relative: the kn
 | `TUNE_CHAN_MIN`, `TUNE_CHAN_MAX` | 1000, 2000 µs | the knob travel (not `RCx_MIN/MAX`) |
 | `TUNE_PARAM` | 0 | a single parameter (1–26 are the QuadPlane VTOL gains, `Q_A_*` and `Q_P_*`, 50–57 the wing: `RLL_RATE_P/I/D/FF`, `PTCH_RATE_P/I/D/FF`) or a set, 101–110 |
 | `TUNE_SELECTOR` | 0 | the selector switch channel, preferably spring-loaded; HIGH is ≥ 1700, LOW is ≤ 1300 µs |
-| `TUNE_RANGE` | 2 | the factor by which the value changes toward the ends; the firmware does not accept less than 1.1 |
+| `TUNE_RANGE` | 2 | the factor by which the value changes toward the ends; the firmware does not accept less than 1.1. Do not fly with the default: the safe range is below |
 | `TUNE_MODE_REVERT` | 1 | revert unsaved values on a mode change |
 | `TUNE_ERR_THRESH` | 0.15 | the oscillation warning threshold; in the 4.7.2 tree the variable is declared but never read |
 
 The sets:
 - 101 is roll D and PI, then pitch D and PI
-- 102 and 103 are the same for one axis
+- 102 and 103 are the same for one axis; PI writes one number, P, into both P and I, so if your P and I differ, tune them singly (2 and 3 for roll, 6 and 7 for pitch)
 - 104 is yaw P, I, D
 - 105 is the roll and pitch angle P
 - 106 is velocity P and I
@@ -198,6 +198,10 @@ The logic (polled at 10 Hz):
 3. The selector, held in HIGH and released: shorter than 0.2 s is ignored; 0.2–2 s makes the current value the new center (`Tuning: recentered`); 2–5 s moves to the next parameter of the set (`Tuning: started …`).
 4. A hold longer than 5 s, if the value has changed: the set's parameters are saved (`Tuning: Saved`).
 5. A flight mode change with `TUNE_MODE_REVERT = 1` reverts what was not saved (`Tuning: reverted`).
+
+**The safe range on Plane.** With the default `TUNE_RANGE = 2` the ends of the knob halve and double a gain in flight. For the first flight set `TUNE_RANGE = 1.1` (−9% and +10% at the ends); only if the whole travel was clean, 1.2 (−17% and +20%), never more. Leave `TUNE_MODE_REVERT = 1` and write down the saved values. Do not recenter in flight, go round a set only once, and after saving leave the knob alone: each of these starts the range again from the new value (two rounds at 1.2 are already +44%). Wing gains: at least 50 m above obstacles, nobody within 30 m of the flight path (`ap-plane-tuning`); VTOL gains: hover at 5–10 m, nobody within 30 m.
+
+**Abort on Plane: a mode change.** Before the flight, put the tuning mode and the abort mode on two positions of the mode switch, and enter the tuning mode with the switch: the revert runs only when the mode changes, and the switch acts only when its position changes. VTOL gains: tune in QLOITER or QSTABILIZE, abort into QHOVER with the throttle stick at the middle (it needs no GPS); never into FBWA, which starts a forward transition, and that needs 60 m (`ap-vtol-modes`). Wing gains: tune in STABILIZE, abort into FBWA; if you tune in FBWA, abort into MANUAL, and only if you have already flown it. At the first oscillation or sluggish response move the switch, leave the knob alone, and land: the mode change brings back everything unsaved, but a knob moved through the middle starts tuning again in any mode. On the ground compare the gains with the ones you wrote down. Switching off the transmitter is not an abort: the failsafe changes the mode, but the gains may come back only when the link does. The knob in the middle is not enough: it returns only the current parameter, and only to its last center.
 
 The log is the `PRTN` message:
 - `Set`
@@ -216,7 +220,7 @@ Tuning the wing itself is covered in `ap-plane-tuning`.
 2. One axis, one number: `51` (roll D), not `21`, which writes one number to both axes and wipes out the difference left by AutoTune.
 3. Knob to the middle before applying power; after boot, check in the ground station that the value equals the original.
 4. Tune in a mode that uses this gain: there is no point turning `14` in Stabilize.
-5. After landing, write the value you found from the ground station, set `TUNE = 0`, reboot, and confirm that it stayed.
+5. After landing, write down the value you found, set `TUNE = 0`, reboot, write the value from the ground station, reboot again, and confirm that it stayed.
 
 ### Place in the system
 - **Receives:** channels and their ranges from the receiver and the radio calibration (`ap-setup-scratch`), the transmitter's switch and knob layout (`link-edgetx`), and the starting gains and the tuning order from `ap-tuning` and `ap-plane-tuning`.
@@ -280,14 +284,14 @@ Result: nine calls:
 | t, ms | Function | Position | What it means |
 |---|---|---|---|
 | 200 | 31 | LOW | the motor stop is cleared |
-| 200 | 4 | HIGH | an attempt to engage RTL right after the link appears |
+| 200 | 4 | HIGH | RTL is engaged right after the link appears: the vehicle is disarmed, the position checks are skipped |
 | 200 | 28 | MIDDLE | relay 1 is off |
 | 1300 | 153 | LOW | disarm (the vehicle is disarmed anyway) |
-| 2300 | 153 | HIGH | arm with the checks |
+| 2300 | 153 | HIGH | an arming attempt; refused, because the mode is RTL: `Arm: RTL mode not armable` |
 | 3300 | 28 | HIGH | relay 1 is on |
 | 5300 | 28 | MIDDLE | relay 1 is off: 1795 µs is no longer HIGH |
-| 6300 | 4 | MIDDLE | 1200 µs is not LOW yet; return to the mode channel if RTL is active |
-| 7300 | 31 | HIGH | the motors are stopped, and the vehicle is armed |
+| 6300 | 4 | MIDDLE | 1200 µs is not LOW yet; RTL is active, so return to the mode channel |
+| 7300 | 31 | HIGH | the motor stop is on; the vehicle is still disarmed |
 
 On the first frame `153` (CH7) and `22` (CH11) do nothing: the HIGH position is only remembered. The parachute is not triggered once in the whole timeline. The 180 ms pulse on CH8 (4010–4190) is not executed: HIGH is seen at the 4100 mark, and at the 4200 mark the channel is back in LOW.
 
@@ -296,7 +300,7 @@ With the formula from the theory, find `ATC_RAT_RLL_P` for CH6 = 2000, 1000, 150
 
 Result. 2000 µs → n = +1 (clamped) → **0.25**; 1000 → n = −1 → **0.05**; 1500 → n = 0 → **0.15**; 1750 → (1750 − 1100) / 800 = 0.8125 → 0.05 + 0.2 · 0.8125 = **0.2125**; 1300 → 0.25 → **0.10**. With the reversal 1750 µs gives 0.05 + 0.2 · 0.1875 = **0.0875**. For 0.135: the fraction is (0.135 − 0.05) / 0.2 = 0.425, so the position is 1100 + 0.425 · 800 = **1440 µs**. After a reboot 0.135 is loaded, and on the first good frame a knob at 1000 µs sets **0.05**; with `TUNE = 0` it stays **0.135**. Pitch gets the same numbers: `TUNE = 4` writes to both axes.
 
-The series 0.25 / 0.05 / 0.15 / 0.2125 and the return to 0.135 after a restart were measured by the course audit in SITL on Copter 4.6.3. Here the same numbers are obtained by calculation from the 4.7.2 code (`norm_input_ignore_trim` and `linear_interpolate` did not change in this part); the series was not measured again in SITL 4.7.2.
+The series 0.25 / 0.05 / 0.15 / 0.2125 and the return to 0.135 after a restart were measured by the course audit in SITL on Copter 4.6.3. The calculation from the 4.7.2 code gives the same numbers (`norm_input_ignore_trim` and `linear_interpolate` did not change in this part), and so did the repeated measurement in SITL on Copter 4.7.3.
 
 ### Step 3. Three errors in a layout
 A quadcopter; the pilot wants: arming on CH5, RTL on CH7, a motor stop on CH9 with "down means stop" (the channel is reversed for that), tuning of the roll and pitch P with the knob on CH6, and the pitch D with a second knob on CH12. Find the three assignments with which the vehicle will not arm or is dangerous.
@@ -331,7 +335,7 @@ ATC_RAT_PIT_D,0.0036
 **What this block is.** A second parameter file in the same form: the name, a comma, then the value. It is put together by hand with errors planted on purpose, so you only read it. Go through the `RCn_OPTION` lines with the function table from the theory and compare each one with what the pilot wants in the task above, then check the knob lines: `TUNE` with `TUNE_MIN` and `TUNE_MAX` for the first knob, `TUNE2` with `TUNE2_MIN` and `TUNE2_MAX` for the second. Write down the assignments that stop arming or are dangerous, and why, then compare with the result below.
 
 Result: there are exactly three errors.
-1. `RC5_OPTION = 153` with `FLTMODE_CH = 5`: arming is refused with `PreArm: Mode channel and RC5_OPTION conflict`; move the arming function or change `FLTMODE_CH`.
+1. `RC5_OPTION = 153` with `FLTMODE_CH = 5`: arming is refused with `Arm: Mode channel and RC5_OPTION conflict`; move the arming function or change `FLTMODE_CH`.
 2. `RC9_REVERSED = 1` with `RC_OPTIONS = 32`: bit 7 (128) is not set, so the switch reversal has no effect, and the motors are stopped by the "up" position, not "down" as the pilot intended; it needs `RC_OPTIONS = 160`.
 3. `TUNE_MIN = 0`, `TUNE_MAX = 0.5`: the knob at the bottom gives P = 0 on roll and pitch, and at the top 0.5, which is 3.7 times the original; the original 0.135 is reached only at 1100 + 0.135 / 0.5 · 800 = 1316 µs. The outer limit is ±20%: 0.108…0.162
 The rest is correct: `220` is the second knob of 4.7, `TUNE2 = 48` changes only the pitch D within 0.0029…0.0043 (about ±20% of 0.0036), `300` goes with `SCR_ENABLE = 1`, and `94` and `28` are each assigned once.
@@ -340,8 +344,8 @@ The rest is correct: `220` is the second knob of 4.7, `TUNE2 = 48` changes only 
 The propellers are off until item 4.
 
 1. On the ground station's radio page, write down the value of every switch in every position: LOW must be below 1200 and HIGH above 1800 µs. For the knob, write its end values to `RCx_MIN` and `RCx_MAX` (the radio calibration).
-2. Assign the functions and reboot. Messages must not contain `PreArm` failures about `OPTION`.
-3. Flick every switch and check the line in Messages or the `AUXF` record in the log. Power up with the arming switch in HIGH: it must not arm.
+2. Assign the functions and reboot. Clear every `PreArm` failure, check that `ARMING_SKIPCHK = 0`, and arm with the props off (the motors will spin), then disarm. Only an attempt that ends in arming shows that there is no `Arm: Mode channel and RCn_OPTION conflict` or `Arm: Duplicate Aux Switch Options`: if another `Arm:` message refuses it (`RTL mode not armable`, `Throttle too high`), clear that and try again, since these two checks run after it.
+3. Set `LOG_DISARMED = 1` for the bench: with the default 0 there is no log while the vehicle is disarmed (set it back to 0 before flying). Flick every switch and check the line in Messages or the `AUXF` record in the log; `153` and `4`, for example, send no line, so look for them in the log. Power up with the arming switch in HIGH: it must not arm.
 4. Tuning: follow the procedure from the theory, a ±10% range for the first flight, the knob in the middle before applying power. Fly only with the radio and battery failsafe tested (`f-safety`). Props go on only now; nobody within 15 m (30 m for 7″ and larger). Hover at 5–10 m in a mode that uses the gain and turn the knob slowly, not near the ground (abort: at the first oscillation or sluggish response, turn the knob back to the middle, the original value, and land; `TUNE = 0` or the `revert_param.lua` switch do not replace this, the first freezes the bad value, the second is overwritten by the knob); after landing, `PTUN.TunVal` in the log changes only within `TunMin…TunMax`.
 
 On hardware the work is done when every switch gives the expected `AUXF` record with the right position, powering up with the arming switch in HIGH does not arm, and the gain you found reads the same after being written and a reboot.
@@ -359,9 +363,9 @@ Self-check: the lab is done when:
 
 ## diagnostics
 - **Symptom:** a switch does nothing, and there is no `AUXF` record.
-  Possible cause: the channel value does not go beyond 1200 or 1800 µs (incomplete travel, a mix with a 50% weight); it is the wrong channel; a radio failsafe is active.
+  Possible cause: the channel value does not go beyond 1200 or 1800 µs (incomplete travel, a mix with a 50% weight); it is the wrong channel; a radio failsafe is active; the vehicle is disarmed and `LOG_DISARMED = 0`, so no log is written.
   What to do: look at the channel value on the radio page in both positions; fix the mix on the transmitter (`link-edgetx`); check the channel number in `RCx_OPTION`.
-- **Symptom:** arming is refused: `PreArm: Mode channel and RCn_OPTION conflict` or `Duplicate Aux Switch Options`.
+- **Symptom:** arming is refused: `Arm: Mode channel and RCn_OPTION conflict` or `Duplicate Aux Switch Options`.
   Possible cause: a function is assigned to the `FLTMODE_CH` channel; one function is on two channels (often after loading someone else's parameter file).
   What to do: dump all `RC*_OPTION` values and `FLTMODE_CH`, and remove the clashes.
 - **Symptom:** you switched on the transmitter with the arming switch up, and the vehicle does not arm.
@@ -373,21 +377,21 @@ Self-check: the lab is done when:
   What to do: move the function to a locking switch or to a two-position switch away from the mode switch; do not put E-Stop on a three-position switch next to one you use often.
   Consequences: a fall from any altitude.
 - **Symptom:** arming is refused: `Motors Emergency Stopped` or `Disarm Switch on`.
-  Possible cause: a 31 or 81 switch is in HIGH; for 31, the channel is reversed on the transmitter.
-  What to do: put the switch back in LOW; check the channel direction.
+  Possible cause: a 31 or 81 switch is in HIGH; for 31, the channel is reversed on the transmitter; a 165 switch has stood in MIDDLE since power-up.
+  What to do: put the 31 or 81 switch back in LOW; move the 165 switch to LOW and back to MIDDLE; check the channel direction.
 - **Symptom:** `RCx_REVERSED = 1` does not reverse the switch.
   Possible cause: `RC_OPTIONS` does not have bit 7 (128).
   What to do: add 128 to the current `RC_OPTIONS` value or reverse the channel on the transmitter.
 - **Symptom:** after power-up the vehicle is sluggish or oscillates although the settings were not changed.
   Possible cause: `TUNE` is not 0 and the knob is at an end, so the gain equals `TUNE_MIN` or `TUNE_MAX`.
-  In the log: `PTUN` is logged from the moment the link appears, and `NIn` is −1 or +1.
+  In the log: `PTUN` is logged from arming (with `LOG_DISARMED = 1`, from the moment the link appears), and `NIn` is −1 or +1.
   What to do: re-read the parameters and compare them with the saved file; set `TUNE = 0` and reboot.
 - **Symptom:** the knob does not change the parameter.
   Possible cause: there was no reboot after assigning 219; `TUNE_MIN` equals `TUNE_MAX`; `RCx_MIN/MAX` are not calibrated to the knob travel; the value was not re-read in the ground station.
   What to do: reboot, check the range, refresh the parameters; look for `PTUN` in the log.
 - **Symptom:** a gain found in flight was gone after a reboot.
   Possible cause: tuning writes only to RAM.
-  What to do: after landing, without touching the knob, write the value from the ground station, then set `TUNE = 0`.
+  What to do: after landing, without touching the knob, write the value down, set `TUNE = 0`, reboot, then write the value from the ground station.
 - **Symptom:** `TUNE = 10`, and the vehicle barely moves along the route in Auto.
   Possible cause: the range was given in m/s (for example 5…15), while function 10 takes cm/s: the speed became 0.05…0.15 m/s.
   What to do: set `TUNE_MIN` and `TUNE_MAX` in cm/s: 500…1500.
@@ -405,9 +409,10 @@ Self-check: the lab is done when:
 - A mode that needs no GPS (Stabilize or AltHold) is on a known position of the mode channel
 - Reversed switches: either reversed on the transmitter, or bit 7 in `RC_OPTIONS`
 - Powering up with the arming switch in HIGH has been tested: it does not arm
-- Before tuning: the original value is written down, the range is ±20%, the knob is in the middle before applying power
+- Before tuning: the original value is written down, the range is ±10% (±20% only after a clean first flight), the knob is in the middle before applying power
 - One axis, one `TUNE` number; the combined ones (4, 5, 21) only when roll and pitch are equal
-- After tuning: the value is written from the ground station, `TUNE = 0`, a reboot, a check
+- After the bench: `LOG_DISARMED` is back to 0
+- After tuning: `TUNE = 0`, a reboot, the value is written from the ground station, a reboot, a check
 - `AUXF` and `PTUN` are reviewed in the log after the flight
 
 ## references
@@ -425,4 +430,4 @@ Self-check: the lab is done when:
 - Transmitter Based Tuning — ArduPilot Copter | https://ardupilot.org/copter/docs/common-transmitter-tuning.html | primary | A
 
 ## notes
-All numbers, thresholds, and formulas were checked in the tree of the Copter-4.7.2 tag (which is also Plane-4.7.2); the differences from 4.6.3 by comparison with the 4.6.3 tree and with the parameter metadata of both releases. The SITL numbers (0.25 / 0.05 / 0.15 / 0.2125, the return to 0.135, the low-position trap) were measured by the course audit on Copter 4.6.3; for 4.7.2 they are obtained by calculation from the code and were not captured again in the simulator. The trigger times in the lab are a calculation for an ideal 100 ms tick. The 988 / 1500 / 2012 µs values for EdgeTX are taken from `link-edgetx` (EdgeTX 2.12.5) and were not rechecked here. The names of ground station screens are not confirmed by the source.
+All numbers, thresholds, and formulas were checked in the tree of the Copter-4.7.2 tag (which is also Plane-4.7.2); the differences from 4.6.3 by comparison with the 4.6.3 tree and with the parameter metadata of both releases. The SITL numbers (0.25 / 0.05 / 0.15 / 0.2125, the return to 0.135, the low-position trap) were measured by the course audit on Copter 4.6.3; the calculation from the 4.7.2 code gives the same, and SITL on Copter 4.7.3 repeated them. The source files used here are identical in 4.7.2 and 4.7.3. The trigger times in the lab are a calculation for an ideal 100 ms tick. The 988 / 1500 / 2012 µs values for EdgeTX are taken from `link-edgetx` (EdgeTX 2.12.5) and were not rechecked here. The names of ground station screens are not confirmed by the source.
