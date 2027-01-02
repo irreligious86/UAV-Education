@@ -250,6 +250,8 @@
  "Карбон — по умолчанию": "Carbon — default",
  "Атмосфера — лазурь и салатовый": "Atmosphere — azure and light green",
  "Перигей — гравитация и тёплый свет": "Perigee — gravity and warm light",
+ "Светло-серая": "Light grey",
+ "Серая": "Grey",
  "Дневной — светлый чертёж": "Daylight — light blueprint",
  "CA_ROTOR_COUNT = {0}, но не назначены: {1}.": "CA_ROTOR_COUNT = {0}, but not assigned: {1}.",
  "CBRK_SUPPLY_CHK = 894281: проверка питания перед армом отключена.": "CBRK_SUPPLY_CHK = 894281: the power check before arming is disabled.",

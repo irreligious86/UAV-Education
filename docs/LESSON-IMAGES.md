@@ -11,7 +11,7 @@ rollback is three lines: drop the `image:` block from the two lessons' front mat
 
 ## What the file is
 
-Not a photograph. A photograph fights fifteen themes at once: it keeps its own colours, it is bright against a dark
+Not a photograph. A photograph fights seventeen themes at once: it keeps its own colours, it is bright against a dark
 page and dark against a light one, and a 1600 px JPEG costs more than the lesson's text. So the band shows a
 **line-art mask** made from the photograph:
 
