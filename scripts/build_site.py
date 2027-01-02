@@ -218,6 +218,8 @@ LANG_REDIRECT = ("<script>/* go to the visitor's chosen language before anything
 THEMES = (
     # "carbon" (Alex, 1 Jan 2027: the default) changes the material as well as the colours: woven plate, parts with a visible edge
     ("carbon", "Карбон — по умолчанию", "#1c1d1e"),
+    # "atmosphere" (Alex, 1 Jan 2027): its light pair, the test section of a wind tunnel
+    ("atmosphere", "Атмосфера — лазурь и салатовый", "#e3f4fc"),
     # "telemetry" (Alex, 2 Jan 2027): a hangar made of frozen telemetry; the guest home page moves on a PC, nothing else does
     ("telemetry", "Телеметрия — ангар из данных", "#111917"),
     ("dark", "Штатный — зелёный", "#0b0f0c"),
