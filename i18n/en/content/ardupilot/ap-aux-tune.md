@@ -3,7 +3,7 @@ id: ap-aux-tune
 title: "Switches and knobs: RCx_OPTION, TUNE, and in-flight tuning"
 level: L2
 readingTime: 55 min
-firmware: ArduCopter 4.7 (checked against 4.7.3; the SITL numbers in the practice were captured on 4.6.3)
+firmware: ArduCopter 4.7 (checked against 4.7.3; the SITL numbers in the practice were captured on 4.6.3 and 4.7.3)
 status: published
 added: 2026-11-18
 tags:
@@ -298,7 +298,7 @@ With the formula from the theory, find `ATC_RAT_RLL_P` for CH6 = 2000, 1000, 150
 
 Result. 2000 µs → n = +1 (clamped) → **0.25**; 1000 → n = −1 → **0.05**; 1500 → n = 0 → **0.15**; 1750 → (1750 − 1100) / 800 = 0.8125 → 0.05 + 0.2 · 0.8125 = **0.2125**; 1300 → 0.25 → **0.10**. With the reversal 1750 µs gives 0.05 + 0.2 · 0.1875 = **0.0875**. For 0.135: the fraction is (0.135 − 0.05) / 0.2 = 0.425, so the position is 1100 + 0.425 · 800 = **1440 µs**. After a reboot 0.135 is loaded, and on the first good frame a knob at 1000 µs sets **0.05**; with `TUNE = 0` it stays **0.135**. Pitch gets the same numbers: `TUNE = 4` writes to both axes.
 
-The series 0.25 / 0.05 / 0.15 / 0.2125 and the return to 0.135 after a restart were measured by the course audit in SITL on Copter 4.6.3. Here the same numbers are obtained by calculation from the 4.7.2 code (`norm_input_ignore_trim` and `linear_interpolate` did not change in this part); the series was not measured again in SITL 4.7.2.
+The series 0.25 / 0.05 / 0.15 / 0.2125 and the return to 0.135 after a restart were measured by the course audit in SITL on Copter 4.6.3. The calculation from the 4.7.2 code gives the same numbers (`norm_input_ignore_trim` and `linear_interpolate` did not change in this part), and so did the repeated measurement in SITL on Copter 4.7.3.
 
 ### Step 3. Three errors in a layout
 A quadcopter; the pilot wants: arming on CH5, RTL on CH7, a motor stop on CH9 with "down means stop" (the channel is reversed for that), tuning of the roll and pitch P with the knob on CH6, and the pitch D with a second knob on CH12. Find the three assignments with which the vehicle will not arm or is dangerous.
@@ -427,4 +427,4 @@ Self-check: the lab is done when:
 - Transmitter Based Tuning — ArduPilot Copter | https://ardupilot.org/copter/docs/common-transmitter-tuning.html | primary | A
 
 ## notes
-All numbers, thresholds, and formulas were checked in the tree of the Copter-4.7.2 tag (which is also Plane-4.7.2); the differences from 4.6.3 by comparison with the 4.6.3 tree and with the parameter metadata of both releases. The SITL numbers (0.25 / 0.05 / 0.15 / 0.2125, the return to 0.135, the low-position trap) were measured by the course audit on Copter 4.6.3; for 4.7.2 they are obtained by calculation from the code and were not captured again in the simulator. The trigger times in the lab are a calculation for an ideal 100 ms tick. The 988 / 1500 / 2012 µs values for EdgeTX are taken from `link-edgetx` (EdgeTX 2.12.5) and were not rechecked here. The names of ground station screens are not confirmed by the source.
+All numbers, thresholds, and formulas were checked in the tree of the Copter-4.7.2 tag (which is also Plane-4.7.2); the differences from 4.6.3 by comparison with the 4.6.3 tree and with the parameter metadata of both releases. The SITL numbers (0.25 / 0.05 / 0.15 / 0.2125, the return to 0.135, the low-position trap) were measured by the course audit on Copter 4.6.3; the calculation from the 4.7.2 code gives the same, and SITL on Copter 4.7.3 repeated them. The source files used here are identical in 4.7.2 and 4.7.3. The trigger times in the lab are a calculation for an ideal 100 ms tick. The 988 / 1500 / 2012 µs values for EdgeTX are taken from `link-edgetx` (EdgeTX 2.12.5) and were not rechecked here. The names of ground station screens are not confirmed by the source.
