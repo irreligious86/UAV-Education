@@ -73,7 +73,7 @@ const SHARED = {
 "m/bf-cli.html":
 "fd0aef0cb9",
 "m/bf-custom.html":
-"6bb7c8e7c5",
+"ab772e7de2",
 "m/bf-failsafe.html":
 "cdd2ad79b6",
 "m/bf-features-tour.html":
@@ -3793,7 +3793,7 @@ const TREES = {
 "uk/m/bf-cli.html":
 "d6f3545220",
 "uk/m/bf-custom.html":
-"71606023eb",
+"334588d439",
 "uk/m/bf-failsafe.html":
 "e151dfd11b",
 "uk/m/bf-features-tour.html":
@@ -4999,7 +4999,7 @@ const TREES = {
 "en/m/bf-cli.html":
 "7a814a3b4f",
 "en/m/bf-custom.html":
-"eae573880a",
+"f403ac8e8a",
 "en/m/bf-failsafe.html":
 "70343eed64",
 "en/m/bf-features-tour.html":
