@@ -27,7 +27,7 @@ class Page(HTMLParser):
             self.unprotected.append(tag)
         self.bad += [f"{tag} {k}" for k, v in attrs if k.startswith("on") or (v or "").strip().lower().startswith("javascript:")]
         if tag == "script":
-            if re.match(r"(\w+:)?//", a.get("src", "")):
+            if re.match(r"\w+:|//", a.get("src", "")):
                 self.bad.append("script from " + a["src"])
             if "src" not in a and a.get("type") != "application/json":
                 self._script = ""
@@ -51,8 +51,7 @@ def test_every_page_allows_its_own_scripts_and_no_others():
             wrong.append((rel, "before the policy:", page.unprotected[:1], "the policy would block:", page.bad))
             continue
         rules = {r.split()[0]: r.split()[1:] for r in page.policy.split(";")}
-        loose = [s for s in rules.pop("script-src") if s != "'self'" and not re.fullmatch(r"'sha256-[\w+/]{43}='", s)]
         hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in page.inline]
-        if loose or rules != {"object-src": ["'none'"], "base-uri": ["'none'"]} or not all(h in page.policy for h in hashes):
+        if set(rules.pop("script-src")) != {"'self'", *hashes} or rules != {"object-src": ["'none'"], "base-uri": ["'none'"]}:
             wrong.append((rel, page.policy, hashes))
     assert not wrong, f"{len(wrong)} pages, first: {wrong[0]}"
