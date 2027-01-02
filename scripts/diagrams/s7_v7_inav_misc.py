@@ -117,8 +117,8 @@ def _close(out: list[str], W: int, H: int, title: str) -> str:
 def upgrade_flow() -> str:
     W = 720
     out = [text(16, 18, "Обновление INAV 8.0 → 9.1 по шагам release notes 9.0.0 и 9.1.0", "m t", "start")]
-    out.append(_box(150, 30, 420, 40, ["1. Configurator 9.1; на прошивке 8.0 — diff all в файл",
-                                        "в имени файла — версия и дата"]))
+    out.append(_box(150, 30, 420, 40, ["1. Пропы снять, батарею отключить; Configurator 9.1;",
+                                        "на прошивке 8.0 — diff all в файл (в имени версия и дата)"]))
     out.append(_arrow("M360 70 L360 88"))
     out.append(_box(150, 88, 420, 40, ["2. Прошить 9.1 с Full chip erase",
                                         "обязательно при переходе между мажорными версиями"], "boxa"))

@@ -231,7 +231,7 @@ const SHARED = {
 "m/inav-gps.html":
 "6e617ad4b6",
 "m/inav-intro.html":
-"6c27c76cd7",
+"31b2819690",
 "m/inav-ipf.html":
 "7ca48a0bda",
 "m/inav-led-pinio-beeper.html":
@@ -2115,7 +2115,7 @@ const SHARED = {
 "assets/diagrams/en/inav-telemetry-port-map.svg":
 "ac42299218",
 "assets/diagrams/en/inav-upgrade-8-to-9.svg":
-"41faf54e3d",
+"b1beb30da6",
 "assets/diagrams/en/inav-vtol-transition-timeline.svg":
 "330daf2794",
 "assets/diagrams/en/inav-wing-setup-flow.svg":
@@ -2503,7 +2503,7 @@ const SHARED = {
 "assets/diagrams/inav-telemetry-port-map.svg":
 "438419a93b",
 "assets/diagrams/inav-upgrade-8-to-9.svg":
-"bf5be74712",
+"67cdee9b2d",
 "assets/diagrams/inav-vtol-transition-timeline.svg":
 "8dc1c5a055",
 "assets/diagrams/inav-wing-setup-flow.svg":
@@ -3241,7 +3241,7 @@ const SHARED = {
 "assets/diagrams/uk/inav-telemetry-port-map.svg":
 "971e4e8602",
 "assets/diagrams/uk/inav-upgrade-8-to-9.svg":
-"b4a92760ce",
+"537299f1f0",
 "assets/diagrams/uk/inav-vtol-transition-timeline.svg":
 "d593698450",
 "assets/diagrams/uk/inav-wing-setup-flow.svg":
@@ -3951,7 +3951,7 @@ const TREES = {
 "uk/m/inav-gps.html":
 "5c48a1b39c",
 "uk/m/inav-intro.html":
-"41d2757e7b",
+"e17e455c33",
 "uk/m/inav-ipf.html":
 "eeb3a23737",
 "uk/m/inav-led-pinio-beeper.html":
@@ -5157,7 +5157,7 @@ const TREES = {
 "en/m/inav-gps.html":
 "e5e905be8b",
 "en/m/inav-intro.html":
-"45eee34dd0",
+"7400b94b24",
 "en/m/inav-ipf.html":
 "a57962d82b",
 "en/m/inav-led-pinio-beeper.html":
