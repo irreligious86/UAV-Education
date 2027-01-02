@@ -333,7 +333,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 
 ### Stage 2. Audit, high risk
 
-#### [ ] S026 · Audit: inav-setup-wing, part 1 (theory, numbers, safety)
+#### [x] S026 · Audit: inav-setup-wing, part 1 (theory, numbers, safety)
 
 - **Do:** Procedure AUDIT, points 1 to 3 and 6, for summary, theory, safety card and references. Look first at LAND on a wing with and without altitude and position, throttle and mode after `nav_fw_launch_max_altitude`, the console output that is still from INAV 6.1; ship `wing_setup.py` in `examples/` with a test or drop its output; name the window for the CLI blocks.
 - **Files:** `inav-setup-wing`
