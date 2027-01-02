@@ -222,6 +222,8 @@ THEMES = (
     ("atmosphere", "Атмосфера — лазурь и салатовый", "#e3f4fc"),
     # "telemetry" (Alex, 2 Jan 2027): a hangar made of frozen telemetry; the guest home page moves on a PC, nothing else does
     ("telemetry", "Телеметрия — ангар из данных", "#111917"),
+    # "perigee" (Alex, 2 Jan 2027): a heavy body bends a milled sheet, one low warm sun on the right
+    ("perigee", "Перигей — гравитация и тёплый свет", "#1d1917"),
     ("dark", "Штатный — зелёный", "#0b0f0c"),
     ("blue-horizon", "Высотный — сине-голубой", "#070d16"),
     ("pcb", "Плата — паяльная маска и медь", "#07140f"),
