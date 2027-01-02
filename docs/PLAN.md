@@ -219,7 +219,7 @@ each under its section folder (`git ls-files | grep <id>`). Size: S up to 45 min
 - **Done when:** `check_i18n` shows 338/338 banks for ru and uk; `audit_status.py` has no `planned` row for these ids
 - **After:** — · **Merge:** auto · **Review:** normal · **Size:** S
 
-#### [ ] S012 · Safety lesson before the first hover in every path
+#### [x] S012 · Safety lesson before the first hover in every path
 
 - **Do:** In `data/curriculum.json` move `f-safety` and `f-regulations` to the front of the four firmware paths: today labs of steps 1 to 8 ask for hovers and motor spins, and the safety lesson is step 9 or 10. Nothing else moves here.
 - **Files:** `data/curriculum.json`
