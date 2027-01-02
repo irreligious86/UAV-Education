@@ -42,7 +42,7 @@ The Ports, Receiver, Modes and OSD tabs, the CLI with `set`/`get`/`save`/`diff a
 - **Arming is blocked without a GPS fix** if navigation modes are configured (`nav_extra_arming_safety` can bypass this, but that is a deliberate risk).
 - **Navigation modes**: NAV ALTHOLD, NAV POSHOLD, NAV RTH, NAV WP, NAV CRUISE and NAV COURSE HOLD (on a multirotor and on a fixed wing). A multirotor needs a valid heading for POSHOLD and RTH: a calibrated compass or, without a compass (since 7.1), the GPS heading after a short straight-line flight; in 9.1 the heading can also be set on the ground: point the nose north and give the compass calibration stick command (see the section on moving to 9.1).
 - **Home** is the arming point (the first arm by default: `inav_reset_home` = FIRST_ARM; EACH_ARM and NEVER also exist); **safehomes** are up to 8 predefined safe landing points. The nearest one within `safehome_max_distance` is selected at the moment of arming and replaces home when RTH is activated.
-- **Failsafe** with the procedures DROP, LAND (emergency landing), RTH, NONE. RTH as the failsafe procedure is the main reason to run INAV.
+- **Failsafe** with the procedures DROP, LAND (emergency landing, the default), RTH, NONE. LAND has a time limit: after `failsafe_off_delay` (200 by default, that is 20 s) the firmware disarms even if the aircraft is still in the air, and it falls. RTH as the failsafe procedure is the main reason to run INAV.
 - **Programming Framework**: logic conditions right in the firmware, without Lua.
 
 ### Requirements
@@ -179,7 +179,7 @@ Apart from the table rows above, unchanged between 8.0.1 and 9.1.0 are the setti
 > - **Expected result:** checked motor and servo directions; the step 3b table (heading, distance to home, altitude, satellites); notes on behavior in POSHOLD and RTH
 > - **Pass criteria:** heading ±10° on all four sides; distance to home ±2 m over 20 m; altitude 2 ± 0.5 m; 3D fix, ≥ 10 satellites, HDOP ≤ 1.5–2; in full in the self-check at the end
 > - **Typical errors:** with an uncalibrated compass or a wrong `align_mag`, POSHOLD “circles”; with home recorded in the wrong place, RTH goes the wrong way; a wing that is uncontrollable in MANUAL means servo reversal or the wrong mixer preset
-> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set and the failsafe tested on the bench without props (`inav-setup-scratch`, step 7), nobody within 15 m (30 m for 7″+ and any wing); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home; any drift or circling: throttle stick to hover (in ANGLE it sets the throttle again at once), mode switch down, ALTHOLD off, land in ANGLE
+> - **Safety:** outputs are checked without props; fly only after step 3b with `failsafe_procedure` and `nav_rth_altitude` set and the failsafe tested on the bench without props (`inav-setup-scratch`, step 7), nobody within 15 m (30 m for 7″+ and any wing); ANGLE, then ALTHOLD, then POSHOLD at 5–10 m, finger on the mode switch, low position = ANGLE; RTH from 30–50 m, standing 15 m from home (30 m for 7″+ and any wing); any drift or circling: throttle stick to hover (in ANGLE it sets the throttle again at once), mode switch down, ALTHOLD off, land in ANGLE
 
 ### Step 1. Platform and mixer
 1. Flash the board with INAV for the right target.
