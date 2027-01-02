@@ -76,7 +76,7 @@ Capture (a thread, latest frame) → preprocessing (resize, letterbox, normaliza
 > - **Expected result:** FPS and per-stage profile with the camera; precision/recall/mAP by condition; a precision–recall curve over 5 thresholds and the chosen threshold with a reason; false-positive classes with measures; tracker ID stability
 > - **Pass criteria:** per-stage FPS with the camera; precision/recall on the 20 % held-out set as in the example (90 / (90 + 10) = 0.90 and 90 / 100 = 0.90); a curve over 5 thresholds, threshold justified; the full list is in the self-check at the end
 > - **Typical errors:** 30 fps from a file but 8 fps from the camera means capture and conversion on the CPU and frame copies; mAP 0.9 in validation but blindness in the field means validation from the training distribution; false positives on shadows and glare mean too few negatives
-> - **Safety:** footage from the vehicle is shot in manual flight, nobody within 15 m (30 m for 7″ and larger), with the object on a stand or pole, not in someone's hands
+> - **Safety:** footage from the vehicle is shot in manual flight, nobody within 15 m (30 m for 7″ and larger and for an X8), with the object on a stand or pole, not in someone's hands
 
 ### Step 1. Classical methods
 ArUco: detect a marker from the camera, print the id and the corners, measure FPS. Since OpenCV 4.7 the API is different: the old `cv2.aruco.Dictionary_get`/`DetectorParameters_create` from articles are gone, and the free function `cv2.aruco.detectMarkers` survives only in the contrib build as a deprecated wrapper:
@@ -102,7 +102,7 @@ print(f"{n / (time.perf_counter() - t0):.1f} FPS")
 An HSV detector for a colored object: thresholds picked from the histogram, area/shape filtering; measure FPS and false positives when the light changes.
 
 ### Step 2. Data and fine-tuning
-Shoot 300+ frames of the object from the aircraft (a manual flight, nobody within 15 m (30 m for 7″ and larger), the object on a stand or a pole, not held by a person) or by hand in different conditions; label them (CVAT/LabelImg/Roboflow); train a nano model (Ultralytics/NanoDet) on a PC; export to ONNX. The held-out set is 20%.
+Shoot 300+ frames of the object from the aircraft (a manual flight, nobody within 15 m (30 m for 7″ and larger and for an X8), the object on a stand or a pole, not held by a person) or by hand in different conditions; label them (CVAT/LabelImg/Roboflow); train a nano model (Ultralytics/NanoDet) on a PC; export to ONNX. The held-out set is 20%.
 
 ### Step 3. On board
 Jetson: ONNX → TensorRT FP16 (`trtexec`), inference from Python; Pi: NCNN/ONNX Runtime or Coral/Hailo. Profile per stage, and measure FPS with the camera (not from a file!).

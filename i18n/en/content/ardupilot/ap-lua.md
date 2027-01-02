@@ -134,7 +134,7 @@ Selection rule (a course guideline). Lua suits logic that can live with a reacti
 > - **Expected result:** `Scripting2 -> …` lines; `MOT_STOP_BITMASK` appearing; a third guard with its own test; the step 6 output: arming refusal, cut altitude, call period, PWM
 > - **Pass criteria:** one line per switch flick; pytest passes before and after the change; run 1 — result 4, run 2 — cut at 13–16 m, motor 1 at 1950 µs, motor 2 below 1400 µs; in full in the self-check at the end
 > - **Typical errors:** `switch_report: no channel with RCx_OPTION=301` — switch not assigned or SITL not restarted; arming rejected again — `bad.lua` still in `scripts/`; `FLT_DELAY` back to 5 — the second run started with `-w`
-> - **Safety:** `SIM_*` scripts — SITL only; the applet on hardware only on an octocopter per `ap-heavy`, never a quad; guard — only after SITL acceptance, own `POLY`, `GRD_POLY_M` smaller than the distance to the polygon edge, LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″+); abort — mode switch to AltHold (it is already on LOITER), land, then `SCR_ENABLE = 0`
+> - **Safety:** `SIM_*` scripts — SITL only; the applet on hardware only on an octocopter per `ap-heavy`, never a quad; guard — only after SITL acceptance, own `POLY`, `GRD_POLY_M` smaller than the distance to the polygon edge, LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″+ and for an X8); abort — mode switch to AltHold (it is already on LOITER), land, then `SCR_ENABLE = 0`
 
 ### Step 1. Enable scripting in SITL
 ```
@@ -194,7 +194,7 @@ The `SIM_*` parameter names change between versions, so look up the current ones
 The starter for project 11, `examples/lua-protection`: `guard.lua` has a vibration guard (LAND), a keep-inside-a-polygon guard with a margin (RTL), and a `pcall` wrapper that sends the vehicle into RTL after three errors in a row in the air. The tests run **this very** Lua file through `lupa` against a stub of the bindings (`millis`, `ahrs`, `vehicle`, `param`, `gcs`, `logger`), so logic errors are caught in a fraction of a second and SITL remains the acceptance test. Run `python -m pytest -q examples/lua-protection/tests`, then add a third guard (for example, voltage sag under load) together with a test. Before the guard flies on a real vehicle:
 - SITL acceptance passed
 - `POLY` holds your own site's polygon (`guard.lua` ships with the SITL polygon at CMAC, −35.36°, 149.16°: at any other site the vehicle is outside it, and the guard switches to RTL right after arming, as soon as there is a position), and `GRD_POLY_M` is smaller than the distance from the takeoff point to the polygon edge
-- first flight in LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″ and larger)
+- first flight in LOITER at 10 m with the mode switch in hand, nobody within 15 m (30 m for 7″ and larger and for an X8)
 Abort: on any unexpected mode change move the mode switch to AltHold and land. Do not "switch to LOITER": the switch already stands there, and the firmware reacts only to a change of position. The guard acts once per arming, so it will not take the mode away again. On the ground `SCR_ENABLE = 0` until the cause is found.
 
 ### Step 6. Fault injection on a timer: a SITL run

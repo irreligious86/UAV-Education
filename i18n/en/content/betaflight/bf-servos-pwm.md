@@ -163,7 +163,7 @@ The last one has nothing to do with servos.
 > - **Expected result:** the timer table in your notes; the chosen pad; `rate` and the pulse at 10° and 20° computed; `timer show` after `save`; the servo stall current; the camera angle when the frame is tilted
 > - **Pass criteria:** an 11.11 µs/° servo gives a `rate` of 56, 1612 and 1724 µs; a 20 ms period and 1500 ± 5 µs; motors without errors; a 20° frame tilt compensated within ≤ 3°; in full in the self-check at the end
 > - **Typical errors:** the servo pad on a motor timer channel (two motors do not spin or twitch); M5 with `dshot_bitbang` enabled; `rate` left at 100 (the camera goes to 36°); the servo on the flight controller's 5 V (a reboot)
-> - **Safety:** bench: props off, battery through a current limiter; abort (remove power, restore the “before” `diff all`) on: smell, hot BEC or servo, flight controller reboot, motors twitch, servo hums for over 2 s; flight: 1–2 m in ANGLE, nobody within 15 m; abort on: picture shakes more than without stabilization, a flight controller reset, a 5 V sag in the OSD
+> - **Safety:** bench: props off, battery through a current limiter; abort (remove power, restore the “before” `diff all`) on: smell, hot BEC or servo, flight controller reboot, motors twitch, servo hums for over 2 s; flight: 1–2 m in ANGLE, nobody within 15 m (30 m for 7″ and larger and for an X8); abort on: picture shakes more than without stabilization, a flight controller reset, a 5 V sag in the OSD
 
 The main path is a Python model. The output below is a real run on the 4.5.5 source (the `4.5-maintenance` branch gives the same) and the board config of the `4.5-config` branch; the `servos.c` formulas (`servoTable()`, `servoMixer()`, `writeServos()`) did not change in 2025.12, while the timer drivers moved from `src/main/drivers/stm32/` to `src/platform/STM32/`, so the path to `timer_stm32f4xx.c` is different for the 2025.12 tree. Betaflight SITL (4.5 and 2025.12) is built without `USE_SERVOS` (the `!defined(SITL)` condition in `common_pre.h`), so a servo cannot be tried in the simulator. The script `examples/bf-servos-pwm/servo_lab.py` reads the board config from `betaflight/config` of the `4.5-config` branch and the 4.5 source: the `fullTimerHardware[]` table (`timer_stm32f4xx.c`) and the constants of `servos.h`, `servos.c`, `dshot_dpwm.h`. It then repeats `timerGetByTagAndIndex()`, `servoDevInit()`, `writeServos()`, `servoTable()` and `servoMixer()` with C integer arithmetic.
 
@@ -307,7 +307,7 @@ The chain is: the rule → clipping to the rule's min/max → the sum → × the
 
 **Abort:** a smell, a hot BEC or servo, a flight controller reboot when the servo moves, the motors twitch or do not arm after `resource`, the servo hums at rest for longer than 2 s: remove power and restore the “before” `diff all`.
 
-**Flight (optional):** a hover at 1–2 m in ANGLE, CAMSTAB on; an open area, nobody within 15 m. Abort:
+**Flight (optional):** a hover at 1–2 m in ANGLE, CAMSTAB on; an open area, nobody within 15 m (30 m for 7″ and larger and for an X8). Abort:
 - the picture shakes more than without stabilization (enable `servo_lowpass_hz` 20–40)
 - a flight controller reset
 - a 5 V sag in the OSD

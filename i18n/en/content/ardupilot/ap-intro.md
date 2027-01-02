@@ -227,7 +227,7 @@ In 4.7.2 there are more H743 boards than boards on any other chip. An F405 makes
 > - **Expected result:** the values of the four parameters with a sentence on each; the file `2026-11-09_sitl-quad.param`; what each mode holds and the LOITER refusal message; the `check_lab_log.py --lab hover` output next to the log
 > - **Pass criteria:** file saved before changes; `FRAME_CLASS = 1`, `FRAME_TYPE = 0`; mode notes match the reference; `check_lab_log.py --lab hover` passes every item (vibration p95 < 30, no clipping, hover `CTUN.ThO` 0.2–0.6, attitude tracking p99 < 10°, battery sag < 15%); in full in the self-check at the end
 > - **Typical errors:** LOITER "does not engage" before a GPS fix — an expected refusal, not a fault; `FRAME_TYPE = 1` — SITL started with `-f X`; `PreArm` — read the message and remove the cause, do not disable the checks
-> - **Safety:** props off for Motor Test, calibrations (ESC — full throttle) and failsafe; first flight — nobody within 15 m (30 m for 7″+), 30 s at 1–2 m; jerk or spin — throttle to zero and disarm with a switch, oscillation — land
+> - **Safety:** props off for Motor Test, calibrations (ESC — full throttle) and failsafe; first flight — nobody within 15 m (30 m for 7″+ and for an X8), 30 s at 1–2 m; jerk or spin — throttle to zero and disarm with a switch, oscillation — land
 
 ### Step 1. A first look with no risk
 1. Go through the SITL module: everything below can be done in the simulator.
@@ -240,7 +240,7 @@ In 4.7.2 there are more H743 boards than boards on any other chip. An F405 makes
 2. The calibrations are done: accelerometer, compass (if there is one), radio, ESCs (props off: an ESC calibration runs the motors at full throttle).
 3. The radio and battery failsafes are configured and tested: in SITL (`SIM_RC_FAIL = 1`), then on the bench with props off: STABILIZE, throttle at zero, transmitter off, disarm in about 1 s.
 4. There are no `PreArm` messages.
-5. The first flight: nobody within 15 m (30 m for 7″ and larger), a 30 s hover at 1–2 m in STABILIZE, then ALT_HOLD. Abort: a jerk or a spin means throttle to zero and disarm; oscillation means land. Put disarming on a switch before this flight (`RCx_OPTION` = 153, or 31 for the motor emergency stop): in ALT_HOLD zero throttle is only a descent, and disarming with the stick is refused in the air.
+5. The first flight: nobody within 15 m (30 m for 7″ and larger and for an X8), a 30 s hover at 1–2 m in STABILIZE, then ALT_HOLD. Abort: a jerk or a spin means throttle to zero and disarm; oscillation means land. Put disarming on a switch before this flight (`RCx_OPTION` = 153, or 31 for the motor emergency stop): in ALT_HOLD zero throttle is only a descent, and disarming with the stick is refused in the air.
 
 **Automatic check of the first hover:** `examples/sitl-pymavlink/check_lab_log.py <log.bin> --lab hover` checks vibration p95 < 30, no clipping, `CTUN.ThO` in hover of 0.2–0.6 (this is a fraction of maximum thrust before the `MOT_THST_EXPO` curve, not a stick position: ThO ≈ 1/(T/W), that is, T/W from ~1.7 to 5), attitude tracking p99 < 10°, and battery sag < 15%.
 

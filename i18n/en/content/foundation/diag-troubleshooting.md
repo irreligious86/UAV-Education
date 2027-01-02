@@ -152,7 +152,7 @@ A tree sends you to a check; the method of each check lives in one module, and f
 > - **Expected result:** three “check, fact, conclusion” tables with the search time; your own branch in `troubleshooting.md`; rehearsal log lines: date, aircraft, number of repeats, maximum height loss
 > - **Pass criteria:** every “Fact” cell holds a number or verbatim firmware message, the last row is the post-repair check; training-fault causes matched; five switches in a row within a ±2 m corridor; in full in the self-check at the end
 > - **Typical errors:** a step without a check (“probably the ESC”) is a guess, so redo it; “reflashed and it works” with no cause found leaves the case open; if the symptom remains after a part swap, go back to the last confirmed fact
-> - **Safety:** props off whenever a battery is connected; disconnect the signal wire unpowered; field hover at 3–5 m over soft ground, observer beside you, nobody within 15 m (30 m for 7″ and larger); abort: switch to position hold and land
+> - **Safety:** props off whenever a battery is connected; disconnect the signal wire unpowered; field hover at 3–5 m over soft ground, observer beside you, nobody within 15 m (30 m for 7″ and larger and for an X8); abort: switch to position hold and land
 
 ### Step 1. Analyze three faults
 Three faults: your own, training ones (create them: disconnect a motor signal wire, switch off the receiver, set `min_check` wrong) or from a forum with a log. Follow the tree strictly, writing down every step and fact. Props off for the whole lab whenever a battery is connected: the checks use the Motors tab and arming (`f-safety`, bench rules). Keep the battery connector within reach: if the app or USB hangs, the motors keep the last slider value until the battery is disconnected.
@@ -184,7 +184,7 @@ Each row is a fact that can be repeated. A row “probably the ESC” without a 
 The reflex from tree 6 works only if your hand has made this movement before. Three stages:
 1. **Bench, props off.** Flip the “manual” mode switch and confirm in the OSD or GCS that the mode really changed (Stabilize, ANGLE, Stabilized). Write the channel number, switch position and mode into the aircraft's spec sheet. Check that it is the same switch on all your models on the radio.
 2. **SITL** (ArduPilot, INAV or PX4; the “from scratch” modules for your firmware). Hover in a position-holding mode at 10 m → switch to manual → hold altitude within a ±2 m corridor for 30 s → back again. Five repetitions in a row without losing altitude. Write down where the throttle stick was at the moment of switching.
-3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer: the time from the call to the click must be within 2 seconds.
+3. **Field.** Hover at 3–5 m over a soft area, an observer next to you, nobody within 15 m (30 m for 7″ and larger and for an X8). Abort: the same switch back to the position-holding mode, then land. The same five switches. Then the same on an unexpected “mode!” call from the observer: the time from the call to the click must be within 2 seconds.
 
 After each stage, a line in the logbook:
 - date
