@@ -59,7 +59,7 @@ const SHARED = {
 "m/ap-tuning.html":
 "b3e272a261",
 "m/ap-vtol-anatomy.html":
-"e38f7a6c42",
+"321c6caf50",
 "m/ap-vtol-modes.html":
 "fd23f70a9f",
 "m/bf-adjustments.html":
@@ -527,7 +527,7 @@ const SHARED = {
 "quiz/ap-tuning.json":
 "71cf4a498c",
 "quiz/ap-vtol-anatomy.json":
-"37bb33f77b",
+"9c75a76b32",
 "quiz/ap-vtol-modes.json":
 "ca1e40d658",
 "quiz/bf-adjustments.json":
@@ -3779,7 +3779,7 @@ const TREES = {
 "uk/m/ap-tuning.html":
 "ceba64b59c",
 "uk/m/ap-vtol-anatomy.html":
-"842426ff2b",
+"f51945f2da",
 "uk/m/ap-vtol-modes.html":
 "dda289811d",
 "uk/m/bf-adjustments.html":
@@ -4237,7 +4237,7 @@ const TREES = {
 "uk/quiz/ap-tuning.json":
 "ab2646044f",
 "uk/quiz/ap-vtol-anatomy.json":
-"98d31b4508",
+"66a0725a35",
 "uk/quiz/ap-vtol-modes.json":
 "632fc1c5cc",
 "uk/quiz/bf-adjustments.json":
@@ -4985,7 +4985,7 @@ const TREES = {
 "en/m/ap-tuning.html":
 "03362d561f",
 "en/m/ap-vtol-anatomy.html":
-"8d66c043de",
+"a22cf456b8",
 "en/m/ap-vtol-modes.html":
 "763d91690b",
 "en/m/bf-adjustments.html":
@@ -5443,7 +5443,7 @@ const TREES = {
 "en/quiz/ap-tuning.json":
 "e8e1ebc7ca",
 "en/quiz/ap-vtol-anatomy.json":
-"a365f4f53e",
+"bc01663164",
 "en/quiz/ap-vtol-modes.json":
 "ad55e95f2d",
 "en/quiz/bf-adjustments.json":

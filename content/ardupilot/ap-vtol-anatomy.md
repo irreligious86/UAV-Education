@@ -24,7 +24,7 @@ related:
 next:
   - ap-quadplane
 source: i18n/en/content/ardupilot/ap-vtol-anatomy.md
-source_hash: 79808e69ab47
+source_hash: 79fdf6180149
 ---
 
 ## summary
