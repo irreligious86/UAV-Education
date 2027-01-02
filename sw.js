@@ -249,7 +249,7 @@ const SHARED = {
 "m/inav-setup-scratch.html":
 "e6fd98f0b7",
 "m/inav-setup-wing.html":
-"fd1bd96429",
+"04045c59fd",
 "m/inav-telemetry-gcs.html":
 "b2250fa86f",
 "m/inav-wing.html":
@@ -3969,7 +3969,7 @@ const TREES = {
 "uk/m/inav-setup-scratch.html":
 "84ef4c7987",
 "uk/m/inav-setup-wing.html":
-"a98e7b3bfb",
+"bd763479f4",
 "uk/m/inav-telemetry-gcs.html":
 "31d1fe2a52",
 "uk/m/inav-wing.html":
@@ -5175,7 +5175,7 @@ const TREES = {
 "en/m/inav-setup-scratch.html":
 "9ba5092e2b",
 "en/m/inav-setup-wing.html":
-"37fd471bef",
+"da2272d236",
 "en/m/inav-telemetry-gcs.html":
 "d217a12c02",
 "en/m/inav-wing.html":
